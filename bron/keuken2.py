@@ -107,7 +107,7 @@ def get(g):
 <figure><img src="img/p/keuken-ruw-2.jpg" alt="Keuken na de sloop met nieuwe water- en afvoerleidingen" loading="lazy" style="object-position:50% 60%"><figcaption><b>Sloop en leidingen</b>Oude keuken eruit, nieuwe leidingen erin.</figcaption></figure>
 <figure><img src="img/p/keuken-leidingen.jpg" alt="Nieuwe elektraleidingen ingefreesd in de keukenwand" loading="lazy"><figcaption><b>Elektra in de wand</b>Dozen en buizen op de maten van het schema.</figcaption></figure>
 <figure><img src="img/p/keuken-gereed-1.jpg" alt="Gestucte en geschilderde keukenwand met stopcontacten en wateraansluiting" loading="lazy"><figcaption><b>Klaar voor montage</b>Gestuct, geschilderd, alles op de juiste plek.</figcaption></figure>
-<figure><img src="img/p/keuken-klaar-1.jpg" alt="Afgewerkte keuken met inbouwspots en ingebouwde apparatuur" loading="lazy"><figcaption><b>De keuken staat</b>De monteur kon direct plaatsen.</figcaption></figure>
+<figure><img src="img/p/keuken-donker.jpg" alt="Afgewerkte keuken met kookeiland, railspots en ingebouwde ovens" loading="lazy" style="object-position:50% 60%"><figcaption><b>De keuken staat</b>Railspots, ovens en kookplaat aangesloten.</figcaption></figure>
 </div></div></section>
 
 <section class="sec"><div class="c">
@@ -241,7 +241,7 @@ def get(g):
 <section class="x-sec pf"><div class="c"><div class="pf-g pf-g3">
 <figure><img src="img/p/keuken-ruw-3.jpg" alt="Nieuwe leidingen in een gestripte keuken" loading="lazy"><figcaption><b>Leidingen aangelegd</b>Volgens het leidingschema.</figcaption></figure>
 <figure><img src="img/p/keuken-nieuw-kookplaat.jpg" alt="Inductiekookplaat met afzuiging in een nieuwe keuken" loading="lazy"><figcaption><b>Kookplaat aangesloten</b>Op een eigen kookgroep.</figcaption></figure>
-<figure><img src="img/p/keuken-nieuw-ovens.jpg" alt="Oven en combimagnetron ingebouwd in een hoge kast" loading="lazy"><figcaption><b>Apparatuur ingebouwd</b>Oven en combimagnetron.</figcaption></figure>
+<figure><img src="img/p/keuken-donker-ovens.jpg" alt="Twee ingebouwde ovens in een hoge kastenwand" loading="lazy"><figcaption><b>Apparatuur ingebouwd</b>Elke oven op een eigen groep.</figcaption></figure>
 </div></div></section>
 <section class="x-sec x-sec--stone"><div class="c x-split"><div><h2>Meer over keukens</h2></div><div class="x-rows x-rows--1">{others}</div></div></section>
 <section class="x-cta"><div class="c"><h2>Keuken laten voorbereiden?</h2><div class="x-cta-b"><a class="btn btn-cta" href="keukeninstallatie.html#prijs">Prijs aanvragen</a><a class="x-cta-tel" href="tel:{TELH}">{ic("phone")} {TEL}</a></div></div></section>'''

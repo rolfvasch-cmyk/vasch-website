@@ -47,7 +47,10 @@ def get(g):
                      "over-ons.html", main, ld, "", "page-ab")
 
     def projecten():
-        P = [("Keuken","Afgewerkte keuken met inbouwspots","img/p/keuken-klaar-1.jpg","Keuken in een woning met uitbouw: inbouwspots in het verlaagde plafond, stopcontacten in de achterwand en aansluitingen voor inductie, oven en combimagnetron.","50% 45%"),
+        P = [("Keuken","Keuken met kookeiland en railspots","img/p/keuken-donker.jpg","Kookeiland met inductiekookplaat met afzuiging, twee ingebouwde ovens, railverlichting en zwarte stopcontacten.","50% 60%"),
+             ("Verlichting","Ledverlichting in nissen en plafond","img/p/verlichting-nissen.jpg","Indirecte ledverlichting in wandnissen en een lichtlijn langs het plafond van een penthouse in aanbouw.","60% 50%"),
+             ("Nieuwbouw","Elektra en water in de vloer","img/p/nieuwbouw-leidingen.jpg","Elektrabuizen, water en afvoer in één ronde aangelegd vóór het storten.","50% 50%"),
+             ("Keuken","Afgewerkte keuken met inbouwspots","img/p/keuken-klaar-1.jpg","Keuken in een woning met uitbouw: inbouwspots in het verlaagde plafond, stopcontacten in de achterwand en aansluitingen voor inductie, oven en combimagnetron.","50% 45%"),
              ("Keuken","Keuken met kookplaat met afzuiging","img/p/keuken-nieuw-1.jpg","Strakke hoekkeuken met inbouwspots, zwarte stopcontacten in de achterwand en een inductiekookplaat met geïntegreerde afzuiging.","50% 40%"),
              ("Keuken","Inbouwapparatuur aangesloten","img/p/keuken-nieuw-ovens.jpg","Oven en combimagnetron in een hoge kast, met de aansluitingen precies op de plek uit het leidingschema.","50% 40%"),
              ("Keuken","Na de sloop: nieuwe leidingen","img/p/keuken-ruw-2.jpg","Oude keuken en tegels eruit. Nieuwe water- en afvoerleidingen en elektra aangelegd voordat er gestuct wordt.","50% 55%"),
@@ -56,6 +59,14 @@ def get(g):
              ("Keuken","Keuken tijdens de voorbereiding","img/p/keuken-tijdens-1.jpg","Kasten geplaatst, de kookplaat gaat er zo in. De achterwand wordt na het aansluiten afgewerkt.","50% 50%"),
              ("Verlichting","Wandlampen en railspots in de hal","img/p/verlichting-hal.jpg","Railsysteem met spots en wandlampen met licht naar boven en beneden, netjes weggewerkt.","50% 15%"),
              ("Verlichting","Trapverlichting in de wand","img/p/verlichting-trap.jpg","Inbouwlampjes in de trapwand voor veilig licht op de treden, zonder verblinding.","50% 50%"),
+             ("Groepenkast","Nieuwe 3-fase groepenkast","img/p/groepenkast-nieuw-3fase.jpg","Twee gekoppelde kasten met aardlekschakelaars, hoofdschakelaar en eigen groepen voor koken en airco.","50% 45%"),
+             ("Groepenkast","Bestaande kast uitgebreid","img/p/groepenkast-uitgebreid.jpg","Extra groepenkast naast de bestaande installatie, zodat er ruimte is voor nieuwe verbruikers.","50% 45%"),
+             ("Zakelijk","Verdeelkast bedrijfspand","img/p/verdeelkast-bedrijf.jpg","Verdeelinrichting met krachtgroepen, aardlekautomaten en tijdklok, volledig gemerkt.","50% 40%"),
+             ("Zakelijk","Batterijopslag bij een bedrijf","img/p/batterijopslag-bedrijf.jpg","Twee energieopslagsystemen geplaatst en aangesloten op de installatie van het bedrijf.","50% 55%"),
+             ("VvE","Meterruimte met tussenmeters","img/p/meterruimte-vve.jpg","Hoofdverdeling en tussenmeters per unit in een appartementengebouw.","40% 45%"),
+             ("Nieuwbouw","Leidingen in de vloer","img/p/nieuwbouw-vloer.jpg","Elektra en afvoer aangelegd op de breedplaatvloer, vóór het storten van het beton.","50% 50%"),
+             ("Renovatie","Nieuwe leidingen bij een verbouwing","img/p/renovatie-wand.jpg","Bij een complete renovatie elektra, water en afvoer opnieuw aangelegd.","50% 50%"),
+             ("Verlichting","Ledverlichting onder de traptreden","img/p/trapverlichting-poster.jpg","Trapverlichting die trede voor trede aangaat, net na het aansluiten.","50% 40%"),
              ("Groepenkast","Oude kast met draaistoppen","img/p/groepenkast-oud-stoppen.jpg","Zo'n kast komen wij nog regelmatig tegen: draaistoppen en geen aardlekbeveiliging per groep. Tijd voor een nieuwe groepenkast.","50% 50%"),
              ("Groepenkast","Groepenkast vervangen, 3-fase","img/groepenkast-abb.jpg","Kast met draaistoppen vervangen door een 3-fase groepenkast met aardlekautomaten, klaar voor inductie en laadpaal.","50% 30%"),
              ("Uitbreiding","Kookgroep en extra groepen","img/meterkast-installatie.jpg","Kast uitgebreid met een kookgroep voor inductie en eigen groepen voor oven en vaatwasser.","50% 40%"),

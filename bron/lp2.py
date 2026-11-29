@@ -98,7 +98,7 @@ def get(g):
 <div><h2>{d["why_h"]}</h2><p class="x-lead">{first(d["why"])}</p></div>
 <div><ul class="x-ticklist">{signs}</ul>{chk}</div>
 </div></section>
-
+{__import__("fotos").row(d["slug"])}{__import__("fotos").video_verlichting() if d["slug"]=="verlichting" else ""}
 {longhtml}
 <section class="x-sec x-sec--stone"><div class="c">
 <div class="x-split"><div><h2>Zo werken wij</h2></div><p class="x-lead">Van aanvraag tot oplevering, met één aanspreekpunt.</p></div>
@@ -148,7 +148,9 @@ def get(g):
         if d["slug"] == "inductiekookplaat-aansluiten":
             from widgets import inductie_svg
             return f'<div class="x-img x-img--anim">{inductie_svg()}</div>'
-        return f'<div class="x-img"><img src="img/{d["img"]}" alt="{d["eb"]} door Van Asch Elektrotechniek" style="object-position:{d["pos"]}" fetchpriority="high"></div>'
+        import fotos
+        img, pos = fotos.HERO.get(d["slug"], (d["img"], d["pos"]))
+        return f'<div class="x-img"><img src="img/{img}" alt="{d["eb"]} door Van Asch Elektrotechniek" style="object-position:{pos}" fetchpriority="high"></div>'
 
     def redirect(to):
         return f'<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Doorgestuurd</title><link rel="canonical" href="{URL}/{to}"><meta http-equiv="refresh" content="0; url={to}"><meta name="robots" content="noindex"></head><body><a href="{to}">Ga verder</a></body></html>'

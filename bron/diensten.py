@@ -2,7 +2,7 @@
 import json
 
 D = [
- dict(slug="groepenkast-vervangen", key="groepenkast", eb="Groepenkast vervangen", h1="Groepenkast vervangen in Amersfoort en omgeving",
+ dict(slug="groepenkast-vervangen", key="groepenkast", eb="Groepenkast vervangen", h1="Meterkast of groepenkast vervangen in Amersfoort en omgeving",
   title="Groepenkast vervangen Amersfoort | Vaste prijs, meestal in 1 dag | Van Asch",
   desc="Groepenkast vervangen of uitbreiden in Amersfoort en omgeving. Nieuwe kast met aardlekautomaten, volgens NEN 1010, meestal in één dag. Vaste prijs vooraf.",
   sub="Een nieuwe groepenkast met aardlekautomaten, gelabelde groepen en ruimte voor uitbreiding. Meestal in één dag geplaatst, volgens NEN 1010 en met een vaste prijs vooraf.",
@@ -74,7 +74,7 @@ D = [
   info=[("Hoe vaak?","De frequentie bepaalt u op basis van de risico's in uw bedrijf. Wij adviseren een termijn die past bij uw situatie."),("Arbeidsmiddelen","Ook verlengkabels, haspels en elektrisch gereedschap vallen onder NEN 3140. Die nemen wij mee."),("Gebreken herstellen","Komen er gebreken uit de inspectie, dan herstellen wij die direct of in overleg, zodat u alles op orde heeft.")],
   faq=[("Is een NEN 3140-inspectie verplicht?","Werkgevers moeten de veiligheid van hun installatie aantonen. Een NEN 3140-inspectie is daarvoor de gangbare methode."),("Wat is het verschil met een Scope 10-inspectie?","Een Scope 10-inspectie is een specifieke inspectie op brandrisico's, vaak gevraagd door verzekeraars. NEN 3140 gaat over de veiligheid van de installatie en arbeidsmiddelen in het algemeen."),("Moet de stroom eraf tijdens de inspectie?","Een deel van de metingen kan onder spanning. Waar de stroom eraf moet, plannen wij dat vooraf met u."),("Krijg ik een rapport?","Ja, met alle bevindingen, metingen en een voorstel voor herstel.")],
   rel=["bedrijfsinstallaties","storingen","verlichting"], check=False),
- dict(slug="bedrijfsinstallaties", key="zakelijk", eb="Zakelijk", h1="Elektrotechnische installaties voor bedrijven",
+ dict(slug="bedrijfsinstallaties", key="zakelijk", eb="Zakelijk", h1="Elektricien voor bedrijven: elektrotechnische installaties",
   title="Elektricien voor bedrijven Amersfoort | Installaties, onderhoud, NEN 3140 | Van Asch",
   desc="Vaste elektricien voor uw bedrijf in Amersfoort en Midden-Nederland: aanleg en uitbreiding van installaties, krachtstroom, LED-verlichting, storingsdienst en NEN 3140-inspecties.",
   sub="Voor kantoren, winkels, praktijken en werkplaatsen. Wij leggen aan, breiden uit, onderhouden en zijn bereikbaar als er iets stilvalt. Eén aanspreekpunt dat uw installatie kent.",
@@ -100,7 +100,7 @@ D = [
   rel=["groepenkast-vervangen","bedrijfsinstallaties","verlichting"], check=True),
 ]
 D += [
- dict(slug="elektrotechnische-installaties", key="elektra", eb="Elektra bij verbouwing", h1="Elektra bij verbouwing en renovatie van uw woning",
+ dict(slug="elektrotechnische-installaties", key="elektra", eb="Elektra aanleggen", h1="Elektra aanleggen of vervangen bij verbouwing en renovatie",
   title="Elektrotechnische installaties woning | Verbouwing, herbedraden | Van Asch",
   desc="Elektra laten aanleggen bij een verbouwing, aanbouw of renovatie in Amersfoort en Midden-Nederland. Herbedraden, extra groepen, stopcontacten, verlichting en data. Vaste prijs vooraf.",
   sub="Gaat u verbouwen, een aanbouw plaatsen of de woning opknappen? Wij leggen de complete elektra aan: van groepen en bedrading tot stopcontacten, verlichting en netwerk.",
@@ -157,7 +157,7 @@ D += [
   steps=[("Foto of opname","Wij bekijken uw groepenkast en de plek van het apparaat."),("Vaste prijs","U krijgt een offerte met wat er nodig is."),("Aanleg","Nieuwe groep, kabel en aansluiting."),("Doormeten","Alles getest en het groepenschema aangepast.")],
   info=[], faq=[("Kan mijn kast nog uitgebreid worden?","Als hij in goede staat is en er ruimte is, vaak wel. Zo niet, dan adviseren wij een uitbreidingskast of vervanging."),("Hoe snel kunnen jullie komen?","Meestal binnen enkele werkdagen. Neem contact op voor een afspraak.")],
   rel=["groepenkast-vervangen","3-fase-aansluiting","inductiekookplaat-aansluiten"], check=True),
- dict(slug="3-fase-aansluiting", key="groepenkast", eb="3-fase aansluiting", h1="3-fase aansluiting en krachtstroom",
+ dict(slug="3-fase-aansluiting", key="groepenkast", eb="3-fase aansluiting", h1="Krachtstroom en 3-fase aansluiting aanleggen",
   title="3-fase aansluiting en krachtstroom | Groepenkast 3-fase | Van Asch",
   desc="Overstappen op 3-fase voor inductie, warmtepomp of laadpaal? Van Asch plaatst de 3-fase groepenkast en legt krachtstroom aan in Amersfoort en Midden-Nederland. Advies over verzwaren.",
   sub="Meer vermogen voor inductie, een warmtepomp, een snelle laadpaal of machines. Wij adviseren over verzwaren, plaatsen de 3-fase groepenkast en leggen krachtstroom aan.",
@@ -181,7 +181,7 @@ D += [
   steps=[("Foto of opname","Stuur een foto van uw open meterkast, of wij komen kijken."),("Vaste prijs","U krijgt een prijs voor de extra groepen en de leidingen."),("Aanleggen","Nieuwe aardlekautomaat en leiding naar het apparaat."),("Doormeten","Groep gemeten en groepenschema bijgewerkt.")],
   info=[], faq=[("Kan er altijd een groep bij?","Als er ruimte is in de kast en de aansluiting het aankan wel. Anders breiden wij de kast uit of vervangen wij hem."),("Wat is een uitbreidingskast?","Een extra kastje naast de bestaande groepenkast, voor als de kast vol is maar verder goed."),("Moet ik thuis zijn?","Ja, wij hebben toegang nodig tot de meterkast en de plek van het apparaat."),("Krijg ik een nieuw groepenschema?","Ja, wij werken het groepenschema bij.")],
   rel=["groepenkast-vervangen","inductiekookplaat-aansluiten","3-fase-aansluiting"], check=True),
- dict(slug="3-fase-aansluiting", key="groepenkast", eb="3-fase aansluiting", h1="3-fase aansluiting en krachtstroom",
+ dict(slug="3-fase-aansluiting", key="groepenkast", eb="3-fase aansluiting", h1="Krachtstroom en 3-fase aansluiting aanleggen",
   title="3-fase aansluiting en krachtstroom aanleggen | Midden-Nederland | Van Asch",
   desc="Overstappen op een 3-fase aansluiting voor inductie, warmtepomp of laadpaal? Wij passen uw groepenkast aan en leggen krachtgroepen aan in Amersfoort en Midden-Nederland.",
   sub="Meer vermogen voor inductie, warmtepomp, laadpaal of werkplaats. Wij regelen de groepenkast en de krachtgroepen, u vraagt het verzwaren aan bij de netbeheerder.",

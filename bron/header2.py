@@ -35,7 +35,7 @@ def build(g):
         def dl(items, extra=""):
             return '<div class="dd2"><ul>' + "".join(f'<li><a href="{u}">{t}</a></li>' for t,u in items) + '</ul>' + extra + '</div>'
         DIENST = [("Groepenkast vervangen","groepenkast-vervangen.html"),("Groepenkast uitbreiden","groepenkast-uitbreiden.html"),("Inductiekookplaat aansluiten","inductiekookplaat-aansluiten.html"),
-                  ("3-fase aansluiting","3-fase-aansluiting.html"),("Elektra bij verbouwing","elektrotechnische-installaties.html"),("Nieuwbouw en renovatie","nieuwbouw-renovatie.html"),
+                  ("3-fase aansluiting","3-fase-aansluiting.html"),("Elektra aanleggen","elektrotechnische-installaties.html"),("Nieuwbouw en renovatie","nieuwbouw-renovatie.html"),
                   ("Bedrijfsinstallaties","bedrijfsinstallaties.html"),("NEN 3140-inspectie","nen-3140-inspectie.html"),("Thuisbatterij","thuisbatterij.html"),
                   ("Beveiliging","beveiliging.html"),("Beheer en onderhoud","beheer-onderhoud.html")]
         KEUK = [("Keuken voorbereiden","keukeninstallatie.html"),

@@ -23,7 +23,7 @@ def get(g):
 <div class="hh-t">
 <p class="hh-eb"><span class="h2-pulse"></span>Elektricien in Amersfoort en Midden-Nederland</p>
 <h1>{H1}</h1>
-<p class="hh-sub">Groepenkasten, keukens, storingen en complete installaties. Volgens NEN 1010, met een vaste prijs vooraf en één aanspreekpunt.</p>
+<p class="hh-sub">Elektrotechnisch installatiebedrijf voor woning, bedrijf en aannemer: meterkasten, keukens, storingen en complete installaties. Volgens NEN 1010, met een vaste prijs vooraf en één aanspreekpunt.</p>
 <div class="hh-act"><a class="btn btn-cta" href="offerte.html">Offerte aanvragen</a><a class="btn btn-ghost" href="tel:{TELH}">{ic("phone")} {TEL}</a></div>
 <div class="hh-rv">{rating_inline()}</div>
 </div>

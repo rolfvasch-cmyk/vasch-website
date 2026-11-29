@@ -52,7 +52,7 @@ def get(g):
 <div class="sd-ht">
 <nav class="crumb crumb-d" aria-label="Kruimelpad"><a href="index.html">Home</a> / <span>Storingsdienst</span></nav>
 <p class="sd-live"><span class="ct2-dot"></span>Storingsdienst, nu bereikbaar</p>
-<h1>Storing? Wij komen eraan.</h1>
+<h1>Storing of spoed? Wij komen eraan.</h1>
 <p class="sd-lead">Stroom uitgevallen, aardlek die blijft afslaan of brandlucht? Bel ons dag en nacht. Wij denken direct mee en sturen een monteur.</p>
 <a class="sd-call" href="tel:{TELH}">{ic("phone")}<span><small>Bel 24/7</small>{TEL}</span></a>
 <a class="sd-wa" href="https://wa.me/31639246625?text=Hallo%20Van%20Asch%2C%20ik%20heb%20een%20storing%20in%20" target="_blank" rel="noopener">Of stuur een WhatsApp</a>

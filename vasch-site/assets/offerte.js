@@ -67,7 +67,7 @@
     function lbl(name){var i=f.querySelector('[name="'+name+'"]:not(:disabled)');if(!i)return name;var fs=i.closest('fieldset.oq');if(fs)return fs.querySelector('legend').textContent;var l=i.closest('label');return l?l.childNodes[0].textContent.trim():name}
     function txt(name,v){var i=f.querySelector('[name="'+name+'"][value="'+CSS.escape(v)+'"]');return i&&i.nextElementSibling?i.nextElementSibling.textContent:v}
     var vals={}, order=[];
-    fd.forEach(function(v,k){if(v instanceof File||!String(v).trim()||/^(dienst|akkoord|website|bron|uitslag)$/.test(k))return;var t=(f.querySelector('[name="'+k+'"]')||{}).type;var s=(t==='radio'||t==='checkbox')?txt(k,v):v;if(!vals[k]){vals[k]=[];order.push(k)}vals[k].push(s)});
+    fd.forEach(function(v,k){if(v instanceof File||!String(v).trim()||/^(dienst|akkoord|website|bron|uitslag|formulier|overzicht)$/.test(k))return;var t=(f.querySelector('[name="'+k+'"]')||{}).type;var s=(t==='radio'||t==='checkbox')?txt(k,v):v;if(!vals[k]){vals[k]=[];order.push(k)}vals[k].push(s)});
     var adr=['straat','huisnummer','toevoeging','postcode','plaats'], geg=['naam','bedrijf','email','telefoon','gevonden'];
     function block(title,go,keys){var rows=keys.filter(function(k){return vals[k]}).map(function(k){return '<dt>'+esc(lbl(k))+'</dt><dd>'+esc(vals[k].join(', '))+'</dd>'}).join('');return '<div class="of2-sb"><div class="of2-sh"><b>'+title+'</b><button type="button" class="of2-edit" data-go="'+go+'">Wijzigen</button></div><dl>'+rows+'</dl></div>'}
     var sit=order.filter(function(k){return adr.indexOf(k)<0&&geg.indexOf(k)<0});
@@ -78,6 +78,8 @@
     html+='<div class="of2-sb"><div class="of2-sh"><b>Adres</b><button type="button" class="of2-edit" data-go="2">Wijzigen</button></div><dl><dt>Adres</dt><dd>'+esc(line)+'</dd></dl></div>';
     html+=block('Contactgegevens',3,geg);
     box.innerHTML=html;
+    var rows=[['Dienst',NAMES[dienst()]||'']];sit.forEach(function(k){rows.push([lbl(k),vals[k].join(', ')])});rows.push(['Adres',line]);geg.forEach(function(k){if(vals[k])rows.push([lbl(k),vals[k].join(', ')])});
+    var ov=f.querySelector('[name=overzicht]');if(!ov){ov=document.createElement('input');ov.type='hidden';ov.name='overzicht';f.appendChild(ov)}ov.value=JSON.stringify(rows);
   }
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 

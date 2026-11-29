@@ -286,8 +286,22 @@ function vasch_aanvraag(WP_REST_Request $r) {
     $dienst = sanitize_text_field(wp_unslash($dienst));
 
     $labels = ['naam' => 'Naam', 'email' => 'E-mail', 'telefoon' => 'Telefoon', 'bedrijf' => 'Bedrijf', 'postcode' => 'Postcode', 'huisnummer' => 'Huisnummer', 'toevoeging' => 'Toevoeging', 'straat' => 'Straat', 'plaats' => 'Plaats', 'woonplaats' => 'Woonplaats', 'dienst' => 'Dienst', 'omschrijving' => 'Omschrijving', 'bericht' => 'Bericht', 'opmerking' => 'Opmerking', 'wanneer' => 'Wanneer', 'gevonden' => 'Gevonden via', 'bron' => 'Bron', 'uitslag' => 'Uitslag check', 'meterkast_check' => 'Meterkast-check', 'leverdatum' => 'Leverdatum keuken', 'onderwerp' => 'Onderwerp', 'bouwjaar' => 'Bouwjaar', 'fase' => 'Aansluiting'];
-    $skip = ['website', 'formulier', 'akkoord', '_wpnonce'];
+    $skip = ['website', 'formulier', 'akkoord', '_wpnonce', 'overzicht'];
     $rows = '';
+    $th = 'style="text-align:left;padding:6px 14px 6px 0;vertical-align:top;color:#5a6a64;font-weight:600"';
+    $ov = json_decode(wp_unslash($p['overzicht'] ?? ''), true);
+    if (is_array($ov) && $ov) {
+        foreach ($ov as $ovr) {
+            if (!is_array($ovr) || count($ovr) < 2 || trim((string) $ovr[1]) === "") continue;
+            $rows .= '<tr><th ' . $th . '>' . esc_html($ovr[0]) . "</th><td style=\"padding:6px 0\">" . nl2br(esc_html($ovr[1])) . '</td></tr>';
+        }
+        foreach (['bron', 'uitslag'] as $k) {
+            $v = trim(wp_unslash((string) ($p[$k] ?? '')));
+            if ($v !== '') $rows .= '<tr><th ' . $th . '>' . esc_html($labels[$k] ?? $k) . '</th><td style="padding:6px 0">' . nl2br(esc_html($v)) . '</td></tr>';
+        }
+        if (!empty($ov[0][1])) $dienst = sanitize_text_field($ov[0][1]);
+        $p = [];
+    }
     foreach ($p as $k => $v) {
         if (in_array($k, $skip, true)) continue;
         if (is_array($v)) $v = implode(', ', $v);

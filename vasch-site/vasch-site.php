@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261129.2254
+ * Version: 2.20261129.2257
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', 'c947744c');
+define('VASCH_VER', 'dd7a5a5e');
 define('VASCH_DIR', __DIR__);
 define('VASCH_MAIL', 'rolf@vasch.nl');
 
@@ -286,8 +286,22 @@ function vasch_aanvraag(WP_REST_Request $r) {
     $dienst = sanitize_text_field(wp_unslash($dienst));
 
     $labels = ['naam' => 'Naam', 'email' => 'E-mail', 'telefoon' => 'Telefoon', 'bedrijf' => 'Bedrijf', 'postcode' => 'Postcode', 'huisnummer' => 'Huisnummer', 'toevoeging' => 'Toevoeging', 'straat' => 'Straat', 'plaats' => 'Plaats', 'woonplaats' => 'Woonplaats', 'dienst' => 'Dienst', 'omschrijving' => 'Omschrijving', 'bericht' => 'Bericht', 'opmerking' => 'Opmerking', 'wanneer' => 'Wanneer', 'gevonden' => 'Gevonden via', 'bron' => 'Bron', 'uitslag' => 'Uitslag check', 'meterkast_check' => 'Meterkast-check', 'leverdatum' => 'Leverdatum keuken', 'onderwerp' => 'Onderwerp', 'bouwjaar' => 'Bouwjaar', 'fase' => 'Aansluiting'];
-    $skip = ['website', 'formulier', 'akkoord', '_wpnonce'];
+    $skip = ['website', 'formulier', 'akkoord', '_wpnonce', 'overzicht'];
     $rows = '';
+    $th = 'style="text-align:left;padding:6px 14px 6px 0;vertical-align:top;color:#5a6a64;font-weight:600"';
+    $ov = json_decode(wp_unslash($p['overzicht'] ?? ''), true);
+    if (is_array($ov) && $ov) {
+        foreach ($ov as $ovr) {
+            if (!is_array($ovr) || count($ovr) < 2 || trim((string) $ovr[1]) === "") continue;
+            $rows .= '<tr><th ' . $th . '>' . esc_html($ovr[0]) . "</th><td style=\"padding:6px 0\">" . nl2br(esc_html($ovr[1])) . '</td></tr>';
+        }
+        foreach (['bron', 'uitslag'] as $k) {
+            $v = trim(wp_unslash((string) ($p[$k] ?? '')));
+            if ($v !== '') $rows .= '<tr><th ' . $th . '>' . esc_html($labels[$k] ?? $k) . '</th><td style="padding:6px 0">' . nl2br(esc_html($v)) . '</td></tr>';
+        }
+        if (!empty($ov[0][1])) $dienst = sanitize_text_field($ov[0][1]);
+        $p = [];
+    }
     foreach ($p as $k => $v) {
         if (in_array($k, $skip, true)) continue;
         if (is_array($v)) $v = implode(', ', $v);

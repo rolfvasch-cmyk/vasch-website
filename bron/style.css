@@ -2092,3 +2092,4 @@ body:not(.kh-pre) .kh[data-state=intro] .kh-more{opacity:1}
 @media (max-width:800px){.pv-g{grid-template-columns:1fr;gap:28px}.pv{max-width:340px}}
 .pf-g5{grid-template-columns:repeat(5,1fr)}
 @media (max-width:1100px){.pf-g5{grid-template-columns:repeat(3,1fr)}}
+.of-adr.ok{display:block;margin-top:0;font-size:inherit;color:inherit}.of-adr.ok::before{content:none}

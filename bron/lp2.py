@@ -91,7 +91,7 @@ def get(g):
 <p class="x-lead">{first(d["sub"], 2)}</p>
 <div class="x-act"><a class="btn btn-cta" href="{of}">Offerte aanvragen</a><a class="btn btn-line" href="tel:{TELH}">{ic("phone")} {TEL}</a></div>
 <ul class="x-ticks"><li>Vaste prijs vooraf</li><li>Reactie binnen 1 werkdag</li><li>Volgens NEN 1010</li></ul></div>
-<div class="x-img"><img src="img/{d["img"]}" alt="{d["eb"]} door Van Asch Elektrotechniek" style="object-position:{d["pos"]}" fetchpriority="high"></div>
+{hero_visual(d)}
 </div></section>
 
 <section class="x-sec"><div class="c x-split">
@@ -144,9 +144,17 @@ def get(g):
                      "Alle diensten van Van Asch Elektrotechniek: keuken voorbereiden, meterkast en groepenkast, elektra bij verbouwing, nieuwbouw en renovatie, bedrijfsinstallaties, NEN 3140, thuisbatterij, beveiliging en storingsdienst 24/7.",
                      "diensten.html", main, "{}", "", "page-dv")
 
+    def hero_visual(d):
+        if d["slug"] == "inductiekookplaat-aansluiten":
+            from widgets import inductie_svg
+            return f'<div class="x-img x-img--anim">{inductie_svg()}</div>'
+        return f'<div class="x-img"><img src="img/{d["img"]}" alt="{d["eb"]} door Van Asch Elektrotechniek" style="object-position:{d["pos"]}" fetchpriority="high"></div>'
+
     def redirect(to):
         return f'<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Doorgestuurd</title><link rel="canonical" href="{URL}/{to}"><meta http-equiv="refresh" content="0; url={to}"><meta name="robots" content="noindex"></head><body><a href="{to}">Ga verder</a></body></html>'
-    out = {"diensten.html": overzicht, "kookgroep-aanleggen.html": (lambda: redirect("inductiekookplaat-aansluiten.html"))}
+    out = {"diensten.html": overzicht}
+    for _o,_n in [("kookgroep-aanleggen","inductiekookplaat-aansluiten"),("van-gas-naar-inductie","inductiekookplaat-aansluiten"),("leidingschema","keukeninstallatie"),("quooker-aansluiten","keukeninstallatie"),("ikea-keuken-voorbereiden","keukeninstallatie")]:
+        out[_o+".html"] = (lambda n=_n: redirect(n+".html"))
     for c in plaatsen.CITIES:
         out[pslug(c["n"])+".html"] = (lambda c=c: city(c))
     for d in diensten.D:

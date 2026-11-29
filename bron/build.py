@@ -177,7 +177,9 @@ def jsonld():
       "logo":URL+"/img/logo.png","image":URL+"/img/groepenkast-abb.jpg",
       "address":{"@type":"PostalAddress","streetAddress":"Bitterkruid 23","postalCode":"3824 ND","addressLocality":"Amersfoort","addressCountry":"NL"},
       "areaServed":[{"@type":"City","name":p} for p in PLAATSEN],
-      "vatID":"NL003329515B66","identifier":"KvK 78403855",
+      "vatID":"NL003329515B66","identifier":"KvK 78403855","legalName":"Van Asch Elektrotechniek B.V.",
+      "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"}],
+      "subOrganization":{"@type":"Organization","name":"Laadpuntsnel","url":"https://laadpuntsnel.nl"},
       "hasOfferCatalog":{"@type":"OfferCatalog","name":"Werkzaamheden","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":t}} for k in SVC for _,t,_,_ in SVC[k][2]]},
       "knowsAbout":["NEN 1010","NEN 3140","groepenkast vervangen","storing verhelpen","perilex","krachtstroom","verlichting"]}
     faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}
@@ -202,7 +204,7 @@ def shell(title, desc, path, main, ld, extra='', bodycls=''):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{URL}/{path}">
-<meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{URL}/img/groepenkast-abb.jpg"><meta property="og:url" content="{URL}/{path}">
+<meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{URL}/img/vasch-delen.jpg"><meta property="og:url" content="{URL}/{path}">
 <meta name="theme-color" content="#0b2c22">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -369,6 +371,26 @@ if __name__ == "__main__":
     PAGES.update(keuken2.get(globals()))
     import extra
     PAGES.update(extra.get(globals()))
+    import seo_meta, re as _re, html as _h
+    _city = {pslug(p)+".html": p for p in PLAATSEN}
+    def apply_meta(fn, s):
+        if not fn.endswith('.html') or 'http-equiv="refresh"' in s: return s
+        key = fn[:-5]
+        td = seo_meta.META.get(key) or (seo_meta.city(_city[fn]) if fn in _city else None)
+        if td is None:
+            m = _re.search(r"<title>(.*?)</title>", s)
+            t = _h.unescape(m.group(1))
+            if len(t) > 60 and t.endswith(" | Van Asch"): t = t[:-11]
+            td = (t, None)
+        t, d = td
+        te = _h.escape(t, quote=True)
+        s = _re.sub(r"<title>.*?</title>", lambda m: f"<title>{te}</title>", s, count=1)
+        s = _re.sub(r'<meta property="og:title" content=".*?">', lambda m: f'<meta property="og:title" content="{te}">', s, count=1)
+        if d:
+            de = _h.escape(d, quote=True)
+            s = _re.sub(r'<meta name="description" content=".*?">', lambda m: f'<meta name="description" content="{de}">', s, count=1)
+            s = _re.sub(r'<meta property="og:description" content=".*?">', lambda m: f'<meta property="og:description" content="{de}">', s, count=1)
+        return s
     for fn,f in PAGES.items():
-        (OUT/fn).write_text(f(), encoding="utf-8")
+        (OUT/fn).write_text(apply_meta(fn, f()), encoding="utf-8")
     print("ok", list(PAGES))

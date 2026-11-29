@@ -86,9 +86,9 @@ def contactkaart(ic):
     for km in (5, 10, 15):
         r = km * kmpx
         rings += f'<circle class="ck-r" cx="{px}" cy="{py}" r="{r}"/><text class="ck-rt" x="{px + r*0.707 + 4}" y="{py - r*0.707 - 4}">{km} km</text>'
-    pin = (f'<g transform="translate({px} {py})"><circle r="30" class="rg-pulse"/><path d="M0 0c-9-12-15-20-15-28a15 15 0 0 1 30 0c0 8-6 16-15 28z" fill="#071d16" transform="translate(0 2)"/><circle cy="-26" r="6" fill="#f2b200"/></g>'
+    pin = (f'<g transform="translate({px} {py})"><path d="M0 0c-9-12-15-20-15-28a15 15 0 0 1 30 0c0 8-6 16-15 28z" fill="#071d16" transform="translate(0 2)"/><circle cy="-26" r="6" fill="#f2b200"/></g>'
            f'<g class="ck-tag" transform="translate({px - 120} {py + 18})"><rect width="240" height="54" rx="6"/><text x="120" y="23" class="t1">Van Asch Elektrotechniek</text><text x="120" y="42" class="t2">Bitterkruid 23, Amersfoort</text></g>')
-    waves = "".join(f'<circle class="ck-w" cx="{px}" cy="{py}" r="20" style="animation-delay:{i*1.3}s"/>' for i in range(3))
+    waves = f'<circle class="ck-w" cx="{px}" cy="{py}" r="20"/>'
     vans = ""
     i = 0
     for naam, d in REGIO["f"]:
@@ -100,4 +100,4 @@ def contactkaart(ic):
             i += 1
     return (f'<div class="ck"><svg viewBox="{px-330} {py-205} 660 410" role="img" aria-label="Kaart: Van Asch Elektrotechniek aan het Bitterkruid in Amersfoort, met het werkgebied eromheen">'
             f'<rect x="{px-400}" y="{py-300}" width="800" height="600" fill="#f2f5f3"/>'
-            f'<g>{shapes}</g>{rings}{waves}{vans}{labels}{pin}</svg></div>')
+            f'<g>{shapes}</g>{waves}{labels}{pin}</svg></div>')

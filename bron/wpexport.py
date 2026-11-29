@@ -49,10 +49,12 @@ def main():
         open(OUT + '/assets/' + os.path.basename(js), 'w').write(fix_js(open(js).read()))
 
     man = {}
+    redirects = {}
     hdr = ftr = None
     for fn in sorted(os.path.basename(f) for f in glob.glob(SRC + '/*.html')):
         s = open(SRC + '/' + fn).read()
         if 'http-equiv="refresh"' in s:
+            redirects[slug_of(fn)] = re.search(r'url=([a-z0-9-]+)\.html', s).group(1)
             continue
         sl = slug_of(fn)
         title = re.search(r'<title>(.*?)</title>', s, re.S).group(1)
@@ -71,6 +73,7 @@ def main():
     open(OUT + '/content/_header.html', 'w').write(fix_html(hdr.strip()) + '\n')
     open(OUT + '/content/_footer.html', 'w').write(fix_html(ftr.strip()) + '\n')
     json.dump(man, open(OUT + '/content/manifest.json', 'w'), ensure_ascii=False, indent=0)
+    json.dump(redirects, open(OUT + '/content/redirects.json', 'w'), indent=0)
 
     ver = hashlib.md5(b''.join(open(p, 'rb').read() for p in sorted(glob.glob(OUT + '/**/*', recursive=True)) if os.path.isfile(p))).hexdigest()[:8]
     php = open(SRC + '/wp/vasch-site.php').read().replace('{{VERSION}}', ver)

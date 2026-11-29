@@ -1015,14 +1015,14 @@ h3{font-size:clamp(18px,1.4vw,20px);letter-spacing:-.012em}
 .kl .pt{opacity:0}.kl .pt circle{fill:var(--y)}.kl .pt-h{fill:var(--y)!important;opacity:.18}
 .kl .lb{opacity:0}.kl .lb path{stroke:#7f9a8f;stroke-width:1;fill:none}.kl .lb text{fill:#eef4f1;font-size:17px;font-weight:500;paint-order:stroke;stroke:#071d16;stroke-width:6px;stroke-linejoin:round}
 .kl .gl{fill:url(#klg);opacity:0}.kl .gl2{fill:#ffe5a6;opacity:0}
-.kb.go .ln,.kb.go .cb{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.4,.1,.2,1) var(--d)}
-.kb.go .cf{opacity:.9;transition:opacity .6s ease 2.6s;animation:klflow 1.6s linear infinite}
+:is(.kb.go,.kl-auto) .ln,:is(.kb.go,.kl-auto) .cb{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.4,.1,.2,1) var(--d)}
+:is(.kb.go,.kl-auto) .cf{opacity:.9;transition:opacity .6s ease 2.6s;animation:klflow 1.6s linear infinite}
 @keyframes klflow{to{stroke-dashoffset:-30}}
-.kb.go .pt{opacity:1;transition:opacity .4s ease var(--d)}
-.kb.go .pt-h{animation:klp 2.4s ease-in-out infinite}
+:is(.kb.go,.kl-auto) .pt{opacity:1;transition:opacity .4s ease var(--d)}
+:is(.kb.go,.kl-auto) .pt-h{animation:klp 2.4s ease-in-out infinite}
 @keyframes klp{50%{opacity:.4}}
-.kb.go .lb{opacity:1;transition:opacity .6s ease var(--d)}
-.kb.go .gl{opacity:1;transition:opacity 1.2s ease 3.4s}.kb.go .gl2{opacity:1;transition:opacity .6s ease 3.4s}
+:is(.kb.go,.kl-auto) .lb{opacity:1;transition:opacity .6s ease var(--d)}
+:is(.kb.go,.kl-auto) .gl{opacity:1;transition:opacity 1.2s ease 3.4s}:is(.kb.go,.kl-auto) .gl2{opacity:1;transition:opacity .6s ease 3.4s}
 @media (prefers-reduced-motion:reduce){.kl .ln,.kl .cb{stroke-dashoffset:0}.kl .pt,.kl .lb,.kl .gl,.kl .gl2{opacity:1}.kl .cf{display:none}}
 @media (max-width:980px){.kb-g{grid-template-columns:1fr}.kb-v{order:-1}}
 @media (max-width:640px){.kb-st{grid-template-columns:1fr}.kb-st li:nth-child(odd){padding-right:0}.kl .lb text{font-size:20px}}
@@ -1975,3 +1975,81 @@ body:not(.kh-pre) .kh[data-state=intro] .kh-more{opacity:1}
 .dd2--wg{min-width:420px}.dd2--wg ul{display:grid;grid-template-columns:1fr 1fr}
 .h2-nav{margin-left:auto;margin-right:8px}
 @media (min-width:1200px){.h2-tel span{display:inline}.h2-tel{border:0;padding:8px}}
+/* ===== Menubalk v4: volle breedte, logo links, zoals Laadpuntsnel ===== */
+.hd.h2 .h2-c{max-width:none;padding:0 clamp(20px,2.6vw,44px);gap:24px;height:84px}
+.hd.h2 .h2-nav{margin:0 auto 0 12px;gap:4px}
+.h2-sec{display:flex;align-items:center}
+.h2-sec a{font-size:14.5px;font-weight:500;color:#41524b;padding:4px 14px;text-decoration:none;line-height:1.2}
+.h2-sec a+a{border-left:1px solid #d6e0db}
+.h2-sec a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.hd.h2 .h2-tel{border:0;padding:6px 4px 6px 10px;font-size:15px;border-left:1px solid #d6e0db;border-radius:0}
+.hd.h2 .h2-tel span{display:inline}
+.hd.h2 .h2-r{gap:14px}
+@media (min-width:1061px){.hd.h2 .h2-nav{display:flex}.hd.h2 .h2-burger{display:none}}
+@media (max-width:1280px){.hd.h2 .h2-tel span{display:none}.hd.h2 .h2-tel{border-left:0}}
+@media (max-width:1060px){.hd.h2 .h2-nav,.h2-sec{display:none}.hd.h2 .h2-burger{display:flex}.hd.h2 .h2-tel{border:1px solid #dbe4e0;border-radius:12px;padding:10px}}
+@media (max-width:640px){.hd.h2 .h2-c{height:68px;gap:10px}}
+/* Kaart rustiger */
+.ck .rg.on{fill:#dcebe4}.ck .rg.on.act{fill:#b5d6c7}.ck .rg.off{fill:#eef2f0}
+.ck-w{animation-duration:5s;stroke-width:1}
+.ck-tag rect{fill:#0f2a22;rx:10}
+/* Over ons rustiger */
+.ab-w{display:grid;grid-template-columns:1fr 1fr;gap:22px 36px;margin:34px 0 0;padding-top:30px;border-top:1px solid var(--line)}
+.ab-w dt{font-weight:650;color:var(--ink);font-size:16px;margin-bottom:4px}
+.ab-w dd{margin:0;color:#5a6a64;font-size:15px;line-height:1.55}
+@media (max-width:640px){.ab-w{grid-template-columns:1fr}}
+.page-ab .rv,.page-ab .x-sec--mint{background:#fff}
+.x-cta::before{display:none}
+.f2-cta{display:none}
+.f2-top{padding-bottom:28px}
+.f2-slog{font-size:clamp(22px,2.2vw,30px)!important}
+.rg-ln,.rg-pulse{display:none}
+/* ===== Levende keuken ===== */
+.kl-live>*{opacity:0}
+.kl-hob{fill:#ff6a3d;filter:blur(1.5px)}
+.kl-pan{fill:none;stroke:#cfe0d8;stroke-width:1.6;stroke-linecap:round}
+.kl-stm{fill:none;stroke:#e8efe9;stroke-width:1.6;stroke-linecap:round}
+.kl-drp{fill:#7fb6e6}
+.kl-ov{fill:#ffb347}
+.kl-led{fill:#7fe0b0}
+:is(.kb.go,.kl-auto) .kl-pan{opacity:1;transition:opacity .8s 3s}
+:is(.kb.go,.kl-auto) .kl-hob{animation:klhob 4s ease-in-out 3.2s infinite}
+:is(.kb.go,.kl-auto) .kl-hob2{animation-delay:3.9s}
+:is(.kb.go,.kl-auto) .kl-stm{animation:klstm 3.2s ease-out infinite;animation-delay:calc(4s + var(--i)*.9s)}
+:is(.kb.go,.kl-auto) .kl-drp{animation:kldrp 1.6s ease-in infinite;animation-delay:calc(3.4s + var(--i)*.53s)}
+:is(.kb.go,.kl-auto) .kl-ov{animation:klov 5s ease-in-out 3.6s infinite}
+:is(.kb.go,.kl-auto) .kl-led{animation:klled 2.4s steps(2) 3s infinite}
+:is(.kb.go,.kl-auto) .gl{animation:klgl 6s ease-in-out 3s infinite}:is(.kb.go,.kl-auto) .gl2{opacity:1;transition:opacity .6s 3s}
+@keyframes klhob{0%,100%{opacity:.25}50%{opacity:.95}}
+@keyframes klstm{0%{opacity:0;transform:translateY(6px)}30%{opacity:.6}100%{opacity:0;transform:translateY(-26px)}}
+@keyframes kldrp{0%{opacity:0;transform:translateY(0)}15%{opacity:1}90%{opacity:1;transform:translateY(28px)}100%{opacity:0;transform:translateY(30px)}}
+@keyframes klov{0%,100%{opacity:.12}50%{opacity:.45}}
+@keyframes klled{0%{opacity:.2}100%{opacity:1}}
+@keyframes klgl{0%,100%{opacity:.55}50%{opacity:1}}
+/* inductie / kookeiland */
+.x-img--anim{background:#0b241c;border-radius:24px;overflow:hidden;aspect-ratio:auto}
+.ia{display:block;width:100%;height:auto;font-family:var(--f-body)}
+.ia-ln{fill:none;stroke:#cfe0d8;stroke-width:1.6;stroke-linejoin:round;opacity:.85}
+.ia-top{stroke-width:3}
+.ia-t{fill:#a9c3b8;font-size:13px}.ia-ty{fill:#f2b200;font-weight:600}
+.ia-sw{fill:#1e4a3c;stroke:#cfe0d8;stroke-width:1}
+.ia-kg{fill:#1e4a3c;stroke:#f2b200;stroke-width:1.5;animation:iakg 1s ease .9s both}
+.ia-lev{stroke:#fff;stroke-width:3;stroke-linecap:round;transform-box:fill-box;transform-origin:center bottom;animation:ialev .5s ease 1s both}
+.ia-cb{fill:none;stroke:#f2b200;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:iadraw 1.6s cubic-bezier(.4,.1,.2,1) 1.2s forwards}
+.ia-wk,.ia-ww{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:iadraw 1.8s ease 1.6s forwards}
+.ia-wk{stroke:#5aa9e6}.ia-ww{stroke:#e66a5a;animation-delay:1.9s}
+.ia-fl{fill:none;stroke:#fff3c4;stroke-width:2;stroke-dasharray:3 22;stroke-linecap:round;opacity:0;animation:iafl 1.4s linear 2.8s infinite}
+.ia-fl2{fill:none;stroke:#cfe0d8;stroke-width:1;stroke-dasharray:2 8;opacity:.35}
+.ia-pr{fill:#123a2e;stroke:#f2b200;stroke-width:1.5}
+.ia-hob{stroke:#0e1d17;stroke-width:5;stroke-linecap:round;fill:none}
+.ia-z{fill:#ff6a3d;filter:blur(2px);opacity:0;animation:klhob 3.6s ease-in-out 3s infinite}.ia-z2{animation-delay:3.8s}
+.ia-pan{fill:none;stroke:#cfe0d8;stroke-width:1.8;stroke-linecap:round}
+.ia-stm{fill:none;stroke:#e8efe9;stroke-width:1.8;stroke-linecap:round;opacity:0;animation:klstm 3.2s ease-out infinite;animation-delay:calc(3.6s + var(--i,0)*.9s)}
+.ia-drp{fill:#7fb6e6;opacity:0;animation:kldrp 1.6s ease-in infinite;animation-delay:calc(3s + var(--i,0)*.8s)}
+.ia-gl{fill:#ffd98a;opacity:0;filter:blur(18px);animation:klgl 6s ease-in-out 2.4s infinite}
+@keyframes iadraw{to{stroke-dashoffset:0}}
+@keyframes iafl{0%{opacity:.9;stroke-dashoffset:0}100%{opacity:.9;stroke-dashoffset:-25}}
+@keyframes iakg{to{fill:#f2b200}}
+@keyframes ialev{from{transform:scaleY(-1)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.kl-live *,.ia *{animation:none!important}.ia-cb,.ia-wk,.ia-ww{stroke-dashoffset:0}.ia-z{opacity:.6}}
+.ia-gl{animation-name:iagl}@keyframes iagl{0%,100%{opacity:.18}50%{opacity:.42}}

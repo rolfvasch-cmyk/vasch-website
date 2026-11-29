@@ -18,6 +18,11 @@ function vasch_manifest() {
     if ($m === null) $m = json_decode(file_get_contents(VASCH_DIR . '/content/manifest.json'), true) ?: [];
     return $m;
 }
+function vasch_redirects() {
+    static $r = null;
+    if ($r === null) $r = json_decode(@file_get_contents(VASCH_DIR . '/content/redirects.json'), true) ?: [];
+    return $r;
+}
 function vasch_assets() { return plugins_url('assets', __FILE__); }
 function vasch_base() {
     global $wp_rewrite;
@@ -67,12 +72,13 @@ add_action('template_redirect', function () {
     $slug = vasch_request_slug();
     $m = vasch_manifest();
 
+    $redir = vasch_redirects();
     if (preg_match('~^([a-z0-9-]+)\.html$~', $slug, $x)) {
         $t = $x[1] === 'index' ? '' : $x[1];
-        if ($t === 'kookgroep-aanleggen') $t = 'inductiekookplaat-aansluiten';
+        $t = $redir[$t] ?? $t;
         if (isset($m[$t])) { wp_redirect(vasch_url($t), 301); exit; }
     }
-    if ($slug === 'kookgroep-aanleggen') { wp_redirect(vasch_url('inductiekookplaat-aansluiten'), 301); exit; }
+    if (isset($redir[$slug])) { wp_redirect(vasch_url($redir[$slug]), 301); exit; }
 
     if ($slug === 'sitemap.xml' && vasch_is_live()) { vasch_sitemap(); exit; }
 
@@ -143,10 +149,11 @@ function vasch_output($p, $main) {
 <meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:site_name" content="Van Asch Elektrotechniek">
 <meta property="og:title" content="<?php echo esc_attr(html_entity_decode($title, ENT_QUOTES, 'UTF-8')); ?>">
 <?php if ($desc): ?><meta property="og:description" content="<?php echo esc_attr(html_entity_decode($desc, ENT_QUOTES, 'UTF-8')); ?>"><?php endif; ?>
-<meta property="og:image" content="<?php echo esc_url($T . '/img/groepenkast-abb.jpg'); ?>">
+<meta property="og:image" content="<?php echo esc_url($T . '/img/vasch-delen.jpg'); ?>"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="Van Asch Elektrotechniek, elektricien in Amersfoort en Midden-Nederland">
+<meta name="twitter:card" content="summary_large_image">
 <?php if ($canon): ?><meta property="og:url" content="<?php echo esc_url($canon); ?>"><?php endif; ?>
 <meta name="theme-color" content="#0b2c22">
-<link rel="icon" href="<?php echo esc_url($T . '/img/logo.png'); ?>">
+<link rel="icon" type="image/png" sizes="64x64" href="<?php echo esc_url($T . '/img/favicon-64.png'); ?>"><link rel="icon" type="image/png" sizes="512x512" href="<?php echo esc_url($T . '/img/icon-512.png'); ?>"><link rel="apple-touch-icon" href="<?php echo esc_url($T . '/img/apple-touch-icon.png'); ?>">
 <link rel="preload" href="<?php echo esc_url($T . '/fonts/inter.woff2'); ?>" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="<?php echo esc_url($T . '/fonts/inter-tight.woff2'); ?>" as="font" type="font/woff2" crossorigin>
 <?php if (!empty($p['ld'])): ?><script type="application/ld+json"><?php echo vasch_fill($p['ld']); ?></script>
@@ -185,6 +192,17 @@ add_action('wp_enqueue_scripts', function () {
             || strpos($h, get_stylesheet()) === 0 || strpos($h, get_template()) === 0) wp_dequeue_style($h);
     }
 }, 999);
+
+/* "AI vragen"-knop van Microsoft Clarity (brand agent) niet laden */
+add_action('wp_enqueue_scripts', function () {
+    if (!vasch_active()) return;
+    if (function_exists('wp_dequeue_script_module')) { wp_dequeue_script_module('brand-agent-frontend'); }
+    wp_dequeue_script('brand-agent-frontend');
+}, 9999);
+add_action('wp_footer', function () {
+    if (!vasch_active()) return;
+    if (function_exists('wp_dequeue_script_module')) { wp_dequeue_script_module('brand-agent-frontend'); }
+}, 1);
 
 /* Dubbele head-tags van WP/Yoast weg op onze pagina's */
 add_filter('wpseo_frontend_presenters', function ($pr) { return $GLOBALS['vasch_page'] ? [] : $pr; }, 99);

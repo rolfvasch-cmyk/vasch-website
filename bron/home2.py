@@ -2,7 +2,7 @@
 from blocks import reviews, cards, checks, rating_inline
 from huis import huis
 from header2 import WONING, BEDRIJF
-HOME_CARDS = [(i,t,d,u) for i,t,d,u in WONING+BEDRIJF]
+HOME_CARDS = [(i,t,d,u) for i,t,d,u in WONING] + [x for x in BEDRIJF if x[3]=="bedrijfsinstallaties.html"]
 
 def get(g):
     ic, shell, TEL, TELH, URL, pslug = g["ic"], g["shell"], g["TEL"], g["TELH"], g["URL"], g["pslug"]
@@ -34,9 +34,6 @@ def get(g):
 <a class="hs hs--c" href="meterkast-check.html"><span class="hs-tag">Gratis, 1 minuut</span><b>Meterkast-check</b><span class="hs-d">Is uw groepenkast nog veilig, of is vervangen verstandig?</span><span class="hs-go">Start de check {ic("arrow")}</span></a>
 <a class="hs hs--q" href="offerte.html"><span class="hs-tag">Vrijblijvend, binnen 1 werkdag reactie</span><b>Offerte aanvragen</b><span class="hs-d">Kies uw klus, stuur een foto mee en ontvang een vaste prijs.</span><span class="hs-go">Naar de offerte {ic("arrow")}</span></a>
 </div></section>
-<section class="mk" aria-label="Merken waarmee wij werken"><div class="c mk-g"><p>Merken waarmee wij werken</p>
-<div class="mk-v"><div class="mk-t">{merken}</div></div></div></section>
-
 <section class="x-sec"><div class="c">
 <div class="x-head"><h2>Waarmee kunnen wij u helpen?</h2><a class="x-headlink" href="diensten.html">Alle diensten {ic("arrow")}</a></div>
 {cards(ic, HOME_CARDS)}
@@ -60,17 +57,6 @@ def get(g):
 </div></section>
 
 {reviews(ic, "Wat klanten zeggen")}
-
-<section class="x-sec"><div class="c hm-ab">
-<div><h2 class="x-h2">Elektrotechniek uit Amersfoort</h2>
-<p class="x-lead">Van Asch Elektrotechniek B.V. is een installatiebedrijf aan het Bitterkruid in Amersfoort. Wij werken voor particulieren, bedrijven, VvE's en aannemers, volgens NEN 1010 en NEN 3140 en VCA-gecertificeerd.</p>
-<p class="x-lead" style="margin-top:12px">Laadpalen installeren wij via ons zusterbedrijf <a href="https://laadpuntsnel.nl">Laadpuntsnel</a>.</p>
-<div class="x-act"><a class="btn btn-dark" href="over-ons.html">Over ons</a><a class="btn btn-line" href="contact.html">Contact</a></div></div>
-<img src="img/team-bus.jpg" alt="Monteurs van Van Asch Elektrotechniek" loading="lazy">
-</div></section>
-
-<section class="x-sec"><div class="c"><div class="x-head"><h2>Uit de kennisbank</h2><a class="x-headlink" href="kennisbank.html">Alle artikelen {ic("arrow")}</a></div>
-<div class="x-cards x-cards--3">{KB}</div></div></section>
 
 <section class="x-sec x-sec--stone"><div class="c x-split">
 <div><h2>Veelgestelde vragen</h2><p class="x-lead">Staat uw vraag er niet tussen? Bel ons, wij denken graag mee.</p></div><div class="x-faq">{faq}</div>

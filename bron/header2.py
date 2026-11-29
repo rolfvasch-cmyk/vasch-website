@@ -12,16 +12,11 @@ BEDRIJF = [("build","Bedrijfsinstallaties","Kantoor, bedrijfsunit, winkel","bedr
            ("helmet","Nieuwbouw en renovatie","Voor aannemers en particulieren","nieuwbouw-renovatie.html"),
            ("wrench","Beheer en onderhoud","Vast aanspreekpunt, ook voor VvE's","beheer-onderhoud.html")]
 KK1 = [("home","Keuken voorbereiden","Van sloop tot schilderwerk, één partij","keukeninstallatie.html"),
-       ("grid","Leidingschema","Waar staat wat in uw keuken?","leidingschema.html"),
-       ("home","IKEA-keuken voorbereiden","Ruimte klaar voor uw IKEA-keuken","ikea-keuken-voorbereiden.html"),
        ("build","Voor keukenzaken","Vaste partner voor het voorwerk","keukenzaken.html")]
-KK2 = [("pot","Inductiekookplaat aansluiten","Kookgroep en perilex","inductiekookplaat-aansluiten.html"),
-       ("bolt","Van gas naar inductie","Overstappen en gas afdoppen","van-gas-naar-inductie.html"),
-       ("plug","Quooker aansluiten","Kokendwaterkraan op eigen groep","quooker-aansluiten.html"),
-       ("cable","Kookeiland aansluiten","Stroom en water via de vloer","kookeiland-aansluiten.html")]
-KEUKEN = [("Keuken voorbereiden","keukeninstallatie.html"),("Leidingschema","leidingschema.html"),("Quooker aansluiten","quooker-aansluiten.html"),
-          ("Van gas naar inductie","van-gas-naar-inductie.html"),("Kookeiland aansluiten","kookeiland-aansluiten.html"),
-          ("IKEA-keuken voorbereiden","ikea-keuken-voorbereiden.html"),("Voor keukenzaken","keukenzaken.html")]
+KK2 = [("pot","Inductiekookplaat aansluiten","Kookgroep, perilex, van gas naar inductie","inductiekookplaat-aansluiten.html"),
+       ("cable","Kookeiland aansluiten","Stroom, water en Quooker via de vloer","kookeiland-aansluiten.html")]
+KEUKEN = [("Keuken voorbereiden","keukeninstallatie.html"),("Inductiekookplaat aansluiten","inductiekookplaat-aansluiten.html"),
+          ("Kookeiland aansluiten","kookeiland-aansluiten.html"),("Voor keukenzaken","keukenzaken.html")]
 
 def build(g):
     ic, TEL, TELH, PLAATSEN, pslug = g["ic"], g["TEL"], g["TELH"], g["PLAATSEN"], g["pslug"]
@@ -43,9 +38,8 @@ def build(g):
                   ("3-fase aansluiting","3-fase-aansluiting.html"),("Elektra bij verbouwing","elektrotechnische-installaties.html"),("Nieuwbouw en renovatie","nieuwbouw-renovatie.html"),
                   ("Bedrijfsinstallaties","bedrijfsinstallaties.html"),("NEN 3140-inspectie","nen-3140-inspectie.html"),("Thuisbatterij","thuisbatterij.html"),
                   ("Beveiliging","beveiliging.html"),("Beheer en onderhoud","beheer-onderhoud.html")]
-        KEUK = [("Keuken voorbereiden","keukeninstallatie.html"),("Leidingschema","leidingschema.html"),("IKEA-keuken voorbereiden","ikea-keuken-voorbereiden.html"),
-                ("Inductiekookplaat aansluiten","inductiekookplaat-aansluiten.html"),("Van gas naar inductie","van-gas-naar-inductie.html"),("Quooker aansluiten","quooker-aansluiten.html"),
-                ("Kookeiland aansluiten","kookeiland-aansluiten.html"),("Voor keukenzaken","keukenzaken.html")]
+        KEUK = [("Keuken voorbereiden","keukeninstallatie.html"),
+                ("Inductiekookplaat aansluiten","inductiekookplaat-aansluiten.html"),("Kookeiland aansluiten","kookeiland-aansluiten.html"),("Voor keukenzaken","keukenzaken.html")]
         all_d = f'<a class="dd2-all" href="diensten.html">Alle diensten {ic("arrow")}</a>'
         all_k = f'<a class="dd2-all" href="keuken-check.html#start">Keuken-check {ic("arrow")}</a>'
         all_w = f'<a class="dd2-all" href="werkgebied.html">Heel het werkgebied {ic("arrow")}</a>'
@@ -54,9 +48,6 @@ def build(g):
 <div class="h2-it"><button type="button" class="h2-a" aria-expanded="false">Diensten {ic("chev","ic chev")}</button>{dl(DIENST, all_d)}</div>
 <div class="h2-it"><button type="button" class="h2-a" aria-expanded="false">Keukens {ic("chev","ic chev")}</button>{dl(KEUK, all_k)}</div>
 <div class="h2-it"><a class="h2-a" href="storingen.html">Storingen</a></div>
-<div class="h2-it"><button type="button" class="h2-a" aria-expanded="false">Werkgebied {ic("chev","ic chev")}</button>{dl(wgl, all_w).replace('class="dd2"','class="dd2 dd2--wg"')}</div>
-<div class="h2-it"><a class="h2-a" href="over-ons.html">Over ons</a></div>
-<div class="h2-it"><a class="h2-a" href="contact.html">Contact</a></div>
 </nav>'''
         checks = f'''<div class="h2-it h2-it--chk"><button type="button" class="h2-chk" aria-expanded="false"><span class="h2-pulse"></span>Gratis check {ic("chev","ic chev")}</button>
 <div class="mm mm--chk"><a href="meterkast-check.html"><span class="mm-i">{ic("panel")}</span><span><b>Meterkast-check</b><small>Is uw groepenkast nog veilig?</small></span></a><a href="keuken-check.html#start"><span class="mm-i">{ic("home")}</span><span><b>Keuken-check</b><small>Hoeveel groepen heeft uw keuken nodig?</small></span></a></div></div>'''
@@ -76,7 +67,7 @@ def build(g):
         return f'''<header class="hd h2"><div class="c h2-c">
 <a class="logo" href="index.html" aria-label="Van Asch Elektrotechniek, naar de homepage"><img src="img/logo.png" alt="Van Asch Elektrotechniek" width="792" height="199"></a>
 {nav}
-<div class="h2-r"><a class="h2-tel" href="tel:{TELH}" aria-label="Bel {TEL}">{ic("phone")}<span>{TEL}</span></a><a class="btn btn-cta h2-of" href="offerte.html">Offerte aanvragen</a>
+<div class="h2-r"><nav class="h2-sec" aria-label="Over Van Asch"><a href="over-ons.html">Over ons</a><a href="contact.html">Contact</a></nav><a class="h2-tel" href="tel:{TELH}" aria-label="Bel {TEL}">{ic("phone")}<span>{TEL}</span></a><a class="btn btn-cta h2-of" href="offerte.html">Offerte aanvragen</a>
 <button class="h2-burger" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span><b>Menu</b></button></div>
 </div>{mob}</header>'''
 
@@ -97,6 +88,6 @@ def build(g):
 <dl class="f2-h"><dt>Ma t/m vr</dt><dd>08:00–17:00</dd><dt>Storing</dt><dd>24/7 bereikbaar</dd></dl>
 <p class="f2-b"><span>NEN 1010</span><span>NEN 3140</span><span>VCA</span></p></div>
 </div>
-<div class="f2-bot"><span>© 2026 Van Asch Elektrotechniek B.V. KvK 78403855. BTW NL003329515B66.</span><span><a href="kennisbank.html">Kennisbank</a>. <a href="projecten.html">Projecten</a>. Laadpalen via <a href="https://laadpuntsnel.nl">Laadpuntsnel</a>. <a href="privacy.html">Privacy</a>. <a href="voorwaarden.html">Voorwaarden</a>.</span></div>
+<div class="f2-bot"><span>© 2026 Van Asch Elektrotechniek B.V. KvK 78403855. BTW NL003329515B66.</span><span><a href="kennisbank.html">Kennisbank</a>. <a href="projecten.html">Projecten</a>. Laadpalen via <a href="https://laadpuntsnel.nl">Laadpuntsnel</a>. <a href="privacy.html">Privacy</a>.</span></div>
 </div></footer>'''
     return header, footer

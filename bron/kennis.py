@@ -46,7 +46,7 @@ A = [
        ("De planning",["Reken terug vanaf de leverdatum. Het voorwerk start meestal een tot twee weken vóór de levering, zodat het stucwerk kan drogen voordat er geschilderd wordt. Met onze keuken-check ziet u een planning op basis van uw leverdatum."]),
        ("Eén partij of losse vakmensen?",["Met losse vakmensen stemt u zelf de planning af tussen sloper, elektricien, loodgieter, stukadoor en schilder. Bij Van Asch doet één team het hele voorwerk."])],
   faq=[("Wanneer moet ik het voorwerk inplannen?","Zodra u de leverdatum weet."),("Wat als ik nog geen leidingschema heb?","Stuur foto's en een plattegrond, dan maken wij een inschatting.")],
-  rel=["keukeninstallatie","leidingschema"]),
+  rel=["keukeninstallatie","inductiekookplaat-aansluiten"]),
  dict(slug="groep-valt-steeds-uit", cat="Storingen", t="Groep valt steeds uit: overbelasting of kortsluiting?",
   d="Valt een groep in uw meterkast steeds uit? Lees het verschil tussen overbelasting en kortsluiting en wat u eraan kunt doen.",
   intro="Een groep die uitvalt is iets anders dan een aardlek die afslaat. Meestal gaat het om overbelasting of kortsluiting.",

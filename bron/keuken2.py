@@ -13,6 +13,9 @@ FAQ = [
  ("Halen jullie de oude keuken weg?","Ja. Wij demonteren de oude keuken, doppen leidingen veilig af en voeren alles af."),
  ("Wat als ik nog geen leidingschema heb?","Stuur dan foto's van de ruimte en een plattegrond met de gewenste opstelling. Daarmee kunnen wij al een goede inschatting maken."),
  ("Moet mijn meterkast worden aangepast?","Vaak wel. Een inductiekookplaat, oven, vaatwasser en kokendwaterkraan hebben ieder een eigen groep nodig. Met de keuken-check ziet u direct hoeveel groepen u nodig heeft."),
+ ("Wat staat er op een leidingschema?","Het leidingschema (ook aansluittekening) van de keukenzaak laat zien waar stopcontacten, de kookgroep, oven, vaatwasser, water en afvoer komen, met hoogtes en afstanden. Dat schema is voor ons leidend: wij zetten elk punt uit en controleren alles voordat er gestuct wordt."),
+ ("Bereiden jullie ook een IKEA-keuken voor?","Ja. Bij een IKEA-keuken gebruiken wij uw keukenplanning als leidingschema. Wij zetten de punten uit op de vaste kastmaten, zodat geen stopcontact achter een zijpaneel verdwijnt, en zorgen dat de ruimte klaar is voor uw monteur."),
+ ("Sluiten jullie ook een Quooker aan?","Ja. Een kokendwaterkraan krijgt koud water en een stopcontact in het onderkastje, bij voorkeur op een eigen groep. In een nieuwe keuken nemen wij dat mee in de voorbereiding; in een bestaande keuken kijken wij of er nog een groep vrij is."),
  ("Plaatsen jullie ook de keuken zelf?","Wij maken alles klaar voor de montage. Het plaatsen van de keuken doet uw keukenleverancier of keukenmonteur; wij stemmen de planning met hen af."),
  ("Werken jullie in mijn buurt?","Wij werken vanuit Amersfoort in heel Midden-Nederland: van Nijkerk en Bunschoten tot Utrecht, Zeist en De Bilt."),
 ]
@@ -27,53 +30,34 @@ STAPPEN = [
 ]
 
 SUB = [
- dict(slug="leidingschema", t="Leidingschema van uw keuken: waar staat wat?", eb="Leidingschema",
-  title="Leidingschema keuken uitgelegd | Aansluittekening lezen | Van Asch",
-  desc="Wat staat er op het leidingschema of de aansluittekening van uw nieuwe keuken? Uitleg over stopcontacten, groepen, water en afvoer, en hoe wij ermee werken.",
-  body=[("Wat is een leidingschema?","Bij een nieuwe keuken levert de keukenzaak een leidingschema, ook wel aansluittekening of installatietekening genoemd. Daarop staat precies waar stopcontacten, kookgroep, water en afvoer moeten komen, met hoogtes en afstanden ten opzichte van de vloer en de hoeken."),
-        ("Wat staat er meestal op?","Stopcontacten boven het werkblad, de aansluiting voor de kookplaat (vaak een perilex of vaste aansluiting), groepen voor oven en vaatwasser, de positie van koud en warm water en afvoer, de afzuigkap en eventuele verlichting onder kastjes of in nissen."),
-        ("Hoe werken wij ermee?","Het schema is voor ons leidend. Wij zetten alle punten uit op de wand, leggen de leidingen aan en controleren elk punt voordat er gestuct wordt. Zo past de keuken bij montage precies."),
-        ("Geen schema?","Stuur foto's van de ruimte en een plattegrond met de gewenste opstelling. Dan maken wij een inschatting en stemmen wij de details af met u of de keukenzaak.")]),
- dict(slug="quooker-aansluiten", t="Quooker of kokendwaterkraan aansluiten", eb="Quooker aansluiten",
-  title="Quooker aansluiten | Kokendwaterkraan installeren | Van Asch Amersfoort",
-  desc="Quooker of andere kokendwaterkraan laten aansluiten bij een nieuwe of bestaande keuken. Water, stopcontact en eigen groep, netjes geïnstalleerd in Amersfoort en omgeving.",
-  body=[("Wat is er nodig?","Een kokendwaterkraan heeft een koudwateraansluiting en een stopcontact in het onderkastje nodig. Bij een combinatiemodel komt daar warm water bij."),
-        ("Eigen groep","Het reservoir verbruikt een flink vermogen. Wij adviseren een eigen groep, zeker als er ook een vaatwasser en kookplaat in de keuken zitten."),
-        ("Bij een nieuwe keuken","Komt de kraan in een nieuwe keuken, dan nemen wij de aansluiting mee in de keukenvoorbereiding, volgens het leidingschema."),
-        ("Bestaande keuken","Ook in een bestaande keuken kunnen wij een kokendwaterkraan aansluiten. Wij kijken of er een vrije groep is of dat de groepenkast uitgebreid moet worden.")]),
- dict(slug="van-gas-naar-inductie", t="Van gas naar inductie koken", eb="Van gas naar inductie",
-  title="Van gas naar inductie | Kookgroep en perilex aanleggen | Van Asch",
-  desc="Overstappen van gas naar inductie? Wij leggen de kookgroep en perilex-aansluiting aan, halen de gasleiding naar de kookplaat weg en kijken of uw meterkast het aankan.",
-  body=[("Wat komt erbij kijken?","Een inductiekookplaat heeft een aparte kookgroep nodig, meestal met een perilex-aansluiting op 2-fase of 3-fase. Daarnaast wordt de gasaansluiting van het oude kooktoestel veilig afgedopt."),
-        ("Is uw meterkast geschikt?","In oudere groepenkasten is vaak geen ruimte voor een kookgroep. Dan breiden wij de kast uit of vervangen wij hem. Doe gerust eerst de meterkast-check."),
-        ("1-fase of 3-fase?","Veel kookplaten werken op 2-fase. Met een 3-fase aansluiting heeft u meer ruimte voor andere grote verbruikers. Het verzwaren van uw aansluiting vraagt u aan bij de netbeheerder; wij adviseren wat u nodig heeft."),
-        ("Samen met de keuken","Komt er ook een nieuwe keuken? Dan nemen wij de overstap mee in de complete voorbereiding.")]),
  dict(slug="kookeiland-aansluiten", t="Kookeiland aansluiten: stroom, water en afvoer", eb="Kookeiland aansluiten",
-  title="Kookeiland aansluiten | Elektra, water en afvoer in de vloer | Van Asch",
+  title="Kookeiland aansluiten | Elektra, water en afvoer | Van Asch",
   desc="Een kookeiland vraagt om stroom, water en soms afvoer midden in de ruimte. Wij leggen de leidingen aan via vloer of plafond, volgens het leidingschema van uw keuken.",
   body=[("Leidingen naar het midden","Bij een kookeiland moeten stroom, en vaak ook water en afvoer, midden in de ruimte uitkomen. Dat gaat via de vloer, de kruipruimte of het plafond, afhankelijk van uw woning."),
         ("Kookplaat in het eiland","Komt de kookplaat in het eiland, dan loopt de kookgroep ernaartoe. Ook stopcontacten in het eiland krijgen een eigen voeding."),
+        ("Kokendwaterkraan in het eiland","Komt de spoelbak met een Quooker of andere kokendwaterkraan in het eiland? Dan leggen wij er koud water, afvoer en een stopcontact op een eigen groep naartoe."),
         ("Afzuiging","Bij een eiland kiest u voor een plafondkap of een afzuiging in de kookplaat. Wij zorgen voor de juiste voeding op de juiste plek."),
-        ("Vooraf goed plannen","Omdat de leidingen in vloer of plafond verdwijnen, werken wij strikt volgens het schema en controleren wij alles voordat de vloer of het plafond dicht gaat.")]),
- dict(slug="ikea-keuken-voorbereiden", t="IKEA-keuken laten voorbereiden", eb="IKEA-keuken voorbereiden",
-  title="IKEA-keuken voorbereiden | Sloop, elektra, water, stucwerk | Van Asch",
-  desc="IKEA-keuken gekocht? Wij bereiden de ruimte voor: oude keuken eruit, elektra en water volgens uw keukenplanning, stucwerk en schilderwerk. Daarna kan de keuken erin.",
-  body=[("Uw planning als basis","Bij een IKEA-keuken maakt u zelf of samen met IKEA een planning. Wij gebruiken die als leidingschema: waar komen kookplaat, oven, vaatwasser, spoelbak en stopcontacten?"),
-        ("Wat wij doen","De oude keuken eruit, elektra en groepen aanleggen, water en afvoer verleggen, en de wanden stucen en schilderen. Daarna kunt u of uw monteur de keuken plaatsen."),
-        ("Let op de maten","IKEA werkt met vaste kastmaten. Wij zetten de punten uit op basis van uw planning, zodat stopcontacten en aansluitingen niet achter een zijpaneel verdwijnen."),
-        ("Planning","Stuur ons uw planning en de leverdatum. U krijgt een vaste prijs en wij plannen het werk zo dat alles klaar is als de keuken komt.")]),
+        ("Vooraf goed plannen","Omdat de leidingen in vloer of plafond verdwijnen, werken wij strikt volgens het schema en controleren wij alles voordat de vloer of het plafond dicht gaat."),
+        ("Betonvloer, kruipruimte of houten vloer","Met een kruipruimte leggen wij de leidingen er meestal onderdoor en komen ze precies onder het eiland omhoog. Bij een betonvloer zonder kruipruimte frezen wij een sleuf of gebruiken wij de dekvloer, vóórdat de nieuwe vloer erin gaat. Bij een houten vloer werken wij tussen de balken. Wij kijken vooraf welke route het netst en veiligst is."),
+        ("Stopcontacten in het eiland","Een eiland is vaak de plek waar gewerkt wordt. Stopcontacten aan de zijkant of in een inbouwunit maken het werkblad bruikbaar voor de mixer of waterkoker. Ze krijgen een eigen voeding, los van de kookgroep."),
+        ("Wanneer moet dit gebeuren?","Het aanleggen van leidingen naar een kookeiland moet vóórdat de vloer gelegd of gestort wordt. Laat ons dus vroeg in de verbouwing meekijken. Is de vloer al klaar, dan zoeken wij een route via het plafond of de zijkant van de ruimte."),
+        ("Wat kost het?","Dat hangt af van de route naar het eiland, de afstand tot de groepenkast en wat er in het eiland komt: alleen stroom, of ook water, afvoer en een kokendwaterkraan. Stuur het leidingschema en een paar foto's, dan krijgt u een vaste prijs vooraf.")]),
  dict(slug="keukenzaken", t="Voor keukenzaken en keukenmonteurs", eb="Voor keukenzaken",
   title="Keukenvoorbereiding voor keukenzaken | Partner in Midden-Nederland | Van Asch",
   desc="Keukenzaak of keukenmonteur in Midden-Nederland? Van Asch verzorgt het voorwerk bij uw klanten: sloop, elektra, water, stucwerk en schilderwerk, volgens uw leidingschema.",
   body=[("Wat wij voor u doen","U stuurt het leidingschema en de gegevens van uw klant. Wij nemen contact op, plannen het voorwerk en zorgen dat alles klaar is op de leverdatum."),
         ("Volgens uw schema","Uw leidingschema is leidend. Wij zetten alles uit, leggen aan en controleren elk punt voordat er gestuct wordt. Zo past de keuken bij montage."),
         ("Eén aanspreekpunt","Sloop, elektra, water, stucwerk en schilderwerk door één partij. Dat scheelt u en uw klant afstemming tussen verschillende vakmensen."),
+        ("Planning op de leverdatum","Wij plannen terug vanaf de leverdatum van de keuken: eerst sloop, uitzetten, elektra en water, daarna stucwerk met droogtijd en als laatste het schilderwerk. Zo staat de ruimte klaar als uw monteur komt, en hoeft de klant niet met meerdere partijen te schuiven."),
+        ("Duidelijke communicatie met de klant","Uw klant krijgt van ons één vaste prijs, een planning en één aanspreekpunt. Wij houden u op de hoogte van de voortgang en melden het direct als er iets afwijkt van het schema, bijvoorbeeld een leiding die anders loopt dan verwacht."),
+        ("Ook de meterkast","Een nieuwe keuken vraagt vaak meer groepen dan de oude. Wij kijken de groepenkast na en breiden die uit of vervangen hem als dat nodig is, zodat inductie, oven, vaatwasser en kokendwaterkraan elk een eigen groep hebben."),
+        ("Werkgebied","Wij werken vanuit Amersfoort in heel Midden-Nederland, onder meer in Utrecht, Zeist, De Bilt, Leusden, Soest, Nijkerk en Veenendaal."),
         ("Samenwerken?","Bel ons of stuur een bericht. Wij maken graag kennis en spreken af hoe wij aanvragen en planning het beste afstemmen.")]),
 ]
 
 def get(g):
     ic, shell, TEL, TELH, URL = g["ic"], g["shell"], g["TEL"], g["TELH"], g["URL"]
-    from widgets import keuken_lijn
+    from widgets import keuken_lijn, kookeiland_svg
     PL = ["Amersfoort","Hoogland","Leusden","Soest","Baarn","Bunschoten-Spakenburg","Woudenberg","Nijkerk","Eemnes","Utrecht","Zeist","De Bilt","Bunnik","Houten","Nieuwegein","Utrechtse Heuvelrug","Veenendaal","Scherpenzeel","Barneveld"]
     pslug = g["pslug"]
     wa_link = wa("Hallo Van Asch, ik wil graag een prijs voor het voorbereiden van mijn keuken. Woonplaats: ... Leverdatum keuken: ...")
@@ -94,7 +78,7 @@ def get(g):
 <p>Sloop, elektra, water en afvoer, stucwerk en schilderwerk: alles wat vóór de montage moet gebeuren, door één partij en volgens het leidingschema van uw keukenzaak. Met een vaste prijs en een planning vanaf de leverdatum.</p>
 <div class="st-b"><a class="btn btn-cta" href="#prijs">Prijs aanvragen</a><a class="btn btn-ghost" href="keuken-check.html#start">Doe de keuken-check</a></div>
 <ul class="hx2-meta"><li>Vaste prijs inclusief btw</li><li>Elektra volgens NEN 1010</li><li>Planning vanaf leverdatum</li></ul></div>
-<div class="kb-v">{keuken_lijn()}</div>
+<div class="kb-v">{keuken_lijn(live=True)}</div>
 </div></section>
 
 {KX.subnav()}
@@ -104,7 +88,7 @@ def get(g):
 <section class="sec sec--stone"><div class="c ds-why">
 <div><p class="eyebrow">Het leidingschema is leidend</p><h2>Werken op de millimeter</h2>
 <p class="lp-lead">De keukenzaak levert een leidingschema met de plek van elk stopcontact, de kookgroep, water en afvoer. Dat schema is voor ons de basis. Wij zetten alle punten uit, frezen en boren, leggen aan en controleren alles voordat er gestuct wordt. Zo past de keuken bij montage precies.</p>
-<a class="btn btn-line" href="leidingschema.html">Wat staat er op een leidingschema?</a></div>
+<a class="btn btn-line" href="#vragen">Veelgestelde vragen</a></div>
 <ol class="kv-3"><li><b>Stuur uw schema en leverdatum</b><p>Geen schema? Foto's van de ruimte en een plattegrond zijn ook goed.</p></li><li><b>Ontvang een vaste prijs</b><p>Inclusief btw, met het aantal werkdagen erbij.</p></li><li><b>Wij plannen vanaf de leverdatum</b><p>Alles klaar op het moment dat de keuken komt.</p></li></ol>
 </div></section>
 
@@ -136,7 +120,7 @@ def get(g):
 <div><p class="eyebrow">Prijs aanvragen</p><h2>Stuur uw leidingschema, wij maken een vaste prijs</h2>
 <p>Vul het formulier in of stuur het schema via WhatsApp. U ontvangt een vaste prijs inclusief btw, met het aantal werkdagen.</p>
 <a class="btn btn-line kv-wa" href="{wa_link}" target="_blank" rel="noopener">{ic("phone")} Via WhatsApp</a>
-<div class="ds-pl" style="margin-top:26px">{pl}</div></div>
+</div>
 <form class="of-f ct-f js-form" method="post" enctype="multipart/form-data" data-endpoint="" novalidate><input type="hidden" name="formulier" value="Keuken voorbereiden"><div class="hp" aria-hidden="true"><label>Laat dit veld leeg<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <input type="hidden" name="dienst" value="keukenvoorbereiding">
 <div class="kh-2"><label class="of-in">Naam<input name="naam" autocomplete="name" required></label><label class="of-in">Woonplaats<input name="woonplaats" autocomplete="address-level2" required></label></div>
@@ -230,10 +214,13 @@ def get(g):
         toc = "".join(f'<li><a href="#{sid(h)}">{h}</a></li>' for h,_ in s["body"])
         others = "".join(f'<a class="x-row" href="{o["slug"]}.html"><b>{o["eb"]}</b><span></span>{ic("arrow")}</a>' for o in SUB if o is not s)
         main = f'''
-<section class="lo-hero"><div class="c">
-<nav class="crumb" aria-label="Kruimelpad"><a href="index.html">Home</a> / <a href="keukeninstallatie.html">Keuken voorbereiden</a> / <span>{s["eb"]}</span></nav>
+<section class="x-hero"><div class="c x-hg">
+<div><nav class="crumb" aria-label="Kruimelpad"><a href="index.html">Home</a> / <a href="keukeninstallatie.html">Keuken voorbereiden</a> / <span>{s["eb"]}</span></nav>
 <h1>{s["t"]}</h1>
-<ul class="lo-ticks"><li>{ic("check")}Volgens leidingschema</li><li>{ic("euro")}Vaste prijs vooraf</li><li>{ic("home")}Eén partij van sloop tot schilderwerk</li></ul>
+<p class="x-lead">{s["desc"]}</p>
+<div class="x-act"><a class="btn btn-cta" href="keukeninstallatie.html#prijs">Prijs aanvragen</a><a class="btn btn-line" href="tel:{TELH}">{ic("phone")} {TEL}</a></div>
+<ul class="x-ticks"><li>Volgens leidingschema</li><li>Vaste prijs vooraf</li><li>Eén partij van sloop tot schilderwerk</li></ul></div>
+<div class="x-img x-img--anim{" kl-auto" if s["slug"]!="kookeiland-aansluiten" else ""}">{kookeiland_svg() if s["slug"]=="kookeiland-aansluiten" else keuken_lijn(live=True)}</div>
 </div></section>
 <section class="x-sec x-sec--tight lf"><div class="c lf-g">
 <aside class="lf-toc"><p>Op deze pagina</p><ol>{toc}</ol><a class="btn btn-cta" href="keukeninstallatie.html#prijs">Prijs aanvragen</a></aside>

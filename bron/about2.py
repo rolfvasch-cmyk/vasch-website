@@ -14,7 +14,7 @@ def get(g):
                    ("user","Eén aanspreekpunt","Van de eerste vraag tot de oplevering praat u met dezelfde mensen."),
                    ("check","Doorgemeten en opgeleverd","Elke installatie meten wij door volgens NEN 1010, met een actueel groepenschema."),
                    ("home","Netjes werken","Wij beschermen vloeren en ruimen op. U merkt na afloop alleen dat het werkt.")]
-        wc = '<div class="x-cards x-cards--4">' + "".join(f'<div class="x-card x-card--s"><span class="lo-badge">{ic(i)}</span><span class="x-card-t"><b>{t}</b><small>{d}</small></span></div>' for i,t,d in waarden) + '</div>'
+        wl = "".join(f'<div><dt>{t}</dt><dd>{d}</dd></div>' for i,t,d in waarden)
         main = f'''
 <section class="lo-hero"><div class="c ab-hg">
 <div><nav class="crumb" aria-label="Kruimelpad"><a href="index.html">Home</a> / <span>Over ons</span></nav>
@@ -27,20 +27,9 @@ def get(g):
 <section class="x-sec"><div class="c x-split">
 <div><h2>Wie wij zijn</h2></div>
 <div class="lf-a"><p>Wij zijn vakmensen die hun installatie kennen. Van een nieuwe groepenkast tot de complete elektra van een bedrijfspand, en als specialiteit: keukens klaarmaken voor montage, van sloop tot schilderwerk.</p>
-<p>Wij werken met een vaste prijs vooraf en één aanspreekpunt. Bij een storing zijn wij dag en nacht bereikbaar. Laadpalen installeren wij via ons zusterbedrijf Laadpuntsnel.</p></div>
+<p>Bij een storing zijn wij dag en nacht bereikbaar. Laadpalen installeren wij via ons zusterbedrijf <a href="https://laadpuntsnel.nl">Laadpuntsnel</a>.</p>
+<dl class="ab-w">{wl}</dl></div>
 </div></section>
-
-<section class="x-sec x-sec--mint"><div class="c">
-<div class="x-head"><h2>Waar u op kunt rekenen</h2></div>
-{wc}
-</div></section>
-
-<section class="x-sec"><div class="c">
-<div class="x-head"><h2>Eén familie van vakmensen</h2></div>
-<div class="ab-fam">
-<a class="ab-f ab-f--v" href="diensten.html"><img src="img/logo-wit.png" alt="Van Asch Elektrotechniek" loading="lazy"><p>Elektrotechnische installaties, groepenkasten, keukenvoorbereiding, beveiliging, thuisbatterijen en storingen.</p><span class="mm-go">Onze diensten {ic("arrow")}</span></a>
-<a class="ab-f ab-f--l" href="https://laadpuntsnel.nl"><b>Laadpuntsnel.nl</b><p>Ons zusterbedrijf voor laadpalen: thuis, bij uw bedrijf en voor VvE's.</p><span class="mm-go">Naar Laadpuntsnel {ic("arrow")}</span></a>
-</div></div></section>
 
 {reviews(ic, "Wat klanten zeggen")}
 

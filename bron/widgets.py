@@ -192,7 +192,7 @@ def mk_teaser(ic):
 
 
 # ---------------------------------------------------------------- KEUKEN (lijntekening, beweegt)
-def keuken_lijn(keyed=False, stage=False):
+def keuken_lijn(keyed=False, stage=False, live=False):
     L = lambda d, cls="ln", delay=0: f'<path class="{cls}" pathLength="1" style="--d:{delay}s" d="{d}"/>'
     R = lambda x,y,w,h, cls="ln", delay=0: L(f"M{x} {y}h{w}v{h}h{-w}Z", cls, delay)
     k = ""
@@ -238,7 +238,7 @@ def keuken_lijn(keyed=False, stage=False):
 {cables}{flow}{pipes}{plaster}{glow.replace('klg','klg2')}{k}{marks}{dots}{checks}</svg>'''
     return f'''<svg class="{cls}" viewBox="0 -10 900 520" role="img" aria-label="Lijntekening van een keuken met de elektra">
 <defs><radialGradient id="klg"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
-{glow}{k}{cables}{flow}{dots}{lab}</svg>'''
+{glow}{k}{cables}{flow}{_live_kitchen() if live else ""}{dots}{lab}</svg>'''
 
 def keuken_beweegt(ic):
     st = "".join(f'<li><span>{n:02d}</span>{t}</li>' for n,t in enumerate(["Slopen","Elektra","Waterleiding","Stucwerk","Schilderen","Klaar voor montage"],1))
@@ -248,7 +248,7 @@ def keuken_beweegt(ic):
 <p>De oude keuken eruit, elektra en waterleiding volgens de keukentekening, daarna stucwerk en schilderwerk. Eén aanspreekpunt, één planning en een vaste prijs. Uw keukenmonteur kan direct plaatsen.</p>
 <ol class="kb-st">{st}</ol>
 <div class="st-b"><a class="btn btn-cta" href="keukeninstallatie.html">Keuken voorbereiden</a><a class="btn btn-ghost" href="keuken-check.html#start">Doe de keuken-check</a></div></div>
-<div class="kb-v">{keuken_lijn()}</div>
+<div class="kb-v">{keuken_lijn(live=True)}</div>
 </div></section>'''
 
 def mk_teaser_foto(ic):
@@ -261,3 +261,52 @@ def mk_teaser_foto(ic):
 <ul class="kh-meta"><li>{ic("clock")}1 minuut</li><li>{ic("check")}Direct advies</li><li>{ic("euro")}Gratis offerte</li></ul></div>
 <div class="mkt-i"><img src="img/meterkast-installatie.jpg" alt="Groepenkast met aardlekautomaten" loading="lazy"></div>
 </a></div></section>'''
+
+
+def _live_kitchen():
+    """Doorlopende animatie bovenop keuken_lijn: kookplaat, stoom, kraan, oven, lampen."""
+    steam = "".join(f'<path class="kl-stm" style="--i:{i}" d="M{562+i*16} 344c-6-8 6-14 0-22s6-14 0-22"/>' for i in range(3))
+    drops = "".join(f'<circle class="kl-drp" style="--i:{i}" cx="212" cy="330" r="2.6"/>' for i in range(3))
+    return (f'<g class="kl-live">'
+            f'<ellipse class="kl-hob" cx="515" cy="361" rx="20" ry="3.5"/><ellipse class="kl-hob kl-hob2" cx="578" cy="361" rx="20" ry="3.5"/>'
+            f'<path class="kl-pan" d="M558 360v-12h40v12M552 348h52"/>{steam}{drops}'
+            f'<rect class="kl-ov" x="503" y="409" width="74" height="38" rx="2"/>'
+            f'<circle class="kl-led" cx="828" cy="140" r="3"/></g>')
+
+
+def inductie_svg():
+    """Meterkast -> kookgroep -> perilex -> inductiekookplaat, met doorlopende animatie."""
+    sw = "".join(f'<rect class="ia-sw" x="{62+i*20}" y="104" width="12" height="30" rx="2"/>' for i in range(4))
+    zones = '<ellipse class="ia-z" cx="352" cy="226" rx="34" ry="7"/><ellipse class="ia-z ia-z2" cx="452" cy="226" rx="34" ry="7"/>'
+    steam = "".join(f'<path class="ia-stm" style="--i:{i}" d="M{432+i*20} 196c-8-10 8-18 0-28s8-18 0-28"/>' for i in range(3))
+    return f'''<svg class="ia" viewBox="0 0 600 420" role="img" aria-label="Animatie: een kookgroep vanuit de meterkast via een perilex-aansluiting naar de inductiekookplaat">
+<rect width="600" height="420" fill="#0b241c"/>
+<path class="ia-ln" d="M0 380H600"/>
+<rect class="ia-ln" x="40" y="60" width="120" height="200" rx="6"/><path class="ia-ln" d="M52 92H148M52 150H148"/>
+{sw}<rect class="ia-kg" x="142" y="104" width="12" height="30" rx="2"/><path class="ia-lev" d="M148 112v14"/>
+<text class="ia-t" x="100" y="282" text-anchor="middle">Groepenkast</text>
+<path class="ia-cb" pathLength="1" d="M148 150V330H460V318"/><path class="ia-fl" d="M148 150V330H460V318"/>
+<rect class="ia-ln" x="250" y="236" width="300" height="144"/><path class="ia-ln" d="M400 236V380M262 260h40M412 260h40"/>
+<rect class="ia-pr" x="444" y="300" width="32" height="20" rx="3"/><text class="ia-t ia-ty" x="460" y="352" text-anchor="middle">Perilex</text>
+<path class="ia-ln ia-top" d="M240 236H560"/><path class="ia-hob" d="M300 232H510"/>
+{zones}
+<path class="ia-pan" d="M428 222v-20h48v20M420 202h64"/>{steam}
+<text class="ia-t ia-ty" x="300" y="318" text-anchor="middle">Eigen kookgroep</text>
+</svg>'''
+
+
+def kookeiland_svg():
+    """Leidingen vanaf de wand onder de vloer door naar het kookeiland."""
+    return '''<svg class="ia" viewBox="0 0 600 420" role="img" aria-label="Animatie: stroom en water lopen vanaf de wand onder de vloer naar het kookeiland">
+<rect width="600" height="420" fill="#0b241c"/>
+<path class="ia-ln" d="M40 30V330"/><path class="ia-ln" d="M40 330H600"/><path class="ia-fl2" d="M40 352H600"/>
+<rect class="ia-ln" x="52" y="120" width="60" height="90" rx="4"/><text class="ia-t" x="82" y="232" text-anchor="middle">Groepen</text>
+<rect class="ia-ln" x="250" y="210" width="260" height="120"/><path class="ia-ln ia-top" d="M238 210H522"/><path class="ia-ln" d="M380 210V330M262 236h40M392 236h40"/>
+<path class="ia-cb" pathLength="1" d="M112 190H130V366H330V300"/><path class="ia-fl" d="M112 190H130V366H330V300"/>
+<path class="ia-wk" pathLength="1" d="M60 330V376H440V300"/><path class="ia-ww" pathLength="1" d="M74 330V384H456V300"/>
+<rect class="ia-pr" x="314" y="282" width="32" height="18" rx="3"/>
+<path class="ia-hob" d="M270 206H360"/><ellipse class="ia-z" cx="296" cy="200" rx="22" ry="5"/><ellipse class="ia-z ia-z2" cx="340" cy="200" rx="18" ry="4"/>
+<path class="ia-ln" d="M448 210v-44h-26v10"/><circle class="ia-drp" cx="422" cy="182" r="3"/><circle class="ia-drp" style="--i:1" cx="422" cy="182" r="3"/>
+<path class="ia-ln" d="M290 40V96M270 96h40l-6 16h-28z"/><ellipse class="ia-gl" cx="290" cy="130" rx="60" ry="34"/>
+<text class="ia-t ia-ty" x="230" y="402" text-anchor="middle">Kookgroep onder de vloer</text><text class="ia-t" x="470" y="402" text-anchor="middle" fill="#7fb6e6">Water en afvoer</text>
+</svg>'''

@@ -92,7 +92,7 @@
     }
     if(f.website.value){done();return}
     var ep=f.dataset.endpoint;
-    if(!ep){done();return} /* voorbeeld: koppeling met WordPress volgt (naar aanvraag@vasch.nl) */
+    if(!ep){done();return} 
     send.disabled=true; send.textContent='Versturen…';
     fetch(ep,{method:'POST',body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;done()}).catch(function(){
       send.disabled=false; send.textContent='Aanvraag versturen';

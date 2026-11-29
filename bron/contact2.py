@@ -3,7 +3,7 @@ import json
 from kaarten import contactkaart
 
 MAIL = "info@vasch.nl"
-AANVRAAG = "aanvraag@vasch.nl"
+AANVRAAG = "info@vasch.nl"
 ROUTE = "https://www.google.com/maps/dir/?api=1&destination=Bitterkruid+23,+3824+ND+Amersfoort"
 
 def get(g):

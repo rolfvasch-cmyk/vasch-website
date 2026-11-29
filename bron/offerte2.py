@@ -2,7 +2,7 @@
 import json
 from blocks import rating_inline
 
-MAIL_TO = "aanvraag@vasch.nl"
+MAIL_TO = "rolf@vasch.nl"
 
 # key, icoon, titel, sub
 DIENSTEN = [

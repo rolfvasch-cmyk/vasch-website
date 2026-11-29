@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) exit;
 
 define('VASCH_VER', '{{VERSION}}');
 define('VASCH_DIR', __DIR__);
-define('VASCH_MAIL', 'aanvraag@vasch.nl');
+define('VASCH_MAIL', 'rolf@vasch.nl');
 
 /* ---------- basis ---------- */
 function vasch_manifest() {

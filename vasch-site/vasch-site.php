@@ -1,0 +1,345 @@
+<?php
+/**
+ * Plugin Name: Van Asch website
+ * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
+ * Version: f2289a22
+ * Author: Van Asch Elektrotechniek
+ * Requires PHP: 7.4
+ */
+if (!defined('ABSPATH')) exit;
+
+define('VASCH_VER', 'f2289a22');
+define('VASCH_DIR', __DIR__);
+define('VASCH_MAIL', 'aanvraag@vasch.nl');
+
+/* ---------- basis ---------- */
+function vasch_manifest() {
+    static $m = null;
+    if ($m === null) $m = json_decode(file_get_contents(VASCH_DIR . '/content/manifest.json'), true) ?: [];
+    return $m;
+}
+function vasch_assets() { return plugins_url('assets', __FILE__); }
+function vasch_base() {
+    global $wp_rewrite;
+    $pre = ($wp_rewrite && $wp_rewrite->using_index_permalinks()) || !get_option('permalink_structure') ? '/index.php' : '';
+    return untrailingslashit(home_url()) . $pre;
+}
+function vasch_url($slug) { return vasch_base() . '/' . ($slug === '' ? '' : $slug . '/'); }
+function vasch_fill($s) {
+    return strtr($s, [
+        '{{T}}' => vasch_assets(),
+        '{{U}}' => vasch_base(),
+        '{{REST}}' => esc_url(rest_url('vasch/v1/aanvraag')),
+    ]);
+}
+function vasch_is_live() { return get_option('vasch_live') === '1'; }
+function vasch_preview() {
+    return current_user_can('edit_pages') && !empty($_COOKIE['vasch_preview']);
+}
+function vasch_active() { return vasch_is_live() || vasch_preview(); }
+
+/* Previewcookie aan/uit: ?vasch_preview=1 of 0 (alleen beheerders) */
+add_action('init', function () {
+    if (!isset($_GET['vasch_preview']) || !current_user_can('edit_pages')) return;
+    $on = $_GET['vasch_preview'] === '1';
+    setcookie('vasch_preview', $on ? '1' : '', $on ? time() + 30 * DAY_IN_SECONDS : time() - 3600, COOKIEPATH ?: '/', COOKIE_DOMAIN, is_ssl(), true);
+    $_COOKIE['vasch_preview'] = $on ? '1' : '';
+    wp_safe_redirect(remove_query_arg('vasch_preview'));
+    exit;
+});
+
+/* Huidige slug uit het request-pad */
+function vasch_request_slug() {
+    $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
+    $home = parse_url(home_url(), PHP_URL_PATH) ?: '';
+    if ($home && strpos($path, $home) === 0) $path = substr($path, strlen($home));
+    $path = trim($path, '/');
+    if ($path === 'index.php') $path = '';
+    if (strpos($path, 'index.php/') === 0) $path = substr($path, 10);
+    return trim($path, '/');
+}
+
+/* ---------- weergave ---------- */
+$GLOBALS['vasch_page'] = null;
+
+add_action('template_redirect', function () {
+    if (!vasch_active() || is_admin() || is_feed() || is_customize_preview()) return;
+    $slug = vasch_request_slug();
+    $m = vasch_manifest();
+
+    if (preg_match('~^([a-z0-9-]+)\.html$~', $slug, $x)) {
+        $t = $x[1] === 'index' ? '' : $x[1];
+        if ($t === 'kookgroep-aanleggen') $t = 'inductiekookplaat-aansluiten';
+        if (isset($m[$t])) { wp_redirect(vasch_url($t), 301); exit; }
+    }
+    if ($slug === 'kookgroep-aanleggen') { wp_redirect(vasch_url('inductiekookplaat-aansluiten'), 301); exit; }
+
+    if ($slug === 'sitemap.xml' && vasch_is_live()) { vasch_sitemap(); exit; }
+
+    if ($slug === '') {
+        $q = array_intersect(array_keys($_GET), ['s', 'p', 'page_id', 'preview', 'cat', 'm', 'feed', 'attachment_id']);
+        if ($q) return;
+    }
+    if (isset($m[$slug])) {
+        vasch_render($slug);
+        exit;
+    }
+    if (is_page()) { vasch_render_wp_page(); exit; }
+    if (is_404()) { vasch_render_404(); exit; }
+}, 1);
+
+function vasch_prepare($page) {
+    global $wp_query;
+    $GLOBALS['vasch_page'] = $page;
+    if ($wp_query) { $wp_query->is_404 = false; }
+    if (!vasch_is_live()) {
+        nocache_headers();
+        do_action('litespeed_control_set_nocache', 'vasch preview');
+    }
+}
+
+function vasch_render($slug) {
+    $p = vasch_manifest()[$slug];
+    $p['slug'] = $slug;
+    vasch_prepare($p);
+    status_header(200);
+    $main = file_get_contents(VASCH_DIR . '/content/' . ($slug === '' ? 'index' : $slug) . '.html');
+    vasch_output($p, vasch_fill($main));
+}
+
+function vasch_render_wp_page() {
+    $post = get_queried_object();
+    $p = ['title' => get_the_title($post) . ' | Van Asch Elektrotechniek', 'desc' => '', 'ld' => '', 'bodycls' => 'page-wp', 'scripts' => [], 'slug' => $post->post_name, 'noindex' => vasch_is_live() ? false : true];
+    vasch_prepare($p);
+    $content = apply_filters('the_content', $post->post_content);
+    $main = '<section class="x-sec"><div class="c lf-art wp-tekst"><h1>' . esc_html(get_the_title($post)) . '</h1>' . $content . '</div></section>';
+    vasch_output($p, $main);
+}
+
+function vasch_render_404() {
+    $p = ['title' => 'Pagina niet gevonden | Van Asch Elektrotechniek', 'desc' => '', 'ld' => '', 'bodycls' => 'page-404', 'scripts' => [], 'slug' => null, 'noindex' => true];
+    vasch_prepare($p);
+    status_header(404);
+    $u = vasch_base();
+    $main = '<section class="x-sec"><div class="c wp-tekst" style="padding:80px 0;max-width:720px"><h1>Deze pagina bestaat niet (meer)</h1><p>Misschien zoekt u een van deze pagina\'s:</p><p><a class="btn btn-cta" href="' . esc_url($u . '/') . '">Naar de homepage</a> <a class="btn btn-line" href="' . esc_url($u . '/diensten/') . '">Alle diensten</a> <a class="btn btn-line" href="' . esc_url($u . '/storingen/') . '">Storing melden</a></p></div></section>';
+    vasch_output($p, $main);
+}
+
+function vasch_output($p, $main) {
+    $T = vasch_assets();
+    $canon = $p['slug'] !== null ? vasch_url($p['slug']) : '';
+    $title = $p['title'];
+    $desc = $p['desc'];
+    $noindex = !empty($p['noindex']);
+    ?><!doctype html>
+<html lang="nl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><?php echo esc_html(html_entity_decode($title, ENT_QUOTES, 'UTF-8')); ?></title>
+<?php if ($desc): ?><meta name="description" content="<?php echo esc_attr(html_entity_decode($desc, ENT_QUOTES, 'UTF-8')); ?>">
+<?php endif; ?>
+<?php if ($noindex): ?><meta name="robots" content="noindex,follow">
+<?php elseif ($canon): ?><link rel="canonical" href="<?php echo esc_url($canon); ?>">
+<?php endif; ?>
+<meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:site_name" content="Van Asch Elektrotechniek">
+<meta property="og:title" content="<?php echo esc_attr(html_entity_decode($title, ENT_QUOTES, 'UTF-8')); ?>">
+<?php if ($desc): ?><meta property="og:description" content="<?php echo esc_attr(html_entity_decode($desc, ENT_QUOTES, 'UTF-8')); ?>"><?php endif; ?>
+<meta property="og:image" content="<?php echo esc_url($T . '/img/groepenkast-abb.jpg'); ?>">
+<?php if ($canon): ?><meta property="og:url" content="<?php echo esc_url($canon); ?>"><?php endif; ?>
+<meta name="theme-color" content="#0b2c22">
+<link rel="icon" href="<?php echo esc_url($T . '/img/logo.png'); ?>">
+<link rel="preload" href="<?php echo esc_url($T . '/fonts/inter.woff2'); ?>" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<?php echo esc_url($T . '/fonts/inter-tight.woff2'); ?>" as="font" type="font/woff2" crossorigin>
+<?php if (!empty($p['ld'])): ?><script type="application/ld+json"><?php echo vasch_fill($p['ld']); ?></script>
+<?php endif; ?>
+<script>window.VB=<?php echo wp_json_encode(vasch_base()); ?>;</script>
+<?php wp_head(); ?>
+</head><body <?php body_class($p['bodycls']); ?>>
+<?php wp_body_open(); ?>
+<a class="skip" href="#main">Naar inhoud</a>
+<?php echo vasch_fill(file_get_contents(VASCH_DIR . '/content/_header.html')); ?>
+<main id="main">
+<?php echo $main; ?>
+</main>
+<?php echo vasch_fill(file_get_contents(VASCH_DIR . '/content/_footer.html')); ?>
+<?php wp_footer(); ?>
+</body></html><?php
+}
+
+/* Assets alleen op onze pagina's; thema- en blokstijlen eruit */
+add_action('wp_enqueue_scripts', function () {
+    if (!$GLOBALS['vasch_page']) return;
+    $T = vasch_assets();
+    wp_enqueue_style('vasch', $T . '/style.css', [], VASCH_VER);
+    wp_add_inline_style('vasch', 'body.admin-bar .hd.h2{top:32px}@media(max-width:782px){body.admin-bar .hd.h2{top:46px}}.wp-tekst{max-width:760px}.wp-tekst h1{margin:56px 0 24px}.wp-tekst h2{margin-top:36px}.wp-tekst p,.wp-tekst li{line-height:1.7}');
+    wp_enqueue_script('vasch-site', $T . '/site.js', [], VASCH_VER, ['strategy' => 'defer', 'in_footer' => false]);
+    foreach ((array)($GLOBALS['vasch_page']['scripts'] ?? []) as $js) {
+        wp_enqueue_script('vasch-' . sanitize_key(basename($js, '.js')), $T . '/' . $js, [], VASCH_VER, ['strategy' => 'defer', 'in_footer' => false]);
+    }
+}, 20);
+
+add_action('wp_enqueue_scripts', function () {
+    if (!$GLOBALS['vasch_page']) return;
+    global $wp_styles;
+    foreach ((array)($wp_styles->queue ?? []) as $h) {
+        if (preg_match('~^(hello-|elementor|wp-block-library|wp-img-auto|global-styles|classic-theme-styles|core-block|block-style|e-|font-awesome|swiper|google-fonts)~', $h)
+            || strpos($h, get_stylesheet()) === 0 || strpos($h, get_template()) === 0) wp_dequeue_style($h);
+    }
+}, 999);
+
+/* Dubbele head-tags van WP/Yoast weg op onze pagina's */
+add_filter('wpseo_frontend_presenters', function ($pr) { return $GLOBALS['vasch_page'] ? [] : $pr; }, 99);
+add_filter('wpseo_json_ld_output', function ($d) { return $GLOBALS['vasch_page'] ? false : $d; }, 99);
+add_action('wp_head', function () {
+    if (!$GLOBALS['vasch_page']) return;
+    remove_action('wp_head', '_wp_render_title_tag', 1);
+    remove_action('wp_head', 'rel_canonical');
+    remove_action('wp_head', 'wp_shortlink_wp_head', 10);
+    remove_action('wp_head', 'print_emoji_detection_script', 7);
+    remove_action('wp_head', 'feed_links_extra', 3);
+    remove_action('wp_head', 'wp_robots', 1);
+    remove_action('wp_print_styles', 'print_emoji_styles');
+    remove_action('wp_head', 'wp_print_font_faces', 50);
+    remove_action('wp_head', 'wp_print_font_faces_from_style_variations', 50);
+    remove_action('wp_head', 'feed_links', 2);
+    remove_action('wp_head', 'rsd_link');
+    remove_action('wp_head', 'wp_generator');
+    remove_action('wp_head', 'rest_output_link_wp_head', 10);
+    remove_action('wp_head', 'wp_oembed_add_discovery_links');
+}, -100);
+add_filter('body_class', function ($c) {
+    if (!$GLOBALS['vasch_page']) return $c;
+    return array_values(array_diff($c, ['error404', 'blog', 'home', 'page', 'page-template-default']));
+});
+
+/* ---------- sitemap + robots (live) ---------- */
+function vasch_sitemap() {
+    header('Content-Type: application/xml; charset=UTF-8');
+    echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    $d = gmdate('Y-m-d', filemtime(VASCH_DIR . '/content/manifest.json'));
+    foreach (array_keys(vasch_manifest()) as $s) {
+        $pr = $s === '' ? '1.0' : (strpos($s, 'elektricien-') === 0 || strpos($s, 'kennisbank-') === 0 ? '0.7' : '0.8');
+        echo '<url><loc>' . esc_url(vasch_url($s)) . '</loc><lastmod>' . $d . '</lastmod><priority>' . $pr . "</priority></url>\n";
+    }
+    echo '</urlset>';
+}
+add_filter('wpseo_enable_xml_sitemap', function ($on) { return vasch_is_live() ? false : $on; });
+add_filter('robots_txt', function ($out) {
+    if (!vasch_is_live()) return $out;
+    return $out . "\nSitemap: " . vasch_url('') . "sitemap.xml\n";
+});
+
+/* ---------- aanvragen ---------- */
+add_action('init', function () {
+    register_post_type('vasch_aanvraag', [
+        'label' => 'Aanvragen', 'labels' => ['name' => 'Aanvragen', 'singular_name' => 'Aanvraag'],
+        'public' => false, 'show_ui' => true, 'show_in_menu' => true, 'menu_icon' => 'dashicons-email-alt',
+        'supports' => ['title', 'editor'], 'capability_type' => 'post',
+        'capabilities' => ['create_posts' => 'do_not_allow'], 'map_meta_cap' => true,
+    ]);
+});
+
+add_action('rest_api_init', function () {
+    register_rest_route('vasch/v1', '/aanvraag', [
+        'methods' => 'POST',
+        'permission_callback' => '__return_true',
+        'callback' => 'vasch_aanvraag',
+    ]);
+});
+
+function vasch_aanvraag(WP_REST_Request $r) {
+    $p = $r->get_body_params();
+    if (!empty($p['website'])) return ['ok' => true];
+
+    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    $rk = 'vasch_rl_' . md5($ip);
+    $n = (int) get_transient($rk);
+    if ($n >= 10) return new WP_Error('te_veel', 'Te veel aanvragen achter elkaar. Bel ons op 085 303 92 93.', ['status' => 429]);
+    set_transient($rk, $n + 1, HOUR_IN_SECONDS);
+
+    $naam = sanitize_text_field(wp_unslash($p['naam'] ?? ''));
+    $email = sanitize_email(wp_unslash($p['email'] ?? ''));
+    $tel = sanitize_text_field(wp_unslash($p['telefoon'] ?? ''));
+    if (!$naam || (!$email && !$tel)) return new WP_Error('velden', 'Vul uw naam en e-mail of telefoon in.', ['status' => 400]);
+
+    $form = sanitize_text_field(wp_unslash($p['formulier'] ?? 'Aanvraag'));
+    $plaats = sanitize_text_field(wp_unslash($p['plaats'] ?? ($p['woonplaats'] ?? '')));
+    $dienst = $p['dienst'] ?? '';
+    if (is_array($dienst)) $dienst = implode(', ', $dienst);
+    $dienst = sanitize_text_field(wp_unslash($dienst));
+
+    $labels = ['naam' => 'Naam', 'email' => 'E-mail', 'telefoon' => 'Telefoon', 'bedrijf' => 'Bedrijf', 'postcode' => 'Postcode', 'huisnummer' => 'Huisnummer', 'toevoeging' => 'Toevoeging', 'straat' => 'Straat', 'plaats' => 'Plaats', 'woonplaats' => 'Woonplaats', 'dienst' => 'Dienst', 'omschrijving' => 'Omschrijving', 'bericht' => 'Bericht', 'opmerking' => 'Opmerking', 'wanneer' => 'Wanneer', 'gevonden' => 'Gevonden via', 'bron' => 'Bron', 'uitslag' => 'Uitslag check', 'meterkast_check' => 'Meterkast-check', 'leverdatum' => 'Leverdatum keuken', 'onderwerp' => 'Onderwerp', 'bouwjaar' => 'Bouwjaar', 'fase' => 'Aansluiting'];
+    $skip = ['website', 'formulier', 'akkoord', '_wpnonce'];
+    $rows = '';
+    foreach ($p as $k => $v) {
+        if (in_array($k, $skip, true)) continue;
+        if (is_array($v)) $v = implode(', ', $v);
+        $v = trim(wp_unslash((string) $v));
+        if ($v === '') continue;
+        $label = $labels[$k] ?? ucfirst(str_replace('_', ' ', $k));
+        $rows .= '<tr><th style="text-align:left;padding:6px 14px 6px 0;vertical-align:top;color:#5a6a64;font-weight:600">' . esc_html($label) . '</th><td style="padding:6px 0">' . nl2br(esc_html($v)) . '</td></tr>';
+    }
+
+    // bijlagen
+    $att = []; $names = []; $tmpdir = '';
+    $files = $r->get_file_params();
+    $total = 0;
+    foreach ($files as $field => $f) {
+        $list = [];
+        if (is_array($f['name'])) {
+            foreach ($f['name'] as $i => $nm) $list[] = ['name' => $nm, 'tmp_name' => $f['tmp_name'][$i], 'error' => $f['error'][$i], 'size' => $f['size'][$i]];
+        } else $list[] = $f;
+        foreach ($list as $one) {
+            if ($one['error'] !== UPLOAD_ERR_OK || !$one['size'] || count($att) >= 15) continue;
+            $total += $one['size'];
+            if ($one['size'] > 12 * MB_IN_BYTES || $total > 30 * MB_IN_BYTES) continue;
+            $ft = wp_check_filetype_and_ext($one['tmp_name'], $one['name'], ['jpg|jpeg|jpe' => 'image/jpeg', 'png' => 'image/png', 'gif' => 'image/gif', 'webp' => 'image/webp', 'heic' => 'image/heic', 'pdf' => 'application/pdf']);
+            if (!$ft['ext'] && !preg_match('~\.heic$~i', $one['name'])) continue;
+            if (!$tmpdir) { $tmpdir = trailingslashit(get_temp_dir()) . 'vasch-' . wp_generate_password(10, false); wp_mkdir_p($tmpdir); }
+            $dest = $tmpdir . '/' . (count($att) + 1) . '-' . sanitize_file_name($one['name']);
+            if (@move_uploaded_file($one['tmp_name'], $dest)) { $att[] = $dest; $names[] = $field . ': ' . $one['name']; }
+        }
+    }
+    if ($names) $rows .= '<tr><th style="text-align:left;padding:6px 14px 6px 0;vertical-align:top;color:#5a6a64">Bijlagen</th><td>' . esc_html(implode(', ', $names)) . '</td></tr>';
+
+    $subject = '[' . $form . '] ' . $naam . ($dienst ? ' – ' . $dienst : '') . ($plaats ? ' – ' . $plaats : '');
+    $html = '<div style="font-family:Arial,sans-serif;font-size:15px;color:#16241f"><h2 style="margin:0 0 12px">' . esc_html($form) . ' via vasch.nl</h2><table style="border-collapse:collapse">' . $rows . '</table><p style="color:#5a6a64;font-size:13px;margin-top:18px">Verstuurd op ' . esc_html(wp_date('j F Y, H:i')) . ' vanaf ' . esc_html(wp_get_referer() ?: '') . '</p></div>';
+
+    $headers = ['Content-Type: text/html; charset=UTF-8'];
+    if ($email) $headers[] = 'Reply-To: ' . str_replace(['"', "\r", "\n"], '', $naam) . ' <' . $email . '>';
+    $sent = wp_mail(VASCH_MAIL, $subject, $html, $headers, $att);
+
+    wp_insert_post(['post_type' => 'vasch_aanvraag', 'post_status' => 'private', 'post_title' => $subject . ($sent ? '' : ' (MAIL MISLUKT)'), 'post_content' => '<table>' . $rows . '</table>']);
+
+    foreach ($att as $a) @unlink($a);
+    if ($tmpdir) @rmdir($tmpdir);
+
+    // bevestiging aan klant
+    if ($sent && $email) {
+        wp_mail($email, 'Wij hebben uw aanvraag ontvangen – Van Asch Elektrotechniek',
+            '<div style="font-family:Arial,sans-serif;font-size:15px;color:#16241f"><p>Beste ' . esc_html($naam) . ',</p><p>Bedankt voor uw aanvraag. Wij nemen binnen 1 werkdag contact met u op.</p><p>Heeft u een storing? Bel ons direct op <a href="tel:+31853039293">085 303 92 93</a>.</p><p>Met vriendelijke groet,<br>Van Asch Elektrotechniek<br>Bitterkruid 23, 3824 ND Amersfoort</p></div>',
+            ['Content-Type: text/html; charset=UTF-8', 'Reply-To: Van Asch Elektrotechniek <info@vasch.nl>']);
+    }
+    return ['ok' => true];
+}
+
+/* ---------- instellingenpagina ---------- */
+add_action('admin_menu', function () {
+    add_options_page('Van Asch website', 'Van Asch website', 'manage_options', 'vasch-site', 'vasch_settings_page');
+});
+function vasch_settings_page() {
+    if (isset($_POST['vasch_live']) && check_admin_referer('vasch_live')) {
+        update_option('vasch_live', $_POST['vasch_live'] === '1' ? '1' : '0');
+        do_action('litespeed_purge_all');
+        echo '<div class="updated"><p>Opgeslagen.</p></div>';
+    }
+    $live = vasch_is_live();
+    $prev = esc_url(add_query_arg('vasch_preview', '1', vasch_url('')));
+    echo '<div class="wrap"><h1>Van Asch website</h1>';
+    echo '<p>Status: <b>' . ($live ? 'LIVE voor iedereen' : 'Testmodus (alleen zichtbaar voor ingelogde beheerders)') . '</b> · versie ' . esc_html(VASCH_VER) . '</p>';
+    echo '<p><a class="button" href="' . $prev . '">Bekijk testversie</a> <a class="button" href="' . esc_url(add_query_arg('vasch_preview', '0', vasch_url(''))) . '">Testweergave uit</a></p>';
+    echo '<form method="post">';
+    wp_nonce_field('vasch_live');
+    echo '<input type="hidden" name="vasch_live" value="' . ($live ? '0' : '1') . '">';
+    submit_button($live ? 'Terug naar testmodus' : 'Zet de nieuwe website live', $live ? 'secondary' : 'primary');
+    echo '</form><p>Aanvragen gaan naar ' . esc_html(VASCH_MAIL) . ' en worden ook bewaard onder <a href="' . esc_url(admin_url('edit.php?post_type=vasch_aanvraag')) . '">Aanvragen</a>.</p></div>';
+}

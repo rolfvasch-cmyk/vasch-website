@@ -1,0 +1,167 @@
+(function(){
+  var b=document.body, mb=document.querySelector('.menu-btn');
+  if(mb) mb.addEventListener('click',function(){var o=b.classList.toggle('open');var n=document.getElementById('mnav');if(o&&n)n.style.top=document.querySelector('.hd').getBoundingClientRect().bottom+'px';mb.setAttribute('aria-expanded',o)});
+
+  // tabs
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  tabs.forEach(function(t,n){
+    t.addEventListener('click',function(){sel(t)});
+    t.addEventListener('keydown',function(e){var d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(d){var x=tabs[(n+d+tabs.length)%tabs.length];sel(x);x.focus()}});
+  });
+  function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+
+  // in beeld: stappen + ring
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+    if(e.target.id=='steps') e.target.classList.add('in');
+    if(e.target.id=='ringc') e.target.style.strokeDashoffset='0';
+    io.unobserve(e.target)}})},{threshold:.35});
+  ['steps'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- keukentekening ----------
+  var kt=document.querySelector('.kt');
+  if(kt){
+    var kb=[].slice.call(document.querySelectorAll('.kk-s button')), layers=kt.querySelectorAll('.L'),
+        st=document.getElementById('kkst'), nm=document.getElementById('kknm'), cap=document.getElementById('kkcap'), cur=0, timer=null, auto=true;
+    function kset(n){
+      cur=n; kt.dataset.step=n;
+      [].forEach.call(layers,function(l){var f=+l.dataset.from,t=l.dataset.to?+l.dataset.to:99;l.classList.toggle('on',n>=f&&n<=t)});
+      kb.forEach(function(b,i){var s=i+1;b.classList.toggle('done',s<n);b.classList.remove('run');if(s===n){b.setAttribute('aria-current','step');void b.offsetWidth;if(auto)b.classList.add('run')}else b.removeAttribute('aria-current')});
+      st.textContent='Stap '+n+' van '+kb.length; nm.textContent=kb[n-1].querySelector('b').textContent; cap.textContent=kb[n-1].querySelector('small').textContent;
+    }
+    function play(){clearInterval(timer);timer=setInterval(function(){if(!auto)return;kset(cur%kb.length+1)},3600)}
+    kb.forEach(function(b,i){b.addEventListener('click',function(){auto=false;clearInterval(timer);kset(i+1)})});
+    if(RM){auto=false;kset(6)}else{
+      kset(1);[].forEach.call(layers,function(l){l.classList.remove('on')});
+      var ko=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&auto&&!timer){kset(1);play()}})},{threshold:.4});
+      ko.observe(kt);
+    }
+  }
+
+  // ---------- verlichting ----------
+  var lr=document.querySelector('.lr');
+  if(lr){
+    var SC={uit:{lv:{spot:0,pend:0,wall:0,led:0},dim:0,c:'#ffd98a',n:'Uit'},helder:{lv:{spot:1,pend:1,wall:.7,led:.6},dim:100,c:'#fff1d2',n:'Helder'},
+            avond:{lv:{spot:.2,pend:.8,wall:1,led:1},dim:55,c:'#ffbf5e',n:'Avond'},film:{lv:{spot:0,pend:0,wall:.25,led:1},dim:35,c:'#ffae4d',n:'Film'}},
+        L={scene:'avond',lv:Object.assign({},SC.avond.lv),dim:55,c:SC.avond.c,name:'Avond'},
+        W={spot:.4,pend:.25,wall:.15,led:.2},
+        dim=document.getElementById('ltdim'),dout=document.getElementById('ltdo'),pc=document.getElementById('ltpc'),sc=document.getElementById('ltsc'),
+        sbt=document.querySelectorAll('[data-scene]'),gbt=document.querySelectorAll('.lg');
+    function lrender(){
+      var d=L.dim/100,tot=0; lr.style.setProperty('--lc',L.c);
+      Object.keys(W).forEach(function(g){
+        var v=L.lv[g]>0&&d>0?L.lv[g]*(.3+.7*d):0; tot+=v*W[g];
+        lr.querySelectorAll('.g-'+g).forEach(function(e){e.style.opacity=v.toFixed(2)});
+        lr.querySelectorAll('.b-'+g).forEach(function(e){e.style.opacity=v>0?(.5+.5*v).toFixed(2):0});
+      });
+      lr.querySelector('.dark').style.opacity=(.92*(1-Math.min(1,tot*1.1))).toFixed(2);
+      dout.textContent=pc.textContent=L.dim+'%'; dim.value=L.dim; sc.textContent=L.dim===0?'Uit':L.name;
+      sbt.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.scene===L.scene)});
+      gbt.forEach(function(b){b.setAttribute('aria-pressed',L.lv[b.dataset.g]>0&&L.dim>0)});
+    }
+    sbt.forEach(function(b){b.addEventListener('click',function(){var s=SC[b.dataset.scene];L.scene=b.dataset.scene;L.lv=Object.assign({},s.lv);L.dim=s.dim;L.c=s.c;L.name=s.n;lrender()})});
+    dim.addEventListener('input',function(){L.dim=+dim.value;if(L.dim>0&&!Object.keys(L.lv).some(function(g){return L.lv[g]>0})){L.lv={spot:1,pend:1,wall:.7,led:.6};L.c=SC.helder.c}L.scene=null;L.name='Eigen instelling';lrender()});
+    gbt.forEach(function(b){b.addEventListener('click',function(){var g=b.dataset.g,on=L.lv[g]>0&&L.dim>0;
+      if(on)L.lv[g]=0;else{L.lv[g]=1;if(L.dim===0){L.dim=70;Object.keys(L.lv).forEach(function(k){if(k!==g)L.lv[k]=0});L.c=SC.helder.c}}
+      L.scene=null;L.name='Eigen instelling';lrender()})});
+    lrender();
+  }
+
+  // ---------- meterkasttest ----------
+  var mq=document.querySelectorAll('.mq');
+  if(mq.length){
+    var ans=[], qi=0, bar=document.getElementById('mkbar'), res=document.getElementById('mkr'), back=document.getElementById('mkback');
+    function mshow(i){qi=i;mq.forEach(function(f,j){f.hidden=j!==i});res.hidden=true;back.hidden=i===0;bar.style.width=(i/mq.length*100)+'%';
+      mq[i].querySelectorAll('button').forEach(function(b,k){b.classList.toggle('sel',ans[i]===k)})}
+    function mresult(){
+      var sc=0,f=[];ans.forEach(function(k,i){var b=mq[i].querySelectorAll('button')[k];sc+=+b.dataset.p;if(b.dataset.f)f.push(b.dataset.f)});
+      var r=sc>=5?'slecht':sc>=2?'let':'goed',
+          T={slecht:['Vervangen aanbevolen','Uw groepenkast is waarschijnlijk niet meer veilig','Op basis van uw antwoorden raden wij aan uw groepenkast te laten vervangen. Vraag een gratis offerte aan; wij komen kijken en maken een vaste prijs.'],
+             let:['Laat hem nakijken','Uw groepenkast verdient aandacht','Er zijn een paar punten die wij graag bekijken. Misschien is uitbreiden genoeg, misschien is vervangen verstandiger. Vraag een gratis offerte aan, dan weet u waar u staat.'],
+             goed:['Ziet er goed uit','Uw groepenkast lijkt in orde','Uw antwoorden wijzen op een moderne, veilige groepenkast. Komt er iets bij of heeft u twijfels? Wij denken graag mee.']}[r];
+      document.getElementById('mkl').textContent=T[0];document.getElementById('mkh').textContent=T[1];document.getElementById('mkp').textContent=T[2];
+      var ul=document.getElementById('mkf');ul.innerHTML='';f.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
+      document.getElementById('mkcta').textContent=r==='goed'?'Vraag vrijblijvend advies aan':'Vraag een gratis offerte aan';
+      document.getElementById('mkcta').href='offerte.html?bron=meterkasttest&uitslag='+r;
+      res.dataset.r=r;mq.forEach(function(x){x.hidden=true});res.hidden=false;back.hidden=true;bar.style.width='100%';
+    }
+    mq.forEach(function(f,i){f.querySelectorAll('button').forEach(function(b,k){b.addEventListener('click',function(){ans[i]=k;b.classList.add('sel');setTimeout(function(){i+1<mq.length?mshow(i+1):mresult()},180)})})});
+    back.addEventListener('click',function(){if(qi>0)mshow(qi-1)});
+    document.getElementById('mkagain').addEventListener('click',function(){ans=[];mshow(0)});
+  }
+
+  // ---------- wijkkaart ----------
+  document.querySelectorAll('.wkm').forEach(function(m){
+    var data=JSON.parse(m.parentNode.querySelector('.wkm-data').textContent), svg=m.querySelector('svg'),
+        paths=m.querySelectorAll('path.wk'), sel=m.querySelector('.wkm-sel'), lab=m.querySelector('.wk-lab'),
+        lr=lab.querySelector('rect'), lt=lab.querySelector('text'), city=m.dataset.city, nf=new Intl.NumberFormat('nl-NL');
+    function adv(d){
+      if(d.v==null) return 'Wij werken in heel '+d.n+'. Vraag gerust advies over uw installatie.';
+      if(d.v>=80) return 'In '+d.n+' staan vooral woningen van vóór 2000. Daar zien wij vaak groepenkasten met te weinig aardlekbeveiliging, soms nog draaistoppen, en geen ruimte voor extra groepen.';
+      if(d.v>=40) return d.n+' heeft een mix van oudere en nieuwere woningen. Bij de oudere is de groepenkast vaak aan vervanging toe; bij de nieuwere gaat het meestal om uitbreiden.';
+      return 'De meeste woningen in '+d.n+' zijn gebouwd vanaf 2000. De groepenkast is meestal modern, maar zit vaak vol zodra er inductie, een warmtepomp, laadpaal of thuisbatterij bij komt.';
+    }
+    function pick(i,focus){
+      var d=data[i]; sel.value=i;
+      paths.forEach(function(p){p.classList.toggle('sel',+p.dataset.i===i)});
+      var p=m.querySelector('path.wk[data-i="'+i+'"]'); p.parentNode.insertBefore(p,lab);
+      lt.textContent=d.n; var w=d.n.length*8.6+24; lr.setAttribute('width',w); lr.setAttribute('x',-w/2); lr.setAttribute('y',-13);
+      lt.setAttribute('y',5); lab.setAttribute('transform','translate('+d.x+' '+d.y+')'); lab.style.opacity=1;
+      m.querySelector('.wkm-h').textContent='Elektricien in '+d.n;var c=m.querySelector('.wkm-card');c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');
+      m.querySelector('.wkm-adv').textContent=adv(d);
+      var L=d.v==null||d.v>=40?[['Groepenkast vervangen','groepenkast-vervangen.html'],['Kookgroep voor inductie','inductiekookplaat-aansluiten.html'],['Keuken voorbereiden','keukeninstallatie.html']]:[['Groepen uitbreiden','groepenkast-vervangen.html'],['Keuken voorbereiden','keukeninstallatie.html'],['Thuisbatterij','thuisbatterij.html']];
+      m.querySelector('.wkm-do').innerHTML=L.map(function(x){return '<a href="'+x[1]+'">'+x[0]+' in '+d.n+'<span aria-hidden="true">→</span></a>'}).join('');
+    }
+    paths.forEach(function(p){
+      p.addEventListener('click',function(){pick(+p.dataset.i)});
+      p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(+p.dataset.i)}});
+    });
+    sel.addEventListener('change',function(){pick(+sel.value)});
+    pick(+sel.value);
+  });
+
+  // ---------- keuken lijntekening ----------
+  document.querySelectorAll('.kb').forEach(function(k){
+    if(!('IntersectionObserver' in window)){k.classList.add('go');return}
+    var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){k.classList.add('go');o.disconnect()}})},{threshold:.3});o.observe(k);
+  });
+})();
+
+/* Projecten filter */
+(function(){var g=document.getElementById('pjg');if(!g)return;document.querySelectorAll('.pj-f').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.pj-f').forEach(function(x){x.classList.toggle('on',x===b)});var f=b.dataset.f;g.querySelectorAll('.pj').forEach(function(p){p.hidden=!!f&&p.dataset.c!==f})})})})();
+/* Keukenpagina: lijnen 'vijf naar één' tekenen bij in beeld */
+(function(){var e=document.querySelector('.kv-1p');if(!e)return;if(!('IntersectionObserver' in window)){e.classList.add('in');return}var o=new IntersectionObserver(function(x){if(x[0].isIntersecting){e.classList.add('in');o.disconnect()}},{threshold:.35});o.observe(e)})();
+/* Eenvoudige formulieren (contact): controleren en versturen naar endpoint */
+(function(){document.querySelectorAll('form.js-form').forEach(function(f){f.addEventListener('submit',function(e){
+  e.preventDefault();var ok=true,err=f.querySelector('.of-err');
+  f.querySelectorAll('[required]').forEach(function(i){if(i.closest('[hidden]')&&i.closest('[hidden]')!==f)return;var v=i.value.trim(),g=!!v;if(i.type==='email')g=/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v);i.classList.toggle('bad',!g);if(!g)ok=false});
+  if(!ok){err.textContent='Vul de gemarkeerde velden in.';return}
+  function done(){f.innerHTML='<div class="ct2-ok"><h3>Bedankt, wij hebben het ontvangen</h3><p>Wij nemen binnen 1 werkdag contact met u op. Bij een storing: bel <a href="tel:+31853039293">085 303 92 93</a>.</p></div>'}
+  if(f.website&&f.website.value||!f.dataset.endpoint){done();return}
+  fetch(f.dataset.endpoint,{method:'POST',body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;done()}).catch(function(){err.textContent='Versturen lukte niet. Bel ons op 085 303 92 93.'});
+})})})();
+/* Storingsdienst: zelf-check en stappenbalk */
+(function(){var b=document.querySelectorAll('.sd-cb');b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){var on=y===x;y.classList.toggle('on',on);y.setAttribute('aria-pressed',on)});document.querySelectorAll('.sd-ca').forEach(function(p){p.hidden=p.dataset.i!==x.dataset.i})})});
+document.querySelectorAll('.sd-st').forEach(function(s){if(!('IntersectionObserver' in window)){s.classList.add('in');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add('in');o.disconnect()}},{threshold:.4});o.observe(s)})})();
+/* Nieuw hoofdmenu */
+(function(){
+  var hd=document.querySelector('.hd.h2'); if(!hd) return;
+  var items=[].slice.call(hd.querySelectorAll('.h2-it')).filter(function(i){return i.querySelector('.mm,.dd2')}), t;
+  function close(ex){items.forEach(function(i){if(i!==ex){i.classList.remove('open');var b=i.querySelector('button');b&&b.setAttribute('aria-expanded','false')}})}
+  items.forEach(function(it){
+    var b=it.querySelector('button');
+    b.addEventListener('click',function(e){e.stopPropagation();var o=!it.classList.contains('open');close();it.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+    if(matchMedia('(hover:hover)').matches){
+      it.addEventListener('mouseenter',function(){clearTimeout(t);close(it);it.classList.add('open');b.setAttribute('aria-expanded','true')});
+      it.addEventListener('mouseleave',function(){t=setTimeout(function(){it.classList.remove('open');b.setAttribute('aria-expanded','false')},160)});
+    }
+  });
+  document.addEventListener('click',function(e){if(!hd.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();document.body.classList.remove('open')}});
+  var bb=hd.querySelector('.h2-burger');
+  bb&&bb.addEventListener('click',function(){var o=document.body.classList.toggle('open');bb.setAttribute('aria-expanded',o)});
+  addEventListener('scroll',function(){hd.classList.toggle('scr',scrollY>8)},{passive:true});
+})();
+/* inhoudsopgave actief kopje */
+(function(){var t=document.querySelector('.lf-toc');if(!t||!('IntersectionObserver' in window))return;var L=t.querySelectorAll('a');var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)L.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-20% 0px -70% 0px'});document.querySelectorAll('.lf-a h2[id]').forEach(function(h){o.observe(h)})})();

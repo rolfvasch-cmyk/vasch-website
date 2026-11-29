@@ -47,7 +47,17 @@ def get(g):
                      "over-ons.html", main, ld, "", "page-ab")
 
     def projecten():
-        P = [("Groepenkast","Groepenkast vervangen, 3-fase","img/groepenkast-abb.jpg","Kast met draaistoppen vervangen door een 3-fase groepenkast met aardlekautomaten, klaar voor inductie en laadpaal.","50% 30%"),
+        P = [("Keuken","Afgewerkte keuken met inbouwspots","img/p/keuken-klaar-1.jpg","Keuken in een woning met uitbouw: inbouwspots in het verlaagde plafond, stopcontacten in de achterwand en aansluitingen voor inductie, oven en combimagnetron.","50% 45%"),
+             ("Keuken","Keuken met kookplaat met afzuiging","img/p/keuken-nieuw-1.jpg","Strakke hoekkeuken met inbouwspots, zwarte stopcontacten in de achterwand en een inductiekookplaat met geïntegreerde afzuiging.","50% 40%"),
+             ("Keuken","Inbouwapparatuur aangesloten","img/p/keuken-nieuw-ovens.jpg","Oven en combimagnetron in een hoge kast, met de aansluitingen precies op de plek uit het leidingschema.","50% 40%"),
+             ("Keuken","Na de sloop: nieuwe leidingen","img/p/keuken-ruw-2.jpg","Oude keuken en tegels eruit. Nieuwe water- en afvoerleidingen en elektra aangelegd voordat er gestuct wordt.","50% 55%"),
+             ("Keuken","Leidingen weggewerkt in de wand","img/p/keuken-leidingen.jpg","Nieuwe dozen en buizen ingefreesd volgens de maten van het leidingschema, klaar om dicht te stucen.","50% 45%"),
+             ("Keuken","Wand klaar voor montage","img/p/keuken-gereed-1.jpg","Gestuct en geschilderd, met stopcontacten, water en afvoer op de juiste hoogte en wandlampen naast het raam. Klaar voor de keukenmonteur.","50% 45%"),
+             ("Keuken","Keuken tijdens de voorbereiding","img/p/keuken-tijdens-1.jpg","Kasten geplaatst, de kookplaat gaat er zo in. De achterwand wordt na het aansluiten afgewerkt.","50% 50%"),
+             ("Verlichting","Wandlampen en railspots in de hal","img/p/verlichting-hal.jpg","Railsysteem met spots en wandlampen met licht naar boven en beneden, netjes weggewerkt.","50% 15%"),
+             ("Verlichting","Trapverlichting in de wand","img/p/verlichting-trap.jpg","Inbouwlampjes in de trapwand voor veilig licht op de treden, zonder verblinding.","50% 50%"),
+             ("Groepenkast","Oude kast met draaistoppen","img/p/groepenkast-oud-stoppen.jpg","Zo'n kast komen wij nog regelmatig tegen: draaistoppen en geen aardlekbeveiliging per groep. Tijd voor een nieuwe groepenkast.","50% 50%"),
+             ("Groepenkast","Groepenkast vervangen, 3-fase","img/groepenkast-abb.jpg","Kast met draaistoppen vervangen door een 3-fase groepenkast met aardlekautomaten, klaar voor inductie en laadpaal.","50% 30%"),
              ("Uitbreiding","Kookgroep en extra groepen","img/meterkast-installatie.jpg","Kast uitgebreid met een kookgroep voor inductie en eigen groepen voor oven en vaatwasser.","50% 40%"),
              ("Grondkabel","Voeding naar tuinhuis","img/graafwerk.jpg","Grondkabel gelegd naar het tuinhuis, met eigen groep en buitenstopcontacten.","50% 50%"),
              ("Thuisbatterij","Thuisbatterij met eigen groep","img/thuisbatterij-installatie.jpg","Thuisbatterij geplaatst en aangesloten op een eigen groep in de meterkast.","50% 50%"),
@@ -59,7 +69,7 @@ def get(g):
 <section class="lo-hero"><div class="c">
 <nav class="crumb" aria-label="Kruimelpad"><a href="index.html">Home</a> / <span>Projecten</span></nav>
 <h1>Projecten</h1>
-<p class="lo-lead">Een greep uit ons werk in Amersfoort en Midden-Nederland: groepenkasten, keukens, uitbreidingen en duurzame installaties.</p>
+<p class="lo-lead">Een greep uit ons werk in Amersfoort en Midden-Nederland: keukens van sloop tot montage, verlichting, groepenkasten en uitbreidingen.</p>
 </div></section>
 <section class="x-sec x-sec--tight"><div class="c">
 <div class="pj-fs" role="group" aria-label="Filter projecten">{fil}</div>

@@ -76,7 +76,8 @@ def main():
     json.dump(redirects, open(OUT + '/content/redirects.json', 'w'), indent=0)
 
     ver = hashlib.md5(b''.join(open(p, 'rb').read() for p in sorted(glob.glob(OUT + '/**/*', recursive=True)) if os.path.isfile(p))).hexdigest()[:8]
-    php = open(SRC + '/wp/vasch-site.php').read().replace('{{VERSION}}', ver)
+    import datetime
+    php = open(SRC + '/wp/vasch-site.php').read().replace(' * Version: {{VERSION}}', ' * Version: 2.' + datetime.datetime.now().strftime('%Y%m%d.%H%M')).replace('{{VERSION}}', ver)
     open(OUT + '/vasch-site.php', 'w').write(php)
 
     z = REPO + '/vasch-site.zip'

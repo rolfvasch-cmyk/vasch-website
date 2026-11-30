@@ -91,11 +91,11 @@ def build(g):
 <h4>Openingstijden</h4><dl class="f4-h"><dt>Ma t/m vr</dt><dd>08:00–17:00</dd><dt>Za en zo</dt><dd>Gesloten</dd><dt>Storingen</dt><dd>24/7 bereikbaar</dd></dl>
 <p class="f4-now" hidden><span></span><b></b></p></div>
 <div><h4>Contact</h4><ul class="f4-c"><li><a href="tel:{TELH}">Bel: {TEL}</a></li><li><a href="mailto:{MAIL}">Mail: {MAIL}</a></li></ul>
-<address><b>Van Asch Elektrotechniek B.V.</b><br>Bitterkruid 23<br>3824 ND Amersfoort</address>
+<address><b>Van Asch Elektrotechniek</b><br>Bitterkruid 23<br>3824 ND Amersfoort</address>
 <p class="f4-n">Let op: dit is geen bezoekadres, maar ons hoofdkantoor. Wij werken landelijk.</p>
 <p class="f4-kvk">KvK: 78403855</p></div>
 </div>
 <div class="f4-k"><span>VCA</span><span>NEN 1010</span><span>NEN 3140</span></div>
-<div class="f4-bot"><span>© 2026 Van Asch Elektrotechniek B.V. Alle rechten voorbehouden.</span><span class="f4-lg"><a href="algemene-voorwaarden.html">Algemene voorwaarden</a><a href="privacyverklaring.html">Privacyverklaring</a><button type="button" class="js-cookie-settings">Cookie-instellingen</button></span></div>
+<div class="f4-bot"><span>© 2026 Van Asch Elektrotechniek. Alle rechten voorbehouden.</span><span class="f4-lg"><a href="algemene-voorwaarden.html">Algemene voorwaarden</a><a href="privacyverklaring.html">Privacyverklaring</a><button type="button" class="js-cookie-settings">Cookie-instellingen</button></span></div>
 </div></footer>'''
     return header, footer

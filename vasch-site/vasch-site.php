@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261130.2039
+ * Version: 2.20261130.2042
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '80c86686');
+define('VASCH_VER', 'fdc56fcb');
 define('VASCH_DIR', __DIR__);
 define('VASCH_MAIL', 'rolf@vasch.nl');
 
@@ -322,7 +322,7 @@ function vasch_mail_intern($form, $naam, $dienst, $pairs, $notes, $email, $tel, 
     $nb = $notes !== '' ? '<p style="margin:22px 0 6px;font-size:12.5px;font-weight:700;color:#5a6a64">Opmerkingen</p><div style="border-left:3px solid #1d6b55;background:#f6f8f7;padding:8px 12px;font-size:13.5px;line-height:1.5;color:#16241f">' . nl2br(esc_html($notes)) . '</div>' : '';
     return '<div style="background:#eef2f0;padding:20px 10px;font-family:Arial,Helvetica,sans-serif">'
         . '<table role="presentation" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;margin:0 auto;background:#ffffff;border-collapse:collapse">'
-        . '<tr><td style="background:#0e2a21;padding:22px 24px;text-align:center;border-bottom:4px solid #f2b200"><img src="' . $logo . '" alt="Van Asch Elektrotechniek" width="190" style="display:inline-block;height:auto"></td></tr>'
+        . '<tr><td style="background:#ffffff;padding:14px 24px 10px;text-align:center;border-bottom:4px solid #f2b200"><img src="' . esc_url(vasch_assets() . '/img/logo-mail.gif') . '" alt="Van Asch Elektrotechniek" width="230" height="97" style="display:inline-block;width:230px;height:auto"></td></tr>'
         . '<tr><td style="padding:24px 24px 26px">'
         . '<p style="margin:0 0 6px;font-size:11.5px;letter-spacing:.04em;color:#5a6a64">' . esc_html($label) . '</p>'
         . '<p style="margin:0 0 6px;font-size:22px;font-weight:700;color:#16241f">' . esc_html($naam) . '</p>'
@@ -357,7 +357,7 @@ function vasch_mail_klant($naam, $form, $dienst, $pairs, $notes) {
     $wa = 'https://wa.me/31639246625?text=' . rawurlencode('Hallo Van Asch, hierbij nog aanvullende foto\'s voor mijn aanvraag.');
     return '<div style="background:#eef2f0;padding:20px 10px;font-family:Arial,Helvetica,sans-serif">'
         . '<table role="presentation" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;margin:0 auto;background:#ffffff;border-collapse:collapse">'
-        . '<tr><td style="background:#0e2a21;padding:22px 24px;text-align:center;border-bottom:4px solid #f2b200"><img src="' . $logo . '" alt="Van Asch Elektrotechniek" width="190" style="display:inline-block;height:auto"></td></tr>'
+        . '<tr><td style="background:#ffffff;padding:14px 24px 10px;text-align:center;border-bottom:4px solid #f2b200"><img src="' . esc_url(vasch_assets() . '/img/logo-mail.gif') . '" alt="Van Asch Elektrotechniek" width="230" height="97" style="display:inline-block;width:230px;height:auto"></td></tr>'
         . '<tr><td style="padding:26px 26px 6px;font-size:15px;line-height:1.6;color:#16241f">'
         . '<p style="margin:0 0 6px;font-size:22px;font-weight:700">Bedankt, ' . esc_html($voornaam) . '!</p>'
         . '<p style="margin:0 0 20px">' . $intro . '</p>'
@@ -367,7 +367,7 @@ function vasch_mail_klant($naam, $form, $dienst, $pairs, $notes) {
         . '<p style="margin:18px 0 0;padding:12px 14px;background:#fff8e1;border-radius:8px;font-size:14px">Storing met spoed? Bel direct <a href="tel:+31853039293" style="color:#16241f;font-weight:700">085 303 92 93</a>, wij zijn 24/7 bereikbaar.</p>'
         . '<p style="margin:16px 0 0;font-size:13px;color:#4d5b55">Op al onze offertes en opdrachten zijn onze <a href="' . $av_url . '" style="color:#1d6b55">algemene voorwaarden</a> van toepassing. U vindt ze ook als pdf in de bijlage van deze mail.</p>'
         . '<p style="margin:18px 0 0">Met vriendelijke groet,<br><b>Rolf van Asch</b><br>Van Asch Elektrotechniek</p></td></tr>'
-        . '<tr><td style="padding:18px 26px 22px;font-size:12px;color:#7a8783;line-height:1.5;border-top:1px solid #e3e9e6">Van Asch Elektrotechniek B.V. · Bitterkruid 23, 3824 ND Amersfoort · <a href="tel:+31853039293" style="color:#1d6b55">085 303 92 93</a> · <a href="https://vasch.nl" style="color:#1d6b55">vasch.nl</a><br>KvK 78403855</td></tr>'
+        . '<tr><td style="padding:18px 26px 22px;font-size:12px;color:#7a8783;line-height:1.5;border-top:1px solid #e3e9e6">Van Asch Elektrotechniek · Bitterkruid 23, 3824 ND Amersfoort · <a href="tel:+31853039293" style="color:#1d6b55">085 303 92 93</a> · <a href="https://vasch.nl" style="color:#1d6b55">vasch.nl</a><br>KvK 78403855</td></tr>'
         . '</table></div>';
 }
 

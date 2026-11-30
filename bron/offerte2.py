@@ -142,7 +142,7 @@ def get(g):
 <fieldset class="of-s" data-s="4" hidden><legend>Controleer en verstuur</legend>
 <p class="of-sub">Klopt alles? Verstuur dan uw aanvraag.</p>
 <div class="of2-sum" id="ofsum"></div>
-<label class="of-ok"><input type="checkbox" name="akkoord" required><span>Ik ga akkoord dat Van Asch Elektrotechniek mijn gegevens gebruikt om deze aanvraag te behandelen. Lees meer in de <a href="privacy.html">privacyverklaring</a>.</span></label>
+<label class="of-ok"><input type="checkbox" name="akkoord" required><span>Ik ga akkoord dat Van Asch Elektrotechniek mijn gegevens gebruikt om deze aanvraag te behandelen. Lees meer in de <a href="privacyverklaring.html">privacyverklaring</a>.</span></label>
 </fieldset>
 
 <div class="of2-nav"><button type="button" class="lo-btn lo-btn--ghost" id="ofprev" hidden>Vorige stap</button><p class="of-err" id="oferr" role="alert"></p><button type="button" class="lo-btn lo-btn--go" id="ofnext">Volgende stap</button><button type="submit" class="lo-btn lo-btn--send" id="ofsend" hidden>Aanvraag versturen</button></div>
@@ -150,7 +150,13 @@ def get(g):
 
 <aside class="of2-side lo-side">
 <div class="lo-tile lo-tile--st"><span class="lo-badge">{ic("alert")}</span><h2>Storing of spoed?</h2><p>Bel direct, 24/7, bij stroomuitval, brandlucht of een groep die steeds uitspringt.</p><a class="lo-btn" href="tel:{TELH}">{ic("phone")} Bel {TEL}</a><p class="lo-small">Geen haast? Kies in het formulier voor <b>Storing melden</b>. Wij nemen op werkdagen zo snel mogelijk contact op.</p></div>
-<div class="lo-tile"><span class="lo-badge">{ic("headset")}</span><h2>Liever persoonlijk contact?</h2><p>Bel ons op werkdagen tussen 08:00 en 17:00.</p><a class="lo-btn" href="tel:{TELH}">{ic("phone")} {TEL}</a><p class="lo-small">Of mail naar <a href="mailto:{MAIL_TO}">{MAIL_TO}</a></p></div>
+<div class="lo-tile lo-tile--cb"><span class="lo-badge">{ic("headset")}</span><h2>Liever gebeld worden?</h2><p>Laat uw naam en nummer achter. Wij bellen u op werkdagen binnen 1 werkdag terug.</p>
+<form class="cb-f js-form" method="post" data-endpoint="" novalidate><input type="hidden" name="formulier" value="Terugbelverzoek"><div class="hp" aria-hidden="true"><label>Laat dit veld leeg<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="vh" for="cbn">Naam</label><input id="cbn" name="naam" autocomplete="name" placeholder="Uw naam" required>
+<label class="vh" for="cbt">Telefoonnummer</label><input id="cbt" name="telefoon" type="tel" autocomplete="tel" placeholder="Telefoonnummer" required>
+<input type="hidden" name="akkoord" value="ja"><button type="submit" class="lo-btn">Bel mij terug</button><p class="of-err" role="alert"></p>
+<p class="lo-small">Wij gebruiken uw nummer alleen om u terug te bellen. <a href="privacyverklaring.html">Privacyverklaring</a></p></form>
+<p class="lo-small">Of bel zelf: <a href="tel:{TELH}">{TEL}</a>, of mail naar <a href="mailto:{MAIL_TO}">{MAIL_TO}</a></p></div>
 <div class="lo-tile"><h2>Wat gebeurt er na uw aanvraag?</h2><ol class="lo-ol"><li>Wij bekijken uw aanvraag.</li><li>Binnen 1 werkdag nemen wij contact met u op.</li><li>U ontvangt een vaste prijs, of wij komen eerst kijken.</li></ol></div>
 <div class="lo-tile"><h2>Wat vinden klanten?</h2><p>Lees de ervaringen van klanten op Google.</p>{rating_inline()}</div>
 <div class="lo-note">{ic("shield")}<p>Uw aanvraag is vrijblijvend en wordt veilig verwerkt. Wij gebruiken uw gegevens alleen om uw aanvraag te behandelen en delen ze niet met anderen.</p></div>

@@ -137,7 +137,7 @@
   e.preventDefault();var ok=true,err=f.querySelector('.of-err');
   f.querySelectorAll('[required]').forEach(function(i){if(i.closest('[hidden]')&&i.closest('[hidden]')!==f)return;var v=i.value.trim(),g=!!v;if(i.type==='email')g=/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v);i.classList.toggle('bad',!g);if(!g)ok=false});
   if(!ok){err.textContent='Vul de gemarkeerde velden in.';return}
-  function done(){f.innerHTML='<div class="ct2-ok"><h3>Bedankt, wij hebben het ontvangen</h3><p>Wij nemen binnen 1 werkdag contact met u op. Bij een storing: bel <a href="tel:+31853039293">085 303 92 93</a>.</p></div>'}
+  function done(){if(window.gtag)gtag('event','generate_lead',{form_name:(f.formulier&&f.formulier.value)||'formulier'});f.innerHTML='<div class="ct2-ok"><h3>Bedankt, wij hebben het ontvangen</h3><p>Wij nemen binnen 1 werkdag contact met u op. Bij een storing: bel <a href="tel:+31853039293">085 303 92 93</a>.</p></div>'}
   if(f.website&&f.website.value||!f.dataset.endpoint){done();return}
   fetch(f.dataset.endpoint,{method:'POST',body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;done()}).catch(function(){err.textContent='Versturen lukte niet. Bel ons op 085 303 92 93.'});
 })})})();
@@ -175,3 +175,44 @@ function step(){var c=t.querySelector('.rv-c');return c?c.getBoundingClientRect(
 function upd(){p.disabled=t.scrollLeft<4;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4}
 p.addEventListener('click',function(){t.scrollBy({left:-step(),behavior:'smooth'})});n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smooth'})});
 t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})})();
+
+/* ===== Cookiebanner (zoals Laadpuntsnel) + toestemming voor statistieken ===== */
+(function(){
+  var K='vasch_consent', D=document, H=D.documentElement;
+  function get(){var m=D.cookie.match(/(?:^|; )vasch_consent=([^;]+)/);return m?decodeURIComponent(m[1]):null}
+  function set(v){D.cookie=K+'='+v+';path=/;max-age='+(365*864e2)+';SameSite=Lax'+(location.protocol==='https:'?';Secure':'')}
+  function gt(){window.dataLayer=window.dataLayer||[];window.dataLayer.push(arguments)}
+  function apply(v){
+    var ok=v==='stats';
+    gt('consent','update',{analytics_storage:ok?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(ok&&window.VCL&&!window.__vcl){window.__vcl=1;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,D,'clarity','script',window.VCL);window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'})}
+    if(!ok&&window.clarity){try{window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'})}catch(e){}}
+  }
+  var cur=get(); if(cur) apply(cur);
+  var b;
+  function build(){
+    if(b){b.hidden=false;return}
+    b=D.createElement('div');b.className='ck';b.setAttribute('role','dialog');b.setAttribute('aria-live','polite');b.setAttribute('aria-labelledby','ckt');
+    var priv=(window.VB!==undefined?(window.VB||'')+'/privacyverklaring/':'privacyverklaring.html');
+    b.innerHTML='<div class="ck-in"><span class="ck-ic" aria-hidden="true">🍪</span><p class="ck-t" id="ckt">Wij gebruiken cookies</p>'+
+      '<p class="ck-m">Zo werkt onze website beter. <a href="'+priv+'">Meer info</a></p>'+
+      '<div class="ck-pref" hidden><label class="ck-row"><span><b>Functioneel</b><small>Nodig om de website te laten werken</small></span><span class="ck-on">Altijd aan</span></label>'+
+      '<label class="ck-row"><span><b>Statistieken</b><small>Anoniem meten hoe de website wordt gebruikt</small></span><input type="checkbox" class="ck-sw" id="ckstat"></label></div>'+
+      '<div class="ck-b"><button type="button" class="ck-acc">Accepteren</button><button type="button" class="ck-den">Weigeren</button></div>'+
+      '<button type="button" class="ck-set">Instellen</button><button type="button" class="ck-save" hidden>Voorkeuren opslaan</button></div>';
+    D.body.appendChild(b);
+    var st=b.querySelector('#ckstat'); st.checked=get()==='stats';
+    function done(v){set(v);apply(v);b.hidden=true}
+    b.querySelector('.ck-acc').onclick=function(){done('stats')};
+    b.querySelector('.ck-den').onclick=function(){done('none')};
+    b.querySelector('.ck-set').onclick=function(){b.querySelector('.ck-pref').hidden=false;this.hidden=true;b.querySelector('.ck-save').hidden=false};
+    b.querySelector('.ck-save').onclick=function(){done(st.checked?'stats':'none')};
+  }
+  function open(){ if(H.classList.contains('intro-on')||D.querySelector('.intro')){setTimeout(open,300);return} build() }
+  D.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.js-cookie-settings');if(t){e.preventDefault();build();var p=b.querySelector('.ck-pref');p.hidden=false;b.querySelector('.ck-set').hidden=true;b.querySelector('.ck-save').hidden=false;b.querySelector('#ckstat').checked=get()==='stats'}});
+  if(!cur){ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',open); else open(); }
+})();
+
+/* Meten: klikken op bellen en WhatsApp (alleen zichtbaar na toestemming voor statistieken) */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.gtag)return;var h=a.getAttribute('href')||'';
+if(h.indexOf('tel:')===0)gtag('event','click_tel',{link_url:h});else if(/wa\.me|whatsapp/i.test(h))gtag('event','click_whatsapp',{link_url:h})},true);

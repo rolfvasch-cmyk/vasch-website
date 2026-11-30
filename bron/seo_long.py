@@ -155,12 +155,67 @@ LONG["elektrotechnische-installaties"] = [
 
 # ---------------------------------------------------------------- bedrijfsinstallaties
 LONG["bedrijfsinstallaties"] = [
- ("Elektra voor kantoor, bedrijfsunit en winkel", [
-  "Van een nieuwe bedrijfsunit tot de verbouwing van een kantoor of winkel: wij leggen de complete elektrotechnische installatie aan. Verdeelkasten, krachtgroepen, verlichting, data en noodverlichting, afgestemd op hoe u het pand gebruikt."]),
+ ("Elektrotechnisch installatiebedrijf voor uw bedrijfspand", [
+  "Van een nieuwe bedrijfsunit tot de verbouwing van een kantoor, winkel of praktijk: wij leggen de complete elektrotechnische installatie aan. Verdeelkasten, krachtgroepen, verlichting, data en noodverlichting, afgestemd op hoe u het pand gebruikt.",
+  "U heeft één aanspreekpunt, van de eerste opname tot de oplevering met tekeningen en meetrapport. Na de oplevering blijven wij bereikbaar voor onderhoud, uitbreidingen en storingen."]),
+ ("Wat wij aanleggen en onderhouden", [
+  ("ul", ["Hoofdverdeler en onderverdeelkasten, ook bij uitbreiding van een bestaand pand",
+          "Krachtstroom voor machines, compressoren, liften en keukens",
+          "LED-verlichting, noodverlichting en buitenverlichting",
+          "Data- en netwerkbekabeling, wifi-punten en camera's",
+          "Aansluitingen voor zonnepanelen, energieopslag en laadpleinen",
+          "Periodieke inspectie volgens NEN 3140, met rapport en herstel"])]),
+ ("Utiliteitsbouw en renovatie van bedrijfspanden", [
+  "Bij nieuwbouw en renovatie in de utiliteitsbouw werken wij volgens tekening en bouwplanning. Wij stemmen af met de aannemer en de andere installateurs, zodat leidingen op tijd in vloer en wand liggen en er geen werk dubbel gebeurt.",
+  "Bij renovatie van een bestaand pand inventariseren wij eerst de huidige installatie. Wat nog goed is, blijft; wat niet voldoet, vervangen wij. Zo voorkomt u onnodige kosten en weet u precies waar u aan toe bent."]),
+ ("Werken terwijl uw bedrijf doordraait", [
+  "Een bedrijf kan niet dagen stilliggen. Daarom plannen wij werk in fasen en, als dat nodig is, vroeg in de ochtend, 's avonds of in het weekend. Spanningsloos werken stemmen wij vooraf af, zodat u weet wanneer welk deel even geen stroom heeft."]),
+ ("Elektrificatie van uw pand", [
+  "Steeds meer bedrijven stappen over van gas naar elektrisch: een warmtepomp, elektrisch koken, laadpalen voor het wagenpark of energieopslag bij zonnepanelen. Dat vraagt vaak meer van de aansluiting en de verdeelkast.",
+  "Wij brengen in kaart wat uw installatie nu aankan, wat er nodig is en in welke volgorde. Laadpalen en laadpleinen regelen wij samen met ons zusterbedrijf Laadpuntsnel."]),
  ("Veilig en volgens de regels", [
-  "Als werkgever moet u kunnen aantonen dat de elektrische installatie veilig is. Wij werken volgens NEN 1010 bij aanleg en voeren NEN 3140-inspecties uit voor de periodieke controle. U krijgt een duidelijk rapport met eventuele herstelpunten."]),
+  "Als werkgever moet u kunnen aantonen dat de elektrische installatie veilig is. Wij werken volgens NEN 1010 bij aanleg en voeren NEN 3140-inspecties uit voor de periodieke controle. U krijgt een duidelijk rapport met eventuele herstelpunten, en die herstellen wij op verzoek direct."]),
  ("Storingen en onderhoud", [
-  "Bij een storing wilt u snel weer verder. Onze storingsdienst is 24/7 bereikbaar. Met een vast aanspreekpunt dat uw installatie kent, is de oorzaak sneller gevonden."]),
+  "Bij een storing wilt u snel weer verder. Onze storingsdienst is 24/7 bereikbaar. Met een vast aanspreekpunt dat uw installatie kent, is de oorzaak sneller gevonden. Met een onderhoudsafspraak plannen wij controles vooruit en voorkomt u storingen."]),
+]
+
+LONG["nieuwbouw-renovatie"] = [
+ ("Elektrotechnisch partner voor aannemers", [
+  "Voor aannemers en bouwbedrijven verzorgen wij de complete elektrotechnische installatie, als vaste onderaannemer voor de elektra. U levert de tekening en de planning; wij zorgen dat de leidingen op tijd liggen en dat de installatie bij oplevering klaar en doorgemeten is.",
+  "U heeft één aanspreekpunt voor de elektra, dat de bouwvergaderingen kent en weet wat er op de bouw speelt. Wij stemmen af met de andere partijen, zodat de elektra nooit de reden is dat het werk stilligt."]),
+ ("Van tekening tot oplevering", [
+  ("ul", ["Tekening en bestek doornemen, met vragen en voorstellen waar het beter of goedkoper kan",
+          "Leidingen en dozen in de breedplaatvloer, de wanden en het plafond, op het juiste moment in de bouwplanning",
+          "Meterkast en aanvraag van de aansluiting bij de netbeheerder",
+          "Bekabeling, groepenkast en afmontage van schakelmateriaal en verlichting",
+          "Doormeten en opleveren volgens NEN 1010, met groepenschema, tekeningen en meetrapport"])]),
+ ("Elektrotechnische installaties in nieuwbouw", [
+  "Bij nieuwbouw ligt een groot deel van de elektra al in de ruwbouw: leidingen in de vloer voordat er gestort wordt, en dozen in de wanden voordat er gestuct wordt. Wij zorgen dat dat op tijd en volgens tekening gebeurt, zodat er later geen sleuven gefreesd hoeven te worden.",
+  "Nieuwbouwwoningen krijgen standaard een groepenkast die is voorbereid op inductie, een warmtepomp, zonnepanelen en een laadpaal."]),
+ ("Elektra bij renovatie en transformatie", [
+  "Bij renovatie van woningen, appartementen of bedrijfspanden begint het met een goede opname van de bestaande installatie. Wij geven aan wat kan blijven, wat vervangen moet en wat dat betekent voor de planning. Bij transformatie, zoals kantoor naar appartementen, ontwerpen wij de nieuwe indeling van meterkasten en tussenmeters."]),
+ ("Ook voor particulieren", [
+  "Bouwt u zelf, of laat u een aanbouw, opbouw of zolder maken? Ook dan verzorgen wij de elektra, in overleg met uw aannemer of rechtstreeks met u."]),
+]
+
+LONG["beheer-onderhoud"] = [
+ ("Elektrotechniek voor VvE's", [
+  "In een appartementengebouw is de VvE verantwoordelijk voor de installatie in de gemeenschappelijke ruimtes: meterruimtes, trappenhuizen, bergingen, de lift, de parkeergarage en de buitenverlichting. Wij zijn het vaste aanspreekpunt voor die installatie.",
+  "Wij controleren de installatie periodiek, lossen storingen op en adviseren over vervanging en verduurzaming. U krijgt een duidelijk overzicht dat u in de ledenvergadering kunt gebruiken."]),
+ ("Wat wij voor VvE's doen", [
+  ("ul", ["Onderhoud en inspectie van meterruimtes, verdeelkasten en tussenmeters",
+          "Verlichting in trappenhuizen, gangen en parkeergarage, vaak met sensoren of LED",
+          "Noodverlichting controleren en vervangen",
+          "Storingen in gemeenschappelijke ruimtes oplossen, 24/7 bereikbaar",
+          "Advies over elektrificatie: laadpalen voor bewoners (via Laadpuntsnel), zonnepanelen en een zwaardere aansluiting",
+          "Meerjarenplanning voor de elektrotechnische installatie"])]),
+ ("Elektrotechnisch onderhoud voor vastgoedbeheerders", [
+  "Voor vastgoedbeheerders en verhuurders onderhouden wij de installaties van woningen en bedrijfspanden. Bij een mutatie controleren wij de installatie voordat de nieuwe huurder erin trekt, en bij storingen zijn wij snel ter plaatse.",
+  "U meldt het via één nummer of e-mailadres. Na afloop krijgt u een korte rapportage met foto's van wat er is gedaan."]),
+ ("Onderhoud voor bedrijven", [
+  "Voor bedrijven combineren wij periodiek onderhoud met de NEN 3140-inspectie. Zo weet u dat de installatie veilig is, kunt u dat aantonen aan de verzekeraar en voorkomt u storingen."]),
+ ("Waarom een vast aanspreekpunt?", [
+  "Een monteur die uw installatie al kent, vindt een storing sneller en weet welke onderdelen er nodig zijn. Dat scheelt tijd en kosten, en de bewoners of medewerkers merken er zo min mogelijk van."]),
 ]
 
 # ---------------------------------------------------------------- NEN 3140

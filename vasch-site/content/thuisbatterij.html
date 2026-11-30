@@ -1,17 +1,38 @@
 <section class="x-hero"><div class="c x-hg">
 <div><nav class="crumb" aria-label="Kruimelpad"><a href="{{U}}/">Home</a> / <a href="{{U}}/diensten/">Diensten</a> / <span>Thuisbatterij</span></nav>
-<h1>Thuisbatterij laten installeren</h1>
-<p class="x-lead">Met een thuisbatterij slaat u zonnestroom op en gebruikt u die later zelf. Wij installeren Dyness en Pylontech, inclusief aansluiting op uw groepenkast, en rekenen vooraf uit of het voor u loont.</p>
+<h1>Thuisbatterij aansluiten op uw groepenkast</h1>
+<p class="x-lead">Met een thuisbatterij slaat u zonnestroom op en gebruikt u die later zelf. Wij zorgen dat uw groepenkast er klaar voor is en sluiten de batterij veilig aan.</p>
 <div class="x-act"><a class="btn btn-cta" href="{{U}}/offerte/?dienst=duurzaam">Offerte aanvragen</a><a class="btn btn-line" href="tel:+31853039293"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> 085 303 92 93</a></div>
 <ul class="x-ticks"><li>Vaste prijs vooraf</li><li>Reactie binnen 1 werkdag</li><li>Volgens NEN 1010</li></ul></div>
-<div class="x-img"><img src="{{T}}/img/p/batterijopslag-bedrijf.jpg" alt="Thuisbatterij door Van Asch Elektrotechniek" style="object-position:50% 55%" fetchpriority="high"></div>
+<div class="x-img"><img src="{{T}}/img/p/batterijopslag-bedrijf.webp" alt="Thuisbatterij door Van Asch Elektrotechniek" style="object-position:50% 55%" fetchpriority="high"></div>
 </div></section>
-
+<section class="x-sec fxs"><div class="c">
+<div class="fx fx-bat" data-fx>
+<div class="fx-t"><h2>Zo werkt een thuisbatterij</h2><p>Overdag opslaan, 's avonds zelf gebruiken. Wij sluiten de batterij aan op een eigen groep in uw groepenkast.</p><div class="fx-c"><div class="fx-tg" role="group" aria-label="Moment van de dag"><button type="button" data-s="dag" aria-pressed="true">Overdag</button><button type="button" data-s="avond" aria-pressed="false">'s Avonds</button></div></div><p class="fx-cap" aria-live="polite"></p></div>
+<div class="fx-v"><svg class="fx-svg" viewBox="0 0 600 360" role="img" aria-label="Overdag laden de zonnepanelen de thuisbatterij op, 's avonds levert de batterij stroom aan het huis">
+<rect class="fx-sky" width="600" height="360"/>
+<g class="fx-sun"><circle cx="110" cy="80" r="26"/><path d="M110 36v-12M110 136v-12M66 80H54M166 80h-12M79 49l-8-8M149 119l-8-8M141 49l8-8M71 119l8-8"/></g>
+<path class="fx-moon" d="M128 56a30 30 0 1 0 0 52a24 24 0 1 1 0-52z"/>
+<path class="fx-l" d="M0 330H600"/>
+<path class="fx-l" d="M330 330V190H560V330M310 200L445 112L580 200"/>
+<g transform="rotate(-33 400 160)"><rect class="fx-pv" x="352" y="146" width="30" height="16" rx="2"/><rect class="fx-pv" x="386" y="146" width="30" height="16" rx="2"/><rect class="fx-pv" x="420" y="146" width="30" height="16" rx="2"/></g>
+<rect class="fx-l" x="348" y="246" width="40" height="52" rx="4"/><text class="fx-tx" x="368" y="314" text-anchor="middle">Omvormer</text>
+<rect class="fx-l" x="420" y="254" width="44" height="68" rx="5"/><rect class="fx-lvl" x="424" y="258" width="36" height="60" rx="3"/>
+<text class="fx-tx" x="442" y="344" text-anchor="middle">Thuisbatterij</text>
+<path class="fx-l" d="M500 200v12"/><path class="fx-lamp" d="M488 212h24l-5 10h-14z"/><ellipse class="fx-glow" cx="500" cy="250" rx="46" ry="40"/>
+<path class="fx-w" d="M380 172V246"/><path class="fx-w" d="M388 280H420"/><path class="fx-w" d="M368 246V232H500V222"/>
+<path class="fx-f fx-day" d="M380 172V246"/><path class="fx-f fx-day" d="M388 280H420"/><path class="fx-f" d="M368 246V232H500V222"/>
+<path class="fx-f fx-eve" d="M420 290H388"/>
+</svg></div>
+</div></div></section><script>(function(){var r=document.currentScript.previousElementSibling.querySelector('[data-fx]'),c=r.querySelector('.fx-cap'),bs=r.querySelectorAll('.fx-tg button'),T={dag:"Overdag leveren de zonnepanelen meer dan u gebruikt. Het overschot gaat de batterij in, in plaats van voor weinig terug het net op.",avond:"'s Avonds en 's nachts levert de batterij de opgeslagen zonnestroom aan uw huis. Zo gebruikt u meer van uw eigen stroom."},auto=1;
+function s(v){r.dataset.s=v;c.textContent=T[v];bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===v)})}
+bs.forEach(function(b){b.onclick=function(){auto=0;s(b.dataset.s)}});s('dag');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(function(){if(auto)s(r.dataset.s==='dag'?'avond':'dag')},7000)})();</script>
 <section class="x-sec"><div class="c x-split">
 <div><h2>Waarom nu een thuisbatterij?</h2><p class="x-lead">Per 1 januari 2027 stopt de salderingsregeling.</p></div>
 <div><ul class="x-ticklist"><li>U heeft zonnepanelen en levert veel terug</li><li>U betaalt terugleverkosten</li><li>U heeft een dynamisch energiecontract</li><li>U wilt minder afhankelijk zijn van het net</li><li>Er komt een warmtepomp of laadpaal</li><li>U wilt weten of het voor u loont</li></ul><a class="x-strip" href="{{U}}/meterkast-check/"><span class="x-strip-t"><b>Twijfelt u over uw meterkast?</b><span>Doe de gratis meterkast-check in 1 minuut.</span></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div></section>
-<section class="x-sec pf"><div class="c"><div class="x-head"><h2>Uit ons eigen werk</h2><a class="x-headlink" href="{{U}}/projecten/">Alle projecten</a></div><div class="pf-g pf-g3"><figure><img src="{{T}}/img/p/batterijopslag-bedrijf.jpg" alt="Batterijopslag zakelijk" loading="lazy"><figcaption><b>Batterijopslag zakelijk</b>Ook voor bedrijven installeren wij opslag.</figcaption></figure><figure><img src="{{T}}/img/p/batterijopslag-open.jpg" alt="Aangesloten en getest" loading="lazy"><figcaption><b>Aangesloten en getest</b>Veilig op de installatie aangesloten.</figcaption></figure><figure><img src="{{T}}/img/p/groepenkast-nieuw-3fase.jpg" alt="Ruimte in de groepenkast" loading="lazy"><figcaption><b>Ruimte in de groepenkast</b>Een batterij krijgt een eigen groep.</figcaption></figure></div></div></section>
+<section class="x-sec pf"><div class="c"><div class="x-head"><h2>Uit ons eigen werk</h2><a class="x-headlink" href="{{U}}/projecten/">Alle projecten</a></div><div class="pf-g pf-g3"><figure><img src="{{T}}/img/p/batterijopslag-bedrijf.webp" alt="Batterijopslag zakelijk" loading="lazy"><figcaption><b>Batterijopslag zakelijk</b>Ook voor bedrijven installeren wij opslag.</figcaption></figure><figure><img src="{{T}}/img/p/batterijopslag-open.webp" alt="Aangesloten en getest" loading="lazy"><figcaption><b>Aangesloten en getest</b>Veilig op de installatie aangesloten.</figcaption></figure><figure><img src="{{T}}/img/p/groepenkast-nieuw-3fase.webp" alt="Ruimte in de groepenkast" loading="lazy"><figcaption><b>Ruimte in de groepenkast</b>Een batterij krijgt een eigen groep.</figcaption></figure></div></div></section>
 
 
 <section class="x-sec x-sec--stone"><div class="c">

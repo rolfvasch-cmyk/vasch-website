@@ -44,8 +44,7 @@ v.addEventListener('ended',function(){{setTimeout(fly,350)}});v.addEventListener
 var p=v.play();if(p&&p.catch)p.catch(function(){{setTimeout(fly,900)}});setTimeout(fly,4200)}})();</script>
 <section class="hh"><div class="c hh-g">
 <div class="hh-t">
-<p class="hh-eb"><span class="h2-pulse"></span>Elektrotechnisch installatiebedrijf uit Amersfoort</p>
-<h1>{H1}</h1>
+<h1><span class="hh-eb"><span class="h2-pulse"></span>Elektrotechnisch installatiebedrijf in Amersfoort en Midden-Nederland</span><span class="hh-h1">{H1}</span></h1>
 <p class="hh-sub">Van een nieuwe meterkast tot de complete installatie van een bedrijfspand. Volgens NEN 1010 en NEN 3140, met een vaste prijs vooraf en één aanspreekpunt. Vanuit Amersfoort, in Midden-Nederland en landelijk.</p>
 <div class="hh-act"><a class="btn btn-cta" href="offerte.html">Offerte aanvragen</a><a class="btn btn-ghost" href="tel:{TELH}">{ic("phone")} {TEL}</a></div>
 <ul class="hh-ticks"><li>NEN 1010</li><li>NEN 3140</li><li>VCA</li><li>Storingsdienst 24/7</li></ul>

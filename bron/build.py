@@ -372,7 +372,8 @@ if __name__ == "__main__":
     PAGES.update(keuken2.get(globals()))
     import extra
     PAGES.update(extra.get(globals()))
-    import err404
+    import err404, legal
+    PAGES.update(legal.get(globals()))
     PAGES.update(err404.get(globals()))
     import seo_meta, re as _re, html as _h
     _city = {pslug(p)+".html": p for p in PLAATSEN}

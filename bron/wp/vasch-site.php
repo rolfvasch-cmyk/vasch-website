@@ -144,6 +144,24 @@ function vasch_render_404() {
     vasch_output($p, $main);
 }
 
+/* Clarity en de oude cookiebanner (CookieYes) niet op onze pagina's: wij laden Clarity zelf, pas na toestemming */
+function vasch_strip_trackers() {
+    global $wp_filter;
+    foreach (['wp_head', 'wp_footer', 'wp_body_open', 'wp_enqueue_scripts'] as $hook) {
+        if (empty($wp_filter[$hook])) continue;
+        foreach ($wp_filter[$hook]->callbacks as $prio => $cbs) {
+            foreach ($cbs as $key => $cb) {
+                $f = $cb['function'];
+                $name = is_string($f) ? $f : (is_array($f) ? (is_object($f[0]) ? get_class($f[0]) : (string) $f[0]) . '::' . $f[1] : '');
+                if ($name && preg_match('~clarity|cookieyes|cookie_law|cookielawinfo|\\cky|^cky~i', $name)) {
+                    remove_action($hook, $f, $prio);
+                }
+            }
+        }
+    }
+    foreach (wp_scripts()->queue as $h) { if (preg_match('~cookieyes|cookie-law|cky|clarity~i', $h)) wp_dequeue_script($h); }
+}
+
 function vasch_output($p, $main) {
     $T = vasch_assets();
     $canon = $p['slug'] !== null ? vasch_url($p['slug']) : '';
@@ -171,8 +189,12 @@ function vasch_output($p, $main) {
 <link rel="preload" href="<?php echo esc_url($T . '/fonts/inter-tight.woff2'); ?>" as="font" type="font/woff2" crossorigin>
 <?php if (!empty($p['ld'])): ?><script type="application/ld+json"><?php echo vasch_fill($p['ld']); ?></script>
 <?php endif; ?>
-<script>window.VB=<?php echo wp_json_encode(vasch_base()); ?>;</script>
-<?php wp_head(); ?>
+<script>window.VB=<?php echo wp_json_encode(vasch_base()); ?>;window.VCL=<?php echo wp_json_encode((string) get_option('clarity_project_id', 'z3wez91fno') ?: 'z3wez91fno'); ?>;
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
+(function(){var m=document.cookie.match(/(?:^|; )vasch_consent=([^;]+)/);if(m&&m[1]==='stats')gtag('consent','update',{analytics_storage:'granted'})})();</script>
+<?php vasch_strip_trackers(); wp_head(); ?>
 </head><body <?php body_class($p['bodycls']); ?>>
 <?php wp_body_open(); ?>
 <a class="skip" href="#main">Naar inhoud</a>
@@ -360,8 +382,22 @@ function vasch_aanvraag(WP_REST_Request $r) {
 
     // bevestiging aan klant
     if ($sent && $email) {
-        wp_mail($email, 'Wij hebben uw aanvraag ontvangen – Van Asch Elektrotechniek',
-            '<div style="font-family:Arial,sans-serif;font-size:15px;color:#16241f"><p>Beste ' . esc_html($naam) . ',</p><p>Bedankt voor uw aanvraag. Wij nemen binnen 1 werkdag contact met u op.</p><p>Heeft u een storing? Bel ons direct op <a href="tel:+31853039293">085 303 92 93</a>.</p><p>Met vriendelijke groet,<br>Van Asch Elektrotechniek<br>Bitterkruid 23, 3824 ND Amersfoort</p></div>',
+        $voornaam = trim(strtok($naam, ' ')) ?: $naam;
+        $is_cb = (stripos($form, 'terugbel') !== false);
+        $logo = vasch_assets() . '/img/logo.png';
+        $intro = $is_cb
+            ? 'Bedankt voor uw terugbelverzoek. Wij bellen u op werkdagen binnen 1 werkdag terug.'
+            : 'Bedankt voor uw aanvraag' . ($dienst ? ' voor <b>' . esc_html($dienst) . '</b>' : '') . '. Wij hebben hem goed ontvangen.';
+        $stap = '<tr><td style="padding:0 0 10px;vertical-align:top;width:30px"><span style="display:inline-block;width:22px;height:22px;border-radius:11px;background:#f2b200;color:#16241f;font-weight:700;font-size:13px;text-align:center;line-height:22px">%d</span></td><td style="padding:0 0 10px">%s</td></tr>';
+        $stappen = sprintf($stap, 1, 'Wij bekijken uw aanvraag en eventuele foto\'s.') . sprintf($stap, 2, 'Binnen 1 werkdag nemen wij contact met u op.') . sprintf($stap, 3, 'U ontvangt een vaste prijs vooraf, of wij komen eerst bij u kijken.');
+        $mail = '<div style="background:#f3efe6;padding:24px 12px;font-family:Arial,sans-serif"><table role="presentation" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:14px;border-collapse:separate;width:100%"><tr><td style="padding:26px 28px 8px"><img src="' . esc_url($logo) . '" alt="Van Asch Elektrotechniek" width="180" style="display:block;height:auto"></td></tr>'
+            . '<tr><td style="padding:10px 28px 0;font-size:15px;line-height:1.6;color:#16241f"><p style="margin:0 0 12px">Beste ' . esc_html($voornaam) . ',</p><p style="margin:0 0 16px">' . $intro . '</p>'
+            . ($is_cb ? '' : '<p style="margin:0 0 10px;font-weight:700">Wat gebeurt er nu?</p><table role="presentation" style="border-collapse:collapse;font-size:15px;color:#16241f">' . $stappen . '</table>')
+            . ($is_cb || !$rows ? '' : '<p style="margin:16px 0 8px;font-weight:700">Uw aanvraag</p><table style="border-collapse:collapse;font-size:14px">' . $rows . '</table>')
+            . '<p style="margin:18px 0 0;padding:12px 14px;background:#fff8e1;border-radius:10px">Heeft u een storing met spoed? Bel direct <a href="tel:+31853039293" style="color:#16241f;font-weight:700">085 303 92 93</a>, wij zijn 24/7 bereikbaar.</p>'
+            . '<p style="margin:18px 0 0">Met vriendelijke groet,<br>Rolf van Asch<br>Van Asch Elektrotechniek</p></td></tr>'
+            . '<tr><td style="padding:20px 28px 24px;font-size:12.5px;color:#5a6a64;line-height:1.5">Van Asch Elektrotechniek B.V. · Bitterkruid 23, 3824 ND Amersfoort · <a href="https://vasch.nl" style="color:#1d6b55">vasch.nl</a></td></tr></table></div>';
+        wp_mail($email, $is_cb ? 'Wij bellen u terug – Van Asch Elektrotechniek' : 'Wij hebben uw aanvraag ontvangen – Van Asch Elektrotechniek', $mail,
             ['Content-Type: text/html; charset=UTF-8', 'Reply-To: Van Asch Elektrotechniek <info@vasch.nl>']);
     }
     return ['ok' => true];

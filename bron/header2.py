@@ -96,6 +96,6 @@ def build(g):
 <p class="f3-n">KvK: 78403855</p></div>
 </div>
 <div class="f3-k"><span>NEN 1010</span><span>NEN 3140</span><span>VCA</span></div>
-<div class="f3-bot"><span>© 2026 Van Asch Elektrotechniek B.V.</span><span><a href="privacy.html">Privacybeleid</a></span></div>
+<div class="f3-bot"><span>© 2026 Van Asch Elektrotechniek B.V. Alle rechten voorbehouden.</span><span class="f3-lg"><a href="algemene-voorwaarden.html">Algemene voorwaarden</a><a href="privacyverklaring.html">Privacyverklaring</a><button type="button" class="js-cookie-settings">Cookie-instellingen</button></span></div>
 </div></footer>'''
     return header, footer

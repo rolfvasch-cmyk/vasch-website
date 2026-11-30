@@ -23,10 +23,9 @@ def fix_html(s):
     # relatieve links
     s = re.sub(r'(href|action)="([a-z0-9-]+)\.html([?#][^"]*)?"',
                lambda m: f'{m.group(1)}="{link(m.group(2), m.group(3) or "")}"', s)
-    s = s.replace('href="privacy.html"', 'href="{{U}}/privacy-policy/"')
-    s = re.sub(r'<a[^>]*href="voorwaarden\.html"[^>]*>.*?</a>', '', s)
     # assets
     s = re.sub(r'(["\'(\s,])img/', r'\1{{T}}/img/', s)
+    s = re.sub(r'\{\{T\}\}/(img/[\w/.-]+?)\.jpg', lambda m: '{{T}}/' + m.group(1) + ('.webp' if m.group(1) + '.jpg' in WEBP else '.jpg'), s)
     # formulieren
     s = s.replace('data-endpoint=""', 'data-endpoint="{{REST}}"')
     s = re.sub(r'(<input[^>]*type="file"[^>]*name=")([a-z_]+)(")', r'\1\2[]\3', s)
@@ -38,12 +37,25 @@ def fix_js(s):
     s = re.sub(r"'([a-z0-9-]+)\.html", lambda m: "(window.VB||'')+'/" + ('' if m.group(1) == 'index' else m.group(1) + '/'), s)
     return s
 
+WEBP = set()
+
 def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT + '/content'); os.makedirs(OUT + '/assets')
     shutil.copytree(SRC + '/fonts', OUT + '/assets/fonts')
     shutil.copytree(SRC + '/img', OUT + '/assets/img')
+    # foto's ook als WebP (veel kleiner); verwijzingen in de HTML wijzen daarna naar .webp
+    from PIL import Image
+    global WEBP
+    WEBP = set()
+    for jp in glob.glob(OUT + '/assets/img/**/*.jpg', recursive=True):
+        rel = os.path.relpath(jp, OUT + '/assets/')
+        if os.path.basename(jp) in ('vasch-delen.jpg', 'logo-intro.jpg'): continue
+        wp = jp[:-4] + '.webp'
+        Image.open(jp).save(wp, 'WEBP', quality=78, method=6)
+        if os.path.getsize(wp) < os.path.getsize(jp): WEBP.add(rel); os.remove(jp)
+        else: os.remove(wp)
     shutil.copy(SRC + '/style.css', OUT + '/assets/style.css')
     for js in glob.glob(SRC + '/*.js'):
         open(OUT + '/assets/' + os.path.basename(js), 'w').write(fix_js(open(js).read()))

@@ -95,7 +95,7 @@ def get(g):
 <ul class="x-ticks"><li>Vaste prijs vooraf</li><li>Reactie binnen 1 werkdag</li><li>Volgens NEN 1010</li></ul></div>
 {hero_visual(d)}
 </div></section>
-
+{__import__("effects").get(d["slug"])}
 <section class="x-sec"><div class="c x-split">
 <div><h2>{d["why_h"]}</h2><p class="x-lead">{first(d["why"])}</p></div>
 <div><ul class="x-ticklist">{signs}</ul>{chk}</div>

@@ -89,7 +89,7 @@ def get(g):
 <fieldset class="of-s" data-s="4" hidden><legend>Controleren en versturen</legend>
 <p class="of-sub">Klopt alles? Dan kunt u uw aanvraag versturen.</p>
 <dl class="of-sum" id="ofsum"></dl>
-<label class="of-ok"><input type="checkbox" name="akkoord" required><span>Ik ga akkoord dat Van Asch Elektrotechniek mijn gegevens gebruikt om deze aanvraag te behandelen (zie <a href="privacy.html">privacyverklaring</a>).</span></label>
+<label class="of-ok"><input type="checkbox" name="akkoord" required><span>Ik ga akkoord dat Van Asch Elektrotechniek mijn gegevens gebruikt om deze aanvraag te behandelen (zie <a href="privacyverklaring.html">privacyverklaring</a>).</span></label>
 </fieldset>
 
 <div class="of-nav"><button type="button" class="btn btn-line" id="ofprev" hidden>Vorige</button><span class="of-err" id="oferr" role="alert"></span><button type="button" class="btn btn-dark" id="ofnext">Volgende stap {ic("arrow")}</button><button type="submit" class="btn btn-cta" id="ofsend" hidden>Verstuur aanvraag</button></div>

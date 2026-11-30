@@ -7,7 +7,6 @@ HOME_CARDS = [(i,t,d,u) for i,t,d,u in WONING] + [x for x in BEDRIJF if x[3]=="b
 def get(g):
     ic, shell, TEL, TELH, URL, pslug = g["ic"], g["shell"], g["TEL"], g["TELH"], g["URL"], g["pslug"]
     from widgets import keuken_beweegt
-    from kaarten import regiokaart
     MERKEN, STEPS, FAQ, PLAATSEN, jsonld = g["MERKEN"], g["STEPS"], g["FAQ"], g["PLAATSEN"], g["jsonld"]
 
     def page():
@@ -18,38 +17,57 @@ def get(g):
         steps = "".join(f'<li><span>{n}</span><b>{t}</b><p>{d}</p></li>' for n,(t,d) in enumerate(STEPS,1))
         faq = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in FAQ[:6])
         chips = "".join(f'<a href="{pslug(p)}.html">{p}</a>' for p in PLAATSEN)
+        PIJLERS = [
+            ("p/groepenkast-nieuw-3fase.jpg","50% 40%","Woning","Elektra in en om huis",
+             "Van een nieuwe groepenkast tot de complete elektra bij een verbouwing.",
+             [("Meterkast of groepenkast vervangen","groepenkast-vervangen.html"),("Krachtstroom en 3-fase","3-fase-aansluiting.html"),("Elektra aanleggen","elektrotechnische-installaties.html"),("Verlichting","verlichting.html")],"diensten.html"),
+            ("p/meterruimte-vve.jpg","35% 45%","Bedrijven en VvE's","Installaties voor bedrijfspanden",
+             "Kantoren, bedrijfsunits, winkels en appartementengebouwen: aanleg, onderhoud en keuring.",
+             [("Elektricien voor bedrijven","bedrijfsinstallaties.html"),("Beheer en onderhoud, ook VvE","beheer-onderhoud.html"),("NEN 3140-inspectie","nen-3140-inspectie.html"),("Beveiliging","beveiliging.html")],"bedrijfsinstallaties.html"),
+            ("p/nieuwbouw-vloer.jpg","50% 55%","Bouw en renovatie","Voor aannemers en opdrachtgevers",
+             "Leidingwerk in de vloer, complete installaties volgens tekening en renovatie van bestaande panden.",
+             [("Nieuwbouw en renovatie","nieuwbouw-renovatie.html"),("Elektra bij verbouwing","elektrotechnische-installaties.html"),("Groepenkast uitbreiden","groepenkast-uitbreiden.html"),("Projecten bekijken","projecten.html")],"nieuwbouw-renovatie.html"),
+        ]
+        pij = "".join(f"""<article class="pl3-c"><a class="pl3-img" href="{m}"><img src="img/{f}" alt="{t}: werk van Van Asch Elektrotechniek" loading="lazy" style="object-position:{pos}"></a>
+<div class="pl3-b"><p class="pl3-k">{k}</p><h3><a href="{m}">{t}</a></h3><p>{d}</p><ul>{''.join(f'<li><a href="{u}">{n}</a></li>' for n,u in ls)}</ul></div></article>""" for f,pos,k,t,d,ls,m in PIJLERS)
+        STRIP = [("p/keuken-donker.jpg","Keuken met kookeiland en railspots"),("p/meterruimte-vve.jpg","Meterruimte met tussenmeters"),
+                 ("p/verlichting-nissen.jpg","Ledverlichting in nissen en plafond"),("p/nieuwbouw-leidingen.jpg","Elektra en water in de vloer"),
+                 ("p/groepenkast-uitgebreid.jpg","Groepenkast uitgebreid"),("p/batterijopslag-bedrijf.jpg","Energieopslag bij een bedrijf"),
+                 ("p/keuken-ruw-2.jpg","Keuken na de sloop, nieuwe leidingen"),("p/verlichting-hal.jpg","Railspots en wandlampen in de hal")]
+        strip = "".join(f'<figure><img src="img/{f}" alt="{t}" loading="lazy"><figcaption>{t}</figcaption></figure>' for f,t in STRIP)
         main = f'''
-<section class="hh"><div class="c hh-g">
+<div class="intro" aria-hidden="true"><div class="intro-in"><img src="img/logo-wit.png" alt="" width="792" height="199"><span class="intro-ln"></span></div></div>
+<script>(function(){{var i=document.currentScript.previousElementSibling;try{{if(sessionStorage.getItem('vi')||matchMedia('(prefers-reduced-motion:reduce)').matches){{i.remove();return}}sessionStorage.setItem('vi','1')}}catch(e){{}}i.classList.add('go');setTimeout(function(){{i.remove()}},2100)}})();</script>
+<section class="hh hh--ph"><div class="c hh-g">
 <div class="hh-t">
-<p class="hh-eb"><span class="h2-pulse"></span>Elektricien in Amersfoort en Midden-Nederland</p>
-<h1>{H1}</h1>
-<p class="hh-sub">Elektrotechnisch installatiebedrijf voor woning, bedrijf en aannemer: meterkasten, keukens, storingen en complete installaties. Volgens NEN 1010, met een vaste prijs vooraf en één aanspreekpunt.</p>
+<p class="hh-eb"><span class="h2-pulse"></span>Elektrotechnisch installatiebedrijf uit Amersfoort</p>
+<h1>Elektrotechniek voor woning, bedrijf en bouw</h1>
+<p class="hh-sub">Van een nieuwe meterkast tot de complete installatie van een bedrijfspand. Volgens NEN 1010 en NEN 3140, met een vaste prijs vooraf en één aanspreekpunt in heel Midden-Nederland.</p>
 <div class="hh-act"><a class="btn btn-cta" href="offerte.html">Offerte aanvragen</a><a class="btn btn-ghost" href="tel:{TELH}">{ic("phone")} {TEL}</a></div>
-<div class="hh-rv">{rating_inline()}</div>
+<ul class="hh-ticks"><li>NEN 1010</li><li>NEN 3140</li><li>VCA</li><li>Storingsdienst 24/7</li></ul>
 </div>
-<div class="hh-v">{huis()}</div>
+<div class="hh-ph" aria-label="Foto's van ons werk">
+<figure class="hh-ph1"><img src="img/p/verdeelkast-bedrijf.jpg" alt="Verdeelkast in een bedrijfspand, aangelegd door Van Asch" fetchpriority="high"><figcaption>Verdeelkast bedrijfspand</figcaption></figure>
+<figure class="hh-ph2"><img src="img/p/keuken-donker.jpg" alt="Afgewerkte keuken met railspots en kookeiland"><figcaption>Keuken, klaar voor gebruik</figcaption></figure>
+<figure class="hh-ph3"><img src="img/p/nieuwbouw-vloer.jpg" alt="Elektraleidingen in een breedplaatvloer bij nieuwbouw"><figcaption>Nieuwbouw, leidingen in de vloer</figcaption></figure>
+</div>
 </div>
 <div class="c hh-spot">
 <a class="hs hs--s" href="storingen.html"><span class="hs-tag"><span class="ct2-dot"></span>Nu bereikbaar, 24/7</span><b>Storing?</b><span class="hs-d">Stroom uitgevallen of aardlek die blijft afslaan? Wij komen eraan.</span><span class="hs-tel">{ic("phone")} {TEL}</span></a>
-<a class="hs hs--c" href="meterkast-check.html"><span class="hs-tag">Gratis, 1 minuut</span><b>Meterkast-check</b><span class="hs-d">Is uw groepenkast nog veilig, of is vervangen verstandig?</span><span class="hs-go">Start de check {ic("arrow")}</span></a>
-<a class="hs hs--q" href="offerte.html"><span class="hs-tag">Vrijblijvend, binnen 1 werkdag reactie</span><b>Offerte aanvragen</b><span class="hs-d">Kies uw klus, stuur een foto mee en ontvang een vaste prijs.</span><span class="hs-go">Naar de offerte {ic("arrow")}</span></a>
+<a class="hs hs--q" href="meterkast-check.html"><span class="hs-tag">Keuzehulp, 1 minuut</span><b>Meterkast-check</b><span class="hs-d">Is uw groepenkast nog veilig, of is vervangen verstandig?</span><span class="hs-go">Start de check {ic("arrow")}</span></a>
+<a class="hs hs--q" href="keuken-check.html#start"><span class="hs-tag">Keuzehulp, 1 minuut</span><b>Keuken-check</b><span class="hs-d">Hoeveel groepen heeft uw nieuwe keuken nodig?</span><span class="hs-go">Start de check {ic("arrow")}</span></a>
 </div></section>
+
 <section class="x-sec"><div class="c">
-<div class="x-head"><h2>Waarmee kunnen wij u helpen?</h2><a class="x-headlink" href="diensten.html">Alle diensten {ic("arrow")}</a></div>
-{cards(ic, HOME_CARDS)}
+<div class="x-head"><h2>Waar wij werken</h2><a class="x-headlink" href="diensten.html">Alle diensten {ic("arrow")}</a></div>
+<div class="pl3">{pij}</div>
 </div></section>
 
 {keuken_beweegt(ic)}
 
-
-
-<section class="x-sec"><div class="c hm-zk">
-<img src="img/graafwerk.jpg" alt="Monteur van Van Asch legt een grondkabel aan" loading="lazy">
-<div><h2 class="x-h2">Vaste elektricien voor uw bedrijf</h2>
-<p class="x-lead">Voor kantoren, bedrijfsunits, winkels en VvE's. Wij kennen uw installatie, houden hem veilig en zorgen dat u voldoet aan de NEN 3140.</p>
-<ul class="x-ticklist x-ticklist--1"><li>NEN 3140-inspectie met rapport</li><li>Storingsdienst met vast aanspreekpunt</li><li>Elektra voor aannemers, nieuwbouw en renovatie</li></ul>
-<div class="x-act"><a class="btn btn-dark" href="bedrijfsinstallaties.html">Zakelijke diensten</a><a class="btn btn-line" href="nen-3140-inspectie.html">NEN 3140-inspectie</a></div></div>
-</div></section>
+<section class="x-sec pj-st"><div class="c">
+<div class="x-head"><h2>Uit ons eigen werk</h2><a class="x-headlink" href="projecten.html">Alle projecten {ic("arrow")}</a></div>
+</div><div class="pj-st-r">{strip}</div></section>
 
 <section class="x-sec x-sec--stone"><div class="c">
 <div class="x-head"><h2>Zo werken wij</h2><p class="x-lead">Eén aanspreekpunt, van aanvraag tot oplevering.</p></div>
@@ -60,11 +78,6 @@ def get(g):
 
 <section class="x-sec x-sec--stone"><div class="c x-split">
 <div><h2>Veelgestelde vragen</h2><p class="x-lead">Staat uw vraag er niet tussen? Bel ons, wij denken graag mee.</p></div><div class="x-faq">{faq}</div>
-</div></section>
-
-<section class="x-sec"><div class="c hm-rg2">
-<div><h2 class="x-h2">Vanuit Amersfoort, in heel Midden-Nederland</h2><p class="x-lead">Kies uw plaats voor meer informatie over uw wijk.</p><div class="x-chips" style="margin-top:22px">{chips}</div></div>
-<div class="hm-map">{regiokaart(ic,"compact")}</div>
 </div></section>
 
 <section class="x-cta"><div class="c"><h2>Elektra laten regelen?</h2><div class="x-cta-b"><a class="btn btn-cta" href="offerte.html">Offerte aanvragen</a><a class="x-cta-tel" href="tel:{TELH}">{ic("phone")} {TEL}</a></div></div></section>

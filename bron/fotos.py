@@ -5,6 +5,8 @@ HERO = {
  "bedrijfsinstallaties": ("p/verdeelkast-bedrijf.jpg", "50% 40%"),
  "beheer-onderhoud": ("p/meterruimte-vve.jpg", "40% 40%"),
  "nieuwbouw-renovatie": ("p/nieuwbouw-vloer.jpg", "50% 50%"),
+ "nen-3140-inspectie": ("p/verdeelkast-vve.jpg", "50% 45%"),
+ "thuisbatterij": ("p/batterijopslag-bedrijf.jpg", "50% 55%"),
  "verlichting": ("p/verlichting-nissen.jpg", "60% 50%"),
  "inductiekookplaat-aansluiten-foto": ("p/keuken-donker-kookplaat.jpg", "50% 50%"),
  "elektrotechnische-installaties": ("p/renovatie-leidingen.jpg", "50% 45%"),

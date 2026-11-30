@@ -34,32 +34,33 @@ def build(g):
         kk = "".join(f'<a href="{u}">{t}</a>' for t,u in KEUKEN[1:])
         def dl(items, extra=""):
             return '<div class="dd2"><ul>' + "".join(f'<li><a href="{u}">{t}</a></li>' for t,u in items) + '</ul>' + extra + '</div>'
-        DIENST = [("Groepenkast vervangen","groepenkast-vervangen.html"),("Groepenkast uitbreiden","groepenkast-uitbreiden.html"),("Inductiekookplaat aansluiten","inductiekookplaat-aansluiten.html"),
-                  ("3-fase aansluiting","3-fase-aansluiting.html"),("Elektra aanleggen","elektrotechnische-installaties.html"),("Nieuwbouw en renovatie","nieuwbouw-renovatie.html"),
-                  ("Bedrijfsinstallaties","bedrijfsinstallaties.html"),("NEN 3140-inspectie","nen-3140-inspectie.html"),("Thuisbatterij","thuisbatterij.html"),
-                  ("Beveiliging","beveiliging.html"),("Beheer en onderhoud","beheer-onderhoud.html")]
+        PART = [("Meterkast of groepenkast vervangen","groepenkast-vervangen.html"),("Groepenkast uitbreiden","groepenkast-uitbreiden.html"),
+                ("Krachtstroom en 3-fase","3-fase-aansluiting.html"),("Elektra aanleggen","elektrotechnische-installaties.html"),
+                ("Verlichting","verlichting.html"),("Stopcontacten en schakelaars","stopcontacten.html"),("Beveiliging","beveiliging.html"),("Thuisbatterij","thuisbatterij.html")]
+        ZAK = [("Elektricien voor bedrijven","bedrijfsinstallaties.html"),("Nieuwbouw en renovatie","nieuwbouw-renovatie.html"),
+               ("Beheer en onderhoud, ook VvE","beheer-onderhoud.html"),("NEN 3140-inspectie","nen-3140-inspectie.html"),
+               ("Beveiliging","beveiliging.html"),("Laadpalen via Laadpuntsnel","https://laadpuntsnel.nl")]
         KEUK = [("Keuken voorbereiden","keukeninstallatie.html"),
                 ("Inductiekookplaat aansluiten","inductiekookplaat-aansluiten.html"),("Kookeiland aansluiten","kookeiland-aansluiten.html"),("Voor keukenzaken","keukenzaken.html")]
-        all_d = f'<a class="dd2-all" href="diensten.html">Alle diensten {ic("arrow")}</a>'
-        all_k = f'<a class="dd2-all" href="keuken-check.html#start">Keuken-check {ic("arrow")}</a>'
-        all_w = f'<a class="dd2-all" href="werkgebied.html">Heel het werkgebied {ic("arrow")}</a>'
-        wgl = [(p, f"{pslug(p)}.html") for p in PLAATSEN]
+        def feat(u, t, d, badge="Keuzehulp"):
+            return f'<a class="dd2-ft" href="{u}"><span class="dd2-ft-i">{ic("check")}</span><span><b>{t} <em>{badge}</em></b><small>{d}</small></span></a>'
+        f_mk = feat("meterkast-check.html","Meterkast-check","In 1 minuut weten of uw groepenkast nog veilig is")
+        f_kk = feat("keuken-check.html#start","Keuken-check","Hoeveel groepen heeft uw nieuwe keuken nodig?")
+        f_zk = feat("offerte.html?dienst=zakelijk","Zakelijke aanvraag","Bedrijfspand, VvE of project: binnen 1 werkdag reactie","Zakelijk")
         nav = f'''<nav class="h2-nav" aria-label="Hoofdmenu">
-<div class="h2-it"><button type="button" class="h2-a" aria-expanded="false">Diensten {ic("chev","ic chev")}</button>{dl(DIENST, all_d)}</div>
-<div class="h2-it"><button type="button" class="h2-a" aria-expanded="false">Keukens {ic("chev","ic chev")}</button>{dl(KEUK, all_k)}</div>
+<div class="h2-it"><button type="button" class="h2-a" aria-expanded="false">Particulier {ic("chev","ic chev")}</button>{dl(PART, f_mk)}</div>
+<div class="h2-it"><button type="button" class="h2-a" aria-expanded="false">Zakelijk {ic("chev","ic chev")}</button>{dl(ZAK, f_zk)}</div>
+<div class="h2-it"><button type="button" class="h2-a" aria-expanded="false">Keukens {ic("chev","ic chev")}</button>{dl(KEUK, f_kk)}</div>
 <div class="h2-it"><a class="h2-a" href="storingen.html">Storingen</a></div>
+<div class="h2-it"><a class="h2-a" href="projecten.html">Projecten</a></div>
 </nav>'''
-        checks = f'''<div class="h2-it h2-it--chk"><button type="button" class="h2-chk" aria-expanded="false"><span class="h2-pulse"></span>Gratis check {ic("chev","ic chev")}</button>
-<div class="mm mm--chk"><a href="meterkast-check.html"><span class="mm-i">{ic("panel")}</span><span><b>Meterkast-check</b><small>Is uw groepenkast nog veilig?</small></span></a><a href="keuken-check.html#start"><span class="mm-i">{ic("home")}</span><span><b>Keuken-check</b><small>Hoeveel groepen heeft uw keuken nodig?</small></span></a></div></div>'''
-        mob_d = "".join(f'<a href="{u}">{t}</a>' for _,t,_,u in WONING+BEDRIJF) + '<a href="diensten.html">Alle diensten</a><a href="https://laadpuntsnel.nl">Laadpalen (Laadpuntsnel)</a>'
-        mob_k = "".join(f'<a href="{u}">{t}</a>' for t,u in KEUKEN)
+        ml = lambda items: "".join(f'<a href="{u}">{t}</a>' for t,u in items)
         mob = f'''<nav class="h2-mob" id="mnav" aria-label="Mobiel menu"><div class="h2-mob-in">
-
-<details><summary>Diensten {ic("chev")}</summary><div>{mob_d}</div></details>
-<details><summary>Keukens {ic("chev")}</summary><div>{mob_k}</div></details>
+<details><summary>Particulier {ic("chev")}</summary><div>{ml(PART)}<a class="h2-mft" href="meterkast-check.html">Meterkast-check (keuzehulp)</a></div></details>
+<details><summary>Zakelijk {ic("chev")}</summary><div>{ml(ZAK)}</div></details>
+<details><summary>Keukens {ic("chev")}</summary><div>{ml(KEUK)}<a class="h2-mft" href="keuken-check.html#start">Keuken-check (keuzehulp)</a></div></details>
 <a class="h2-ml" href="storingen.html">Storingsdienst 24/7</a>
-<details><summary>Werkgebied {ic("chev")}</summary><div class="h2-mwg">{wg}</div></details>
-<a class="h2-ml" href="kennisbank.html">Kennisbank</a>
+<a class="h2-ml" href="projecten.html">Projecten</a>
 <a class="h2-ml" href="over-ons.html">Over ons</a>
 <a class="h2-ml" href="contact.html">Contact</a>
 <div class="h2-mc"><a class="btn btn-cta" href="offerte.html">Offerte aanvragen</a><a class="btn btn-line" href="tel:{TELH}">{ic("phone")} {TEL}</a></div>
@@ -72,22 +73,24 @@ def build(g):
 </div>{mob}</header>'''
 
     def footer():
-        d = "".join(f'<li><a href="{u}">{t}</a></li>' for _,t,_,u in WONING+BEDRIJF) + '<li><a href="storingen.html">Storingsdienst 24/7</a></li><li><a href="https://laadpuntsnel.nl">Laadpalen via Laadpuntsnel</a></li>'
-        k = "".join(f'<li><a href="{u}">{t}</a></li>' for t,u in KEUKEN) + '<li><a href="keuken-check.html">Keuken-check</a></li><li><a href="meterkast-check.html">Meterkast-check</a></li>'
-        top = ["Amersfoort","Leusden","Soest","Utrecht","Zeist","Veenendaal"]
-        w = "".join(f'<li><a href="{pslug(p)}.html">Elektricien {p}</a></li>' for p in top) + f'<li><a class="f2-more" href="werkgebied.html">Alle {len(PLAATSEN)} plaatsen {ic("arrow")}</a></li>'
+        P = [("Groepenkast vervangen","groepenkast-vervangen.html"),("Groepenkast uitbreiden","groepenkast-uitbreiden.html"),("Krachtstroom en 3-fase","3-fase-aansluiting.html"),("Elektra aanleggen","elektrotechnische-installaties.html"),("Verlichting","verlichting.html"),("Storingsdienst 24/7","storingen.html")]
+        Z = [("Elektricien voor bedrijven","bedrijfsinstallaties.html"),("Nieuwbouw en renovatie","nieuwbouw-renovatie.html"),("Beheer en onderhoud","beheer-onderhoud.html"),("NEN 3140-inspectie","nen-3140-inspectie.html"),("Beveiliging","beveiliging.html"),("Laadpalen via Laadpuntsnel","https://laadpuntsnel.nl")]
+        K = KEUKEN + [("Meterkast-check","meterkast-check.html"),("Keuken-check","keuken-check.html")]
+        li = lambda xs: "".join(f'<li><a href="{u}">{t}</a></li>' for t,u in xs)
+        top = ["Amersfoort","Leusden","Soest","Nijkerk","Utrecht","Zeist","Veenendaal"]
+        wg = ", ".join(f'<a href="{pslug(p)}.html">{p}</a>' for p in top)
         return f'''<footer class="f2"><div class="c">
-<div class="f2-top"><div><img src="img/logo-wit.png" alt="Van Asch Elektrotechniek" width="792" height="199" loading="lazy"><p class="f2-slog">Goed aangesloten.</p></div>
-<div class="f2-cta"><a class="btn btn-cta" href="offerte.html">Offerte aanvragen</a><a class="f2-tel" href="tel:{TELH}">{ic("phone")}<span><small>Storing? Bel 24/7</small>{TEL}</span></a></div></div>
+<div class="f2-top"><div><img src="img/logo-wit.png" alt="Van Asch Elektrotechniek" width="792" height="199" loading="lazy"><p class="f2-slog">Elektrotechnisch installatiebedrijf uit Amersfoort.</p></div></div>
 <div class="f2-g">
-<div><h4>Diensten</h4><ul>{d}</ul></div>
-<div><h4>Keukens</h4><ul>{k}</ul></div>
-<div class="f2-wg"><h4>Werkgebied</h4><ul>{w}</ul></div>
+<details class="f2-d" open><summary><h4>Particulier</h4></summary><ul>{li(P)}</ul></details>
+<details class="f2-d" open><summary><h4>Zakelijk</h4></summary><ul>{li(Z)}</ul></details>
+<details class="f2-d" open><summary><h4>Keukens en keuzehulpen</h4></summary><ul>{li(K)}</ul></details>
 <div><h4>Contact</h4><address>Van Asch Elektrotechniek B.V.<br>Bitterkruid 23<br>3824 ND Amersfoort</address>
 <p><a href="tel:{TELH}">{TEL}</a><br><a href="mailto:{MAIL}">{MAIL}</a></p>
 <dl class="f2-h"><dt>Ma t/m vr</dt><dd>08:00–17:00</dd><dt>Storing</dt><dd>24/7 bereikbaar</dd></dl>
 <p class="f2-b"><span>NEN 1010</span><span>NEN 3140</span><span>VCA</span></p></div>
 </div>
-<div class="f2-bot"><span>© 2026 Van Asch Elektrotechniek B.V. KvK 78403855. BTW NL003329515B66.</span><span><a href="kennisbank.html">Kennisbank</a>. <a href="projecten.html">Projecten</a>. Laadpalen via <a href="https://laadpuntsnel.nl">Laadpuntsnel</a>. <a href="privacy.html">Privacy</a>.</span></div>
+<p class="f2-wgl">Werkgebied: {wg} en <a href="werkgebied.html">heel Midden-Nederland</a>.</p>
+<div class="f2-bot"><span>© 2026 Van Asch Elektrotechniek B.V. KvK 78403855. BTW NL003329515B66.</span><span><a href="over-ons.html">Over ons</a>. <a href="kennisbank.html">Kennisbank</a>. <a href="projecten.html">Projecten</a>. <a href="privacy.html">Privacy</a>.</span></div>
 </div></footer>'''
     return header, footer

@@ -263,6 +263,13 @@ def werkgebied_page(g):
                  "Van Asch Elektrotechniek werkt vanuit Amersfoort in Hoogland, Leusden, Soest, Baarn, Bunschoten-Spakenburg, Woudenberg, Nijkerk, Utrecht, Zeist en De Bilt.",
                  "werkgebied.html", main, ld, "", "page-lp")
 
+_FOTO = [("p/groepenkast-nieuw-3fase.jpg","50% 40%"),("p/keuken-donker.jpg","50% 55%"),("p/verdeelkast-bedrijf.jpg","50% 30%"),
+         ("p/verlichting-nissen.jpg","60% 50%"),("p/groepenkast-uitgebreid.jpg","50% 40%"),("p/keuken-klaar-1.jpg","50% 45%"),
+         ("p/meterruimte-vve.jpg","35% 45%"),("p/nieuwbouw-vloer.jpg","50% 55%"),("p/keuken-nieuw-1.jpg","50% 40%"),
+         ("p/verlichting-hal.jpg","50% 20%"),("p/keuken-donker-ovens.jpg","50% 40%"),("p/renovatie-leidingen.jpg","50% 45%")]
+for _i, _c in enumerate(CITIES):
+    _c["img"], _c["pos"] = _FOTO[_i % len(_FOTO)]
+
 def get(g):
     pages = {slug(c["n"]) + ".html": (lambda c=c: city_page(c, g)) for c in CITIES}
     pages["werkgebied.html"] = lambda: werkgebied_page(g)

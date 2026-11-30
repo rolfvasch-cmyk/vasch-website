@@ -41,7 +41,7 @@ def get(g):
 <p class="x-lead">{c["intro"][0]}</p>
 <div class="x-act"><a class="btn btn-cta" href="offerte.html">Offerte aanvragen</a><a class="btn btn-line" href="tel:{TELH}">{ic("phone")} {TEL}</a></div>
 <ul class="x-ticks"><li>24/7 storingsdienst</li><li>Vaste prijs vooraf</li><li>NEN 1010 en NEN 3140</li></ul></div>
-<div class="x-img"><img src="img/{c["img"]}" alt="Elektricien van Van Asch aan het werk in {n}" style="object-position:{c["pos"]}" fetchpriority="high"></div>
+<div class="x-img"><img src="img/{c["img"]}" alt="Werk van Van Asch Elektrotechniek, elektricien voor {n}" style="object-position:{c["pos"]}" fetchpriority="high"></div>
 </div></section>
 
 <section class="x-sec"><div class="c">

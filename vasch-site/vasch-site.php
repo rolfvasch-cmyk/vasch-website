@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261130.2128
+ * Version: 2.20261130.2136
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '33dff982');
+define('VASCH_VER', '72978851');
 define('VASCH_DIR', __DIR__);
 define('VASCH_MAIL', 'rolf@vasch.nl');
 
@@ -278,10 +278,19 @@ function vasch_sitemap() {
     echo '</urlset>';
 }
 add_filter('wpseo_enable_xml_sitemap', function ($on) { return vasch_is_live() ? false : $on; });
+// Yoast-sitemaps uit zodra de site live is; onze /sitemap.xml vroeg serveren
+add_filter('option_wpseo', function ($o) { if (vasch_is_live() && is_array($o)) $o['enable_xml_sitemap'] = false; return $o; });
+add_action('init', function () {
+    if (!vasch_is_live()) return;
+    $p = strtok($_SERVER['REQUEST_URI'] ?? '', '?');
+    if ($p === '/sitemap.xml') { vasch_sitemap(); exit; }
+    if (preg_match('~^/([a-z0-9_-]*sitemap[a-z0-9_-]*\.xml|wp-sitemap[a-z0-9_-]*\.xml)$~', $p)) { wp_redirect(home_url('/sitemap.xml'), 301); exit; }
+}, 0);
 add_filter('robots_txt', function ($out) {
     if (!vasch_is_live()) return $out;
-    return $out . "\nSitemap: " . vasch_url('') . "sitemap.xml\n";
-});
+    $out = preg_replace('~^Sitemap:.*$\R?~mi', '', $out);
+    return rtrim($out) . "\n\nSitemap: " . home_url('/sitemap.xml') . "\n";
+}, PHP_INT_MAX);
 
 /* ---------- aanvragen ---------- */
 add_action('init', function () {

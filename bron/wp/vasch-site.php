@@ -115,6 +115,7 @@ function vasch_prepare($page) {
 function vasch_render($slug) {
     $p = vasch_manifest()[$slug];
     $p['slug'] = $slug;
+    if (in_array($slug, ['bedankt'], true)) { $p['noindex'] = true; nocache_headers(); }
     vasch_prepare($p);
     status_header(200);
     $main = file_get_contents(VASCH_DIR . '/content/' . ($slug === '' ? 'index' : $slug) . '.html');
@@ -270,6 +271,7 @@ function vasch_sitemap() {
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
     $d = gmdate('Y-m-d', filemtime(VASCH_DIR . '/content/manifest.json'));
     foreach (array_keys(vasch_manifest()) as $s) {
+        if ($s === 'bedankt') continue;
         $pr = $s === '' ? '1.0' : (strpos($s, 'elektricien-') === 0 || strpos($s, 'kennisbank-') === 0 ? '0.7' : '0.8');
         echo '<url><loc>' . esc_url(vasch_url($s)) . '</loc><lastmod>' . $d . '</lastmod><priority>' . $pr . "</priority></url>\n";
     }
@@ -299,6 +301,39 @@ add_action('rest_api_init', function () {
     ]);
 });
 
+/* Interne mail aan Van Asch, opgemaakt zoals bij Laadpuntsnel */
+function vasch_mail_intern($form, $naam, $dienst, $pairs, $notes, $email, $tel, $edit) {
+    $logo = esc_url(vasch_assets() . '/img/logo-wit.png');
+    $ref = wp_get_referer() ?: home_url('/');
+    $refshow = preg_replace('~^https?://(www\.)?~', '', strtok($ref, '?'));
+    $label = mb_strtoupper($form === 'Offerte' ? 'Offerteaanvraag' : $form);
+    $btn = '';
+    if ($email) $btn .= '<a href="mailto:' . esc_attr($email) . '?subject=' . rawurlencode('Uw aanvraag bij Van Asch Elektrotechniek') . '" style="display:inline-block;background:#f2b200;color:#16241f;font-weight:700;font-size:14px;text-decoration:none;padding:12px 16px;border-radius:4px 0 0 4px;border:1px solid #f2b200">Beantwoorden per mail</a>';
+    if ($tel) $btn .= '<a href="tel:' . esc_attr(preg_replace('~[^0-9+]~', '', $tel)) . '" style="display:inline-block;background:#ffffff;color:#16241f;font-weight:700;font-size:14px;text-decoration:none;padding:12px 16px;border:1px solid #cfdcd6;border-radius:' . ($email ? '0 4px 4px 0' : '4px') . '">Bel ' . esc_html($naam) . '</a>';
+    $tr = ''; $i = 0;
+    foreach ($pairs as $pr) {
+        $v = esc_html($pr[1]);
+        if (is_email($pr[1])) $v = '<a href="mailto:' . esc_attr($pr[1]) . '" style="color:#1d6b55;text-decoration:none">' . $v . '</a>';
+        elseif (preg_match('~^\+?[0-9 ()-]{8,}$~', $pr[1])) $v = '<a href="tel:' . esc_attr(preg_replace('~[^0-9+]~', '', $pr[1])) . '" style="color:#1d6b55;text-decoration:none">' . $v . '</a>';
+        else $v = nl2br($v);
+        $bg = ($i++ % 2) ? '#ffffff' : '#f6f8f7';
+        $tr .= '<tr style="background:' . $bg . '"><td style="padding:11px 14px;font-size:12.5px;color:#5a6a64;width:38%;vertical-align:top">' . esc_html($pr[0]) . '</td><td style="padding:11px 14px;font-size:13.5px;color:#16241f;font-weight:700;vertical-align:top">' . $v . '</td></tr>';
+    }
+    $nb = $notes !== '' ? '<p style="margin:22px 0 6px;font-size:12.5px;font-weight:700;color:#5a6a64">Opmerkingen</p><div style="border-left:3px solid #1d6b55;background:#f6f8f7;padding:8px 12px;font-size:13.5px;line-height:1.5;color:#16241f">' . nl2br(esc_html($notes)) . '</div>' : '';
+    return '<div style="background:#eef2f0;padding:20px 10px;font-family:Arial,Helvetica,sans-serif">'
+        . '<table role="presentation" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;margin:0 auto;background:#ffffff;border-collapse:collapse">'
+        . '<tr><td style="background:#0e2a21;padding:22px 24px;text-align:center;border-bottom:4px solid #f2b200"><img src="' . $logo . '" alt="Van Asch Elektrotechniek" width="190" style="display:inline-block;height:auto"></td></tr>'
+        . '<tr><td style="padding:24px 24px 26px">'
+        . '<p style="margin:0 0 6px;font-size:11.5px;letter-spacing:.04em;color:#5a6a64">' . esc_html($label) . '</p>'
+        . '<p style="margin:0 0 6px;font-size:22px;font-weight:700;color:#16241f">' . esc_html($naam) . '</p>'
+        . ($dienst ? '<p style="margin:0 0 18px"><span style="display:inline-block;background:#e5f4e4;color:#1d6b55;font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:3px">' . esc_html($dienst) . '</span></p>' : '<p style="margin:0 0 12px"></p>')
+        . ($btn ? '<p style="margin:0 0 18px">' . $btn . '</p>' : '')
+        . '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border:1px solid #e3e9e6">' . $tr . '</table>'
+        . $nb
+        . '<p style="margin:22px 0 0;font-size:12px;color:#7a8783">Verzonden op ' . esc_html(wp_date('j-m-Y \o\m H:i')) . ' via <a href="' . esc_url($ref) . '" style="color:#1d6b55">' . esc_html($refshow) . '</a> · <a href="' . esc_url($edit) . '" style="color:#1d6b55">Bekijk in WordPress</a></p>'
+        . '</td></tr></table></div>';
+}
+
 function vasch_aanvraag(WP_REST_Request $r) {
     $p = $r->get_body_params();
     if (!empty($p['website'])) return ['ok' => true];
@@ -322,29 +357,34 @@ function vasch_aanvraag(WP_REST_Request $r) {
 
     $labels = ['naam' => 'Naam', 'email' => 'E-mail', 'telefoon' => 'Telefoon', 'bedrijf' => 'Bedrijf', 'postcode' => 'Postcode', 'huisnummer' => 'Huisnummer', 'toevoeging' => 'Toevoeging', 'straat' => 'Straat', 'plaats' => 'Plaats', 'woonplaats' => 'Woonplaats', 'dienst' => 'Dienst', 'omschrijving' => 'Omschrijving', 'bericht' => 'Bericht', 'opmerking' => 'Opmerking', 'wanneer' => 'Wanneer', 'gevonden' => 'Gevonden via', 'bron' => 'Bron', 'uitslag' => 'Uitslag check', 'meterkast_check' => 'Meterkast-check', 'leverdatum' => 'Leverdatum keuken', 'onderwerp' => 'Onderwerp', 'bouwjaar' => 'Bouwjaar', 'fase' => 'Aansluiting'];
     $skip = ['website', 'formulier', 'akkoord', '_wpnonce', 'overzicht'];
-    $rows = '';
-    $th = 'style="text-align:left;padding:6px 14px 6px 0;vertical-align:top;color:#5a6a64;font-weight:600"';
+    // velden verzamelen als [label, waarde]
+    $pairs = [];
     $ov = json_decode(wp_unslash($p['overzicht'] ?? ''), true);
     if (is_array($ov) && $ov) {
         foreach ($ov as $ovr) {
-            if (!is_array($ovr) || count($ovr) < 2 || trim((string) $ovr[1]) === "") continue;
-            $rows .= '<tr><th ' . $th . '>' . esc_html($ovr[0]) . "</th><td style=\"padding:6px 0\">" . nl2br(esc_html($ovr[1])) . '</td></tr>';
-        }
-        foreach (['bron', 'uitslag'] as $k) {
-            $v = trim(wp_unslash((string) ($p[$k] ?? '')));
-            if ($v !== '') $rows .= '<tr><th ' . $th . '>' . esc_html($labels[$k] ?? $k) . '</th><td style="padding:6px 0">' . nl2br(esc_html($v)) . '</td></tr>';
+            if (!is_array($ovr) || count($ovr) < 2 || trim((string) $ovr[1]) === '') continue;
+            $pairs[] = [(string) $ovr[0], (string) $ovr[1]];
         }
         if (!empty($ov[0][1])) $dienst = sanitize_text_field($ov[0][1]);
-        $p = [];
+        foreach (['bron', 'uitslag'] as $k) {
+            $v = trim(wp_unslash((string) ($p[$k] ?? '')));
+            if ($v !== '') $pairs[] = [$labels[$k] ?? $k, $v];
+        }
+    } else {
+        foreach ($p as $k => $v) {
+            if (in_array($k, $skip, true)) continue;
+            if (is_array($v)) $v = implode(', ', $v);
+            $v = trim(wp_unslash((string) $v));
+            if ($v === '') continue;
+            $pairs[] = [$labels[$k] ?? ucfirst(str_replace('_', ' ', $k)), $v];
+        }
     }
-    foreach ($p as $k => $v) {
-        if (in_array($k, $skip, true)) continue;
-        if (is_array($v)) $v = implode(', ', $v);
-        $v = trim(wp_unslash((string) $v));
-        if ($v === '') continue;
-        $label = $labels[$k] ?? ucfirst(str_replace('_', ' ', $k));
-        $rows .= '<tr><th style="text-align:left;padding:6px 14px 6px 0;vertical-align:top;color:#5a6a64;font-weight:600">' . esc_html($label) . '</th><td style="padding:6px 0">' . nl2br(esc_html($v)) . '</td></tr>';
-    }
+    // opmerkingen apart
+    $notes = '';
+    $pairs = array_values(array_filter($pairs, function ($pr) use (&$notes) {
+        if (preg_match('~^(opmerking|omschrijving|bericht|toelichting)~i', $pr[0])) { $notes .= ($notes ? "\n" : '') . $pr[1]; return false; }
+        return true;
+    }));
 
     // bijlagen
     $att = []; $names = []; $tmpdir = '';
@@ -363,19 +403,26 @@ function vasch_aanvraag(WP_REST_Request $r) {
             if (!$ft['ext'] && !preg_match('~\.heic$~i', $one['name'])) continue;
             if (!$tmpdir) { $tmpdir = trailingslashit(get_temp_dir()) . 'vasch-' . wp_generate_password(10, false); wp_mkdir_p($tmpdir); }
             $dest = $tmpdir . '/' . (count($att) + 1) . '-' . sanitize_file_name($one['name']);
-            if (@move_uploaded_file($one['tmp_name'], $dest)) { $att[] = $dest; $names[] = $field . ': ' . $one['name']; }
+            if (@move_uploaded_file($one['tmp_name'], $dest)) { $att[] = $dest; $names[] = $one['name']; }
         }
     }
-    if ($names) $rows .= '<tr><th style="text-align:left;padding:6px 14px 6px 0;vertical-align:top;color:#5a6a64">Bijlagen</th><td>' . esc_html(implode(', ', $names)) . '</td></tr>';
+    if ($att) $pairs[] = ["Foto's", count($att) . ' bijgevoegd'];
+
+    // ook als tabel voor de klantmail en het overzicht in WordPress
+    $th = 'style="text-align:left;padding:6px 14px 6px 0;vertical-align:top;color:#5a6a64;font-weight:600"';
+    $rows = '';
+    foreach ($pairs as $pr) $rows .= '<tr><th ' . $th . '>' . esc_html($pr[0]) . '</th><td style="padding:6px 0">' . nl2br(esc_html($pr[1])) . '</td></tr>';
+    if ($notes !== '') $rows .= '<tr><th ' . $th . '>Opmerkingen</th><td style="padding:6px 0">' . nl2br(esc_html($notes)) . '</td></tr>';
 
     $subject = '[' . $form . '] ' . $naam . ($dienst ? ' – ' . $dienst : '') . ($plaats ? ' – ' . $plaats : '');
-    $html = '<div style="font-family:Arial,sans-serif;font-size:15px;color:#16241f"><h2 style="margin:0 0 12px">' . esc_html($form) . ' via vasch.nl</h2><table style="border-collapse:collapse">' . $rows . '</table><p style="color:#5a6a64;font-size:13px;margin-top:18px">Verstuurd op ' . esc_html(wp_date('j F Y, H:i')) . ' vanaf ' . esc_html(wp_get_referer() ?: '') . '</p></div>';
+    $post_id = wp_insert_post(['post_type' => 'vasch_aanvraag', 'post_status' => 'private', 'post_title' => $subject, 'post_content' => '<table>' . $rows . '</table>']);
+    $edit = $post_id ? admin_url('post.php?post=' . (int) $post_id . '&action=edit') : admin_url('edit.php?post_type=vasch_aanvraag');
 
+    $html = vasch_mail_intern($form, $naam, $dienst, $pairs, $notes, $email, $tel, $edit);
     $headers = ['Content-Type: text/html; charset=UTF-8'];
     if ($email) $headers[] = 'Reply-To: ' . str_replace(['"', "\r", "\n"], '', $naam) . ' <' . $email . '>';
     $sent = wp_mail(VASCH_MAIL, $subject, $html, $headers, $att);
-
-    wp_insert_post(['post_type' => 'vasch_aanvraag', 'post_status' => 'private', 'post_title' => $subject . ($sent ? '' : ' (MAIL MISLUKT)'), 'post_content' => '<table>' . $rows . '</table>']);
+    if (!$sent && $post_id) wp_update_post(['ID' => $post_id, 'post_title' => $subject . ' (MAIL MISLUKT)']);
 
     foreach ($att as $a) @unlink($a);
     if ($tmpdir) @rmdir($tmpdir);

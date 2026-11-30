@@ -76,26 +76,26 @@ def build(g):
 </div>{mob}</header>'''
 
     def footer():
-        P = [("Groepenkast vervangen","groepenkast-vervangen.html"),("Krachtstroom en 3-fase","3-fase-aansluiting.html"),("Elektra aanleggen","elektrotechnische-installaties.html"),("Verlichting","verlichting.html"),("Thuisbatterij","thuisbatterij.html")]
-        Z = [("Elektricien voor bedrijven","bedrijfsinstallaties.html"),("Nieuwbouw en renovatie","nieuwbouw-renovatie.html"),("Beheer en onderhoud","beheer-onderhoud.html"),("NEN 3140-inspectie","nen-3140-inspectie.html"),("Laadpalen via Laadpuntsnel","https://laadpuntsnel.nl")]
-        K = KEUKEN
-        H = [("Meterkast-check","meterkast-check.html"),("Keuken-check","keuken-check.html")]
-        S = [("Offerte aanvragen","offerte.html"),("Storing melden","storingen.html"),("Projecten","projecten.html"),("Kennisbank","kennisbank.html"),("Werkgebied","werkgebied.html"),("Over ons","over-ons.html"),("Contact","contact.html")]
+        P = [("Groepenkast vervangen","groepenkast-vervangen.html"),("Krachtstroom en 3-fase","3-fase-aansluiting.html"),("Elektra aanleggen","elektrotechnische-installaties.html"),("Keuken voorbereiden","keukeninstallatie.html"),("Verlichting","verlichting.html"),("Thuisbatterij","thuisbatterij.html")]
+        Z = [("Elektricien voor bedrijven","bedrijfsinstallaties.html"),("Nieuwbouw en renovatie","nieuwbouw-renovatie.html"),("Beheer en onderhoud (VvE)","beheer-onderhoud.html"),("NEN 3140-inspectie","nen-3140-inspectie.html")]
+        W = [(f"Elektricien {n}", f"elektricien-{n.lower()}.html") for n in ("Amersfoort","Leusden","Soest","Nijkerk","Barneveld","Utrecht","Zeist","Veenendaal")]
+        S = [("Offerte aanvragen","offerte.html"),("Storing melden","storingen.html"),("Meterkast-check","meterkast-check.html"),("Keuken-check","keuken-check.html"),("Projecten","projecten.html"),("Kennisbank","kennisbank.html"),("Over Van Asch","over-ons.html"),("Contact","contact.html")]
         li = lambda xs: "".join(f'<li><a href="{u}">{t}</a></li>' for t,u in xs)
-        return f'''<footer class="f3"><div class="c">
-<div class="f3-top"><a href="index.html" class="f3-logo"><img src="img/logo.png" alt="Van Asch Elektrotechniek" width="792" height="199" loading="lazy"></a>
-<p>Van Asch Elektrotechniek is een elektrotechnisch installatiebedrijf voor woning, bedrijf en bouw. Vanuit Amersfoort, landelijk actief.</p></div>
-<div class="f3-g">
+        return f'''<footer class="f4"><div class="c">
+<div class="f4-top"><a href="index.html" class="f4-logo"><img src="img/logo.png" alt="Van Asch Elektrotechniek" width="792" height="199" loading="lazy"></a>
+<p>Van Asch Elektrotechniek is een elektrotechnisch installatiebedrijf voor woning, bedrijf en bouw. Wij leggen aan, vervangen, inspecteren en onderhouden, vanuit Amersfoort in heel Nederland.</p></div>
+<div class="f4-g">
 <div><h4>Particulier</h4><ul>{li(P)}</ul><h4>Zakelijk</h4><ul>{li(Z)}</ul></div>
-<div><h4>Keukens</h4><ul>{li(K)}</ul><h4>Keuzehulpen</h4><ul>{li(H)}</ul></div>
-<div><h4>Klantenservice</h4><ul>{li(S)}</ul></div>
-<div><h4>Openingstijden</h4><dl class="f3-h"><dt>Ma t/m vr</dt><dd>08:00–17:00</dd><dt>Storingen</dt><dd>24/7 bereikbaar</dd></dl>
-<h4>Contact</h4><p class="f3-c"><a href="tel:{TELH}">Bel: {TEL}</a><br><a href="mailto:{MAIL}">Mail: {MAIL}</a></p>
+<div><h4>Werkgebied</h4><ul>{li(W)}</ul><p class="f4-land"><b>Ook landelijk actief</b>, voor bedrijven, VvE's en projecten in heel Nederland.</p></div>
+<div><h4>Klantenservice</h4><ul>{li(S)}</ul>
+<h4>Openingstijden</h4><dl class="f4-h"><dt>Ma t/m vr</dt><dd>08:00–17:00</dd><dt>Za en zo</dt><dd>Gesloten</dd><dt>Storingen</dt><dd>24/7 bereikbaar</dd></dl>
+<p class="f4-now" hidden><span></span><b></b></p></div>
+<div><h4>Contact</h4><ul class="f4-c"><li><a href="tel:{TELH}">Bel: {TEL}</a></li><li><a href="mailto:{MAIL}">Mail: {MAIL}</a></li></ul>
 <address><b>Van Asch Elektrotechniek B.V.</b><br>Bitterkruid 23<br>3824 ND Amersfoort</address>
-<p class="f3-n">Dit is ons kantooradres, geen bezoekadres. Wij werken landelijk.</p>
-<p class="f3-n">KvK: 78403855</p></div>
+<p class="f4-n">Let op: dit is geen bezoekadres, maar ons hoofdkantoor. Wij werken landelijk.</p>
+<p class="f4-kvk">KvK: 78403855</p></div>
 </div>
-<div class="f3-k"><span>NEN 1010</span><span>NEN 3140</span><span>VCA</span></div>
-<div class="f3-bot"><span>© 2026 Van Asch Elektrotechniek B.V. Alle rechten voorbehouden.</span><span class="f3-lg"><a href="algemene-voorwaarden.html">Algemene voorwaarden</a><a href="privacyverklaring.html">Privacyverklaring</a><button type="button" class="js-cookie-settings">Cookie-instellingen</button></span></div>
+<div class="f4-k"><span>VCA</span><span>NEN 1010</span><span>NEN 3140</span></div>
+<div class="f4-bot"><span>© 2026 Van Asch Elektrotechniek B.V. Alle rechten voorbehouden.</span><span class="f4-lg"><a href="algemene-voorwaarden.html">Algemene voorwaarden</a><a href="privacyverklaring.html">Privacyverklaring</a><button type="button" class="js-cookie-settings">Cookie-instellingen</button></span></div>
 </div></footer>'''
     return header, footer

@@ -13,6 +13,13 @@
 "bodycls": "page-legal",
 "scripts": []
 },
+"bedankt": {
+"title": "Bedankt voor uw aanvraag | Van Asch Elektrotechniek",
+"desc": "Bedankt voor uw aanvraag bij Van Asch Elektrotechniek. U hoort binnen 1 werkdag van ons.",
+"ld": "{}",
+"bodycls": "page-bd",
+"scripts": []
+},
 "bedrijfsinstallaties": {
 "title": "Elektricien voor bedrijven | Elektrotechnische installaties",
 "desc": "Elektricien voor kantoor, bedrijfsunit of winkel: aanleg, onderhoud, storingen en NEN 3140-inspectie. Eén vast aanspreekpunt in Amersfoort en omgeving.",

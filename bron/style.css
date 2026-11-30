@@ -2513,3 +2513,5 @@ html.vck-lock .wa,html.vck-lock .stick{visibility:hidden}
 .lf-av h2{scroll-margin-top:100px}
 .lf-toc{max-height:calc(100vh - 140px);overflow:auto}
 .lf-av li::before,.lf-av ul li::before{content:none!important;display:none!important}.lf-av ol{list-style:decimal}.lf-av ol>li{padding-left:4px}.lf-av ul{list-style:disc}
+.f4-k{align-items:center;gap:34px}.f4-k img{height:50px;width:auto;display:block}
+@media (max-width:520px){.f4-k{gap:24px}.f4-k img{height:42px}}

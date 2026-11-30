@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261130.2125
+ * Version: 2.20261130.2128
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
@@ -338,36 +338,63 @@ function vasch_mail_intern($form, $naam, $dienst, $pairs, $notes, $email, $tel, 
 function vasch_mail_klant($naam, $form, $dienst, $pairs, $notes) {
     $voornaam = trim(strtok($naam, ' ')) ?: $naam;
     $is_cb = (stripos($form, 'terugbel') !== false);
-    $logo = esc_url(vasch_assets() . '/img/logo-wit.png');
+    $A = vasch_assets();
     $av_url = esc_url(vasch_url('algemene-voorwaarden'));
+    $F = 'font-family:Arial,Helvetica,sans-serif;';
     $intro = $is_cb
-        ? 'Bedankt voor uw terugbelverzoek. Wij bellen u op werkdagen binnen 1 werkdag terug.'
-        : 'Bedankt voor uw aanvraag' . ($dienst ? ' voor <b>' . esc_html($dienst) . '</b>' : '') . '. Wij hebben hem goed ontvangen en gaan direct voor u aan de slag.';
-    $stap = '<tr><td style="padding:0 0 12px;vertical-align:top;width:34px"><span style="display:inline-block;width:24px;height:24px;border-radius:12px;background:%s;color:%s;font-weight:700;font-size:13px;text-align:center;line-height:24px">%s</span></td><td style="padding:2px 0 12px;font-size:15px;color:#16241f"><b>%s</b><br><span style="color:#4d5b55;font-size:14px">%s</span></td></tr>';
-    $stappen = sprintf($stap, '#2e9e6b', '#fff', '&#10003;', 'Aanvraag ontvangen', 'Wij bekijken uw gegevens en eventuele foto\'s.')
+        ? 'Wij hebben uw terugbelverzoek ontvangen. U hoort op werkdagen binnen 1 werkdag van ons.'
+        : 'Wij hebben uw aanvraag' . ($dienst ? ' voor <b style="color:#ffd98a">' . esc_html($dienst) . '</b>' : '') . ' goed ontvangen en gaan direct voor u aan de slag.';
+    // voortgangsbalk (zoals op de bedankpagina)
+    $pb = function ($lbl, $st) {
+        $dot = $st === 'done' ? '<span style="display:inline-block;width:22px;height:22px;border-radius:11px;background:#3da886;color:#fff;font-size:12px;font-weight:700;line-height:22px;text-align:center">&#10003;</span>'
+             : ($st === 'now' ? '<span style="display:inline-block;width:22px;height:22px;border-radius:11px;background:#f2b200;color:#16241f;font-size:12px;font-weight:700;line-height:22px;text-align:center">&#9679;</span>'
+             : '<span style="display:inline-block;width:20px;height:20px;border-radius:11px;border:1px solid #5b8c79;color:#9fc2b4;font-size:11px;line-height:20px;text-align:center">&#8226;</span>');
+        $c = $st === 'todo' ? '#9fc2b4' : '#ffffff';
+        return '<td style="width:33%;text-align:center;vertical-align:top;padding:0 4px">' . $dot . '<div style="margin-top:6px;font-size:12px;line-height:1.3;color:' . $c . ';font-weight:700">' . $lbl . '</div></td>';
+    };
+    $bar = $is_cb ? '' : '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin-top:22px;border-collapse:collapse"><tr>'
+        . $pb('Ontvangen', 'done') . $pb('Offerte in de maak', 'now') . $pb('Uitvoering', 'todo') . '</tr></table>';
+    $stap = '<tr><td style="vertical-align:top;width:40px;padding:0 0 16px"><span style="display:inline-block;width:28px;height:28px;border-radius:14px;background:%s;color:%s;font-weight:700;font-size:13px;text-align:center;line-height:28px">%s</span></td><td style="vertical-align:top;padding:3px 0 16px;font-size:15px;line-height:1.45;color:#16241f"><b>%s</b><br><span style="color:#5a6a64;font-size:14px">%s</span></td></tr>';
+    $stappen = sprintf($stap, '#1d6b55', '#fff', '&#10003;', 'Aanvraag ontvangen', 'Wij bekijken uw gegevens en eventuele foto\'s.')
         . sprintf($stap, '#f2b200', '#16241f', '2', 'U ontvangt een offerte', 'Binnen 1 werkdag: een vaste prijs, of een voorstel om eerst te komen kijken.')
-        . sprintf($stap, '#eef4f0', '#1d6b55', '3', 'Akkoord en planning', 'Na uw akkoord plannen wij samen een datum die u uitkomt.')
-        . sprintf($stap, '#eef4f0', '#1d6b55', '4', 'Uitvoering en oplevering', 'Volgens NEN 1010, met een groepenschema bij oplevering.');
-    $tr = ''; $i = 0;
-    foreach ($pairs as $pr) {
-        $bg = ($i++ % 2) ? '#ffffff' : '#f6f8f7';
-        $tr .= '<tr style="background:' . $bg . '"><td style="padding:10px 12px;font-size:12.5px;color:#5a6a64;width:40%;vertical-align:top">' . esc_html($pr[0]) . '</td><td style="padding:10px 12px;font-size:13.5px;color:#16241f;font-weight:700;vertical-align:top">' . nl2br(esc_html($pr[1])) . '</td></tr>';
-    }
-    if ($notes !== '') $tr .= '<tr style="background:' . (($i % 2) ? '#ffffff' : '#f6f8f7') . '"><td style="padding:10px 12px;font-size:12.5px;color:#5a6a64;vertical-align:top">Opmerkingen</td><td style="padding:10px 12px;font-size:13.5px;color:#16241f;vertical-align:top">' . nl2br(esc_html($notes)) . '</td></tr>';
+        . sprintf($stap, '#edf7f3', '#1d6b55', '3', 'Akkoord en planning', 'Na uw akkoord plannen wij samen een datum die u uitkomt.')
+        . sprintf($stap, '#edf7f3', '#1d6b55', '4', 'Uitvoering en oplevering', 'Volgens NEN 1010, met een groepenschema bij oplevering.');
+    $tr = ''; $i = 0; $n = count($pairs) + ($notes !== '' ? 1 : 0);
+    $row = function ($k, $v, $bold, $last) {
+        return '<tr><td style="padding:11px 16px;font-size:13px;color:#5a6a64;width:38%;vertical-align:top;' . ($last ? '' : 'border-bottom:1px solid #e8eeeb;') . '">' . $k . '</td><td style="padding:11px 16px;font-size:14px;color:#16241f;vertical-align:top;' . ($bold ? 'font-weight:700;' : '') . ($last ? '' : 'border-bottom:1px solid #e8eeeb;') . '">' . $v . '</td></tr>';
+    };
+    foreach ($pairs as $pr) { $i++; $tr .= $row(esc_html($pr[0]), nl2br(esc_html($pr[1])), true, $i === $n); }
+    if ($notes !== '') $tr .= $row('Opmerkingen', nl2br(esc_html($notes)), false, true);
     $wa = 'https://wa.me/31639246625?text=' . rawurlencode('Hallo Van Asch, hierbij nog aanvullende foto\'s voor mijn aanvraag.');
-    return '<div style="background:#eef2f0;padding:20px 10px;font-family:Arial,Helvetica,sans-serif">'
-        . '<table role="presentation" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;margin:0 auto;background:#ffffff;border-collapse:collapse">'
-        . '<tr><td style="background:#ffffff;padding:14px 24px 10px;text-align:center;border-bottom:4px solid #f2b200"><img src="' . esc_url(vasch_assets() . '/img/logo-mail.gif') . '" alt="Van Asch Elektrotechniek" width="230" height="97" style="display:inline-block;width:230px;height:auto"></td></tr>'
-        . '<tr><td style="padding:26px 26px 6px;font-size:15px;line-height:1.6;color:#16241f">'
-        . '<p style="margin:0 0 6px;font-size:22px;font-weight:700">Bedankt, ' . esc_html($voornaam) . '!</p>'
-        . '<p style="margin:0 0 20px">' . $intro . '</p>'
-        . ($is_cb ? '' : '<p style="margin:0 0 12px;font-weight:700">Zo gaat het nu verder</p><table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse">' . $stappen . '</table>')
-        . ($is_cb ? '' : '<p style="margin:8px 0 14px;padding:12px 14px;background:#f6f8f7;border-radius:8px;font-size:14px">Heeft u nog foto\'s, bijvoorbeeld van uw meterkast met het deurtje open? <a href="' . esc_url($wa) . '" style="color:#1d6b55;font-weight:700">Stuur ze na via WhatsApp</a> of beantwoord deze mail.</p>')
-        . ($is_cb || !$tr ? '' : '<p style="margin:18px 0 8px;font-weight:700">Uw aanvraag</p><table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border:1px solid #e3e9e6">' . $tr . '</table>')
-        . '<p style="margin:18px 0 0;padding:12px 14px;background:#fff8e1;border-radius:8px;font-size:14px">Storing met spoed? Bel direct <a href="tel:+31853039293" style="color:#16241f;font-weight:700">085 303 92 93</a>, wij zijn 24/7 bereikbaar.</p>'
-        . '<p style="margin:16px 0 0;font-size:13px;color:#4d5b55">Op al onze offertes en opdrachten zijn onze <a href="' . $av_url . '" style="color:#1d6b55">algemene voorwaarden</a> van toepassing. U vindt ze ook als pdf in de bijlage van deze mail.</p>'
-        . '<p style="margin:18px 0 0">Met vriendelijke groet,<br><b>Rolf van Asch</b><br>Van Asch Elektrotechniek</p></td></tr>'
-        . '<tr><td style="padding:18px 26px 22px;font-size:12px;color:#7a8783;line-height:1.5;border-top:1px solid #e3e9e6">Van Asch Elektrotechniek · Bitterkruid 23, 3824 ND Amersfoort · <a href="tel:+31853039293" style="color:#1d6b55">085 303 92 93</a> · <a href="https://vasch.nl" style="color:#1d6b55">vasch.nl</a><br>KvK 78403855</td></tr>'
+    $btn = '<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:separate;margin:4px 0 0"><tr>'
+        . '<td style="background:#25d366;border-radius:8px"><a href="' . esc_url($wa) . '" style="display:inline-block;padding:13px 18px;' . $F . 'font-size:14px;font-weight:700;color:#ffffff;text-decoration:none">Foto\'s sturen via WhatsApp</a></td>'
+        . '<td style="width:10px"></td>'
+        . '<td style="border:1px solid #cfdad5;border-radius:8px"><a href="tel:+31853039293" style="display:inline-block;padding:12px 18px;' . $F . 'font-size:14px;font-weight:700;color:#16241f;text-decoration:none">Bel 085 303 92 93</a></td>'
+        . '</tr></table>';
+    $keur = '';
+    foreach (['vca' => 'VCA', 'nen-1010' => 'NEN 1010', 'nen-3140' => 'NEN 3140'] as $f => $alt) $keur .= '<img src="' . esc_url($A . '/img/keur/' . $f . '.png') . '" alt="' . $alt . '" height="34" style="height:34px;width:auto;margin:0 10px;vertical-align:middle">';
+    return '<div style="background:#eef2f0;padding:24px 10px;' . $F . '">'
+        . '<table role="presentation" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;margin:0 auto;background:#ffffff;border-collapse:separate;border-radius:14px;overflow:hidden">'
+        // logo
+        . '<tr><td style="background:#ffffff;padding:18px 24px 14px;text-align:center"><img src="' . esc_url($A . '/img/logo-mail.gif') . '" alt="Van Asch Elektrotechniek" width="210" style="display:inline-block;width:210px;height:auto"></td></tr>'
+        // hero
+        . '<tr><td style="background:#0e2a21;background-image:radial-gradient(80% 120% at 90% 0%,#1d5a45 0%,#0e2a21 65%);padding:30px 28px 26px;border-top:4px solid #f2b200;color:#ffffff">'
+        . '<div style="font-size:26px;line-height:1.2;font-weight:700;color:#ffffff">Bedankt, ' . esc_html($voornaam) . '!</div>'
+        . '<div style="margin-top:10px;font-size:15px;line-height:1.6;color:#d6e6df">' . $intro . '</div>' . $bar . '</td></tr>'
+        // inhoud
+        . '<tr><td style="padding:28px 28px 8px;font-size:15px;line-height:1.6;color:#16241f">'
+        . ($is_cb ? '' : '<div style="margin:0 0 14px;font-size:17px;font-weight:700">Zo gaat het nu verder</div><table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse">' . $stappen . '</table>')
+        . ($is_cb ? '' : '<div style="margin:6px 0 0;padding:18px;background:#edf7f3;border-radius:12px"><div style="font-size:15px;font-weight:700;margin-bottom:4px">Heeft u nog foto\'s?</div><div style="font-size:14px;color:#4d5b55;margin-bottom:12px">Bijvoorbeeld van uw meterkast met het deurtje open. Dan kunnen wij nog sneller een goede offerte maken.</div>' . $btn . '</div>')
+        . ($is_cb || !$tr ? '' : '<div style="margin:26px 0 10px;font-size:17px;font-weight:700">Uw aanvraag</div><table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;border:1px solid #e3e9e6;border-radius:12px;overflow:hidden">' . $tr . '</table>')
+        . '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:22px 0 0;border-collapse:separate"><tr><td style="background:#fff8e1;border-left:4px solid #f2b200;border-radius:8px;padding:14px 16px;font-size:14px;color:#16241f">&#9889; <b>Storing met spoed?</b> Bel <a href="tel:+31853039293" style="color:#16241f;font-weight:700">085 303 92 93</a>, wij zijn 24/7 bereikbaar.</td></tr></table>'
+        . '<p style="margin:18px 0 22px;font-size:13px;line-height:1.55;color:#5a6a64">Op al onze offertes en opdrachten zijn onze <a href="' . $av_url . '" style="color:#1d6b55">algemene voorwaarden</a> van toepassing. U vindt ze als pdf in de bijlage van deze mail.</p>'
+        . '</td></tr>'
+        // keurmerken
+        . '<tr><td style="padding:16px 20px;text-align:center;border-top:1px solid #e8eeeb">' . $keur . '</td></tr>'
+        // footer
+        . '<tr><td style="background:#0e2a21;padding:20px 28px;text-align:center;font-size:12px;line-height:1.7;color:#9fc2b4">'
+        . '<b style="color:#ffffff;font-size:13px">Van Asch Elektrotechniek</b><br>Bitterkruid 23, 3824 ND Amersfoort<br>'
+        . '<a href="tel:+31853039293" style="color:#ffd98a;text-decoration:none">085 303 92 93</a> &nbsp;·&nbsp; <a href="mailto:info@vasch.nl" style="color:#ffd98a;text-decoration:none">info@vasch.nl</a> &nbsp;·&nbsp; <a href="https://vasch.nl" style="color:#ffd98a;text-decoration:none">vasch.nl</a><br>KvK 78403855</td></tr>'
         . '</table></div>';
 }
 

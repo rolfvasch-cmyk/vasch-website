@@ -2509,3 +2509,7 @@ html.vck-lock .wa,html.vck-lock .stick{visibility:hidden}
 .bd-hero h1{color:#fff}
 @media (max-width:520px){.bd-prog{flex-wrap:nowrap;gap:0;padding:4px;font-size:12.5px}.bd-prog li{padding:4px 8px 4px 4px;gap:5px;white-space:nowrap}.bd-prog li+li::before{display:none}.bd-prog li span,.bd-prog li.done .ic{width:16px;height:16px}
 .f4-h{gap:7px 10px;font-size:14px}.f4-h dd{white-space:nowrap}}
+.lf-av ol{padding-left:1.6em}.lf-av li{margin:0 0 10px;line-height:1.6}.lf-av ul{margin:8px 0 0;padding-left:1.2em;list-style:disc}.lf-av ul li{margin:4px 0}
+.lf-av h2{scroll-margin-top:100px}
+.lf-toc{max-height:calc(100vh - 140px);overflow:auto}
+.lf-av li::before,.lf-av ul li::before{content:none!important;display:none!important}.lf-av ol{list-style:decimal}.lf-av ol>li{padding-left:4px}.lf-av ul{list-style:disc}

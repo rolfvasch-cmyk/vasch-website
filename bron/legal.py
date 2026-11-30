@@ -88,13 +88,22 @@ def get(g):
                           PRIVACY, "Privacyverklaring van Van Asch Elektrotechniek B.V.: welke gegevens wij verwerken, waarom, hoe lang wij ze bewaren en wat uw rechten zijn.", knop)
 
     def voorwaarden():
-        secs = [("Algemene voorwaarden", [
-            "Op al onze offertes, opdrachten en werkzaamheden zijn de algemene voorwaarden van Van Asch Elektrotechniek B.V. van toepassing.",
-            "De volledige tekst plaatsen wij hier binnenkort. Wilt u de voorwaarden nu al ontvangen? Mail naar info@vasch.nl of bel 085 303 92 93, dan sturen wij ze toe.",
-        ])]
-        return legal_page("algemene-voorwaarden.html", "Algemene voorwaarden | Van Asch Elektrotechniek", "Algemene voorwaarden",
-                          "De voorwaarden die gelden voor offertes, opdrachten en werkzaamheden van Van Asch Elektrotechniek B.V.",
-                          secs, "Algemene voorwaarden van Van Asch Elektrotechniek B.V. voor offertes, opdrachten en werkzaamheden.")
+        import voorwaarden_parse as vp
+        arts = vp.parse("content/voorwaarden.txt")
+        toc = "".join(f'<li><a href="#art{a["n"]}">{a["t"]}</a></li>' for a in arts)
+        pdf = "img/docs/algemene-voorwaarden-van-asch-elektrotechniek.pdf"
+        main = f'''
+<section class="lo-hero"><div class="c">
+<nav class="crumb" aria-label="Kruimelpad"><a href="index.html">Home</a> / <span>Algemene voorwaarden</span></nav>
+<h1>Algemene voorwaarden</h1>
+<p class="lo-lead">De voorwaarden van Van Asch Elektrotechniek B.V. voor offertes, opdrachten en werkzaamheden. Laatst bijgewerkt op 1 januari 2026.</p>
+<div class="bd-act bd-act--l" style="margin-top:20px"><a class="btn btn-cta" href="{pdf}" download>Download als pdf</a></div>
+</div></section>
+<section class="x-sec x-sec--tight lf"><div class="c lf-g">
+<aside class="lf-toc"><p>Artikelen</p><ol>{toc}</ol></aside>
+<article class="lf-a lf-av">{vp.to_html(arts)}</article></div></section>'''
+        return shell("Algemene voorwaarden | Van Asch Elektrotechniek", "Algemene voorwaarden van Van Asch Elektrotechniek B.V. voor offertes, opdrachten en werkzaamheden. Ook te downloaden als pdf.",
+                     "algemene-voorwaarden.html", main, "{}", "", "page-legal")
 
     def redirect(to):
         return f'<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Doorgestuurd</title><link rel="canonical" href="{URL}/{to}"><meta http-equiv="refresh" content="0; url={to}"><meta name="robots" content="noindex"></head><body><a href="{to}">Ga verder</a></body></html>'

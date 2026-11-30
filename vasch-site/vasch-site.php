@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261130.0752
+ * Version: 2.20261130.0800
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
@@ -71,6 +71,14 @@ add_action('template_redirect', function () {
     if (!vasch_active() || is_admin() || is_feed() || is_customize_preview()) return;
     $slug = vasch_request_slug();
     $m = vasch_manifest();
+
+    // oude adressen met /index.php/ doorsturen naar de nette adressen
+    $ps = (string) get_option('permalink_structure');
+    $uri = $_SERVER['REQUEST_URI'] ?? '/';
+    if ($ps !== '' && strpos($ps, '/index.php') !== 0 && preg_match('~^/index\.php/~', $uri)) {
+        wp_redirect(home_url('/' . ltrim(substr($uri, 11), '/')), 301);
+        exit;
+    }
 
     $redir = vasch_redirects();
     if (preg_match('~^([a-z0-9-]+)\.html$~', $slug, $x)) {

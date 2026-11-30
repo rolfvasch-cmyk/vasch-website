@@ -72,6 +72,14 @@ add_action('template_redirect', function () {
     $slug = vasch_request_slug();
     $m = vasch_manifest();
 
+    // oude adressen met /index.php/ doorsturen naar de nette adressen
+    $ps = (string) get_option('permalink_structure');
+    $uri = $_SERVER['REQUEST_URI'] ?? '/';
+    if ($ps !== '' && strpos($ps, '/index.php') !== 0 && preg_match('~^/index\.php/~', $uri)) {
+        wp_redirect(home_url('/' . ltrim(substr($uri, 11), '/')), 301);
+        exit;
+    }
+
     $redir = vasch_redirects();
     if (preg_match('~^([a-z0-9-]+)\.html$~', $slug, $x)) {
         $t = $x[1] === 'index' ? '' : $x[1];

@@ -77,7 +77,9 @@ def get(g):
     def dienst(d):
         signs = "".join(f"<li>{s}</li>" for s in d["signs"])
         steps = "".join(f'<li><span>{n}</span><b>{t}</b><p>{first(x)}</p></li>' for n,(t,x) in enumerate(d["steps"],1))
-        faqs = d["faq"] + seo_long.EXTRA_FAQ.get(d["slug"], [])
+        _seen = set(); faqs = []
+        for _q,_a in d["faq"] + seo_long.EXTRA_FAQ.get(d["slug"], []):
+            if _q not in _seen: _seen.add(_q); faqs.append((_q,_a))
         faq = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faqs)
         longhtml = seo_long.html(d["slug"], ic)
         pl = "".join(f'<a href="{pslug(p)}.html">{p}</a>' for p in diensten.PL)

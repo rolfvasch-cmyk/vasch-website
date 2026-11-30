@@ -2148,26 +2148,12 @@ body:not(.kh-pre) .kh[data-state=intro] .kh-more{opacity:1}
 .x-steps--5{display:block!important}.x-steps--5 li{display:grid!important;grid-template-columns:30px 1fr;column-gap:8px;padding:12px 0!important;border-top:1px solid var(--line)!important;margin:0!important}
 .x-steps--5 li::before{display:none!important}.x-steps--5 li span{grid-row:1/3;font-weight:700;color:var(--leaf)}.x-steps--5 li b{margin:0!important}.x-steps--5 li p{margin:2px 0 0!important;font-size:14.5px}}
 /* Intro: logo dat wegvalt (alleen eerste bezoek per sessie) */
-.intro{position:fixed;inset:0;z-index:999;display:none;place-items:center}
-.intro.go{display:grid}.intro.fly{pointer-events:none}
-.intro-bg{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 50%,#0f3a2d 0%,#071d16 70%)}
-.intro-bg::after{content:"";position:absolute;left:50%;top:50%;width:520px;height:260px;margin:-130px 0 0 -260px;background:radial-gradient(closest-side,rgba(255,200,40,.22),transparent);opacity:0;animation:introGlow 1s ease .75s forwards}
-.intro.fly .intro-bg{animation:introOut .8s cubic-bezier(.7,0,.2,1) forwards}
-.intro-in{position:relative;z-index:1;width:min(320px,66vw);transition:transform .8s cubic-bezier(.65,0,.25,1)}
-.intro.fly .intro-in{transform:translate(var(--tx,0),var(--ty,-40px)) scale(var(--sc,.5))}
-.intro-in img{display:block;width:100%;height:auto}
-.intro-w{clip-path:inset(0 100% 0 0);filter:brightness(.35);animation:introRev .6s cubic-bezier(.5,0,.2,1) .3s forwards,introOn .7s linear .85s forwards}
-.intro-c{position:absolute;inset:0;opacity:0;transition:opacity .3s ease .45s}
-.intro.fly .intro-c{opacity:1}.intro.fly .intro-w{opacity:0;transition:opacity .3s ease .45s}
-.intro-ln{position:absolute;left:0;bottom:-18px;height:2px;width:0;background:linear-gradient(90deg,rgba(255,200,40,0),var(--y));border-radius:2px;animation:introLn .7s cubic-bezier(.55,0,.2,1) .2s forwards}
-.intro-ln i{position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#fff7cf;box-shadow:0 0 14px 5px rgba(255,205,50,.85);animation:introDot .3s ease .9s forwards}
-.intro.fly .intro-ln{opacity:0;transition:opacity .2s}
-@keyframes introRev{to{clip-path:inset(0 0 0 0)}}
-@keyframes introOn{0%{filter:brightness(.35)}15%{filter:brightness(1.5) drop-shadow(0 0 16px rgba(255,205,50,.7))}28%{filter:brightness(.55)}42%{filter:brightness(1.35) drop-shadow(0 0 14px rgba(255,205,50,.6))}100%{filter:brightness(1) drop-shadow(0 0 8px rgba(255,205,50,.25))}}
-@keyframes introLn{to{width:100%}}
-@keyframes introDot{to{opacity:0;transform:scale(2.4)}}
-@keyframes introGlow{to{opacity:1}}
-@keyframes introOut{0%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0)}}
+.intro{display:none}
+.intro.go{display:block}
+.intro-bg{position:fixed;inset:0;z-index:998;background:#fff;transition:opacity .7s ease .15s}
+.intro-v{position:fixed;z-index:999;left:50%;top:50%;width:min(560px,92vw);height:auto;margin:0;translate:-50% -50%;mix-blend-mode:multiply;transform-origin:0 0;transition:transform .85s cubic-bezier(.65,0,.25,1);background:#fff}
+.intro.fly .intro-bg{opacity:0}
+.intro.fly{pointer-events:none}
 .intro-on .hh *,.intro-on .hh{animation-play-state:paused!important}
 
 /* Hero v6: huis + bedrijfspand */
@@ -2299,3 +2285,7 @@ html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:n
 @media (prefers-reduced-motion:reduce){.e4 *{animation:none!important}}
 .h2-sec a{white-space:nowrap}
 @media (max-width:520px){.f3-g>div:last-child{grid-column:1/-1}.f3-h{grid-template-columns:110px 1fr}}
+@media (max-width:560px){.pf-g,.pf-g3,.pf-g5{margin:0 calc(-1*var(--gut));padding:0 var(--gut);scroll-padding:0 var(--gut)}}
+.wkm-map,.wkm-card{min-width:0;max-width:100%;box-sizing:border-box}
+.wa{padding:14px;bottom:24px;right:24px}.wa span{display:none}
+@media (max-width:860px){.wa{bottom:84px;right:14px;padding:13px}}

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261130.2111
+ * Version: 2.20261130.2125
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
@@ -330,7 +330,7 @@ function vasch_mail_intern($form, $naam, $dienst, $pairs, $notes, $email, $tel, 
         . ($btn ? '<p style="margin:0 0 18px">' . $btn . '</p>' : '')
         . '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border:1px solid #e3e9e6">' . $tr . '</table>'
         . $nb
-        . '<p style="margin:22px 0 0;font-size:12px;color:#7a8783">Verzonden op ' . esc_html(wp_date('j-m-Y \o\m H:i')) . ' via <a href="' . esc_url($ref) . '" style="color:#1d6b55">' . esc_html($refshow) . '</a> · <a href="' . esc_url($edit) . '" style="color:#1d6b55">Bekijk in WordPress</a></p>'
+        . '<p style="margin:22px 0 0;font-size:12px;color:#7a8783">Verzonden op ' . esc_html(wp_date('j-m-Y \o\m H:i', null, new DateTimeZone('Europe/Amsterdam'))) . ' via <a href="' . esc_url($ref) . '" style="color:#1d6b55">' . esc_html($refshow) . '</a> · <a href="' . esc_url($edit) . '" style="color:#1d6b55">Bekijk in WordPress</a></p>'
         . '</td></tr></table></div>';
 }
 
@@ -456,9 +456,16 @@ function vasch_aanvraag(WP_REST_Request $r) {
     $edit = $post_id ? admin_url('post.php?post=' . (int) $post_id . '&action=edit') : admin_url('edit.php?post_type=vasch_aanvraag');
 
     $html = vasch_mail_intern($form, $naam, $dienst, $pairs, $notes, $email, $tel, $edit);
-    $headers = ['Content-Type: text/html; charset=UTF-8'];
+    $fl = strtolower($form);
+    if (strpos($fl, 'terugbel') !== false) $soort = 'Nieuw terugbelverzoek';
+    elseif (strpos($fl, 'offerte') !== false) $soort = 'Nieuwe offerteaanvraag';
+    elseif (strpos($fl, 'check') !== false) $soort = 'Nieuwe ' . $fl;
+    else $soort = 'Nieuwe aanvraag';
+    $mail_subject = $soort . ' via de website – ' . $naam;
+    $from = 'From: "Rolf van Asch | Van Asch Elektrotechniek" <info@vasch.nl>';
+    $headers = ['Content-Type: text/html; charset=UTF-8', $from];
     if ($email) $headers[] = 'Reply-To: ' . str_replace(['"', "\r", "\n"], '', $naam) . ' <' . $email . '>';
-    $sent = wp_mail(VASCH_MAIL, $subject, $html, $headers, $att);
+    $sent = wp_mail(VASCH_MAIL, $mail_subject, $html, $headers, $att);
     if (!$sent && $post_id) wp_update_post(['ID' => $post_id, 'post_title' => $subject . ' (MAIL MISLUKT)']);
 
     foreach ($att as $a) @unlink($a);
@@ -470,7 +477,7 @@ function vasch_aanvraag(WP_REST_Request $r) {
         $av_pdf = VASCH_DIR . '/assets/img/docs/algemene-voorwaarden-van-asch-elektrotechniek.pdf';
         wp_mail($email, $is_cb ? 'Wij bellen u terug – Van Asch Elektrotechniek' : 'Wij hebben uw aanvraag ontvangen – Van Asch Elektrotechniek',
             vasch_mail_klant($naam, $form, $dienst, $pairs, $notes),
-            ['Content-Type: text/html; charset=UTF-8', 'Reply-To: Van Asch Elektrotechniek <info@vasch.nl>'], file_exists($av_pdf) ? [$av_pdf] : []);
+            ['Content-Type: text/html; charset=UTF-8', $from, 'Reply-To: Van Asch Elektrotechniek <info@vasch.nl>'], file_exists($av_pdf) ? [$av_pdf] : []);
     }
     return ['ok' => true];
 }

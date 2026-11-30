@@ -191,10 +191,11 @@ t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);u
   var cur=get(); if(cur) apply(cur);
   var b;
   function build(){
-    if(b){b.hidden=false;return}
-    b=D.createElement('div');b.className='ck';b.setAttribute('role','dialog');b.setAttribute('aria-live','polite');b.setAttribute('aria-labelledby','ckt');
+    H.classList.add('ck-lock');
+    if(b){b.hidden=false;b.querySelector('.ck-in').focus({preventScroll:true});return}
+    b=D.createElement('div');b.className='ck';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('aria-live','polite');b.setAttribute('aria-labelledby','ckt');
     var priv=(window.VB!==undefined?(window.VB||'')+'/privacyverklaring/':(window.VB||'')+'/privacyverklaring/');
-    b.innerHTML='<div class="ck-in"><span class="ck-ic" aria-hidden="true">🍪</span><p class="ck-t" id="ckt">Wij gebruiken cookies</p>'+
+    b.innerHTML='<div class="ck-in" tabindex="-1"><span class="ck-ic" aria-hidden="true">🍪</span><p class="ck-t" id="ckt">Wij gebruiken cookies</p>'+
       '<p class="ck-m">Zo werkt onze website beter. <a href="'+priv+'">Meer info</a></p>'+
       '<div class="ck-pref" hidden><label class="ck-row"><span><b>Functioneel</b><small>Nodig om de website te laten werken</small></span><span class="ck-on">Altijd aan</span></label>'+
       '<label class="ck-row"><span><b>Statistieken</b><small>Anoniem meten hoe de website wordt gebruikt</small></span><input type="checkbox" class="ck-sw" id="ckstat"></label></div>'+
@@ -202,11 +203,13 @@ t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);u
       '<button type="button" class="ck-set">Instellen</button><button type="button" class="ck-save" hidden>Voorkeuren opslaan</button></div>';
     D.body.appendChild(b);
     var st=b.querySelector('#ckstat'); st.checked=get()==='stats';
-    function done(v){set(v);apply(v);b.hidden=true}
+    function done(v){set(v);apply(v);b.hidden=true;H.classList.remove('ck-lock')}
+    b.addEventListener('keydown',function(e){if(e.key!=='Tab')return;var f=[].slice.call(b.querySelectorAll('button:not([hidden]),a,input')).filter(function(x){return x.offsetParent!==null});if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&D.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}});
     b.querySelector('.ck-acc').onclick=function(){done('stats')};
     b.querySelector('.ck-den').onclick=function(){done('none')};
     b.querySelector('.ck-set').onclick=function(){b.querySelector('.ck-pref').hidden=false;this.hidden=true;b.querySelector('.ck-save').hidden=false};
     b.querySelector('.ck-save').onclick=function(){done(st.checked?'stats':'none')};
+    setTimeout(function(){b.querySelector('.ck-in').focus({preventScroll:true})},50);
   }
   function open(){ if(H.classList.contains('intro-on')||D.querySelector('.intro')){setTimeout(open,300);return} build() }
   D.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.js-cookie-settings');if(t){e.preventDefault();build();var p=b.querySelector('.ck-pref');p.hidden=false;b.querySelector('.ck-set').hidden=true;b.querySelector('.ck-save').hidden=false;b.querySelector('#ckstat').checked=get()==='stats'}});

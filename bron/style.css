@@ -2425,3 +2425,10 @@ html.vi-hide .logo img{opacity:0}
 .cb-f input.bad{border-color:#c0392b}
 .cb-f .lo-btn{justify-content:center}
 .cb-f .of-err:empty{display:none}
+/* cookiebanner als Laadpuntsnel: midden, rest wazig, eerst kiezen */
+.ck{pointer-events:auto;background:rgba(7,29,22,.28);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);animation:ckbg .4s ease both}
+@keyframes ckbg{from{opacity:0}}
+html.ck-lock,html.ck-lock body{overflow:hidden!important;overscroll-behavior:none}
+@media (max-width:600px){.ck{place-items:center;padding:16px}}
+html.ck-lock .wa,html.ck-lock .stick{visibility:hidden}
+.ck-in:focus{outline:none}

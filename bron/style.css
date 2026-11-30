@@ -2289,3 +2289,20 @@ html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:n
 .wkm-map,.wkm-card{min-width:0;max-width:100%;box-sizing:border-box}
 .wa{padding:14px;bottom:24px;right:24px}.wa span{display:none}
 @media (max-width:860px){.wa{bottom:84px;right:14px;padding:13px}}
+/* reviews: stil, met pijltjes */
+.rv-sl{min-width:0;position:relative}
+.rv-sl .rv-tr{display:flex;gap:16px;width:auto;animation:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 2px 6px}
+.rv-sl .rv-tr::-webkit-scrollbar{display:none}
+.rv-sl .rv-c{scroll-snap-align:start}
+.rv-nav{display:flex;gap:8px;margin-top:16px}
+.rv-b{width:44px;height:44px;border-radius:50%;border:1px solid #c9d8d1;background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:background .2s,border-color .2s}
+.rv-b:hover{background:var(--y);border-color:var(--y)}.rv-b:disabled{opacity:.35;cursor:default;background:#fff;border-color:#c9d8d1}
+.rv-b .ic{width:18px;height:18px}.rv-prev .ic{transform:rotate(180deg)}
+/* homepage mobiel: tekening direct onder de kop */
+@media (max-width:1000px){
+ .hh .hh-t{display:contents}
+ .hh .hh-g{gap:0}
+ .hh .hh-eb{order:1}.hh h1{order:2}.hh .hh-v{order:3;margin:4px calc(-1*var(--gut)) 18px}.hh .hh-sub{order:4}.hh .hh-act{order:5}.hh .hh-ticks{order:6}
+}
+/* intro: headerlogo pas tonen als het vliegende logo landt */
+html.vi-hide .logo img{opacity:0}

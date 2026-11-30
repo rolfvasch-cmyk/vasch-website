@@ -28,7 +28,8 @@ def reviews(ic, title="Wat klanten zeggen", sub=""):
 <div class="rv-score"><b>4,9</b><span>{stars()}<small>Gemiddeld uit 77 Google-reviews</small></span></div>
 <p class="rv-src">Reviews van onze installaties via Laadpuntsnel, het zusterbedrijf van Van Asch Elektrotechniek.</p>
 <a class="lo-btn" href="{REV_URL}" target="_blank" rel="noopener">Lees alle reviews</a></div>
-<div class="rv-mq" aria-label="Google-reviews"><div class="rv-tr">{cards}{cards.replace('<article class="rv-c">','<article class="rv-c" aria-hidden="true">')}</div></div>
+<div class="rv-sl"><div class="rv-tr" tabindex="0" aria-label="Google-reviews">{cards}</div>
+<div class="rv-nav"><button type="button" class="rv-b rv-prev" aria-label="Vorige review">{ic("arrow")}</button><button type="button" class="rv-b rv-next" aria-label="Volgende review">{ic("arrow")}</button></div></div>
 </div></section>'''
 
 def rating_inline():

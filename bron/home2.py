@@ -38,8 +38,8 @@ def get(g):
         main = f'''
 <div class="intro" aria-hidden="true"><span class="intro-bg"></span><video class="intro-v" muted playsinline preload="auto" poster="img/logo-intro.jpg" width="832" height="400"><source src="img/logo-intro.webm" type="video/webm"><source src="img/logo-intro.mp4" type="video/mp4"></video></div>
 <script>(function(){{var i=document.currentScript.previousElementSibling,d=document.documentElement,v=i.querySelector('video'),done=0;try{{if(sessionStorage.getItem('vi')||matchMedia('(prefers-reduced-motion:reduce)').matches){{i.remove();return}}sessionStorage.setItem('vi','1')}}catch(e){{}}
-d.classList.add('intro-on');scrollTo(0,0);i.classList.add('go');
-function fly(){{if(done)return;done=1;var l=document.querySelector('.logo img'),q=v.getBoundingClientRect();if(l){{var r=l.getBoundingClientRect();if(r.width&&r.top>-60){{var s=r.width/(q.width*.903);v.style.transform='translate('+(r.left-q.left-q.width*.048*s)+'px,'+(r.top-q.top-q.height*.128*s)+'px) scale('+s+')'}}}}i.classList.add('fly');d.classList.remove('intro-on');setTimeout(function(){{i.remove()}},950)}}
+d.classList.add('intro-on','vi-hide');scrollTo(0,0);i.classList.add('go');
+function fly(){{if(done)return;done=1;var l=document.querySelector('.logo img'),q=v.getBoundingClientRect();if(l){{var r=l.getBoundingClientRect();if(r.width&&r.top>-60){{var s=r.width/(q.width*.903);v.style.transform='translate('+(r.left-q.left-q.width*.048*s)+'px,'+(r.top-q.top-q.height*.128*s)+'px) scale('+s+')'}}}}i.classList.add('fly');d.classList.remove('intro-on');setTimeout(function(){{d.classList.remove('vi-hide');i.remove()}},880)}}
 v.addEventListener('ended',function(){{setTimeout(fly,350)}});v.addEventListener('error',fly,true);
 var p=v.play();if(p&&p.catch)p.catch(function(){{setTimeout(fly,900)}});setTimeout(fly,4200)}})();</script>
 <section class="hh"><div class="c hh-g">
@@ -59,7 +59,7 @@ var p=v.play();if(p&&p.catch)p.catch(function(){{setTimeout(fly,900)}});setTimeo
 </div></section>
 
 <section class="x-sec"><div class="c">
-<div class="x-head"><h2>Waar wij werken</h2><a class="x-headlink" href="diensten.html">Alle diensten {ic("arrow")}</a></div>
+<div class="x-head"><h2>Wat wij doen</h2><a class="x-headlink" href="diensten.html">Alle diensten {ic("arrow")}</a></div>
 <div class="pl3">{pij}</div>
 </div></section>
 

@@ -15,6 +15,7 @@ I = {
  "bolt":'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
  "panel":'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h3"/><circle cx="15.5" cy="15.5" r="1.2"/>',
  "alert":'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+ "search":'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
  "bulb":'<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/>',
  "pot":'<path d="M3 11h18M5 11v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 7c0-1.5 1-2 1-3M14 7c0-1.5 1-2 1-3"/>',
  "battery":'<rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4"/>',
@@ -176,7 +177,7 @@ def jsonld():
     org = {"@type":"Electrician","@id":URL+"/#org","name":"Van Asch Elektrotechniek","url":URL+"/","telephone":"+31 85 303 92 93","email":MAIL,
       "logo":URL+"/img/logo.png","image":URL+"/img/groepenkast-abb.jpg",
       "address":{"@type":"PostalAddress","streetAddress":"Bitterkruid 23","postalCode":"3824 ND","addressLocality":"Amersfoort","addressCountry":"NL"},
-      "areaServed":[{"@type":"City","name":p} for p in PLAATSEN],
+      "areaServed":[{"@type":"City","name":p} for p in PLAATSEN]+[{"@type":"Country","name":"Nederland"}],
       "vatID":"NL003329515B66","identifier":"KvK 78403855","legalName":"Van Asch Elektrotechniek B.V.",
       "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"}],
       "subOrganization":{"@type":"Organization","name":"Laadpuntsnel","url":"https://laadpuntsnel.nl"},
@@ -371,6 +372,8 @@ if __name__ == "__main__":
     PAGES.update(keuken2.get(globals()))
     import extra
     PAGES.update(extra.get(globals()))
+    import err404
+    PAGES.update(err404.get(globals()))
     import seo_meta, re as _re, html as _h
     _city = {pslug(p)+".html": p for p in PLAATSEN}
     def apply_meta(fn, s):

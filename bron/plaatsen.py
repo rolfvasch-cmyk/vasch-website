@@ -252,13 +252,13 @@ def werkgebied_page(g):
 <nav class="crumb" aria-label="Kruimelpad"><a href="index.html">Home</a> / <span>Werkgebied</span></nav>
 <span class="eyebrow">Werkgebied</span>
 <h1>Elektricien in Amersfoort en Midden-Nederland</h1>
-<p class="hero-sub" style="max-width:44em">Van Asch Elektrotechniek werkt vanuit Amersfoort in de hele regio: van Nijkerk en Bunschoten tot Utrecht, Zeist en De Bilt. Kies uw plaats voor meer informatie.</p>
+<p class="hero-sub" style="max-width:44em">Van Asch Elektrotechniek werkt vanuit Amersfoort. Het meeste werk doen wij in Midden-Nederland, van Nijkerk en Bunschoten tot Utrecht, Zeist en De Bilt. Voor bedrijven, VvE's en grotere projecten werken wij landelijk.</p>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="c"><div class="wg-map">{regiokaart(ic,"full")}</div>{blocks}
-<p class="lp-lead" style="margin-top:34px">Staat uw plaats er niet tussen? Bel ons op <a href="tel:{TELH}">{TEL}</a>. Wij werken ook in de omliggende dorpen.</p>
+<p class="lp-lead" style="margin-top:34px">Staat uw plaats er niet tussen? Bel ons op <a href="tel:{TELH}">{TEL}</a>. Wij werken ook in de omliggende dorpen en voor projecten in heel Nederland.</p>
 </div></section>'''
     ld = json.dumps({"@context":"https://schema.org","@type":"Electrician","@id":URL+"/#org","name":"Van Asch Elektrotechniek","url":URL+"/",
-        "areaServed":[{"@type":"City","name":c["n"]} for c in CITIES]},ensure_ascii=False)
+        "areaServed":[{"@type":"City","name":c["n"]} for c in CITIES]+[{"@type":"Country","name":"Nederland"}]},ensure_ascii=False)
     return shell("Werkgebied: elektricien in Amersfoort, Utrecht en Midden-Nederland | Van Asch",
                  "Van Asch Elektrotechniek werkt vanuit Amersfoort in Hoogland, Leusden, Soest, Baarn, Bunschoten-Spakenburg, Woudenberg, Nijkerk, Utrecht, Zeist en De Bilt.",
                  "werkgebied.html", main, ld, "", "page-lp")

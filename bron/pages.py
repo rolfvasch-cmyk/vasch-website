@@ -5,25 +5,25 @@ from scenes import meterkast_svg, keuken_svg
 MKQ = [
  # key, hoofdstuk, vraag, toelichting, uitleg, focus, opties[(waarde, titel, sub, icoon)], multi
  ("fase","De aansluiting","Welke aansluiting heeft u?","Kijk op het display of de sticker van uw elektriciteitsmeter.",
-  "Staat er 3x230V of 3x230/400V? Dan heeft u een 3-fase aansluiting. Staat er alleen 230V, dan is het 1-fase. Voor inductie, een warmtepomp of laadpaal is 3-fase vaak handig.",
+  "<b>De elektriciteitsmeter</b> is het kastje met een display of telwerk, meestal links of bovenaan in de meterkast. Op de sticker of het display staat 230V (1-fase) of 3x230V of 3x230/400V (3-fase). Voor inductie, een warmtepomp of laadpaal is 3-fase vaak handig.",
   "meter",[("1","230V","1-fase aansluiting","plug"),("3","3x230V","3-fase aansluiting","bolt"),("?","Weet ik niet","Wij kijken het na","alert")],False),
  ("type","De groepenkast","Wat ziet u in uw groepenkast?","Open de meterkast en kijk naar de zekeringen.",
-  "Witte automaten zet u met een klein schakelaartje omhoog en omlaag. Ronde porseleinen draaistoppen (smeltzekeringen) draait u erin: die zijn verouderd.",
+  "<b>De groepenkast</b> is het kastje met een rij schakelaars, naast of onder de meter. Elke schakelaar is een <b>groep</b>: één stroomkring in huis. Witte automaten zet u met een klein hendeltje omhoog en omlaag. Ronde porseleinen draaistoppen draait u erin: die zijn verouderd.",
   "gk",[("auto","Witte automaten","Schakelaars die u omhoog en omlaag zet","grid"),("stop","Ronde draaistoppen","Porseleinen zekeringen die u indraait","alert"),("mix","Een mix van beide","Deels automaten, deels stoppen","panel"),("?","Weet ik niet","Stuur ons later een foto","alert")],False),
  ("aardlek","De aardlekschakelaar","Hoeveel aardlekschakelaars heeft u?","Herken ze aan de testknop met een T erop.",
-  "Een aardlekschakelaar schakelt de stroom uit als er stroom weglekt, bijvoorbeeld via een persoon. Moderne kasten hebben er twee of meer, of een aardlekautomaat per groep.",
+  "<b>De aardlekschakelaar</b> is breder dan een gewone groep en heeft een klein knopje met een <b>T</b> (test). Hij schakelt de stroom uit als er stroom weglekt, bijvoorbeeld via een persoon. Moderne kasten hebben er twee of meer.",
   "al",[("0","Geen","Geen testknop te zien","alert"),("1","Eén","Eén schakelaar met testknop","shield"),("2","Twee of meer","Meerdere testknoppen","check"),("?","Weet ik niet","Wij kijken het na","alert")],False),
  ("hoofd","De hoofdschakelaar","Is er een hoofdschakelaar?","Een brede schakelaar waarmee alles in één keer uit gaat.",
-  "Met de hoofdschakelaar zet u in één handeling de hele installatie spanningsloos. Dat is veilig bij een storing of klus. Oudere kasten hebben er vaak geen.",
+  "<b>De hoofdschakelaar</b> is de brede schakelaar helemaal links of bovenaan de groepenkast, vaak met een rode of grijze hendel en 0 en I erop. Daarmee zet u in één keer de hele woning stroomloos. Oudere kasten hebben er vaak geen.",
   "hoofd",[("ja","Ja","Een brede schakelaar links of bovenaan","check"),("nee","Nee","Die zie ik niet","alert"),("?","Weet ik niet","Wij kijken het na","alert")],False),
  ("age","De leeftijd","Hoe oud is de groepenkast ongeveer?","Een schatting is genoeg. Het bouwjaar van de woning helpt.",
-  "Groepenkasten gaan lang mee, maar oude kasten hebben vaak te weinig aardlekbeveiliging en geen ruimte voor extra groepen.",
+  "Kijk naar het bouwjaar van de woning of naar een datum op de kast. Oude kasten hebben vaak te weinig aardlekbeveiliging en geen ruimte voor extra groepen.",
   "age",[("oud","Ouder dan 30 jaar","Vóór 1995 geplaatst","clock"),("mid","10 tot 30 jaar","Tussen 1995 en 2015","clock"),("nieuw","Jonger dan 10 jaar","Na 2015 geplaatst","check"),("?","Weet ik niet","Geen idee","alert")],False),
  ("trip","Storingen","Slaat er weleens iets af?","Een groep of de aardlekschakelaar.",
-  "Als er regelmatig iets afslaat, zit er ergens een oorzaak: een apparaat, vocht of een fout in de bedrading. Die zoeken wij op met meetapparatuur.",
+  "<b>Afslaan</b> betekent dat een schakelaar vanzelf naar beneden klapt en een deel van het huis geen stroom meer heeft. Gebeurt dat vaker, dan zit er een oorzaak achter: een apparaat, vocht of een fout in de bedrading.",
   "trip",[("vaak","Regelmatig","Meerdere keren per maand","alert"),("soms","Soms","Een paar keer per jaar","clock"),("nooit","Nooit","Het werkt gewoon","check")],False),
  ("extra","De toekomst","Komt er binnenkort iets bij?","Kies alles wat van toepassing is.",
-  "Grote verbruikers hebben een eigen groep nodig, en soms een 3-fase aansluiting. Dan houden wij daar meteen rekening mee.",
+  "Grote verbruikers hebben een eigen groep in de groepenkast nodig, en soms een 3-fase aansluiting. Dan houden wij daar meteen rekening mee.",
   "all",[("inductie","Inductie koken","Kookgroep met perilex","pot"),("wp","Warmtepomp","Eigen groep nodig","sun"),("laadpaal","Laadpaal","Via Laadpuntsnel","car"),("batterij","Thuisbatterij","Of zonnepanelen","battery"),("niets","Niets","Alles blijft zoals het is","check")],True),
 ]
 
@@ -35,14 +35,18 @@ MK_FAQ = [
  ("Wat gebeurt er na de meterkast-check?","U ontvangt de uitslag direct. Vraagt u een offerte aan, dan nemen wij binnen 1 werkdag contact op, eventueel na een foto van uw meterkast. U krijgt een vaste prijs vooraf."),
 ]
 
+LAB={'fase': 'de elektriciteitsmeter', 'type': 'de groepenkast', 'aardlek': 'de aardlekschakelaar', 'hoofd': 'de hoofdschakelaar', 'age': 'de hele groepenkast', 'trip': 'een groep (automaat)', 'extra': 'de groepenkast'}
+SUM={'fase': 'Waar vind ik de elektriciteitsmeter?', 'type': 'Wat is de groepenkast?', 'aardlek': 'Hoe herken ik een aardlekschakelaar?', 'hoofd': 'Hoe herken ik de hoofdschakelaar?', 'age': 'Hoe schat ik de leeftijd?', 'trip': 'Wat is afslaan?', 'extra': 'Waarom is dit belangrijk?'}
+
 def _q_html(ic):
     out = ""
     for n,(key,chap,q,sub,uit,focus,opts,multi) in enumerate(MKQ):
         ob = "".join(f'<button type="button" class="kh-o" data-v="{v}"><span class="kh-oi">{ic(i)}</span><b>{t}</b><small>{s}</small></button>' for v,t,s,i in opts)
         nxt = '<button type="button" class="btn btn-dark kh-next" disabled>Bekijk mijn advies</button>' if multi else ''
-        out += (f'<fieldset class="kh-q" data-key="{key}" data-focus="{focus}" data-chap="{chap}"{" data-multi" if multi else ""} hidden>'
-                f'<legend>{q}</legend><p class="kh-sub">{sub} <button type="button" class="kh-uit" aria-expanded="false">{ic("alert")}Uitleg</button></p>'
-                f'<p class="kh-ut" hidden>{uit}</p><div class="kh-os{" kh-os5" if len(opts)==5 else ""}">{ob}</div>{nxt}</fieldset>')
+        out += (f'<fieldset class="kh-q" data-key="{key}" data-focus="{focus}" data-chap="{chap}" data-lab="{LAB[key]}"{" data-multi" if multi else ""} hidden>'
+                f'<legend>{q}</legend><p class="kh-sub">{sub}</p>'
+                f'<details class="kh-wat"{" open" if n<4 else ""}><summary>{ic("alert")}{SUM[key]}</summary><p>{uit}</p></details>'
+                f'<div class="kh-os{" kh-os5" if len(opts)==5 else ""}">{ob}</div>{nxt}</fieldset>')
     return out
 
 CUR = ' aria-current="step"'
@@ -87,6 +91,7 @@ def get(g):
 <section class="kh" id="check" data-state="intro">
 <div class="kh-fbar"><img src="img/logo.png" alt="Van Asch Elektrotechniek" width="160" height="40"><button type="button" class="kc2-stop kh-stop" aria-label="Meterkast-check stoppen">Stoppen <span aria-hidden="true">&times;</span></button></div>
 <div class="kh-scene" aria-hidden="true">{meterkast_svg()}</div>
+<p class="kh-cap" hidden><span></span>Geel omlijnd: <b></b></p>
 <a class="kh-more" href="#meer" aria-label="Lees meer over de meterkast-check"><span>Meer uitleg</span><i></i></a>
 <div class="kh-chap" aria-hidden="true"><small id="khcn">Vraag 1 van {n}</small><b id="khct">De aansluiting</b></div>
 <div class="c kh-in">
@@ -128,6 +133,33 @@ def get(g):
 </div>
 </section>
 
+<section class="sec wiw"><div class="c wiw-g">
+<div class="wiw-v"><svg class="wiw-svg" viewBox="0 0 520 380" role="img" aria-label="Schema van een meterkast met hoofdaansluiting, elektriciteitsmeter, hoofdschakelaar, aardlekschakelaars en groepen">
+<rect x="0" y="0" width="520" height="380" rx="18" fill="#efe6d3"/>
+<rect x="34" y="250" width="120" height="104" rx="8" fill="#c9cbc8" stroke="#9a9c98" stroke-width="2"/><rect x="50" y="300" width="88" height="16" fill="#fff"/><rect x="50" y="300" width="88" height="4" fill="#c0392b"/><text x="94" y="314" text-anchor="middle" font-size="9" font-weight="700" fill="#333">NIET OPENEN</text>
+<path d="M74 250V196M94 250V196M114 250V196" stroke="#5b4636" stroke-width="5"/><path d="M94 250V196" stroke="#2f5fa8" stroke-width="5"/>
+<rect x="40" y="66" width="108" height="130" rx="10" fill="#f6f4ef" stroke="#b9b3a6" stroke-width="2"/><rect x="54" y="84" width="80" height="34" rx="4" fill="#a8cfa0"/><text x="94" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a2c" font-family="monospace">3x230V</text><rect x="58" y="132" width="72" height="16" fill="#fff" stroke="#ccc"/><text x="94" y="144" text-anchor="middle" font-size="8.5" fill="#333">3x230/400V</text>
+<path d="M148 160H190" stroke="#5b4636" stroke-width="4"/>
+<rect x="190" y="40" width="300" height="300" rx="10" fill="#f6f4ef" stroke="#b9b3a6" stroke-width="2"/>
+<path d="M206 70H474M206 196H474" stroke="#9aa09c" stroke-width="4"/>
+<rect x="210" y="96" width="62" height="74" rx="4" fill="#fff" stroke="#c9c3b6"/><rect x="226" y="110" width="30" height="28" rx="3" fill="#c0392b"/><text x="241" y="160" text-anchor="middle" font-size="9" fill="#555">0 - I</text>
+<g fill="#fff" stroke="#c9c3b6"><rect x="276" y="96" width="40" height="74" rx="4"/><rect x="276" y="222" width="40" height="74" rx="4"/></g>
+<g fill="#2f5fa8"><circle cx="306" cy="106" r="6"/><circle cx="306" cy="232" r="6"/></g><g fill="#fff" font-size="8" font-weight="700" text-anchor="middle"><text x="306" y="109">T</text><text x="306" y="235">T</text></g>
+<g fill="#fff" stroke="#c9c3b6"><rect x="320" y="96" width="28" height="74" rx="3"/><rect x="351" y="96" width="28" height="74" rx="3"/><rect x="382" y="96" width="28" height="74" rx="3"/><rect x="413" y="96" width="28" height="74" rx="3"/><rect x="444" y="96" width="28" height="74" rx="3"/><rect x="320" y="222" width="28" height="74" rx="3"/><rect x="351" y="222" width="28" height="74" rx="3"/><rect x="382" y="222" width="28" height="74" rx="3"/><rect x="413" y="222" width="28" height="74" rx="3"/><rect x="444" y="222" width="28" height="74" rx="3"/></g>
+<g fill="#222"><rect x="329" y="114" width="10" height="18" rx="2"/><rect x="360" y="114" width="10" height="18" rx="2"/><rect x="391" y="114" width="10" height="18" rx="2"/><rect x="422" y="114" width="10" height="18" rx="2"/><rect x="453" y="114" width="10" height="18" rx="2"/><rect x="329" y="240" width="10" height="18" rx="2"/><rect x="360" y="240" width="10" height="18" rx="2"/><rect x="391" y="240" width="10" height="18" rx="2"/><rect x="422" y="240" width="10" height="18" rx="2"/><rect x="453" y="240" width="10" height="18" rx="2"/></g>
+<g fill="#e3b400"><rect x="324" y="158" width="20" height="3"/><rect x="355" y="158" width="20" height="3"/><rect x="386" y="158" width="20" height="3"/><rect x="417" y="158" width="20" height="3"/><rect x="448" y="158" width="20" height="3"/><rect x="324" y="284" width="20" height="3"/><rect x="355" y="284" width="20" height="3"/><rect x="386" y="284" width="20" height="3"/><rect x="417" y="284" width="20" height="3"/><rect x="448" y="284" width="20" height="3"/></g>
+<g class="wiw-n" font-size="15" font-weight="800" text-anchor="middle">
+<circle cx="168" cy="300" r="15"/><text x="168" y="305">1</text>
+<circle cx="168" cy="96" r="15"/><text x="168" y="101">2</text>
+<circle cx="241" cy="190" r="15"/><text x="241" y="195">3</text>
+<circle cx="296" cy="316" r="15"/><text x="296" y="321">4</text>
+<circle cx="460" cy="316" r="15"/><text x="460" y="321">5</text>
+</g></svg></div>
+<div class="wiw-t"><h2>Wat zit er in uw meterkast?</h2>
+<p class="lead">Zo herkent u de onderdelen waar de check naar vraagt.</p>
+<ol class="wiw-l"><li><b>Hoofdaansluiting</b><span>De grijze kast met de kabel van de netbeheerder. Die is verzegeld: niet openen.</span></li><li><b>Elektriciteitsmeter</b><span>Telt uw verbruik. Op het display of de sticker ziet u of u 1-fase (230V) of 3-fase (3x230V) heeft.</span></li><li><b>Hoofdschakelaar</b><span>De brede schakelaar met 0 en I. Hiermee zet u in één keer de hele woning stroomloos.</span></li><li><b>Aardlekschakelaar</b><span>Herkenbaar aan het testknopje met een T. Schakelt de stroom uit als er stroom weglekt, bijvoorbeeld via een persoon.</span></li><li><b>Groepen (automaten)</b><span>Elke schakelaar is één stroomkring, bijvoorbeeld de keuken of de bovenverdieping. Slaat er een af, dan klapt het hendeltje omlaag.</span></li></ol>
+<p class="wiw-x">Ziet u ronde porseleinen stoppen die u erin draait? Dan heeft u een oude kast met smeltzekeringen. Die vervangen wij door een moderne groepenkast.</p>
+</div></div></section>
 <section class="sec" id="meer"><div class="c mkx">
 <div><span class="eyebrow">Groepenkast vervangen</span>
 <h2>Wanneer is uw meterkast aan vervanging toe?</h2>

@@ -6,7 +6,8 @@
       cnt=document.getElementById('khcnt'), chapN=document.getElementById('khcn'), chapT=document.getElementById('khct'),
       res=root.querySelector('.kh-res'), form=root.querySelector('.kh-form'), back=root.querySelector('.kh-back'),
       NS='http://www.w3.org/2000/svg', A={extra:[]}, cur=-1, view='nu',
-      RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      RM=matchMedia('(prefers-reduced-motion: reduce)').matches,
+      cap=root.querySelector('.kh-cap'), capT=cap&&cap.querySelector('b');
 
   /* ---------- camera ---------- */
   var FOCUS={intro:[930,470,1.05],meter:[725,290,2.3],gk:[990,400,1.75],al:[970,290,2.6],hoofd:[905,290,2.7],age:[990,430,1.4],trip:[1005,290,2.5],all:[900,440,1.25],result:[960,430,1.45]};
@@ -99,6 +100,7 @@
 
   /* ---------- vragen ---------- */
   function show(i){
+    var dw=qs[i].querySelector('.kh-wat'); if(dw&&innerWidth<820&&i>0&&!dw.dataset.t){dw.open=false;dw.dataset.t=1}
     cur=i; root.dataset.state='q';
     qs.forEach(function(q,j){q.hidden=j!==i});res.hidden=true;form.hidden=true;card.scrollTop=0;
     var q=qs[i]; segs.forEach(function(s,j){s.className=j<i?'done':(j===i?'on':'')});
@@ -107,7 +109,7 @@
     root.classList.remove('chap');void root.offsetWidth;root.classList.add('chap');
     var k=q.dataset.key, v=A[k];
     q.querySelectorAll('.kh-o').forEach(function(b){b.classList.toggle('sel',q.hasAttribute('data-multi')?A.extra.indexOf(b.dataset.v)>-1:b.dataset.v===v)});
-    cam(q.dataset.focus); draw(A);
+    cam(q.dataset.focus); draw(A); if(cap){capT.textContent=q.dataset.lab;cap.hidden=false;cap.classList.remove('in');void cap.offsetWidth;cap.classList.add('in')}
     var f=q.querySelector('.kh-o.sel')||q.querySelector('.kh-o'); if(f&&i>0)f.focus({preventScroll:true});
   }
   qs.forEach(function(q,i){
@@ -123,8 +125,6 @@
       setTimeout(function(){i+1<qs.length?show(i+1):result()},RM?0:420);
     })});
     if(nxt)nxt.addEventListener('click',result);
-    var u=q.querySelector('.kh-uit'), ut=q.querySelector('.kh-ut');
-    u.addEventListener('click',function(){var o=ut.hidden;ut.hidden=!o;u.setAttribute('aria-expanded',o)});
   });
   back.addEventListener('click',function(){
     if(!form.hidden){form.hidden=true;res.hidden=false;return}
@@ -135,7 +135,7 @@
   root.querySelector('.kh-start').addEventListener('click',function(){full(true);card.hidden=false;show(0)});
   root.querySelector('.kh-stop').addEventListener('click',function(){intro()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('kh-full'))intro()});
-  function intro(){full(false);root.dataset.state='intro';card.hidden=true;cam('intro');draw({type:'auto',aardlek:'2',hoofd:'ja',age:'nieuw',fase:'3'})}
+  function intro(){if(cap)cap.hidden=true;full(false);root.dataset.state='intro';card.hidden=true;cam('intro');draw({type:'auto',aardlek:'2',hoofd:'ja',age:'nieuw',fase:'3'})}
 
   /* ---------- uitslag ---------- */
   var P={fase:{'?':0},type:{stop:3,mix:2,'?':1},aardlek:{'0':3,'1':2,'?':1},hoofd:{nee:2,'?':1},age:{oud:2,mid:1,'?':1},trip:{vaak:2,soms:1}},
@@ -145,6 +145,7 @@
          age:{oud:'De kast is ouder dan 30 jaar en voldoet waarschijnlijk niet meer aan de huidige NEN 1010.'},
          trip:{vaak:'Er slaat regelmatig iets af. Daar zit een oorzaak achter die gevonden moet worden.',soms:'Er slaat af en toe iets af.'}};
   function result(){
+    if(cap)cap.hidden=true;
     var sc=0,f=[];
     Object.keys(P).forEach(function(k){sc+=(P[k][A[k]]||0);if(F[k]&&F[k][A[k]])f.push(F[k][A[k]])});
     var ex=A.extra.filter(function(x){return x!=='niets'});

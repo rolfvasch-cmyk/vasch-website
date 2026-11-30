@@ -57,6 +57,10 @@ def main():
             redirects[slug_of(fn)] = re.search(r'url=([a-z0-9-]+)\.html', s).group(1)
             continue
         sl = slug_of(fn)
+        if fn == '404.html':
+            mn = s.split('<main id="main">', 1)[1].split('</main>', 1)[0]
+            open(OUT + '/content/_404.html', 'w').write(fix_html(mn.strip()) + '\n')
+            continue
         title = re.search(r'<title>(.*?)</title>', s, re.S).group(1)
         desc = re.search(r'<meta name="description" content="(.*?)">', s, re.S).group(1)
         ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S).group(1)

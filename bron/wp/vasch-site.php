@@ -126,8 +126,13 @@ function vasch_render_404() {
     $p = ['title' => 'Pagina niet gevonden | Van Asch Elektrotechniek', 'desc' => '', 'ld' => '', 'bodycls' => 'page-404', 'scripts' => [], 'slug' => null, 'noindex' => true];
     vasch_prepare($p);
     status_header(404);
-    $u = vasch_base();
-    $main = '<section class="x-sec"><div class="c wp-tekst" style="padding:80px 0;max-width:720px"><h1>Deze pagina bestaat niet (meer)</h1><p>Misschien zoekt u een van deze pagina\'s:</p><p><a class="btn btn-cta" href="' . esc_url($u . '/') . '">Naar de homepage</a> <a class="btn btn-line" href="' . esc_url($u . '/diensten/') . '">Alle diensten</a> <a class="btn btn-line" href="' . esc_url($u . '/storingen/') . '">Storing melden</a></p></div></section>';
+    $f = VASCH_DIR . '/content/_404.html';
+    if (file_exists($f)) {
+        $main = vasch_fill(file_get_contents($f));
+    } else {
+        $u = vasch_base();
+        $main = '<section class="x-sec"><div class="c wp-tekst" style="padding:80px 0;max-width:720px"><h1>Deze pagina bestaat niet (meer)</h1><p><a class="btn btn-cta" href="' . esc_url($u . '/') . '">Naar de homepage</a></p></div></section>';
+    }
     vasch_output($p, $main);
 }
 

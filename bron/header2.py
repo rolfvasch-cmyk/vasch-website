@@ -32,8 +32,8 @@ def build(g):
     def header():
         wg = "".join(f'<a href="{pslug(p)}.html">{p}</a>' for p in PLAATSEN)
         kk = "".join(f'<a href="{u}">{t}</a>' for t,u in KEUKEN[1:])
-        def dl(items, extra=""):
-            return '<div class="dd2"><ul>' + "".join(f'<li><a href="{u}">{t}</a></li>' for t,u in items) + '</ul>' + extra + '</div>'
+        def dl(items, extra="", top="", foot=""):
+            return '<div class="dd2">' + top + '<ul>' + "".join(f'<li><a href="{u}">{t}</a></li>' for t,u in items) + '</ul>' + foot + extra + '</div>'
         PART = [("Meterkast of groepenkast vervangen","groepenkast-vervangen.html"),("Groepenkast uitbreiden","groepenkast-uitbreiden.html"),
                 ("Krachtstroom en 3-fase","3-fase-aansluiting.html"),("Elektra aanleggen","elektrotechnische-installaties.html"),
                 ("Verlichting","verlichting.html"),("Stopcontacten en schakelaars","stopcontacten.html"),("Beveiliging","beveiliging.html"),("Thuisbatterij","thuisbatterij.html")]
@@ -47,8 +47,11 @@ def build(g):
         f_mk = feat("meterkast-check.html","Meterkast-check","In 1 minuut weten of uw groepenkast nog veilig is")
         f_kk = feat("keuken-check.html#start","Keuken-check","Hoeveel groepen heeft uw nieuwe keuken nodig?")
         f_zk = feat("offerte.html?dienst=zakelijk","Zakelijke aanvraag","Bedrijfspand, VvE of project: binnen 1 werkdag reactie","Zakelijk")
+        def srch(i):
+            return f'<form class="dd2-s" role="search" action="diensten.html"><label class="vh" for="{i}">Zoek een dienst</label>{ic("search")}<input id="{i}" name="q" type="search" placeholder="Zoek een dienst" autocomplete="off"></form>'
+        alld = f'<a class="dd2-all" href="diensten.html">{ic("grid")}Alle diensten bekijken{ic("arrow")}</a>'
         nav = f'''<nav class="h2-nav" aria-label="Hoofdmenu">
-<div class="h2-it"><button type="button" class="h2-a" aria-expanded="false">Particulier {ic("chev","ic chev")}</button>{dl(PART, f_mk)}</div>
+<div class="h2-it"><button type="button" class="h2-a" aria-expanded="false">Particulier {ic("chev","ic chev")}</button>{dl(PART, f_mk, srch("dq1"), alld)}</div>
 <div class="h2-it"><button type="button" class="h2-a" aria-expanded="false">Zakelijk {ic("chev","ic chev")}</button>{dl(ZAK, f_zk)}</div>
 <div class="h2-it"><button type="button" class="h2-a" aria-expanded="false">Keukens {ic("chev","ic chev")}</button>{dl(KEUK, f_kk)}</div>
 <div class="h2-it"><a class="h2-a" href="storingen.html">Storingen</a></div>
@@ -56,7 +59,7 @@ def build(g):
 </nav>'''
         ml = lambda items: "".join(f'<a href="{u}">{t}</a>' for t,u in items)
         mob = f'''<nav class="h2-mob" id="mnav" aria-label="Mobiel menu"><div class="h2-mob-in">
-<details><summary>Particulier {ic("chev")}</summary><div>{ml(PART)}<a class="h2-mft" href="meterkast-check.html">Meterkast-check (keuzehulp)</a></div></details>
+<details><summary>Particulier {ic("chev")}</summary><div><span class="h2-ms">{srch("dq2")}</span>{ml(PART)}<a class="h2-mft" href="diensten.html">Alle diensten bekijken</a><a class="h2-mft" href="meterkast-check.html">Meterkast-check (keuzehulp)</a></div></details>
 <details><summary>Zakelijk {ic("chev")}</summary><div>{ml(ZAK)}</div></details>
 <details><summary>Keukens {ic("chev")}</summary><div>{ml(KEUK)}<a class="h2-mft" href="keuken-check.html#start">Keuken-check (keuzehulp)</a></div></details>
 <a class="h2-ml" href="storingen.html">Storingsdienst 24/7</a>
@@ -73,24 +76,26 @@ def build(g):
 </div>{mob}</header>'''
 
     def footer():
-        P = [("Groepenkast vervangen","groepenkast-vervangen.html"),("Groepenkast uitbreiden","groepenkast-uitbreiden.html"),("Krachtstroom en 3-fase","3-fase-aansluiting.html"),("Elektra aanleggen","elektrotechnische-installaties.html"),("Verlichting","verlichting.html"),("Storingsdienst 24/7","storingen.html")]
-        Z = [("Elektricien voor bedrijven","bedrijfsinstallaties.html"),("Nieuwbouw en renovatie","nieuwbouw-renovatie.html"),("Beheer en onderhoud","beheer-onderhoud.html"),("NEN 3140-inspectie","nen-3140-inspectie.html"),("Beveiliging","beveiliging.html"),("Laadpalen via Laadpuntsnel","https://laadpuntsnel.nl")]
-        K = KEUKEN + [("Meterkast-check","meterkast-check.html"),("Keuken-check","keuken-check.html")]
+        P = [("Groepenkast vervangen","groepenkast-vervangen.html"),("Krachtstroom en 3-fase","3-fase-aansluiting.html"),("Elektra aanleggen","elektrotechnische-installaties.html"),("Verlichting","verlichting.html"),("Thuisbatterij","thuisbatterij.html")]
+        Z = [("Elektricien voor bedrijven","bedrijfsinstallaties.html"),("Nieuwbouw en renovatie","nieuwbouw-renovatie.html"),("Beheer en onderhoud","beheer-onderhoud.html"),("NEN 3140-inspectie","nen-3140-inspectie.html"),("Laadpalen via Laadpuntsnel","https://laadpuntsnel.nl")]
+        K = KEUKEN
+        H = [("Meterkast-check","meterkast-check.html"),("Keuken-check","keuken-check.html")]
+        S = [("Offerte aanvragen","offerte.html"),("Storing melden","storingen.html"),("Projecten","projecten.html"),("Kennisbank","kennisbank.html"),("Werkgebied","werkgebied.html"),("Over ons","over-ons.html"),("Contact","contact.html")]
         li = lambda xs: "".join(f'<li><a href="{u}">{t}</a></li>' for t,u in xs)
-        top = ["Amersfoort","Leusden","Soest","Nijkerk","Utrecht","Zeist","Veenendaal"]
-        wg = ", ".join(f'<a href="{pslug(p)}.html">{p}</a>' for p in top)
-        return f'''<footer class="f2"><div class="c">
-<div class="f2-top"><div><img src="img/logo-wit.png" alt="Van Asch Elektrotechniek" width="792" height="199" loading="lazy"><p class="f2-slog">Elektrotechnisch installatiebedrijf uit Amersfoort.</p></div></div>
-<div class="f2-g">
-<details class="f2-d" open><summary><h4>Particulier</h4></summary><ul>{li(P)}</ul></details>
-<details class="f2-d" open><summary><h4>Zakelijk</h4></summary><ul>{li(Z)}</ul></details>
-<details class="f2-d" open><summary><h4>Keukens en keuzehulpen</h4></summary><ul>{li(K)}</ul></details>
-<div><h4>Contact</h4><address>Van Asch Elektrotechniek B.V.<br>Bitterkruid 23<br>3824 ND Amersfoort</address>
-<p><a href="tel:{TELH}">{TEL}</a><br><a href="mailto:{MAIL}">{MAIL}</a></p>
-<dl class="f2-h"><dt>Ma t/m vr</dt><dd>08:00–17:00</dd><dt>Storing</dt><dd>24/7 bereikbaar</dd></dl>
-<p class="f2-b"><span>NEN 1010</span><span>NEN 3140</span><span>VCA</span></p></div>
+        return f'''<footer class="f3"><div class="c">
+<div class="f3-top"><a href="index.html" class="f3-logo"><img src="img/logo.png" alt="Van Asch Elektrotechniek" width="792" height="199" loading="lazy"></a>
+<p>Van Asch Elektrotechniek is een elektrotechnisch installatiebedrijf voor woning, bedrijf en bouw. Vanuit Amersfoort, landelijk actief.</p></div>
+<div class="f3-g">
+<div><h4>Particulier</h4><ul>{li(P)}</ul><h4>Zakelijk</h4><ul>{li(Z)}</ul></div>
+<div><h4>Keukens</h4><ul>{li(K)}</ul><h4>Keuzehulpen</h4><ul>{li(H)}</ul></div>
+<div><h4>Klantenservice</h4><ul>{li(S)}</ul></div>
+<div><h4>Openingstijden</h4><dl class="f3-h"><dt>Ma t/m vr</dt><dd>08:00–17:00</dd><dt>Storingen</dt><dd>24/7 bereikbaar</dd></dl>
+<h4>Contact</h4><p class="f3-c"><a href="tel:{TELH}">Bel: {TEL}</a><br><a href="mailto:{MAIL}">Mail: {MAIL}</a></p>
+<address><b>Van Asch Elektrotechniek B.V.</b><br>Bitterkruid 23<br>3824 ND Amersfoort</address>
+<p class="f3-n">Dit is ons kantooradres, geen bezoekadres. Wij werken landelijk.</p>
+<p class="f3-n">KvK: 78403855</p></div>
 </div>
-<p class="f2-wgl">Werkgebied: {wg} en <a href="werkgebied.html">heel Midden-Nederland</a>.</p>
-<div class="f2-bot"><span>© 2026 Van Asch Elektrotechniek B.V. KvK 78403855. BTW NL003329515B66.</span><span><a href="over-ons.html">Over ons</a>. <a href="kennisbank.html">Kennisbank</a>. <a href="projecten.html">Projecten</a>. <a href="privacy.html">Privacy</a>.</span></div>
+<div class="f3-k"><span>NEN 1010</span><span>NEN 3140</span><span>VCA</span></div>
+<div class="f3-bot"><span>© 2026 Van Asch Elektrotechniek B.V.</span><span><a href="privacy.html">Privacybeleid</a></span></div>
 </div></footer>'''
     return header, footer

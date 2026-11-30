@@ -128,9 +128,10 @@
   })();
 
   /* voorinvullen via de URL */
-  var q=new URLSearchParams(location.search), map={kookgroep:'kookgroep',keuken:'keuken',groepenkast:'groepenkast',storing:'storing',zakelijk:'zakelijk',duurzaam:'duurzaam',klein:'elektra',verlichting:'elektra',installatie:'renovatie'},
+  var q=new URLSearchParams(location.search), map={kookgroep:'kookgroep',keuken:'keuken',groepenkast:'groepenkast',storing:'storing',zakelijk:'zakelijk',duurzaam:'duurzaam',klein:'elektra',verlichting:'elektra',installatie:'renovatie',anders:'elektra'},
       pre=map[q.get('dienst')]||q.get('dienst')||(q.get('type')==='storing'?'storing':'')||(/meterkast/.test(q.get('bron')||'')?'groepenkast':'');
   if(q.get('bron'))document.getElementById('ofbron').value=q.get('bron'); if(q.get('uitslag'))document.getElementById('ofuitslag').value=q.get('uitslag');
+  if(q.get('vraag')){var ta=f.querySelector('textarea[name=omschrijving]');if(ta)ta.value='Mijn vraag: '+q.get('vraag')}
   var r=pre&&f.querySelector('input[name=dienst][value="'+pre+'"]');
   if(r){r.checked=true;apply();show(2)}else{apply();show(1)}
 })();

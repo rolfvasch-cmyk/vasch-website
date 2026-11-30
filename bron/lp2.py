@@ -123,25 +123,59 @@ def get(g):
         return shell(d["title"], d["desc"], d["slug"]+".html", main, ld, "", "page-ds2")
 
     def overzicht():
-        from header2 import WONING, BEDRIJF
-        def grid(items):
-            return '<div class="x-cards x-cards--2">' + "".join(f'<a class="x-card" href="{u}"><span class="lo-badge">{ic(i)}</span><span class="x-card-t"><b>{t}</b><small>{d}</small></span>{ic("arrow")}</a>' for i,t,d,u in items) + '</div>'
+        G = [
+         ("Woning", [
+          ("panel","Groepenkast vervangen","Nieuwe kast, meestal in één dag","groepenkast-vervangen.html","meterkast stoppen zekering aardlek oud"),
+          ("grid","Groepenkast uitbreiden","Extra groep bijplaatsen","groepenkast-uitbreiden.html","groep erbij extra uitbreiding"),
+          ("bolt","Krachtstroom en 3-fase","Meer vermogen in huis","3-fase-aansluiting.html","krachtstroom 400v perilex vermogen aansluiting netbeheerder"),
+          ("cable","Elektra aanleggen","Verbouwing, aanbouw, herbedraden","elektrotechnische-installaties.html","verbouwing aanbouw renovatie herbedraden bedrading leidingen kabel zolder garage"),
+          ("bulb","Verlichting","Spots, led en buitenverlichting","verlichting.html","lamp spots led inbouwspots buitenverlichting tuin trap"),
+          ("plug","Stopcontacten en schakelaars","Extra punten, dimmers, usb","stopcontacten.html","stopcontact schakelaar dimmer usb wandcontactdoos"),
+          ("battery","Thuisbatterij","Opslag bij zonnepanelen","thuisbatterij.html","batterij accu zonnepanelen omvormer opslag saldering"),
+          ("shield","Beveiliging","Camera, alarm en intercom","beveiliging.html","camera alarm intercom deurbel beveiliging"),
+          ("alert","Storing of spoed","24/7 bereikbaar","storingen.html","storing spoed kortsluiting stroom uitgevallen aardlek slaat af"),
+         ]),
+         ("Keuken", [
+          ("home","Keuken voorbereiden","Sloop, elektra, water, stucwerk","keukeninstallatie.html","keuken sloop water afvoer stucwerk schilderen leidingschema"),
+          ("pot","Inductiekookplaat aansluiten","Kookgroep en perilex","inductiekookplaat-aansluiten.html","inductie kookplaat kookgroep perilex gas koken oven"),
+          ("cable","Kookeiland aansluiten","Stroom en water via de vloer","kookeiland-aansluiten.html","kookeiland eiland quooker vloer"),
+          ("build","Voor keukenzaken","Vaste partner voor het voorwerk","keukenzaken.html","keukenzaak keukenleverancier montage"),
+         ]),
+         ("Bedrijf en bouw", [
+          ("build","Elektricien voor bedrijven","Kantoor, bedrijfsunit, winkel","bedrijfsinstallaties.html","bedrijf kantoor bedrijfspand winkel horeca zakelijk"),
+          ("helmet","Nieuwbouw en renovatie","Voor aannemers en opdrachtgevers","nieuwbouw-renovatie.html","nieuwbouw aannemer bouw renovatie project"),
+          ("wrench","Beheer en onderhoud","Vast aanspreekpunt, ook VvE","beheer-onderhoud.html","onderhoud beheer vve appartement contract"),
+          ("check","NEN 3140-inspectie","Keuring met rapport","nen-3140-inspectie.html","nen 3140 keuring inspectie verzekering rapport"),
+          ("car","Laadpaal","Via ons zusterbedrijf Laadpuntsnel","https://laadpuntsnel.nl","laadpaal laadpunt auto elektrisch laden"),
+         ]),
+         ("Keuzehulpen", [
+          ("check","Meterkast-check","Is uw groepenkast nog veilig?","meterkast-check.html","check test meterkast groepenkast keuzehulp"),
+          ("check","Keuken-check","Hoeveel groepen heeft uw keuken nodig?","keuken-check.html","check keuken groepen keuzehulp"),
+         ]),
+        ]
+        def tile(i,t,d,u,k):
+            return f'<a class="ad-t" href="{u}" data-k="{t.lower()} {k}"><span class="ad-i">{ic(i)}</span><b>{t}</b><small>{d}</small></a>'
+        groups = "".join(f'<div class="ad-gr"><h2 class="dv-h">{n}</h2><div class="ad-g">{"".join(tile(*x) for x in items)}</div></div>' for n,items in G)
         main = f'''
 <section class="lo-hero"><div class="c">
 <nav class="crumb" aria-label="Kruimelpad"><a href="index.html">Home</a> / <span>Diensten</span></nav>
-<h1>Onze diensten</h1>
-<p class="lo-lead">Van een nieuwe groepenkast tot de complete elektra van een bedrijfspand. En als specialiteit: uw keuken klaarmaken voor montage.</p>
+<h1>Alle diensten</h1>
+<p class="lo-lead">Van een nieuwe groepenkast tot de complete elektra van een bedrijfspand. Zoek wat u nodig heeft, of kies hieronder.</p>
+<form class="ad-s" role="search" action="diensten.html" onsubmit="return false"><label class="vh" for="adq">Zoek een dienst</label>{ic("search")}<input id="adq" name="q" type="search" placeholder="Bijvoorbeeld: stopcontact, inductie, laadpaal" autocomplete="off"></form>
 </div></section>
 <section class="x-sec x-sec--tight"><div class="c">
-<a class="dv-feat" href="keukeninstallatie.html"><span><small>Onze specialiteit</small><b>Keuken voorbereiden</b><em>Sloop, elektra, water en afvoer, stucwerk en schilderwerk door één partij, volgens het leidingschema.</em></span><span class="mm-go">Bekijk {ic("arrow")}</span></a>
-<div class="dv-g"><div><h2 class="dv-h">Voor uw woning</h2>{grid(WONING)}</div><div><h2 class="dv-h">Voor bedrijf en bouw</h2>{grid(BEDRIJF)}</div></div>
-<div class="dv-row"><a class="hm-st" href="storingen.html"><span class="ct2-dot"></span><span class="hm-st-t"><b>Storingsdienst 24/7</b><small>Stroom uitgevallen of aardlek die afslaat? Wij komen eraan.</small></span><span class="hm-st-tel">{ic("phone")} {TEL}</span></a>
-<a class="dv-lp" href="https://laadpuntsnel.nl"><span class="lo-badge">{ic("car")}</span><span><b>Laadpaal nodig?</b><small>Die installeren wij via ons zusterbedrijf Laadpuntsnel.</small></span>{ic("arrow")}</a></div>
+<div class="ad-none" hidden><b>Staat uw elektradienst er niet tussen?</b><p>Vraag het ons gerust. Wij doen bijna alles op het gebied van elektra, ook als het hier niet genoemd staat.</p>
+<div class="ad-na"><a class="btn btn-cta" href="offerte.html?dienst=anders">Stel uw vraag</a><a class="btn btn-line" href="tel:{TELH}">{ic("phone")} {TEL}</a></div></div>
+{groups}
+<div class="ad-ask"><span class="ad-i">{ic("headset")}</span><span><b>Staat uw elektradienst er niet tussen?</b><small>Vraag het ons. Wij denken graag mee, ook over klussen die hier niet staan.</small></span><a class="btn btn-cta" href="offerte.html?dienst=anders">Vraag het ons</a></div>
 </div></section>
 {cta("Weet u niet precies wat u nodig heeft?")}
+<script>(function(){{var q=document.getElementById('adq'),ts=[].slice.call(document.querySelectorAll('.ad-t')),gs=[].slice.call(document.querySelectorAll('.ad-gr')),no=document.querySelector('.ad-none');
+function f(){{var v=q.value.toLowerCase().trim(),w=v.split(/\s+/),n=0;ts.forEach(function(t){{var ok=!v||w.every(function(x){{return t.dataset.k.indexOf(x)>-1}});t.hidden=!ok;if(ok)n++}});gs.forEach(function(g){{g.hidden=!g.querySelector('.ad-t:not([hidden])')}});no.hidden=n>0;var b=no.querySelector('.btn-cta');b.href=b.href.split('&')[0]+(v?'&vraag='+encodeURIComponent(q.value):'')}}
+q.addEventListener('input',f);var m=location.search.match(/[?&]q=([^&]*)/);if(m){{q.value=decodeURIComponent(m[1].replace(/\+/g,' '));f();q.focus()}}}})();</script>
 '''
         return shell("Diensten | Elektrotechniek voor woning en bedrijf | Van Asch Elektrotechniek",
-                     "Alle diensten van Van Asch Elektrotechniek: keuken voorbereiden, meterkast en groepenkast, elektra bij verbouwing, nieuwbouw en renovatie, bedrijfsinstallaties, NEN 3140, thuisbatterij, beveiliging en storingsdienst 24/7.",
+                     "Alle diensten van Van Asch Elektrotechniek: groepenkast, krachtstroom, elektra bij verbouwing, verlichting, keuken voorbereiden, bedrijfsinstallaties, NEN 3140, thuisbatterij, beveiliging en storingsdienst 24/7.",
                      "diensten.html", main, "{}", "", "page-dv")
 
     def hero_visual(d):

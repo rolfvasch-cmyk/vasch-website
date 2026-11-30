@@ -32,7 +32,7 @@ def get(g):
         return shell("Projecten | Groepenkasten, keukens en installaties | Van Asch","Bekijk recente projecten van Van Asch Elektrotechniek in Amersfoort en Midden-Nederland: groepenkasten, keukeninstallaties, uitbreidingen en thuisbatterijen.","projecten.html",main,ld)
     def sitemap():
         d = datetime.date.today().isoformat()
-        urls = "".join(f"<url><loc>{URL}/{'' if k=='index.html' else k}</loc><lastmod>{d}</lastmod></url>" for k in PAGES if k.endswith(".html"))
+        urls = "".join(f"<url><loc>{URL}/{'' if k=='index.html' else k}</loc><lastmod>{d}</lastmod></url>" for k in PAGES if k.endswith(".html") and k!="404.html")
         return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
     def robots():
         return f"User-agent: *\nAllow: /\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\nSitemap: {URL}/sitemap.xml\n"

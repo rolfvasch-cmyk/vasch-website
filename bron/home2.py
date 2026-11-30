@@ -12,7 +12,7 @@ def get(g):
     def page():
         import kennis
         KB = "".join(f'<a class="x-card kb-c" href="kennisbank-{a["slug"]}.html"><span class="pj-tag">{a["cat"]}</span><span class="x-card-t"><b>{a["t"]}</b></span>{ic("arrow")}</a>' for a in kennis.A[:3])
-        H1 = " ".join(f'<span class="w" style="--i:{i}">{w}</span>' for i,w in enumerate("Goed aangesloten, van meterkast tot keuken.".split()))
+        H1 = " ".join(f'<span class="w" style="--i:{i}">{w}</span>' for i,w in enumerate("Elektrotechniek voor woning, bedrijf en bouw".split()))
         merken = "".join(f'<span class="mk-{k}">{n}</span>' for k,n in MERKEN*4)
         steps = "".join(f'<li><span>{n}</span><b>{t}</b><p>{d}</p></li>' for n,(t,d) in enumerate(STEPS,1))
         faq = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in FAQ[:6])
@@ -36,21 +36,17 @@ def get(g):
                  ("p/keuken-ruw-2.jpg","Keuken na de sloop, nieuwe leidingen"),("p/verlichting-hal.jpg","Railspots en wandlampen in de hal")]
         strip = "".join(f'<figure><img src="img/{f}" alt="{t}" loading="lazy"><figcaption>{t}</figcaption></figure>' for f,t in STRIP)
         main = f'''
-<div class="intro" aria-hidden="true"><div class="intro-in"><img src="img/logo-wit.png" alt="" width="792" height="199"><span class="intro-ln"></span></div></div>
-<script>(function(){{var i=document.currentScript.previousElementSibling;try{{if(sessionStorage.getItem('vi')||matchMedia('(prefers-reduced-motion:reduce)').matches){{i.remove();return}}sessionStorage.setItem('vi','1')}}catch(e){{}}i.classList.add('go');setTimeout(function(){{i.remove()}},2100)}})();</script>
-<section class="hh hh--ph"><div class="c hh-g">
+<div class="intro" aria-hidden="true"><span class="intro-bg"></span><div class="intro-in"><img class="intro-w" src="img/logo-wit.png" alt="" width="792" height="199"><img class="intro-c" src="img/logo.png" alt="" width="792" height="199"><span class="intro-ln"><i></i></span></div></div>
+<script>(function(){{var i=document.currentScript.previousElementSibling,d=document.documentElement;try{{if(sessionStorage.getItem('vi')||matchMedia('(prefers-reduced-motion:reduce)').matches){{i.remove();return}}sessionStorage.setItem('vi','1')}}catch(e){{}}d.classList.add('intro-on');scrollTo(0,0);i.classList.add('go');setTimeout(function(){{var l=document.querySelector('.logo img'),b=i.querySelector('.intro-in');if(l&&b){{var r=l.getBoundingClientRect(),q=b.getBoundingClientRect();if(r.width&&r.top>-50){{b.style.setProperty('--tx',(r.left+r.width/2-q.left-q.width/2)+'px');b.style.setProperty('--ty',(r.top+r.height/2-q.top-q.height/2)+'px');b.style.setProperty('--sc',r.width/q.width)}}}}i.classList.add('fly');d.classList.remove('intro-on')}},1500);setTimeout(function(){{i.remove()}},2400)}})();</script>
+<section class="hh"><div class="c hh-g">
 <div class="hh-t">
 <p class="hh-eb"><span class="h2-pulse"></span>Elektrotechnisch installatiebedrijf uit Amersfoort</p>
-<h1>Elektrotechniek voor woning, bedrijf en bouw</h1>
-<p class="hh-sub">Van een nieuwe meterkast tot de complete installatie van een bedrijfspand. Volgens NEN 1010 en NEN 3140, met een vaste prijs vooraf en één aanspreekpunt in heel Midden-Nederland.</p>
+<h1>{H1}</h1>
+<p class="hh-sub">Van een nieuwe meterkast tot de complete installatie van een bedrijfspand. Volgens NEN 1010 en NEN 3140, met een vaste prijs vooraf en één aanspreekpunt. Vanuit Amersfoort, in Midden-Nederland en landelijk.</p>
 <div class="hh-act"><a class="btn btn-cta" href="offerte.html">Offerte aanvragen</a><a class="btn btn-ghost" href="tel:{TELH}">{ic("phone")} {TEL}</a></div>
 <ul class="hh-ticks"><li>NEN 1010</li><li>NEN 3140</li><li>VCA</li><li>Storingsdienst 24/7</li></ul>
 </div>
-<div class="hh-ph" aria-label="Foto's van ons werk">
-<figure class="hh-ph1"><img src="img/p/verdeelkast-bedrijf.jpg" alt="Verdeelkast in een bedrijfspand, aangelegd door Van Asch" fetchpriority="high"><figcaption>Verdeelkast bedrijfspand</figcaption></figure>
-<figure class="hh-ph2"><img src="img/p/keuken-donker.jpg" alt="Afgewerkte keuken met railspots en kookeiland"><figcaption>Keuken, klaar voor gebruik</figcaption></figure>
-<figure class="hh-ph3"><img src="img/p/nieuwbouw-vloer.jpg" alt="Elektraleidingen in een breedplaatvloer bij nieuwbouw"><figcaption>Nieuwbouw, leidingen in de vloer</figcaption></figure>
-</div>
+<div class="hh-v">{huis()}</div>
 </div>
 <div class="c hh-spot">
 <a class="hs hs--s" href="storingen.html"><span class="hs-tag"><span class="ct2-dot"></span>Nu bereikbaar, 24/7</span><b>Storing?</b><span class="hs-d">Stroom uitgevallen of aardlek die blijft afslaan? Wij komen eraan.</span><span class="hs-tel">{ic("phone")} {TEL}</span></a>

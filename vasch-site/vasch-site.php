@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261130.0648
+ * Version: 2.20261130.0704
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '34afd476');
+define('VASCH_VER', '77cce54d');
 define('VASCH_DIR', __DIR__);
 define('VASCH_MAIL', 'rolf@vasch.nl');
 
@@ -126,8 +126,13 @@ function vasch_render_404() {
     $p = ['title' => 'Pagina niet gevonden | Van Asch Elektrotechniek', 'desc' => '', 'ld' => '', 'bodycls' => 'page-404', 'scripts' => [], 'slug' => null, 'noindex' => true];
     vasch_prepare($p);
     status_header(404);
-    $u = vasch_base();
-    $main = '<section class="x-sec"><div class="c wp-tekst" style="padding:80px 0;max-width:720px"><h1>Deze pagina bestaat niet (meer)</h1><p>Misschien zoekt u een van deze pagina\'s:</p><p><a class="btn btn-cta" href="' . esc_url($u . '/') . '">Naar de homepage</a> <a class="btn btn-line" href="' . esc_url($u . '/diensten/') . '">Alle diensten</a> <a class="btn btn-line" href="' . esc_url($u . '/storingen/') . '">Storing melden</a></p></div></section>';
+    $f = VASCH_DIR . '/content/_404.html';
+    if (file_exists($f)) {
+        $main = vasch_fill(file_get_contents($f));
+    } else {
+        $u = vasch_base();
+        $main = '<section class="x-sec"><div class="c wp-tekst" style="padding:80px 0;max-width:720px"><h1>Deze pagina bestaat niet (meer)</h1><p><a class="btn btn-cta" href="' . esc_url($u . '/') . '">Naar de homepage</a></p></div></section>';
+    }
     vasch_output($p, $main);
 }
 

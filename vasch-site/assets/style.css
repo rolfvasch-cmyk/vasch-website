@@ -2515,3 +2515,64 @@ html.vck-lock .wa,html.vck-lock .stick{visibility:hidden}
 .lf-av li::before,.lf-av ul li::before{content:none!important;display:none!important}.lf-av ol{list-style:decimal}.lf-av ol>li{padding-left:4px}.lf-av ul{list-style:disc}
 .f4-k{align-items:center;gap:34px}.f4-k img{height:50px;width:auto;display:block}
 @media (max-width:520px){.f4-k{gap:24px}.f4-k img{height:42px}}
+
+/* ===== v7: menu storingen, intro-video, slepen ===== */
+.h2-st{color:#b3261e}
+.h2-st:hover{background:#fdecea}
+.h2-st-dot{width:8px;height:8px;border-radius:50%;background:#d93025;box-shadow:0 0 0 0 rgba(217,48,37,.5);animation:stp 2s infinite}
+@keyframes stp{0%{box-shadow:0 0 0 0 rgba(217,48,37,.45)}70%{box-shadow:0 0 0 8px rgba(217,48,37,0)}100%{box-shadow:0 0 0 0 rgba(217,48,37,0)}}
+.h2-ml-st{color:#b3261e!important;display:flex!important;align-items:center;gap:8px}
+@media (prefers-reduced-motion:reduce){.h2-st-dot{animation:none}}
+.intro-v{pointer-events:none;-webkit-user-select:none;user-select:none}
+.intro-v::-webkit-media-controls{display:none!important}
+.drag-x{cursor:grab}
+.drag-x.dragging{cursor:grabbing;scroll-snap-type:none!important;scroll-behavior:auto!important;user-select:none}
+.drag-x.dragging a,.drag-x.dragging img{pointer-events:none}
+.drag-x img{-webkit-user-drag:none;user-select:none}
+.sl-nav{display:flex;gap:8px}
+.sl-nav button{width:44px;height:44px;border-radius:50%;border:1px solid #cfdad5;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
+.sl-nav button:hover{background:var(--mint);border-color:#9fc2b4}
+.sl-nav button:disabled{opacity:.35;cursor:default}
+.sl-nav svg{width:18px;height:18px}
+.sl-nav .prev svg{transform:rotate(180deg)}
+.pj-st-r{scrollbar-width:none}
+.pj-st-r::-webkit-scrollbar{display:none}
+.pl3-b{flex:1;display:flex;flex-direction:column}
+.pl3-b>p{flex:none}
+.pl3-b ul{margin-top:auto}
+.pl3-b>p{min-height:4.65em}
+@media (max-width:900px){.pl3-b h3{min-height:0}}
+.pj-st .x-head{align-items:center}
+.pj-st .x-head-r{display:flex;align-items:center;gap:18px}
+
+/* homepage meterkast-check */
+.mkh{background:linear-gradient(180deg,#f3f8f5,#fff)}
+.mkh-g{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.mkh-k{font-size:14px;font-weight:700;color:var(--leaf);margin:0 0 8px}
+.mkh-t h2{margin:0 0 12px}
+.mkh-q{font-weight:700;margin:22px 0 12px;color:var(--ink)}
+.mkh-os{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mkh-o{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s}
+.mkh-o:hover{border-color:var(--leaf);box-shadow:0 6px 20px rgba(14,42,33,.08);transform:translateY(-1px)}
+.mkh-oi{grid-row:span 2;width:40px;height:40px;border-radius:12px;background:var(--mint);display:grid;place-items:center;color:var(--leaf)}
+.mkh-oi svg{width:20px;height:20px}
+.mkh-o b{font-size:15px;line-height:1.3}
+.mkh-o small{font-size:13px;color:#5a6a64;line-height:1.35}
+.mkh-v{display:block;border-radius:22px;overflow:hidden;background:#e9efe9;box-shadow:0 20px 50px rgba(14,42,33,.12)}
+.mkh-v svg{display:block;width:100%;height:auto}
+@media (max-width:900px){.mkh-g{grid-template-columns:1fr;gap:28px}.mkh-v{order:-1}}
+@media (max-width:520px){.mkh-os{grid-template-columns:1fr}}
+
+/* keuken-check: tekening leeft mee per vraag */
+.kc2 .kl-k{transition:transform 1.1s cubic-bezier(.65,0,.25,1);transform-box:view-box}
+.kc2[data-f=inductie] .kl-k{transform:scale(1.22);transform-origin:68% 82%}
+.kc2[data-f=main] .kl-k{transform:scale(1.12);transform-origin:50% 8%}
+.kc2[data-f=inductie] .kl-k [data-k].on:not([data-k=inductie]):not([data-k=main]),
+.kc2[data-f=main] .kl-k [data-k].on:not([data-k=main]){opacity:.28;transition:opacity .6s}
+.kc2 .kl-k circle.on,.kc2 .kl-k [data-k].on circle{animation:kcp 1.8s ease-in-out infinite}
+@keyframes kcp{50%{opacity:.45}}
+.kc2 .kl-k.kf-in{animation:kcin .7s ease both}
+@keyframes kcin{from{opacity:.6}to{opacity:1}}
+.kc2 .kq:not([hidden]){animation:kcq .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes kcq{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.kc2 .kl-k{transition:none;transform:none!important}.kc2 .kq:not([hidden]),.kc2 .kl-k circle.on{animation:none}}

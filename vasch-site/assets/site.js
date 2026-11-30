@@ -221,3 +221,25 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 if(h.indexOf('tel:')===0)gtag('event','click_tel',{link_url:h});else if(/wa\.me|whatsapp/i.test(h))gtag('event','click_whatsapp',{link_url:h})},true);
 /* Footer: nu geopend of gesloten (Amsterdamse tijd) */
 (function(){var el=document.querySelector('.f4-now');if(!el)return;try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var m=(+o.hour%24)*60+(+o.minute),wd=['Mon','Tue','Wed','Thu','Fri'].indexOf(o.weekday)>-1,open=wd&&m>=480&&m<1020;el.classList.toggle('open',open);el.querySelector('b').textContent=open?'Nu geopend':'Nu gesloten, storingen 24/7';el.hidden=false}catch(e){}})();
+
+/* Sleepbare sliders: met de muis vastpakken en schuiven, plus pijltjes */
+(function(){
+  var sel='.pj-st-r,.rv-tr,.pj-g-strip';
+  document.querySelectorAll(sel).forEach(function(el){
+    el.classList.add('drag-x');
+    var down=false,sx=0,sl=0,moved=0;
+    el.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=0;sx=e.clientX;sl=el.scrollLeft;});
+    addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4&&!el.classList.contains('dragging'))el.classList.add('dragging');moved=Math.abs(dx);el.scrollLeft=sl-dx;});
+    addEventListener('pointerup',function(){if(!down)return;down=false;if(el.classList.contains('dragging')){var w=(el.firstElementChild||{}).offsetWidth||300;el.classList.remove('dragging');var t=Math.round(el.scrollLeft/(w+14))*(w+14);el.scrollTo({left:t,behavior:'smooth'});}});
+    el.addEventListener('click',function(e){if(moved>6){e.preventDefault();e.stopPropagation();moved=0}},true);
+    el.addEventListener('dragstart',function(e){e.preventDefault()});
+  });
+  document.querySelectorAll('.sl-nav[data-for]').forEach(function(n){
+    var el=document.getElementById(n.dataset.for);if(!el)return;
+    var p=n.querySelector('.prev'),x=n.querySelector('.next');
+    function step(d){var w=(el.firstElementChild||{}).offsetWidth||300;el.scrollBy({left:d*(w+14)*2,behavior:'smooth'})}
+    function upd(){p.disabled=el.scrollLeft<4;x.disabled=el.scrollLeft+el.clientWidth>=el.scrollWidth-4}
+    p.addEventListener('click',function(){step(-1)});x.addEventListener('click',function(){step(1)});
+    el.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  });
+})();

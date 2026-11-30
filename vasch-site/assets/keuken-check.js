@@ -13,7 +13,7 @@
   }
   function lock(on){
     H.classList.toggle('kh-lock',on); root.classList.toggle('is-full',on);
-    if(!on){root.dataset.state='intro';card.hidden=true;light([],false)}
+    if(!on){root.dataset.state='intro';root.dataset.f='';card.hidden=true;light([],false)}
   }
   function show(i){
     cur=i; root.dataset.state='q'; card.hidden=false; res.hidden=true;
@@ -22,6 +22,10 @@
     back.hidden=i===0; card.scrollTop=0;
     var h=qs[i].querySelector('h2'); h&&h.focus({preventScroll:true});
     light(apps(),false);
+    var F=['apps','inductie','main','main','main','all'][i]||'all';
+    root.dataset.f=F; svg.classList.remove('kf-in');void svg.getBoundingClientRect();svg.classList.add('kf-in');
+    if(F==='inductie'||F==='main'){svg.querySelectorAll('[data-k="'+F+'"]').forEach(function(e){e.classList.add('on')})}
+    if(F==='all')light(apps(),true);
   }
   function start(){lock(true);show(0)}
   root.querySelector('.kc2-start').addEventListener('click',start);

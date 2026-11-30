@@ -122,7 +122,7 @@
         nxt.disabled=!A.extra.length; draw(A); return;
       }
       A[key]=b.dataset.v; q.querySelectorAll('.kh-o').forEach(function(x){x.classList.toggle('sel',x===b)}); draw(A);
-      setTimeout(function(){i+1<qs.length?show(i+1):result()},RM?0:420);
+      setTimeout(function(){var n=i+1;while(n<qs.length&&window.__khPre&&window.__khPre[qs[n].dataset.key]){delete window.__khPre[qs[n].dataset.key];n++}n<qs.length?show(n):result()},RM?0:420);
     })});
     if(nxt)nxt.addEventListener('click',result);
   });
@@ -174,11 +174,17 @@
   /* Formulier: koppelen aan het formulier van de WordPress-site (bijv. Gravity Forms / WPForms). */
 
   intro();
+  /* vanaf de homepage: direct starten met het gekozen antwoord */
+  try{var U=new URLSearchParams(location.search),pre=false;
+    qs.forEach(function(q){var key=q.dataset.key,v=U.get(key);if(v!==null&&key!=='extra'){A[key]=v;pre=true;(window.__khPre=window.__khPre||{})[key]=1}});
+    if(pre||U.has('start')){document.body.classList.remove('kh-pre');full(true);card.hidden=false;
+      var first=0;for(var j=0;j<qs.length;j++){if(A[qs[j].dataset.key]===undefined||qs[j].hasAttribute('data-multi')){first=j;break}}
+      show(first);window.__khDirect=1}}catch(e){}
 })();
 
 /* Openingstekst: pagina staat even vast, daarna komt de rest tevoorschijn (zoals Laadpuntsnel) */
 (function(){
-  var B=document.body,H=document.documentElement; if(!B.classList.contains('kh-pre')) return;
+  var B=document.body,H=document.documentElement; if(!B.classList.contains('kh-pre')||window.__khDirect) return;
   var on=true;
   if('scrollRestoration' in history)history.scrollRestoration='manual';
   scrollTo(0,0); H.classList.add('kh-lock');

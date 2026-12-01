@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261201.2028
+ * Version: 2.20261201.2029
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
@@ -742,3 +742,13 @@ add_action('edit_form_after_title', function ($post) {
 });
 add_filter('use_block_editor_for_post', function ($use, $post) { return metadata_exists('post', $post->ID, '_vasch_slug') ? false : $use; }, 10, 2);
 add_filter('display_post_states', function ($st, $post) { if ($post->post_type === 'page' && metadata_exists('post', $post->ID, '_vasch_slug')) $st['vasch'] = 'Van Asch-pagina'; return $st; }, 10, 2);
+
+/* Yoast: geen datum in het Google-voorbeeld van Van Asch-pagina's en projecten, zodat de datum niet meetelt in de lengte van de metabeschrijving */
+add_action('admin_enqueue_scripts', function ($hook) {
+    if ($hook !== 'post.php' && $hook !== 'post-new.php') return;
+    $id = isset($_GET['post']) ? (int) $_GET['post'] : 0;
+    $pt = $id ? get_post_type($id) : (isset($_GET['post_type']) ? sanitize_key($_GET['post_type']) : '');
+    if (!in_array($pt, ['page', 'vasch_project'], true)) return;
+    $js = 'if(window.wpseoScriptData&&window.wpseoScriptData.metabox){window.wpseoScriptData.metabox.metaDescriptionDate="";}';
+    foreach (['yoast-seo-post-edit-classic', 'yoast-seo-post-edit'] as $h) wp_add_inline_script($h, $js, 'before');
+}, 999);

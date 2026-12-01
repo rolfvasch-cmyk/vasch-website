@@ -1,0 +1,326 @@
+[
+{
+"cat": "Keuken",
+"title": "Keuken met kookeiland en railspots",
+"img": "img/p/keuken-donker.webp",
+"desc": "Kookeiland met inductiekookplaat met afzuiging, twee ingebouwde ovens, railverlichting en zwarte stopcontacten.",
+"pos": "50% 60%",
+"slug": "keuken-met-kookeiland-en-railspots",
+"order": 0
+},
+{
+"cat": "Verlichting",
+"title": "Tv-wand met verlichte nissen",
+"img": "img/p/verlichting-tv-wand.webp",
+"desc": "Inbouwspots in elke nis van de tv-wand, voor zacht sfeerlicht rond de tv.",
+"pos": "50% 62%",
+"slug": "tv-wand-met-verlichte-nissen",
+"order": 1
+},
+{
+"cat": "Verlichting",
+"title": "Wandlampen in de hal",
+"img": "img/p/verlichting-wandlampen.webp",
+"desc": "Wandlampen die licht naar boven en beneden over de wand werpen.",
+"pos": "30% 30%",
+"slug": "wandlampen-in-de-hal",
+"order": 2
+},
+{
+"cat": "Groepenkast",
+"title": "Twee kasten, 20 groepen",
+"img": "img/p/groepenkast-schneider-20.webp",
+"desc": "Ruime installatie met vier aardlekschakelaars, 20 groepen en een aparte 3-fase groep voor de laadpaal.",
+"pos": "50% 40%",
+"slug": "twee-kasten-20-groepen",
+"order": 3
+},
+{
+"cat": "Renovatie",
+"title": "Woning gestript, nieuwe leidingen",
+"img": "img/p/renovatie-erker-2.webp",
+"desc": "Vloer eruit bij een renovatie: nieuwe leidingen liggen klaar voordat de nieuwe vloer erin gaat.",
+"pos": "50% 55%",
+"slug": "woning-gestript-nieuwe-leidingen",
+"order": 4
+},
+{
+"cat": "Keuken",
+"title": "Keukenwand voorbereid",
+"img": "img/p/keuken-wand-voorbereid.webp",
+"desc": "Dozen en buizen ingefreesd voor werkblad, afzuigkap en apparatuur, naast de water- en afvoerpunten.",
+"pos": "50% 45%",
+"slug": "keukenwand-voorbereid",
+"order": 5
+},
+{
+"cat": "Verlichting",
+"title": "Ledverlichting in nissen en plafond",
+"img": "img/p/verlichting-nissen.webp",
+"desc": "Indirecte ledverlichting in wandnissen en een lichtlijn langs het plafond van een penthouse in aanbouw.",
+"pos": "60% 50%",
+"slug": "ledverlichting-in-nissen-en-plafond",
+"order": 6
+},
+{
+"cat": "Nieuwbouw",
+"title": "Elektra en water in de vloer",
+"img": "img/p/nieuwbouw-leidingen.webp",
+"desc": "Elektrabuizen, water en afvoer in één ronde aangelegd vóór het storten.",
+"pos": "50% 50%",
+"slug": "elektra-en-water-in-de-vloer",
+"order": 7
+},
+{
+"cat": "Keuken",
+"title": "Afgewerkte keuken met inbouwspots",
+"img": "img/p/keuken-klaar-1.webp",
+"desc": "Keuken in een woning met uitbouw: inbouwspots in het verlaagde plafond, stopcontacten in de achterwand en aansluitingen voor inductie, oven en combimagnetron.",
+"pos": "50% 45%",
+"slug": "afgewerkte-keuken-met-inbouwspots",
+"order": 8
+},
+{
+"cat": "Keuken",
+"title": "Keuken met kookplaat met afzuiging",
+"img": "img/p/keuken-nieuw-1.webp",
+"desc": "Strakke hoekkeuken met inbouwspots, zwarte stopcontacten in de achterwand en een inductiekookplaat met geïntegreerde afzuiging.",
+"pos": "50% 40%",
+"slug": "keuken-met-kookplaat-met-afzuiging",
+"order": 9
+},
+{
+"cat": "Keuken",
+"title": "Inbouwapparatuur aangesloten",
+"img": "img/p/keuken-nieuw-ovens.webp",
+"desc": "Oven en combimagnetron in een hoge kast, met de aansluitingen precies op de plek uit het leidingschema.",
+"pos": "50% 40%",
+"slug": "inbouwapparatuur-aangesloten",
+"order": 10
+},
+{
+"cat": "Keuken",
+"title": "Na de sloop: nieuwe leidingen",
+"img": "img/p/keuken-ruw-2.webp",
+"desc": "Oude keuken en tegels eruit. Nieuwe water- en afvoerleidingen en elektra aangelegd voordat er gestuct wordt.",
+"pos": "50% 55%",
+"slug": "na-de-sloop-nieuwe-leidingen",
+"order": 11
+},
+{
+"cat": "Keuken",
+"title": "Leidingen weggewerkt in de wand",
+"img": "img/p/keuken-leidingen.webp",
+"desc": "Nieuwe dozen en buizen ingefreesd volgens de maten van het leidingschema, klaar om dicht te stucen.",
+"pos": "50% 45%",
+"slug": "leidingen-weggewerkt-in-de-wand",
+"order": 12
+},
+{
+"cat": "Keuken",
+"title": "Wand klaar voor montage",
+"img": "img/p/keuken-gereed-1.webp",
+"desc": "Gestuct en geschilderd, met stopcontacten, water en afvoer op de juiste hoogte en wandlampen naast het raam. Klaar voor de keukenmonteur.",
+"pos": "50% 45%",
+"slug": "wand-klaar-voor-montage",
+"order": 13
+},
+{
+"cat": "Keuken",
+"title": "Keuken tijdens de voorbereiding",
+"img": "img/p/keuken-tijdens-1.webp",
+"desc": "Kasten geplaatst, de kookplaat gaat er zo in. De achterwand wordt na het aansluiten afgewerkt.",
+"pos": "50% 50%",
+"slug": "keuken-tijdens-de-voorbereiding",
+"order": 14
+},
+{
+"cat": "Verlichting",
+"title": "Wandlampen en railspots in de hal",
+"img": "img/p/verlichting-hal.webp",
+"desc": "Railsysteem met spots en wandlampen met licht naar boven en beneden, netjes weggewerkt.",
+"pos": "50% 15%",
+"slug": "wandlampen-en-railspots-in-de-hal",
+"order": 15
+},
+{
+"cat": "Verlichting",
+"title": "Trapverlichting in de wand",
+"img": "img/p/verlichting-trap.webp",
+"desc": "Inbouwlampjes in de trapwand voor veilig licht op de treden, zonder verblinding.",
+"pos": "50% 50%",
+"slug": "trapverlichting-in-de-wand",
+"order": 16
+},
+{
+"cat": "Groepenkast",
+"title": "Nieuwe 3-fase groepenkast",
+"img": "img/p/groepenkast-nieuw-3fase.webp",
+"desc": "Twee gekoppelde kasten met aardlekschakelaars, hoofdschakelaar en eigen groepen voor koken en airco.",
+"pos": "50% 45%",
+"slug": "nieuwe-3-fase-groepenkast",
+"order": 17
+},
+{
+"cat": "Groepenkast",
+"title": "Groepenkast met twee krachtgroepen",
+"img": "img/p/groepenkast-abb-krachtgroep.webp",
+"desc": "Nieuwe groepenkast met twee 3-fase krachtgroepen, aardlekautomaten en een 4-polige hoofdschakelaar. Elke groep genummerd en gemerkt.",
+"pos": "50% 35%",
+"slug": "groepenkast-met-twee-krachtgroepen",
+"order": 18
+},
+{
+"cat": "Groepenkast",
+"title": "Groepenkast met aardlekschakelaars",
+"img": "img/p/groepenkast-schneider.webp",
+"desc": "Groepenkast met twee aardlekschakelaars, acht groepen en een 4-polige hoofdschakelaar, met ruimte voor uitbreiding.",
+"pos": "50% 35%",
+"slug": "groepenkast-met-aardlekschakelaars",
+"order": 19
+},
+{
+"cat": "Renovatie",
+"title": "Leidingen in de vloer bij een renovatie",
+"img": "img/p/renovatie-vloer-leidingen.webp",
+"desc": "Vloer opengemaakt voor nieuwe elektraleidingen naar de nieuwe punten in de woonkamer, netjes weggewerkt.",
+"pos": "50% 50%",
+"slug": "leidingen-in-de-vloer-bij-een-renovatie",
+"order": 20
+},
+{
+"cat": "Renovatie",
+"title": "Aanbouw met nieuwe elektra",
+"img": "img/p/verbouwing-aanbouw-elektra.webp",
+"desc": "In een aanbouw de lichtpunten in het plafond en de stopcontacten in de wanden voorbereid, vóór het afwerken.",
+"pos": "50% 55%",
+"slug": "aanbouw-met-nieuwe-elektra",
+"order": 21
+},
+{
+"cat": "Keuken",
+"title": "Wandcontactdozen voorbereid",
+"img": "img/p/keuken-wcd-voorbereid.webp",
+"desc": "Stopcontacten voor het aanrecht en de apparatuur op de juiste hoogte, klaar voor de keukenmontage.",
+"pos": "50% 30%",
+"slug": "wandcontactdozen-voorbereid",
+"order": 22
+},
+{
+"cat": "Groepenkast",
+"title": "Bestaande kast uitgebreid",
+"img": "img/p/groepenkast-uitgebreid.webp",
+"desc": "Extra groepenkast naast de bestaande installatie, zodat er ruimte is voor nieuwe verbruikers.",
+"pos": "50% 45%",
+"slug": "bestaande-kast-uitgebreid",
+"order": 23
+},
+{
+"cat": "Zakelijk",
+"title": "Verdeelkast bedrijfspand",
+"img": "img/p/verdeelkast-bedrijf.webp",
+"desc": "Verdeelinrichting met krachtgroepen, aardlekautomaten en tijdklok, volledig gemerkt.",
+"pos": "50% 40%",
+"slug": "verdeelkast-bedrijfspand",
+"order": 24
+},
+{
+"cat": "Zakelijk",
+"title": "Batterijopslag bij een bedrijf",
+"img": "img/p/batterijopslag-bedrijf.webp",
+"desc": "Twee energieopslagsystemen geplaatst en aangesloten op de installatie van het bedrijf.",
+"pos": "50% 55%",
+"slug": "batterijopslag-bij-een-bedrijf",
+"order": 25
+},
+{
+"cat": "VvE",
+"title": "Meterruimte met tussenmeters",
+"img": "img/p/meterruimte-vve.webp",
+"desc": "Hoofdverdeling en tussenmeters per unit in een appartementengebouw.",
+"pos": "40% 45%",
+"slug": "meterruimte-met-tussenmeters",
+"order": 26
+},
+{
+"cat": "Nieuwbouw",
+"title": "Leidingen in de vloer",
+"img": "img/p/nieuwbouw-vloer.webp",
+"desc": "Elektra en afvoer aangelegd op de breedplaatvloer, vóór het storten van het beton.",
+"pos": "50% 50%",
+"slug": "leidingen-in-de-vloer",
+"order": 27
+},
+{
+"cat": "Renovatie",
+"title": "Nieuwe leidingen bij een verbouwing",
+"img": "img/p/renovatie-wand.webp",
+"desc": "Bij een complete renovatie elektra, water en afvoer opnieuw aangelegd.",
+"pos": "50% 50%",
+"slug": "nieuwe-leidingen-bij-een-verbouwing",
+"order": 28
+},
+{
+"cat": "Verlichting",
+"title": "Ledverlichting onder de traptreden",
+"img": "img/p/trapverlichting-poster.webp",
+"desc": "Trapverlichting die trede voor trede aangaat, net na het aansluiten.",
+"pos": "50% 40%",
+"slug": "ledverlichting-onder-de-traptreden",
+"order": 29
+},
+{
+"cat": "Groepenkast",
+"title": "Oude kast met draaistoppen",
+"img": "img/p/groepenkast-oud-stoppen.webp",
+"desc": "Zo'n kast komen wij nog regelmatig tegen: draaistoppen en geen aardlekbeveiliging per groep. Tijd voor een nieuwe groepenkast.",
+"pos": "50% 50%",
+"slug": "oude-kast-met-draaistoppen",
+"order": 30
+},
+{
+"cat": "Groepenkast",
+"title": "Groepenkast vervangen, 3-fase",
+"img": "img/groepenkast-abb.webp",
+"desc": "Kast met draaistoppen vervangen door een 3-fase groepenkast met aardlekautomaten, klaar voor inductie en laadpaal.",
+"pos": "50% 30%",
+"slug": "groepenkast-vervangen-3-fase",
+"order": 31
+},
+{
+"cat": "Uitbreiding",
+"title": "Kookgroep en extra groepen",
+"img": "img/meterkast-installatie.webp",
+"desc": "Kast uitgebreid met een kookgroep voor inductie en eigen groepen voor oven en vaatwasser.",
+"pos": "50% 40%",
+"slug": "kookgroep-en-extra-groepen",
+"order": 32
+},
+{
+"cat": "Grondkabel",
+"title": "Voeding naar tuinhuis",
+"img": "img/graafwerk.webp",
+"desc": "Grondkabel gelegd naar het tuinhuis, met eigen groep en buitenstopcontacten.",
+"pos": "50% 50%",
+"slug": "voeding-naar-tuinhuis",
+"order": 33
+},
+{
+"cat": "Thuisbatterij",
+"title": "Thuisbatterij geplaatst",
+"img": "img/p/thuisbatterij-sigenergy-1.webp",
+"desc": "Thuisbatterij geplaatst en aangesloten op een eigen groep in de meterkast.",
+"pos": "50% 60%",
+"slug": "thuisbatterij-geplaatst",
+"order": 34
+},
+{
+"cat": "Meterkast",
+"title": "Nieuwe meterkast na renovatie",
+"img": "img/meterkast-nieuw.webp",
+"desc": "Meterkast vernieuwd tijdens een renovatie, doorgemeten en opgeleverd met groepenschema.",
+"pos": "50% 40%",
+"slug": "nieuwe-meterkast-na-renovatie",
+"order": 35
+}
+]

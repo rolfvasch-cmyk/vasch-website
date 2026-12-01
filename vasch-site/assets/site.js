@@ -110,7 +110,7 @@
       lt.setAttribute('y',5); lab.setAttribute('transform','translate('+d.x+' '+d.y+')'); lab.style.opacity=1;
       m.querySelector('.wkm-h').textContent='Elektricien in '+d.n;var c=m.querySelector('.wkm-card');c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');
       m.querySelector('.wkm-adv').textContent=adv(d);
-      var L=d.v==null||d.v>=40?[['Groepenkast vervangen',(window.VB||'')+'/groepenkast-vervangen/'],['Kookgroep voor inductie',(window.VB||'')+'/inductiekookplaat-aansluiten/'],['Keuken voorbereiden',(window.VB||'')+'/keukeninstallatie/']]:[['Groepen uitbreiden',(window.VB||'')+'/groepenkast-vervangen/'],['Keuken voorbereiden',(window.VB||'')+'/keukeninstallatie/'],['Thuisbatterij',(window.VB||'')+'/thuisbatterij/']];
+      var L=d.v==null||d.v>=40?[['Groepenkast vervangen',(window.VB||'')+'/groepenkast-vervangen/'],['Kookgroep voor inductie',(window.VB||'')+'/inductiekookplaat-aansluiten/'],['Keuken voorbereiden',(window.VB||'')+'/keuken-voorbereiden/']]:[['Groepen uitbreiden',(window.VB||'')+'/groepenkast-vervangen/'],['Keuken voorbereiden',(window.VB||'')+'/keuken-voorbereiden/'],['Thuisbatterij',(window.VB||'')+'/thuisbatterij/']];
       m.querySelector('.wkm-do').innerHTML=L.map(function(x){return '<a href="'+x[1]+'">'+x[0]+' in '+d.n+'<span aria-hidden="true">→</span></a>'}).join('');
     }
     paths.forEach(function(p){

@@ -1,10 +1,11 @@
 {
-"ikea-keuken-voorbereiden": "keukeninstallatie",
+"ikea-keuken-voorbereiden": "keuken-voorbereiden",
+"keukeninstallatie": "keuken-voorbereiden",
 "kookgroep-aanleggen": "inductiekookplaat-aansluiten",
-"leidingschema": "keukeninstallatie",
+"leidingschema": "keuken-voorbereiden",
 "privacy-policy": "privacyverklaring",
 "privacy": "privacyverklaring",
-"quooker-aansluiten": "keukeninstallatie",
+"quooker-aansluiten": "keuken-voorbereiden",
 "van-gas-naar-inductie": "inductiekookplaat-aansluiten",
 "onderhoud": ""
 }

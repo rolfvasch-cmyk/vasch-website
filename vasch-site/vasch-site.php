@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261201.0539
+ * Version: 2.20261201.0542
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '33cfd0e2');
+define('VASCH_VER', 'b0dae205');
 define('VASCH_DIR', __DIR__);
 define('VASCH_MAIL', 'rolf@vasch.nl');
 
@@ -119,7 +119,7 @@ function vasch_render($slug) {
     vasch_prepare($p);
     status_header(200);
     $main = file_get_contents(VASCH_DIR . '/content/' . ($slug === '' ? 'index' : $slug) . '.html');
-    vasch_output($p, vasch_fill($main));
+    vasch_output($p, apply_filters('vasch_main', vasch_fill($main), $slug));
 }
 
 function vasch_render_wp_page() {
@@ -165,7 +165,7 @@ function vasch_strip_trackers() {
 
 function vasch_output($p, $main) {
     $T = vasch_assets();
-    $canon = $p['slug'] !== null ? vasch_url($p['slug']) : '';
+    $canon = $p['slug'] !== null ? vasch_url($p['slug']) : (string) ($GLOBALS['vasch_canon'] ?? '');
     $title = $p['title'];
     $desc = $p['desc'];
     $noindex = !empty($p['noindex']);
@@ -189,6 +189,7 @@ function vasch_output($p, $main) {
 <link rel="preload" href="<?php echo esc_url($T . '/fonts/inter.woff2'); ?>" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="<?php echo esc_url($T . '/fonts/inter-tight.woff2'); ?>" as="font" type="font/woff2" crossorigin>
 <?php if (!empty($p['ld'])): ?><script type="application/ld+json"><?php echo vasch_fill($p['ld']); ?></script>
+<?php endif; ?><?php if ($p['slug'] && strpos((string) ($p['ld'] ?? ''), 'BreadcrumbList') === false): ?><script type="application/ld+json"><?php echo wp_json_encode(['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => vasch_url('')], ['@type' => 'ListItem', 'position' => 2, 'name' => trim(explode('|', html_entity_decode($p['title'], ENT_QUOTES, 'UTF-8'))[0]), 'item' => vasch_url($p['slug'])]]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
 <?php endif; ?>
 <script>window.VB=<?php echo wp_json_encode(vasch_base()); ?>;window.VCL=<?php echo wp_json_encode((string) get_option('clarity_project_id', 'z3wez91fno') ?: 'z3wez91fno'); ?>;
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
@@ -275,6 +276,7 @@ function vasch_sitemap() {
         $pr = $s === '' ? '1.0' : (strpos($s, 'elektricien-') === 0 || strpos($s, 'kennisbank-') === 0 ? '0.7' : '0.8');
         echo '<url><loc>' . esc_url(vasch_url($s)) . '</loc><lastmod>' . $d . '</lastmod><priority>' . $pr . "</priority></url>\n";
     }
+    if (function_exists('vasch_pj_posts')) foreach (vasch_pj_posts() as $pp) echo '<url><loc>' . esc_url(get_permalink($pp)) . '</loc><lastmod>' . get_the_modified_date('Y-m-d', $pp) . "</lastmod><priority>0.6</priority></url>\n";
     echo '</urlset>';
 }
 add_filter('wpseo_enable_xml_sitemap', function ($on) { return vasch_is_live() ? false : $on; });
@@ -539,3 +541,103 @@ function vasch_settings_page() {
     submit_button($live ? 'Terug naar testmodus' : 'Zet de nieuwe website live', $live ? 'secondary' : 'primary');
     echo '</form><p>Aanvragen gaan naar ' . esc_html(VASCH_MAIL) . ' en worden ook bewaard onder <a href="' . esc_url(admin_url('edit.php?post_type=vasch_aanvraag')) . '">Aanvragen</a>.</p></div>';
 }
+
+/* =====================================================================
+   PROJECTEN: eigen pagina per project, te bewerken in WordPress
+   ===================================================================== */
+add_action('init', function () {
+    register_post_type('vasch_project', [
+        'labels' => ['name' => 'Projecten', 'singular_name' => 'Project', 'add_new' => 'Nieuw project', 'add_new_item' => 'Nieuw project toevoegen', 'edit_item' => 'Project bewerken', 'all_items' => 'Alle projecten'],
+        'public' => true, 'show_in_rest' => true, 'menu_icon' => 'dashicons-portfolio', 'menu_position' => 21,
+        'supports' => ['title', 'editor', 'thumbnail', 'excerpt', 'page-attributes'],
+        'rewrite' => ['slug' => 'projecten', 'with_front' => false], 'has_archive' => false,
+    ]);
+    if (get_option('vasch_pj_flush') !== '2') { flush_rewrite_rules(false); update_option('vasch_pj_flush', '2'); }
+});
+function vasch_pj_cats() { return ['Groepenkast','Uitbreiding','Meterkast','Keuken','Verlichting','Renovatie','Nieuwbouw','Zakelijk','VvE','Thuisbatterij','Beveiliging','Grondkabel']; }
+add_action('add_meta_boxes', function () {
+    add_meta_box('vasch_pj', 'Projectgegevens', function ($post) {
+        wp_nonce_field('vasch_pj', 'vasch_pj_n');
+        $c = get_post_meta($post->ID, '_vasch_cat', true); $pl = get_post_meta($post->ID, '_vasch_plaats', true);
+        echo '<p><label><b>Categorie</b><br><select name="vasch_cat" style="width:100%">';
+        foreach (vasch_pj_cats() as $o) echo '<option' . selected($c, $o, false) . '>' . esc_html($o) . '</option>';
+        echo '</select></label></p><p><label><b>Plaats</b> (optioneel)<br><input name="vasch_plaats" value="' . esc_attr($pl) . '" style="width:100%" placeholder="Bijv. Amersfoort"></label></p>';
+        echo '<p style="color:#666">Foto: stel een <b>uitgelichte afbeelding</b> in. Extra foto\'s kunt u in de tekst toevoegen met een galerij-blok. De korte samenvatting komt op het overzicht.</p>';
+    }, 'vasch_project', 'side');
+});
+add_action('save_post_vasch_project', function ($id) {
+    if (!isset($_POST['vasch_pj_n']) || !wp_verify_nonce($_POST['vasch_pj_n'], 'vasch_pj') || !current_user_can('edit_post', $id)) return;
+    update_post_meta($id, '_vasch_cat', sanitize_text_field($_POST['vasch_cat'] ?? ''));
+    update_post_meta($id, '_vasch_plaats', sanitize_text_field($_POST['vasch_plaats'] ?? ''));
+});
+/* eenmalig de bestaande projecten importeren */
+add_action('admin_init', function () {
+    if (get_option('vasch_pj_imported') === '1' || !current_user_can('manage_options')) return;
+    $f = VASCH_DIR . '/content/projects.json'; if (!file_exists($f)) return;
+    update_option('vasch_pj_imported', '1');
+    if (get_posts(['post_type' => 'vasch_project', 'post_status' => 'any', 'numberposts' => 1])) return;
+    foreach (json_decode(file_get_contents($f), true) as $p) {
+        $id = wp_insert_post(['post_type' => 'vasch_project', 'post_status' => 'publish', 'post_title' => $p['title'], 'post_name' => $p['slug'],
+            'post_excerpt' => $p['desc'], 'post_content' => '<!-- wp:paragraph --><p>' . esc_html($p['desc']) . '</p><!-- /wp:paragraph -->', 'menu_order' => (int) $p['order']]);
+        if ($id && !is_wp_error($id)) { update_post_meta($id, '_vasch_cat', $p['cat']); update_post_meta($id, '_vasch_img', $p['img']); update_post_meta($id, '_vasch_pos', $p['pos']); }
+    }
+});
+function vasch_pj_img($id, $size = 'large') {
+    if (has_post_thumbnail($id)) return [get_the_post_thumbnail_url($id, $size), '50% 50%'];
+    $i = get_post_meta($id, '_vasch_img', true);
+    return [$i ? vasch_assets() . '/' . $i : vasch_assets() . '/img/vasch-delen.jpg', get_post_meta($id, '_vasch_pos', true) ?: '50% 50%'];
+}
+function vasch_pj_posts($args = []) {
+    return get_posts(array_merge(['post_type' => 'vasch_project', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => ['menu_order' => 'ASC', 'date' => 'DESC']], $args));
+}
+function vasch_pj_card($p, $h = 'h2', $more = true) {
+    $c = get_post_meta($p->ID, '_vasch_cat', true); [$img, $pos] = vasch_pj_img($p->ID, 'medium_large');
+    $ex = get_the_excerpt($p); $t = get_the_title($p);
+    return '<article class="pj pj2" data-c="' . esc_attr($c) . '"><a href="' . esc_url(get_permalink($p)) . '" class="pj-lk"><img src="' . esc_url($img) . '" alt="' . esc_attr($t) . '" loading="lazy" style="object-position:' . esc_attr($pos) . '"><div><span class="pj-tag">' . esc_html($c) . '</span><' . $h . '>' . esc_html($t) . '</' . $h . '>'
+        . ($more ? '<p>' . esc_html($ex) . '</p><span class="pj-more">Bekijk project →</span>' : '') . '</div></a></article>';
+}
+/* overzicht /projecten/ vullen met de projecten uit WordPress */
+add_filter('vasch_main', function ($main, $slug) {
+    if ($slug !== 'projecten') return $main;
+    $ps = vasch_pj_posts(); if (!$ps) return $main;
+    $cats = []; foreach ($ps as $p) { $c = get_post_meta($p->ID, '_vasch_cat', true); if ($c) $cats[$c] = 1; }
+    ksort($cats);
+    $fil = '<button class="pj-f on" data-f="">Alle</button>'; foreach (array_keys($cats) as $c) $fil .= '<button class="pj-f" data-f="' . esc_attr($c) . '">' . esc_html($c) . '</button>';
+    $cards = ''; foreach ($ps as $p) $cards .= vasch_pj_card($p);
+    $main = preg_replace('~<!--PJF-->.*?<!--/PJF-->~s', $fil, $main);
+    return preg_replace('~<!--PJ-->.*?<!--/PJ-->~s', $cards, $main);
+}, 10, 2);
+function vasch_render_project($post) {
+    $t = get_the_title($post); $c = get_post_meta($post->ID, '_vasch_cat', true); $pl = get_post_meta($post->ID, '_vasch_plaats', true);
+    [$img, $pos] = vasch_pj_img($post->ID, 'large');
+    $D = ['Groepenkast' => ['Groepenkast vervangen', 'groepenkast-vervangen'], 'Uitbreiding' => ['Groepenkast uitbreiden', 'groepenkast-uitbreiden'], 'Meterkast' => ['Groepenkast vervangen', 'groepenkast-vervangen'],
+          'Keuken' => ['Keuken voorbereiden', 'keuken-voorbereiden'], 'Verlichting' => ['Verlichting', 'verlichting'], 'Renovatie' => ['Nieuwbouw en renovatie', 'nieuwbouw-renovatie'],
+          'Nieuwbouw' => ['Nieuwbouw en renovatie', 'nieuwbouw-renovatie'], 'Zakelijk' => ['Elektrotechnische installaties', 'bedrijfsinstallaties'], 'VvE' => ['Technisch beheer en onderhoud', 'beheer-onderhoud'],
+          'Thuisbatterij' => ['Thuisbatterij aansluiten', 'thuisbatterij'], 'Beveiliging' => ['Alarm- en camerasystemen', 'beveiliging'], 'Grondkabel' => ['Elektra aanleggen', 'elektrotechnische-installaties']];
+    [$dn, $ds] = $D[$c] ?? ['Onze diensten', 'diensten'];
+    $ex = get_the_excerpt($post);
+    $p = ['title' => $t . ($pl ? ' in ' . $pl : '') . ' | Project Van Asch Elektrotechniek', 'desc' => wp_trim_words($ex, 28, '…'), 'bodycls' => 'page-pjd', 'scripts' => [], 'slug' => null, 'noindex' => false,
+          'ld' => wp_json_encode(['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
+              ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => vasch_url('')], ['@type' => 'ListItem', 'position' => 2, 'name' => 'Projecten', 'item' => vasch_url('projecten')],
+              ['@type' => 'ListItem', 'position' => 3, 'name' => $t, 'item' => get_permalink($post)]]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)];
+    vasch_prepare($p); $GLOBALS['vasch_canon'] = get_permalink($post);
+    status_header(200);
+    $content = apply_filters('the_content', $post->post_content);
+    $rel = vasch_pj_posts(['numberposts' => 3, 'exclude' => [$post->ID], 'meta_key' => '_vasch_cat', 'meta_value' => $c]);
+    if (count($rel) < 3) $rel = array_merge($rel, vasch_pj_posts(['numberposts' => 3 - count($rel), 'exclude' => array_merge([$post->ID], wp_list_pluck($rel, 'ID'))]));
+    $rc = ''; foreach ($rel as $r) $rc .= vasch_pj_card($r, 'h3', false);
+    $u = function ($s) { return esc_url(vasch_url($s)); };
+    $main = '<section class="pjd-top"><div class="c"><nav class="crumb" aria-label="Kruimelpad"><a href="' . $u('') . '">Home</a> / <a href="' . $u('projecten') . '">Projecten</a> / <span>' . esc_html($t) . '</span></nav>'
+        . '<div class="pjd-g"><div class="pjd-t"><span class="pj-tag">' . esc_html($c) . '</span><h1>' . esc_html($t) . '</h1>'
+        . ($pl ? '<p class="pjd-meta"><span>📍 ' . esc_html($pl) . '</span></p>' : '')
+        . '<div class="pjd-body">' . $content . '</div>'
+        . '<div class="pjd-cta"><a class="btn btn-cta" href="' . $u('offerte') . '">Offerte aanvragen</a><a class="btn btn-line" href="' . $u($ds) . '">Meer over ' . esc_html(strtolower($dn)) . '</a></div></div>'
+        . '<figure class="pjd-img"><img src="' . esc_url($img) . '" alt="' . esc_attr($t) . '" style="object-position:' . esc_attr($pos) . '"></figure></div></div></section>'
+        . '<section class="x-sec x-sec--stone"><div class="c"><div class="x-head"><h2>Meer projecten</h2><a class="x-headlink" href="' . $u('projecten') . '">Alle projecten →</a></div><div class="pj-g pjd-rel">' . $rc . '</div></div></section>'
+        . '<section class="x-cta"><div class="c"><h2>Ook zo\'n project?</h2><div class="x-cta-b"><a class="btn btn-cta" href="' . $u('offerte') . '">Offerte aanvragen</a><a class="x-cta-tel" href="tel:+31853039293">085 303 92 93</a></div></div></section>';
+    vasch_output($p, $main);
+}
+add_action('template_redirect', function () {
+    if (!vasch_active() || !is_singular('vasch_project')) return;
+    vasch_render_project(get_queried_object()); exit;
+}, 0);

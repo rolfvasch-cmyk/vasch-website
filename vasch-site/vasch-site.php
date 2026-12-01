@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261201.0612
+ * Version: 2.20261201.0626
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '9ccb20af');
+define('VASCH_VER', 'a8195842');
 define('VASCH_DIR', __DIR__);
 define('VASCH_MAIL', 'rolf@vasch.nl');
 
@@ -199,8 +199,8 @@ function vasch_output($p, $main) {
 <meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:site_name" content="Van Asch Elektrotechniek">
 <meta property="og:title" content="<?php echo esc_attr(html_entity_decode($title, ENT_QUOTES, 'UTF-8')); ?>">
 <?php if ($desc): ?><meta property="og:description" content="<?php echo esc_attr(html_entity_decode($desc, ENT_QUOTES, 'UTF-8')); ?>"><?php endif; ?>
-<meta property="og:image" content="<?php echo esc_url($T . '/img/vasch-delen.jpg'); ?>"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="Van Asch Elektrotechniek, elektricien in Amersfoort en Midden-Nederland">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="<?php echo esc_url($T . '/img/vasch-logo-delen.jpg'); ?>"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="Van Asch Elektrotechniek, elektricien in Amersfoort en Midden-Nederland">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="<?php echo esc_url($T . '/img/vasch-logo-delen.jpg'); ?>">
 <?php if ($canon): ?><meta property="og:url" content="<?php echo esc_url($canon); ?>"><?php endif; ?>
 <meta name="theme-color" content="#0b2c22">
 <link rel="icon" type="image/png" sizes="64x64" href="<?php echo esc_url($T . '/img/favicon-64.png'); ?>"><link rel="icon" type="image/png" sizes="512x512" href="<?php echo esc_url($T . '/img/icon-512.png'); ?>"><link rel="apple-touch-icon" href="<?php echo esc_url($T . '/img/apple-touch-icon.png'); ?>">
@@ -603,7 +603,7 @@ add_action('admin_init', function () {
 function vasch_pj_img($id, $size = 'large') {
     if (has_post_thumbnail($id)) return [get_the_post_thumbnail_url($id, $size), '50% 50%'];
     $i = get_post_meta($id, '_vasch_img', true);
-    return [$i ? vasch_assets() . '/' . $i : vasch_assets() . '/img/vasch-delen.jpg', get_post_meta($id, '_vasch_pos', true) ?: '50% 50%'];
+    return [$i ? vasch_assets() . '/' . $i : vasch_assets() . '/img/vasch-logo-delen.jpg', get_post_meta($id, '_vasch_pos', true) ?: '50% 50%'];
 }
 function vasch_pj_posts($args = []) {
     return get_posts(array_merge(['post_type' => 'vasch_project', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => ['menu_order' => 'ASC', 'date' => 'DESC']], $args));

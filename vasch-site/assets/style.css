@@ -2576,3 +2576,41 @@ html.vck-lock .wa,html.vck-lock .stick{visibility:hidden}
 .kc2 .kq:not([hidden]){animation:kcq .45s cubic-bezier(.2,.7,.2,1) both}
 @keyframes kcq{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.kc2 .kl-k{transition:none;transform:none!important}.kc2 .kq:not([hidden]),.kc2 .kl-k circle.on{animation:none}}
+/* ===== NL-kaart (stijl Laadpuntsnel) ===== */
+.nlk{max-width:560px;margin:0 auto}
+.nlk svg{display:block;width:100%;height:auto;overflow:visible}
+.nl-land path{fill:#eaf3ee;stroke:#c9ddd2;stroke-width:1.2;stroke-linejoin:round}
+.nl-lines path{fill:none;stroke:#2f8a69;stroke-width:1.4;stroke-dasharray:3 5;opacity:.65;animation:nlfl 1.6s linear infinite}
+@keyframes nlfl{to{stroke-dashoffset:-16}}
+.nl-reg{fill:rgba(47,138,105,.14);stroke:#2f8a69;stroke-width:1.4}
+.nl-pulse{fill:none;stroke:#f2b200;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:nlp 2.4s ease-out infinite}
+@keyframes nlp{0%{transform:scale(.8);opacity:1}100%{transform:scale(2.6);opacity:0}}
+.nl-dot,.nl-small circle:not(.nl-hit){fill:#0e2a21}
+.nl-hit{fill:transparent}
+.nl-big text{font:600 13px var(--f-body,Figtree),sans-serif;fill:#16241f;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.nl-c,.nl-s{cursor:pointer}
+.nl-c:hover .nl-dot,.nl-s:hover circle:not(.nl-hit){fill:#f2b200}
+.nl-c:hover text{fill:#1d6b55}
+.nl-tag rect,.nl-tag path{fill:#0e2a21}
+.nl-tag .t1{font:700 13px var(--f-body,Figtree),sans-serif;fill:#fff}
+.nl-tag .t2{font:500 11px var(--f-body,Figtree),sans-serif;fill:#9fc2b4}
+@media (prefers-reduced-motion:reduce){.nl-lines path,.nl-pulse{animation:none}}
+/* ===== Schaal: alles ~10% compacter (desktop en tablet) ===== */
+@media (min-width:901px){
+ :root{--container:1200px}
+ body{font-size:15.5px}
+ h1{font-size:clamp(34px,3.6vw,50px)!important}
+ h2{font-size:clamp(24px,2.3vw,33px)}
+ h3{font-size:clamp(17px,1.35vw,19px)}
+ .x-lead{font-size:16.5px!important}
+ .x-sec{padding:72px 0}
+ .btn{font-size:15.5px;padding:13px 20px;border-radius:10px}
+ .h2-bar .c,header .c{height:76px}
+ .h2-a,.h2-sec a{font-size:15px}
+ .oq-o span{min-height:42px!important;padding:8px 16px!important;font-size:15px!important}
+ .of-in input,.of-in select,.of-in textarea{min-height:46px!important;font-size:15.5px!important;padding:10px 13px!important}
+ .of-in{font-size:15px}
+ .kh-o{font-size:15px}
+ p,li{font-size:inherit}
+}
+@media (min-width:1500px){:root{--container:1240px}}

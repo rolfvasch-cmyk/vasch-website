@@ -246,3 +246,18 @@ if(h.indexOf('tel:')===0)gtag('event','click_tel',{link_url:h});else if(/wa\.me|
 
 /* contact: open/gesloten */
 (function(){var el=document.querySelector('.c3-now');if(!el)return;try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var m=(+o.hour%24)*60+(+o.minute),open=['Mon','Tue','Wed','Thu','Fri'].indexOf(o.weekday)>-1&&m>=480&&m<1020;el.classList.toggle('open',open);el.querySelector('b').textContent=open?'Kantoor nu geopend · storingsdienst 24/7':'Kantoor gesloten · storingsdienst 24/7 bereikbaar'}catch(e){}})();
+/* Checks: eerst alleen de tekst op een rustig scherm, daarna verschijnt de pagina */
+(function(){
+  var B=document.body; if(!B||!(B.classList.contains('page-kh')||B.classList.contains('page-kc')))return;
+  if(/[?&](type|start)=/.test(location.search)||window.__khDirect)return;
+  var h1=document.querySelector('.kh-intro h1, .kc2 h1, main h1'); if(!h1)return;
+  var key='ksp:'+location.pathname; try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1')}catch(e){}
+  var words=h1.textContent.trim().split(/\s+/);
+  var el=document.createElement('div');el.className='ksp';el.setAttribute('role','presentation');
+  var sub=B.classList.contains('page-kh')?'Even kijken in uw meterkast. Het duurt maar 1 minuut.':'Kies uw apparaten en zie direct wat uw keuken nodig heeft.';
+  el.innerHTML='<div class="ksp-in"><p class="ksp-k">'+(B.classList.contains('page-kh')?'Gratis meterkast-check':'Gratis keuken-check')+'</p><h2>'+words.map(function(w,i){return '<span class="w" style="--i:'+i+'">'+w+'</span>'}).join(' ')+'</h2><p class="ksp-s" style="--d:'+(.35+words.length*.11+.2).toFixed(2)+'s">'+sub+'</p></div>';
+  B.appendChild(el);document.documentElement.classList.add('ksp-on');
+  var gone=false;function go(){if(gone)return;gone=true;el.classList.add('out');document.documentElement.classList.remove('ksp-on');setTimeout(function(){el.remove()},800)}
+  var t=matchMedia('(prefers-reduced-motion:reduce)').matches?900:(.35+words.length*.11+1.6)*1000;
+  setTimeout(go,t);el.addEventListener('click',go);addEventListener('keydown',go,{once:true});
+})();

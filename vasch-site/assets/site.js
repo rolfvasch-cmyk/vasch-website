@@ -261,3 +261,5 @@ if(h.indexOf('tel:')===0)gtag('event','click_tel',{link_url:h});else if(/wa\.me|
   var t=matchMedia('(prefers-reduced-motion:reduce)').matches?900:(.35+words.length*.11+1.6)*1000;
   setTimeout(go,t);el.addEventListener('click',go);addEventListener('keydown',go,{once:true});
 })();
+/* over ons: vandaag in openingstijden */
+(function(){var t=document.querySelector('.ab3-ot');if(!t)return;try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var d=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(o.weekday)+1,m=(+o.hour%24)*60+(+o.minute),open=d<6&&m>=480&&m<1020;var r=t.querySelector('tr[data-d="'+d+'"]');if(!r)return;r.classList.add('today');var c=r.querySelector('.ab3-now');c.innerHTML='<i></i>'+(open?'Nu geopend':'Nu gesloten');c.classList.toggle('open',open)}catch(e){}})();

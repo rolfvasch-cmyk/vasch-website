@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261201.0611
+ * Version: 2.20261201.0612
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
@@ -634,7 +634,17 @@ function vasch_render_project($post) {
           'Thuisbatterij' => ['Thuisbatterij aansluiten', 'thuisbatterij'], 'Beveiliging' => ['Alarm- en camerasystemen', 'beveiliging'], 'Grondkabel' => ['Elektra aanleggen', 'elektrotechnische-installaties']];
     [$dn, $ds] = $D[$c] ?? ['Onze diensten', 'diensten'];
     $ex = get_the_excerpt($post);
-    $p = ['title' => $t . ($pl ? ' in ' . $pl : '') . ' | Project Van Asch Elektrotechniek', 'desc' => wp_trim_words($ex, 28, '…'), 'bodycls' => 'page-pjd', 'scripts' => [], 'slug' => null, 'noindex' => false,
+    $bt = $t . ($pl ? ' in ' . $pl : '');
+    $title = mb_strlen($bt . ' | Van Asch Elektrotechniek') <= 60 ? $bt . ' | Van Asch Elektrotechniek' : (mb_strlen($bt . ' | Project Van Asch') <= 60 ? $bt . ' | Project Van Asch' : $bt . ' | Van Asch');
+    $desc = trim(wp_strip_all_tags($ex));
+    foreach ([' Uitgevoerd door Van Asch Elektrotechniek, uw elektricien uit Amersfoort.', ' Een project van Van Asch Elektrotechniek uit Amersfoort.', ' Van Asch, elektricien uit Amersfoort.'] as $suf) {
+        if (mb_strlen($desc . $suf) <= 158) { $desc .= $suf; break; }
+    }
+    if (mb_strlen($desc) > 158) $desc = rtrim(mb_substr($desc, 0, 155), ' ,.;:') . '…';
+    $yt = trim((string) get_post_meta($post->ID, '_yoast_wpseo_title', true)); $yd = trim((string) get_post_meta($post->ID, '_yoast_wpseo_metadesc', true));
+    if ($yt && strpos($yt, '%%') === false) $title = $yt;
+    if ($yd && strpos($yd, '%%') === false) $desc = $yd;
+    $p = ['title' => $title, 'desc' => $desc, 'bodycls' => 'page-pjd', 'scripts' => [], 'slug' => null, 'noindex' => false,
           'ld' => wp_json_encode(['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
               ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => vasch_url('')], ['@type' => 'ListItem', 'position' => 2, 'name' => 'Projecten', 'item' => vasch_url('projecten')],
               ['@type' => 'ListItem', 'position' => 3, 'name' => $t, 'item' => get_permalink($post)]]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)];
@@ -680,15 +690,21 @@ function vasch_sync_pages($force = false) {
             $n++;
         }
         update_post_meta($id, '_vasch_slug', $slug);
-        if (!get_post_meta($id, '_yoast_wpseo_title', true)) update_post_meta($id, '_yoast_wpseo_title', html_entity_decode($p['title'], ENT_QUOTES, 'UTF-8'));
-        if (!get_post_meta($id, '_yoast_wpseo_metadesc', true) && !empty($p['desc'])) update_post_meta($id, '_yoast_wpseo_metadesc', html_entity_decode($p['desc'], ENT_QUOTES, 'UTF-8'));
+        /* Yoast-velden bijwerken zolang ze nog de automatisch ingevulde tekst bevatten; eigen aanpassingen blijven staan */
+        foreach (['_yoast_wpseo_title' => 'title', '_yoast_wpseo_metadesc' => 'desc'] as $mk => $pk) {
+            if (empty($p[$pk])) continue;
+            $nv = html_entity_decode($p[$pk], ENT_QUOTES, 'UTF-8');
+            $cur = (string) get_post_meta($id, $mk, true);
+            $auto = metadata_exists('post', $id, $mk . '_vasch') ? (string) get_post_meta($id, $mk . '_vasch', true) : null;
+            if ($cur === '' || $auto === null || $cur === $auto) { update_post_meta($id, $mk, $nv); update_post_meta($id, $mk . '_vasch', $nv); }
+        }
     }
     return $n;
 }
 add_action('admin_init', function () {
     if (!current_user_can('manage_options')) return;
     $v = md5_file(VASCH_DIR . '/content/manifest.json');
-    if (get_option('vasch_pages_sync') !== $v) { vasch_sync_pages(); update_option('vasch_pages_sync', $v); }
+    if (get_option('vasch_pages_sync') !== $v || get_option('vasch_seo_rev') !== '2') { vasch_sync_pages(); update_option('vasch_pages_sync', $v); update_option('vasch_seo_rev', '2'); }
 });
 /* SEO-titel en beschrijving uit WordPress gebruiken als die zijn aangepast */
 function vasch_seo_override(&$p, $slug) {

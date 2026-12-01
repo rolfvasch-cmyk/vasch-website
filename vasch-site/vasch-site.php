@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261201.0542
+ * Version: 2.20261201.0543
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', 'b0dae205');
+define('VASCH_VER', '4d8fd15a');
 define('VASCH_DIR', __DIR__);
 define('VASCH_MAIL', 'rolf@vasch.nl');
 
@@ -116,6 +116,7 @@ function vasch_render($slug) {
     $p = vasch_manifest()[$slug];
     $p['slug'] = $slug;
     if (in_array($slug, ['bedankt'], true)) { $p['noindex'] = true; nocache_headers(); }
+    vasch_seo_override($p, $slug);
     vasch_prepare($p);
     status_header(200);
     $main = file_get_contents(VASCH_DIR . '/content/' . ($slug === '' ? 'index' : $slug) . '.html');
@@ -641,3 +642,56 @@ add_action('template_redirect', function () {
     if (!vasch_active() || !is_singular('vasch_project')) return;
     vasch_render_project(get_queried_object()); exit;
 }, 0);
+
+/* =====================================================================
+   ELKE PAGINA OOK IN WORDPRESS (Pagina's), met eigen adres en
+   bewerkbare SEO-titel en metabeschrijving (Yoast-velden)
+   ===================================================================== */
+function vasch_sync_pages($force = false) {
+    $m = vasch_manifest(); $n = 0;
+    foreach ($m as $slug => $p) {
+        if (in_array($slug, ['bedankt'], true)) continue;
+        $name = $slug === '' ? 'home' : $slug;
+        $ex = get_posts(['post_type' => 'page', 'name' => $name, 'post_status' => 'any', 'numberposts' => 1]);
+        $title = trim(explode('|', html_entity_decode($p['title'], ENT_QUOTES, 'UTF-8'))[0]);
+        if ($slug === '') $title = 'Home';
+        if ($ex) { $id = $ex[0]->ID; if (!metadata_exists('post', $id, '_vasch_slug') && !$force) continue; }
+        else {
+            $id = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $name,
+                'post_content' => '<!-- wp:paragraph --><p>De inhoud van deze pagina komt uit de Van Asch-plugin. Pas hieronder bij Yoast SEO de SEO-titel en metabeschrijving aan.</p><!-- /wp:paragraph -->']);
+            if (!$id || is_wp_error($id)) continue;
+            $n++;
+        }
+        update_post_meta($id, '_vasch_slug', $slug);
+        if (!get_post_meta($id, '_yoast_wpseo_title', true)) update_post_meta($id, '_yoast_wpseo_title', html_entity_decode($p['title'], ENT_QUOTES, 'UTF-8'));
+        if (!get_post_meta($id, '_yoast_wpseo_metadesc', true) && !empty($p['desc'])) update_post_meta($id, '_yoast_wpseo_metadesc', html_entity_decode($p['desc'], ENT_QUOTES, 'UTF-8'));
+    }
+    if ($m && ($home = get_posts(['post_type' => 'page', 'name' => 'home', 'numberposts' => 1]))) {
+        update_option('show_on_front', 'page'); update_option('page_on_front', $home[0]->ID);
+    }
+    return $n;
+}
+add_action('admin_init', function () {
+    if (!current_user_can('manage_options')) return;
+    $v = md5_file(VASCH_DIR . '/content/manifest.json');
+    if (get_option('vasch_pages_sync') !== $v) { vasch_sync_pages(); update_option('vasch_pages_sync', $v); }
+});
+/* SEO-titel en beschrijving uit WordPress gebruiken als die zijn aangepast */
+function vasch_seo_override(&$p, $slug) {
+    $name = $slug === '' ? 'home' : $slug;
+    $pg = get_posts(['post_type' => 'page', 'name' => $name, 'post_status' => 'publish', 'numberposts' => 1]);
+    if (!$pg) return;
+    $t = trim((string) get_post_meta($pg[0]->ID, '_yoast_wpseo_title', true));
+    $d = trim((string) get_post_meta($pg[0]->ID, '_yoast_wpseo_metadesc', true));
+    if ($t && strpos($t, '%%') === false) $p['title'] = $t;
+    if ($d && strpos($d, '%%') === false) $p['desc'] = $d;
+    if (get_post_meta($pg[0]->ID, '_yoast_wpseo_meta-robots-noindex', true) === '1') $p['noindex'] = true;
+}
+/* uitleg bovenaan bij het bewerken van zo'n pagina */
+add_action('edit_form_after_title', function ($post) {
+    if ($post->post_type !== 'page' || !metadata_exists('post', $post->ID, '_vasch_slug')) return;
+    $s = get_post_meta($post->ID, '_vasch_slug', true);
+    echo '<div class="notice notice-info inline" style="margin:12px 0"><p><b>Van Asch-pagina:</b> de inhoud en opmaak komen uit de Van Asch-plugin. U past hier de <b>SEO-titel</b> en <b>metabeschrijving</b> aan in het Yoast-blok onderaan. Bekijk de pagina: <a href="' . esc_url(vasch_url($s)) . '" target="_blank">' . esc_html(vasch_url($s)) . '</a></p></div>';
+});
+add_filter('use_block_editor_for_post', function ($use, $post) { return metadata_exists('post', $post->ID, '_vasch_slug') ? false : $use; }, 10, 2);
+add_filter('display_post_states', function ($st, $post) { if ($post->post_type === 'page' && metadata_exists('post', $post->ID, '_vasch_slug')) $st['vasch'] = 'Van Asch-pagina'; return $st; }, 10, 2);

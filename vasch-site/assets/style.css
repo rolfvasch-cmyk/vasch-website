@@ -2744,3 +2744,4 @@ html.vck-lock .wa,html.vck-lock .stick{visibility:hidden}
 .pjd-rel{margin-top:22px}
 .pjd-rel h3{font-size:16px;margin:6px 0 0}
 @media (max-width:900px){.pjd-g{grid-template-columns:1fr}.pjd-img{order:-1}}
+.h2-ml-st{justify-content:flex-start!important;text-align:left}

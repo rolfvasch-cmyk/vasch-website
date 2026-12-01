@@ -2864,3 +2864,34 @@ html.ksp-on{overflow:hidden}
 .ks3-hf figcaption{position:absolute;left:14px;bottom:14px;display:flex;gap:8px;align-items:center;background:#fff;color:var(--ink);font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.15)}
 .ks3-hf .ic{width:16px;height:16px}
 @media (max-width:900px){.ks3-g{grid-template-columns:1fr}}
+
+/* ===== Werkwijze, contactblok midden op dienstpagina's, social ===== */
+.ww-hero .c{max-width:860px}
+.ww-hero h1{margin:10px 0 14px}
+.ww-st{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:14px;counter-reset:none}
+.ww-s{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:24px 26px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.ww-n{width:52px;height:52px;border-radius:14px;background:var(--va-900);color:var(--y);display:grid;place-items:center;font:700 22px/1 var(--f-head)}
+.ww-s h3{margin:2px 0 6px;font-size:20px}
+.ww-s p{margin:0 0 12px;color:var(--ink-2,#4a5651);max-width:68ch}
+.ww-s ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.ww-s ul li{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:550}
+.ww-s ul .ic{width:16px;height:16px;color:#1f8a4c;flex:none}
+.ww-vg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.ww-v{background:#fff;border-radius:16px;padding:22px;border-top:3px solid var(--y)}
+.ww-v b{display:block;font:650 18px/1.25 var(--f-head);margin-bottom:6px}
+.ww-v p{margin:0;font-size:15px;color:var(--ink-2,#4a5651)}
+@media (max-width:900px){.ww-vg{grid-template-columns:1fr 1fr}.ww-s{grid-template-columns:1fr;gap:12px;padding:20px}.ww-n{width:44px;height:44px;font-size:19px}}
+@media (max-width:560px){.ww-vg{grid-template-columns:1fr}}
+
+.mcta{padding:8px 0 40px}
+.mcta-in{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;border:1px solid var(--line);border-left:4px solid var(--y);border-radius:16px;padding:22px 26px;background:#fff}
+.mcta h2{font-size:clamp(20px,2vw,24px);margin:0 0 4px}
+.mcta p{margin:0;color:var(--ink-2,#4a5651)}
+.mcta-b{display:flex;gap:10px;flex-wrap:wrap}
+.mcta-b .btn{white-space:nowrap}
+@media (max-width:640px){.mcta-b{width:100%}.mcta-b .btn{flex:1 1 auto;justify-content:center}}
+
+.f4-soc{display:flex;gap:10px;margin-top:16px}
+.f4-soc a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid #d5e0db;color:var(--va-900);background:#fff;transition:background .2s,border-color .2s}
+.f4-soc a:hover,.f4-soc a:focus-visible{background:var(--y);border-color:var(--y);color:var(--va-900)}
+.f4-soc svg{width:18px;height:18px;fill:currentColor}

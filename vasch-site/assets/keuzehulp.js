@@ -193,6 +193,6 @@
   addEventListener('keydown',function(e){if(on&&[32,33,34,35,36,38,40].indexOf(e.keyCode)>-1)e.preventDefault()});
   function done(){if(!on)return;on=false;B.classList.remove('kh-pre');if(!document.querySelector('.kh.kh-full'))H.classList.remove('kh-lock')}
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  setTimeout(done,reduce?200:3300);
+  setTimeout(done,reduce?200:2500);
   var st=document.querySelector('.kh-start'); st&&st.addEventListener('click',function(){on=false;B.classList.remove('kh-pre')});
 })();

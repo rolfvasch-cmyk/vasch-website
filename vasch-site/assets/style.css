@@ -2895,3 +2895,11 @@ html.ksp-on{overflow:hidden}
 .f4-soc a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid #d5e0db;color:var(--va-900);background:#fff;transition:background .2s,border-color .2s}
 .f4-soc a:hover,.f4-soc a:focus-visible{background:var(--y);border-color:var(--y);color:var(--va-900)}
 .f4-soc svg{width:18px;height:18px;fill:currentColor}
+
+/* Kennisbank zoeken */
+.kb-zk{display:block;margin:0 0 16px}
+.kb-zk input{width:100%;max-width:560px;font:inherit;font-size:16px;padding:13px 16px;border:1px solid #cfdad5;border-radius:12px;background:#fff}
+.kb-zk input:focus{outline:2px solid var(--y);outline-offset:1px;border-color:var(--va-900)}
+.pj-f small{opacity:.6;font-weight:500;margin-left:3px}
+.kb-leeg{margin:18px 0 0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

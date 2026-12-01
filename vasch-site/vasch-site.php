@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261201.0543
+ * Version: 2.20261201.0544
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
@@ -98,6 +98,7 @@ add_action('template_redirect', function () {
         vasch_render($slug);
         exit;
     }
+    if (is_page() && metadata_exists('post', get_queried_object_id(), '_vasch_slug')) { wp_redirect(vasch_url(get_post_meta(get_queried_object_id(), '_vasch_slug', true)), 301); exit; }
     if (is_page()) { vasch_render_wp_page(); exit; }
     if (is_404()) { vasch_render_404(); exit; }
 }, 1);
@@ -665,9 +666,6 @@ function vasch_sync_pages($force = false) {
         update_post_meta($id, '_vasch_slug', $slug);
         if (!get_post_meta($id, '_yoast_wpseo_title', true)) update_post_meta($id, '_yoast_wpseo_title', html_entity_decode($p['title'], ENT_QUOTES, 'UTF-8'));
         if (!get_post_meta($id, '_yoast_wpseo_metadesc', true) && !empty($p['desc'])) update_post_meta($id, '_yoast_wpseo_metadesc', html_entity_decode($p['desc'], ENT_QUOTES, 'UTF-8'));
-    }
-    if ($m && ($home = get_posts(['post_type' => 'page', 'name' => 'home', 'numberposts' => 1]))) {
-        update_option('show_on_front', 'page'); update_option('page_on_front', $home[0]->ID);
     }
     return $n;
 }

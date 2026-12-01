@@ -243,3 +243,6 @@ if(h.indexOf('tel:')===0)gtag('event','click_tel',{link_url:h});else if(/wa\.me|
     el.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
   });
 })();
+
+/* contact: open/gesloten */
+(function(){var el=document.querySelector('.c3-now');if(!el)return;try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var m=(+o.hour%24)*60+(+o.minute),open=['Mon','Tue','Wed','Thu','Fri'].indexOf(o.weekday)>-1&&m>=480&&m<1020;el.classList.toggle('open',open);el.querySelector('b').textContent=open?'Kantoor nu geopend · storingsdienst 24/7':'Kantoor gesloten · storingsdienst 24/7 bereikbaar'}catch(e){}})();

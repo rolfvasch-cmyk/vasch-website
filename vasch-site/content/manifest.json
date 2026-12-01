@@ -53,7 +53,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@type\": \"ContactPage\", \"name\": \"Contact Van Asch Elektrotechniek\", \"url\": \"{{U}}/contact/\", \"mainEntity\": {\"@id\": \"{{U}}/#org\"}}",
 "bodycls": "page-ct2",
 "scripts": [],
-"focus": "Van Asch Elektrotechniek"
+"focus": "contact"
 },
 "diensten": {
 "title": "Diensten elektricien voor woning en bedrijf | Van Asch",
@@ -69,7 +69,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Service\", \"name\": \"Elektricien Amersfoort\", \"serviceType\": \"Elektrotechnische installaties, keukenvoorbereiding en storingen\", \"provider\": {\"@id\": \"{{U}}/#org\"}, \"areaServed\": {\"@type\": \"City\", \"name\": \"Amersfoort\"}, \"url\": \"{{U}}/elektricien-amersfoort/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Hoe snel kunnen jullie in Amersfoort zijn bij een storing?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Amersfoort is onze thuisbasis, dus wij zijn hier meestal het snelst ter plaatse. Bel ons dag en nacht op 085 303 92 93; wij spreken direct af wanneer er een monteur komt.\"}}, {\"@type\": \"Question\", \"name\": \"Werken jullie ook in de binnenstad van Amersfoort?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. In de binnenstad werken wij vaak in oudere panden en monumenten, waar de installatie netjes moet worden weggewerkt. Wij denken vooraf mee over het leidingverloop.\"}}, {\"@type\": \"Question\", \"name\": \"Wat kost een elektricien in Amersfoort?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"U krijgt altijd een vaste prijs vooraf, na een opname of op basis van foto's.\"}}, {\"@type\": \"Question\", \"name\": \"Zijn jullie in Amersfoort ook 's nachts bereikbaar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Bij een storing zijn wij 24/7 bereikbaar op 085 303 92 93.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Werkgebied\", \"item\": \"{{U}}/werkgebied/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Amersfoort\", \"item\": \"{{U}}/elektricien-amersfoort/\"}]}]}",
 "bodycls": "page-lp2",
 "scripts": [],
-"focus": "elektricien Amersfoort"
+"focus": "elektricien in Amersfoort"
 },
 "elektricien-baarn": {
 "title": "Elektricien Baarn | 24/7 storingsdienst | Van Asch",
@@ -893,7 +893,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Een stopcontact verplaatsen of bijplaatsen: hoe gaat dat?\", \"description\": \"Zit een stopcontact op de verkeerde plek of heeft u er te weinig? Lees hoe een stopcontact wordt verplaatst of bijgeplaatst, en wanneer een extra groep nodig is.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-stopcontact-verplaatsen/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Hoe lang duurt het?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Een paar stopcontacten verplaatsen is meestal binnen een dagdeel klaar.\"}}, {\"@type\": \"Question\", \"name\": \"Kan het zonder hakken?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Met een opbouwgoot of via de plint vaak wel.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Een stopcontact verplaatsen of bijplaatsen: hoe gaat dat?\", \"item\": \"{{U}}/kennisbank-stopcontact-verplaatsen/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "stopcontact"
+"focus": "stopcontact verplaatsen"
 },
 "kennisbank-stopcontacten-keuken-hoogte": {
 "title": "Stopcontacten in de keuken: hoeveel en op welke hoogte?",

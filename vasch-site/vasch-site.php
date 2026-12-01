@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261201.2016
+ * Version: 2.20261201.2020
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', 'f011e1b4');
+define('VASCH_VER', '67533857');
 define('VASCH_DIR', __DIR__);
 define('VASCH_MAIL', 'rolf@vasch.nl');
 
@@ -685,11 +685,23 @@ function vasch_sync_pages($force = false) {
         if ($ex) { $id = $ex[0]->ID; if (!metadata_exists('post', $id, '_vasch_slug') && !$force) continue; }
         else {
             $id = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $name,
-                'post_content' => '<!-- wp:paragraph --><p>De inhoud van deze pagina komt uit de Van Asch-plugin. Pas hieronder bij Yoast SEO de SEO-titel en metabeschrijving aan.</p><!-- /wp:paragraph -->']);
+                'post_content' => '']);
             if (!$id || is_wp_error($id)) continue;
             $n++;
         }
         update_post_meta($id, '_vasch_slug', $slug);
+        /* Paginatekst in WordPress zetten zodat de Yoast-analyse de echte inhoud ziet (de site zelf toont de plugin-inhoud) */
+        $cf = VASCH_DIR . '/content/' . ($slug === '' ? 'index' : $slug) . '.html';
+        if (is_file($cf)) {
+            $html = preg_replace('#<script\b[^>]*>.*?</script>#is', '', vasch_fill(file_get_contents($cf)));
+            $hash = md5($html);
+            if (get_post_meta($id, '_vasch_content_md5', true) !== $hash) {
+                global $wpdb;
+                $wpdb->update($wpdb->posts, ['post_content' => $html], ['ID' => $id]);
+                clean_post_cache($id);
+                update_post_meta($id, '_vasch_content_md5', $hash);
+            }
+        }
         /* Yoast-velden bijwerken zolang ze nog de automatisch ingevulde tekst bevatten; eigen aanpassingen blijven staan */
         foreach (['_yoast_wpseo_title' => 'title', '_yoast_wpseo_metadesc' => 'desc', '_yoast_wpseo_focuskw' => 'focus'] as $mk => $pk) {
             if (empty($p[$pk])) continue;
@@ -704,7 +716,12 @@ function vasch_sync_pages($force = false) {
 add_action('admin_init', function () {
     if (!current_user_can('manage_options')) return;
     $v = md5_file(VASCH_DIR . '/content/manifest.json');
-    if (get_option('vasch_pages_sync') !== $v || get_option('vasch_seo_rev') !== '3') { vasch_sync_pages(); update_option('vasch_pages_sync', $v); update_option('vasch_seo_rev', '3'); }
+    if (get_option('vasch_pages_sync') !== $v || get_option('vasch_seo_rev') !== '4') {
+        @set_time_limit(300);
+        /* Geen datum in het Google-voorbeeld van pagina's: anders telt Yoast de datum mee in de lengte van de metabeschrijving */
+        $yt = get_option('wpseo_titles'); if (is_array($yt) && !empty($yt['showdate-page'])) { $yt['showdate-page'] = false; update_option('wpseo_titles', $yt); }
+        vasch_sync_pages(); update_option('vasch_pages_sync', $v); update_option('vasch_seo_rev', '4');
+    }
 });
 /* SEO-titel en beschrijving uit WordPress gebruiken als die zijn aangepast */
 function vasch_seo_override(&$p, $slug) {
@@ -721,7 +738,7 @@ function vasch_seo_override(&$p, $slug) {
 add_action('edit_form_after_title', function ($post) {
     if ($post->post_type !== 'page' || !metadata_exists('post', $post->ID, '_vasch_slug')) return;
     $s = get_post_meta($post->ID, '_vasch_slug', true);
-    echo '<div class="notice notice-info inline" style="margin:12px 0"><p><b>Van Asch-pagina:</b> de inhoud en opmaak komen uit de Van Asch-plugin. U past hier de <b>SEO-titel</b> en <b>metabeschrijving</b> aan in het Yoast-blok onderaan. Bekijk de pagina: <a href="' . esc_url(vasch_url($s)) . '" target="_blank">' . esc_html(vasch_url($s)) . '</a></p></div>';
+    echo '<div class="notice notice-info inline" style="margin:12px 0"><p><b>Van Asch-pagina:</b> de inhoud en opmaak komen uit de Van Asch-plugin. U past hier de <b>SEO-titel</b>, <b>metabeschrijving</b> en <b>focus-keyphrase</b> aan in het Yoast-blok onderaan. De tekst in de editor is een kopie van de pagina, zodat Yoast de inhoud kan beoordelen; wijzigingen daarin komen niet op de website. Bekijk de pagina: <a href="' . esc_url(vasch_url($s)) . '" target="_blank">' . esc_html(vasch_url($s)) . '</a></p></div>';
 });
 add_filter('use_block_editor_for_post', function ($use, $post) { return metadata_exists('post', $post->ID, '_vasch_slug') ? false : $use; }, 10, 2);
 add_filter('display_post_states', function ($st, $post) { if ($post->post_type === 'page' && metadata_exists('post', $post->ID, '_vasch_slug')) $st['vasch'] = 'Van Asch-pagina'; return $st; }, 10, 2);

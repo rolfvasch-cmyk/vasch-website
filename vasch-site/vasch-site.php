@@ -8,7 +8,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '67533857');
+define('VASCH_VER', '64a0efdb');
 define('VASCH_DIR', __DIR__);
 define('VASCH_MAIL', 'rolf@vasch.nl');
 

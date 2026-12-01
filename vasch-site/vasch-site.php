@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261201.0600
+ * Version: 2.20261201.0603
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
@@ -103,7 +103,23 @@ add_action('template_redirect', function () {
     if (is_404()) { vasch_render_404(); exit; }
 }, 1);
 
+/* Site Kit (Analytics-tag) registreert zich op template_redirect; wij renderen eerder, dus roepen die stappen zelf aan */
+function vasch_run_sitekit_tags() {
+    global $wp_filter; static $done = false; if ($done || empty($wp_filter['template_redirect'])) return; $done = true;
+    foreach ($wp_filter['template_redirect']->callbacks as $prio => $cbs) {
+        foreach ($cbs as $cb) {
+            $f = $cb['function'];
+            try {
+                if (is_array($f)) { $file = (new ReflectionMethod(is_object($f[0]) ? get_class($f[0]) : $f[0], $f[1]))->getFileName(); }
+                elseif ($f instanceof Closure || is_string($f)) { $file = (new ReflectionFunction($f))->getFileName(); }
+                else continue;
+                if ($file && strpos($file, '/google-site-kit/') !== false) call_user_func($f);
+            } catch (Throwable $e) {}
+        }
+    }
+}
 function vasch_prepare($page) {
+    vasch_run_sitekit_tags();
     global $wp_query;
     $GLOBALS['vasch_page'] = $page;
     if ($wp_query) { $wp_query->is_404 = false; }

@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261201.2020
+ * Version: 2.20261201.2028
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '64a0efdb');
+define('VASCH_VER', 'e1649876');
 define('VASCH_DIR', __DIR__);
 define('VASCH_MAIL', 'rolf@vasch.nl');
 
@@ -716,11 +716,11 @@ function vasch_sync_pages($force = false) {
 add_action('admin_init', function () {
     if (!current_user_can('manage_options')) return;
     $v = md5_file(VASCH_DIR . '/content/manifest.json');
-    if (get_option('vasch_pages_sync') !== $v || get_option('vasch_seo_rev') !== '4') {
+    if (get_option('vasch_pages_sync') !== $v || get_option('vasch_seo_rev') !== '5') {
         @set_time_limit(300);
         /* Geen datum in het Google-voorbeeld van pagina's: anders telt Yoast de datum mee in de lengte van de metabeschrijving */
-        $yt = get_option('wpseo_titles'); if (is_array($yt) && !empty($yt['showdate-page'])) { $yt['showdate-page'] = false; update_option('wpseo_titles', $yt); }
-        vasch_sync_pages(); update_option('vasch_pages_sync', $v); update_option('vasch_seo_rev', '4');
+        $yt = get_option('wpseo_titles'); if (is_array($yt) && (!array_key_exists('showdate-page', $yt) || $yt['showdate-page'])) { $yt['showdate-page'] = false; update_option('wpseo_titles', $yt); }
+        vasch_sync_pages(); update_option('vasch_pages_sync', $v); update_option('vasch_seo_rev', '5');
     }
 });
 /* SEO-titel en beschrijving uit WordPress gebruiken als die zijn aangepast */

@@ -99,7 +99,7 @@
     var ep=f.dataset.endpoint;
     if(!ep){done();return} 
     send.disabled=true; send.textContent='Versturen…';
-    fetch(ep,{method:'POST',body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;done()}).catch(function(){
+    fetch(ep,{method:'POST',body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;return r.json().catch(function(){return {}})}).then(function(j){try{if(j&&j.nr)sessionStorage.setItem('vasch_nr',j.nr)}catch(e){}done()}).catch(function(){
       send.disabled=false; send.textContent='Aanvraag versturen';
       err.innerHTML='Versturen lukte niet. Probeer het opnieuw of bel <a href="tel:+31853039293">085 303 92 93</a>.';
     });

@@ -2985,3 +2985,4 @@ a.grp-i:hover{background:rgba(255,255,255,.12)}.grp-i--va{border-color:var(--y);
 .tbh-badge{position:absolute;left:16px;bottom:16px;background:var(--y);color:#0b2c22;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px}
 .tbh-t h2{margin:0 0 12px}.tbh-t .x-act{margin-top:22px}
 @media (max-width:860px){.tbh-g{grid-template-columns:1fr}.tbh-img{aspect-ratio:4/3}}
+.bd-nr{display:inline-block;margin:6px 0 4px;padding:8px 14px;border-radius:10px;background:rgba(255,204,0,.16);border:1px solid rgba(255,204,0,.6);color:#fff;font-size:15px}.bd-nr b{color:var(--y);letter-spacing:.02em}

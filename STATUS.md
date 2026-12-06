@@ -1,4 +1,4 @@
-# vasch.nl – stand van zaken (6 december 2026, 17:45)
+# vasch.nl – stand van zaken (6 december 2026, 18:40)
 
 ## Live
 - Nieuwe site live op vasch.nl (plugin "vasch-site"). Repo rolfvasch-cmyk/vasch-website; `vasch-site/` is de bron (HTML in content/, manifest.json), `python3 repack.py` maakt de zip. Zip ~9,6 MB → Rolf uploadt zelf of Claude via WordPress-koppeling.
@@ -6,7 +6,7 @@
 - Search Console: sitemap 1 dec; indexering 1 dec voor home, elektricien-amersfoort, groepenkast-vervangen, storingen, keuken-voorbereiden, contact.
 - GA4 G-04ZV2CK0HD via Site Kit (Consent Mode v2), events generate_lead, click_tel, click_whatsapp; Clarity na toestemming.
 
-## Klaar in repo, nog niet geüpload (plugin 2.20261206.1716, commit e7d70bd; zip 14 MB, te groot voor upload via Chrome → via WordPress-koppeling of Rolf zelf)
+## LIVE sinds 6 dec 17:30 (plugin geüpload door Claude via WP-admin, upload via raw.githubusercontent + fetch in ingebouwde browser)
 - Thuisaccusnel valt weg (besluit Rolf 6 dec): alle vermeldingen verwijderd. Thuisbatterijen en zonnepanelen doet Van Asch zelf; laadpalen via Laadpuntsnel. Rolf akkoord met doorsturen thuisaccusnel.nl → vasch.nl: repo `thuisaccusnel-redirect/` (WP-plugin thuisaccusnel-naar-vasch.zip met 301 per pagina-type, of 301 bij domeinregistratie; zie LEESMIJ.md). Domein blijft geregistreerd. Bedrijfsprofiel/vermeldingen Thuisaccusnel sluiten (via Chrome).
 - Thuisbatterijen: betalen pas na installatie en oplevering (bevestigd door Rolf) – op /thuisbatterij/, /thuisbatterij-amersfoort/ (ticks + FAQ + schema) en homepageblok.
 - Extra focus thuisbatterijen: /thuisbatterij/ uitgebreid (focus "thuisbatterij installeren"; uitleg salderen 2027, keuze, Sigenergy 8,06 kWh-modules en Bliq, meterkast, slim laden, zakelijk/VvE, installatie; 8 FAQ's), nieuwe /thuisbatterij-amersfoort/, homepageblok met badge "Salderen stopt 1 januari 2027".
@@ -22,7 +22,18 @@
 - Bevestigingsmail na aanvraag bestaat (voorbeeld-bevestigingsmail-klant.png). Telefoonnummer aanpassen zodra nieuw nummer bekend is.
 - Offerte-pdf: repo `offerte/offerte.py` + `voorbeeld.json` (groepenkast) en `voorbeeld-thuisbatterij.json` (Sigenergy 2 x 8,06 kWh; bedragen fictief). Betaling: pas na oplevering, als alles naar wens werkt; factuur binnen 14 dagen.
 
-## Zodra WordPress gekoppeld is (volgorde)
+## Gedaan 6 dec na livegang
+- Plugin live (versie e75344b3, commit 7e16d23); sitemap 193 URL's (157 pagina's + 36 projecten) allemaal 200/indexeerbaar/canonical ok. Fix: projecten in sitemap met nette URL.
+- Search Console: sitemap opnieuw ingediend; indexering aangevraagd (dag 1, quotum 11): home, elektricien-amersfoort, thuisbatterij, thuisbatterij-amersfoort, groepenkast-vervangen-amersfoort, spoed-elektricien-amersfoort, elektra-aanleggen-amersfoort, krachtstroom-amersfoort, keuken-voorbereiden-amersfoort, elektricien-bedrijven-amersfoort, elektricien-leusden. Dag 2 gepland (send_later 7 dec 10:07).
+- Oude URL's: 404's in GSC zijn alleen nep-URL's met * ; ?p=-projecten en /keukeninstallatie/ sturen goed door.
+- GBP Van Asch: beschrijving vervangen (goedgekeurd), categorieën Elektricien (primair) + Elektrotechnisch installatiebedrijf + Service voor zonne-energiesystemen + Installateur van beveiligingssystemen (in beoordeling), website https://vasch.nl/?utm_source=google&utm_medium=organic&utm_campaign=bedrijfsprofiel (in beoordeling). Openingstijden stonden al goed. Naam NIET gewijzigd (Google keurde eerdere naamwijziging af; vraag aan Rolf). Diensten nog toevoegen na goedkeuring categorie.
+- Reviewlink Van Asch: https://g.page/r/CUSOZhNLhjOJEBM/review (ingevuld bij vervolgmails). LinkedIn in footer/sameAs: linkedin.com/company/vanasch-elektrotechnisch-installatie-bedrijf.
+- Testaanvraag VA-2026-0001 (contactformulier) verstuurd naar aanvraag@vasch.nl (Email Log ok); Rolf moet ontvangst bevestigen. Eerder gingen mails naar rolf@vasch.nl.
+- PageSpeed mobiel: prestaties 95, CLS 0, FCP 1,1 s; LCP niet meetbaar (NO_LCP) door intro-animatie.
+- Google Ads: betaalmethode/onbetaalde facturen, belextensie afgekeurd (melden aan Rolf).
+- Overige GBP-profielen in account: 033laadpalen.nl, Prestige Elektrotechniek, Thuisaccusnel (2x, 1 dubbel), Laadpuntsnel.
+
+## Oorspronkelijke volgorde na WP-koppeling
 1. Plugin uploaden/vervangen, LiteSpeed-cache legen, één keer WP-admin openen (Yoast-sync).
 2. Mailroute testen (testaanvraag → aanvraag@vasch.nl; zoeken naar rolf@laadpuntsnel.nl).
 3. Sitemap opnieuw indienen; indexering (~6–10/dag): dag 1 home, elektricien-amersfoort, thuisbatterij, thuisbatterij-amersfoort, groepenkast-vervangen-amersfoort, spoed-elektricien-amersfoort, elektra-aanleggen-amersfoort, krachtstroom-amersfoort; dag 2 keuken-voorbereiden-amersfoort, elektricien-bedrijven-amersfoort, groepenkast-vervangen, bedrijfsinstallaties, nieuwbouw-renovatie, storingen, 3-fase-aansluiting, beheer-onderhoud; dag 3 elektrotechnische-installaties, verlichting, werkgebied, kennisbank, over-ons, hilversum, leusden, soest.

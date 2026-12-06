@@ -6,7 +6,7 @@
 - Search Console: sitemap 1 dec; indexering 1 dec voor home, elektricien-amersfoort, groepenkast-vervangen, storingen, keuken-voorbereiden, contact.
 - GA4 G-04ZV2CK0HD via Site Kit (Consent Mode v2), events generate_lead, click_tel, click_whatsapp; Clarity na toestemming.
 
-## Klaar in repo, nog niet geüpload (plugin 2.20261206.1633, commit 5f4241a; zip ~11,6 MB)
+## Klaar in repo, nog niet geüpload (plugin 2.20261206.1642, commit 107cdd1; zip ~15,9 MB, te groot voor upload via Chrome → via WordPress-koppeling of Rolf zelf)
 - Thuisaccusnel valt weg (besluit Rolf 6 dec): alle vermeldingen verwijderd. Thuisbatterijen en zonnepanelen doet Van Asch zelf; laadpalen via Laadpuntsnel. Rolf akkoord met doorsturen thuisaccusnel.nl → vasch.nl: repo `thuisaccusnel-redirect/` (WP-plugin thuisaccusnel-naar-vasch.zip met 301 per pagina-type, of 301 bij domeinregistratie; zie LEESMIJ.md). Domein blijft geregistreerd. Bedrijfsprofiel/vermeldingen Thuisaccusnel sluiten (via Chrome).
 - Thuisbatterijen: betalen pas na installatie en oplevering (bevestigd door Rolf) – op /thuisbatterij/, /thuisbatterij-amersfoort/ (ticks + FAQ + schema) en homepageblok.
 - Extra focus thuisbatterijen: /thuisbatterij/ uitgebreid (focus "thuisbatterij installeren"; uitleg salderen 2027, keuze, Sigenergy 8,06 kWh-modules en Bliq, meterkast, slim laden, zakelijk/VvE, installatie; 8 FAQ's), nieuwe /thuisbatterij-amersfoort/, homepageblok met badge "Salderen stopt 1 januari 2027".
@@ -16,7 +16,7 @@
 - Eerder vandaag: visueel bewerken, hero-animatie, dimmer met foto's, fixes, openingstijden ma–zo 08–22, Hilversum, social-velden, Yoast-keyphrases.
 - Controle: 158 pagina's zonder fouten.
 
-- 6 dec middag: aanvraagnummer VA-<jaar>-<0001> (teller per jaar in optie vasch_aanvraag_teller; ook in onderwerp, WP-aanvraag, bedankpagina), "U hoort uiterlijk <volgende werkdag>" in klantmail, reviewblok 4,9 met sterren + link (aanpasbaar), interne mail vernieuwd (nummer, chips dienst/plaats/bron, knoppen Bel, WhatsApp, Mail, Route, Open in WordPress). Bevestigingsmail volledig aanpasbaar onder Instellingen > Bevestigingsmail (teksten, tips en brochure per dienst, reviews, AV-bijlage, voorbeeld + testmail). Brochures: docs/van-asch-informatie-bij-uw-aanvraag.pdf en docs/van-asch-brochure-thuisbatterij.pdf (bron offerte/brochure.py); Rolf stuurt eigen brochure en flyer.
+- 6 dec middag: aanvraagnummer VA-<jaar>-<0001> (teller per jaar in optie vasch_aanvraag_teller; ook in onderwerp, WP-aanvraag, bedankpagina), reviewblok 4,9 met sterren + link (aanpasbaar), interne mail vernieuwd (nummer, chips dienst/plaats/bron, knoppen Bel, WhatsApp, Mail, Route, Open in WordPress). Bevestigingsmail volledig aanpasbaar onder Instellingen > Bevestigingsmail (teksten, tips en brochure per dienst, reviews, AV-bijlage, voorbeeld + testmail). Brochures: docs/van-asch-informatie-bij-uw-aanvraag.pdf en docs/van-asch-brochure-thuisbatterij.pdf (bron offerte/brochure.py); Rolf stuurt eigen brochure en flyer.
 
 ## Klantcommunicatie
 - Bevestigingsmail na aanvraag bestaat (voorbeeld-bevestigingsmail-klant.png). Telefoonnummer aanpassen zodra nieuw nummer bekend is.

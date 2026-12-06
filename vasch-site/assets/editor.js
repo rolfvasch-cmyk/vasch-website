@@ -18,16 +18,20 @@
 
   /* ---------- werkbalk ---------- */
   var bar = mk('div', 've-ui ve-top');
-  bar.innerHTML = '<span class="ve-logo">Pagina bewerken</span>' +
+  bar.innerHTML = '<span class="ve-logo">Visueel bewerken</span>' +
     '<span class="ve-hint">Klik op een tekst om te typen. Beweeg over een foto of blok voor meer opties.</span>' +
     '<span class="ve-st" aria-live="polite"></span>' +
+    '<button type="button" class="ve-b ve-add">+ Blok toevoegen</button>' +
+    (VE.draft ? '<button type="button" class="ve-b ve-drop">Concept weggooien</button>' : '') +
     (VE.custom ? '<button type="button" class="ve-b ve-reset">Origineel terugzetten</button>' : '') +
     (VE.seo ? '<a class="ve-b" href="' + VE.seo + '">SEO (Yoast)</a>' : '') +
     '<a class="ve-b ve-stop" href="' + VE.view + '">Stoppen</a>' +
-    '<button type="button" class="ve-b ve-save" disabled>Opslaan</button>';
+    '<button type="button" class="ve-b ve-draftb"' + (VE.draft ? '' : ' disabled') + '>Concept opslaan</button>' +
+    '<button type="button" class="ve-b ve-save"' + (VE.draft ? '' : ' disabled') + '>Publiceren</button>';
   D.body.appendChild(bar);
-  var st = bar.querySelector('.ve-st'), save = bar.querySelector('.ve-save');
-  function mark() { changed = true; save.disabled = false; st.textContent = 'Niet opgeslagen wijzigingen'; }
+  var st = bar.querySelector('.ve-st'), save = bar.querySelector('.ve-save'), draftb = bar.querySelector('.ve-draftb');
+  if (VE.draft) st.textContent = 'U bekijkt uw concept (nog niet live)';
+  function mark() { changed = true; save.disabled = false; draftb.disabled = false; st.textContent = 'Niet opgeslagen wijzigingen'; }
 
   /* ---------- teksten ---------- */
   function hasText(el) { for (var i = 0; i < el.childNodes.length; i++) { var n = el.childNodes[i]; if (n.nodeType === 3 && n.nodeValue.trim()) return true; } return false; }
@@ -110,7 +114,7 @@
   };
 
   /* ---------- blokken en onderdelen ---------- */
-  var sb = mk('div', 've-ui ve-blk', '<span class="ve-tag">Blok</span><button type="button" data-a="up" title="Omhoog">↑</button><button type="button" data-a="down" title="Omlaag">↓</button><button type="button" data-a="dup" title="Kopiëren">Kopie</button><button type="button" data-a="del" title="Verwijderen">Verwijder</button>');
+  var sb = mk('div', 've-ui ve-blk', '<span class="ve-tag">Blok</span><button type="button" data-a="add" title="Nieuw blok hieronder">+ Blok</button><button type="button" data-a="up" title="Omhoog">↑</button><button type="button" data-a="down" title="Omlaag">↓</button><button type="button" data-a="dup" title="Kopiëren">Kopie</button><button type="button" data-a="del" title="Verwijderen">Verwijder</button>');
   var it = mk('div', 've-ui ve-blk ve-it', '<span class="ve-tag">Onderdeel</span><button type="button" data-a="up" title="Naar voren">←</button><button type="button" data-a="down" title="Naar achteren">→</button><button type="button" data-a="dup" title="Kopiëren">Kopie</button><button type="button" data-a="del" title="Verwijderen">Verwijder</button>');
   D.body.appendChild(sb); D.body.appendChild(it);
   var curSec = null, curIt = null, outl = mk('div', 've-ui ve-outl'); D.body.appendChild(outl);
@@ -144,6 +148,7 @@
     [lc].concat([].slice.call(lc.querySelectorAll('[data-ve]'))).forEach(function (n) { var o = n.getAttribute('data-ve'); if (map[o]) n.setAttribute('data-ve', map[o]); else n.removeAttribute('data-ve'); });
   }
   function act(el, a) {
+    if (a === 'add') { openLib(el); return; }
     if (!el) return; var m = M(el); if (!m) { alert('Dit onderdeel kan hier niet worden aangepast.'); return; }
     if (a === 'up' || a === 'down') {
       var o = sib(el, a === 'up' ? -1 : 1); if (!o) return; var mo = M(o); if (!mo) return;
@@ -176,14 +181,66 @@
     out = out.split(VE.assets).join('{{T}}').split(VE.base + '/').join('{{U}}/');
     return out.replace(/\sdata-ve="\d+"/g, '').replace(/\scontenteditable="true"/g, '');
   }
-  save.onclick = function () {
+  function send(mode) {
     if (!VE.rest) { alert('Deze pagina staat nog niet in WordPress. Open eerst één keer het WordPress-beheer.'); return; }
-    save.disabled = true; st.textContent = 'Opslaan…';
-    fetch(VE.rest, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': VE.nonce }, body: JSON.stringify({ html: serialize() }) })
+    if (mode === 'publish' && !confirm('De pagina nu live zetten? Bezoekers zien de wijzigingen direct.')) return;
+    save.disabled = true; draftb.disabled = true; st.textContent = mode === 'draft' ? 'Concept opslaan…' : 'Publiceren…';
+    fetch(VE.rest, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': VE.nonce }, body: JSON.stringify({ html: serialize(), mode: mode }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j && j.message || r.status); return j; }); })
-      .then(function () { changed = false; dirty.clear(); st.textContent = 'Opgeslagen ✓'; })
-      .catch(function (e) { save.disabled = false; st.textContent = 'Opslaan mislukt: ' + e.message; });
+      .then(function () {
+        changed = false; dirty.clear();
+        if (mode === 'draft') { VE.draft = '1'; save.disabled = false; st.textContent = 'Concept opgeslagen ✓ (nog niet live)'; }
+        else { VE.draft = ''; st.textContent = 'Gepubliceerd ✓ De pagina is live.'; var d = bar.querySelector('.ve-drop'); if (d) d.remove(); }
+      })
+      .catch(function (e) { save.disabled = false; draftb.disabled = false; st.textContent = 'Opslaan mislukt: ' + e.message; });
+  }
+  save.onclick = function () { send('publish'); };
+  draftb.onclick = function () { send('draft'); };
+  var dropb = bar.querySelector('.ve-drop');
+  if (dropb) dropb.onclick = function () {
+    if (!confirm('Het concept weggooien? De live pagina blijft zoals hij is.')) return;
+    fetch(VE.rest + (VE.rest.indexOf('?') < 0 ? '?' : '&') + 'what=draft', { method: 'DELETE', credentials: 'same-origin', headers: { 'X-WP-Nonce': VE.nonce } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); changed = false; location.reload(); })
+      .catch(function (e) { st.textContent = 'Weggooien mislukt: ' + e.message; });
   };
+
+  /* ---------- blokkenbibliotheek ---------- */
+  var ARW = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var LIB = [
+    ['Tekst met titel', 'Titel links, tekst rechts', '<section class="x-sec"><div class="c x-split"><div><h2>Uw titel</h2></div><div><p class="x-lead">Een korte inleiding van een of twee zinnen.</p><p>Hier komt de uitleg. Klik op de tekst om hem aan te passen.</p></div></div></section>'],
+    ['Tekst met foto', 'Tekst, knop en een foto ernaast', '<section class="x-sec"><div class="c x-hg"><div><h2>Uw titel</h2><p class="x-lead">Vertel hier wat u doet en waarom de klant voor Van Asch kiest.</p><ul class="x-ticks"><li>Vaste prijs vooraf</li><li>Eigen gecertificeerde monteurs</li><li>24/7 storingsdienst</li></ul><div class="x-act"><a class="btn btn-cta" href="{{U}}/offerte/">Offerte aanvragen</a></div></div><div class="x-img"><img src="{{T}}/img/meterkast-installatie.webp" alt="Werk van Van Asch Elektrotechniek" loading="lazy"></div></div></section>'],
+    ['Drie kaarten', 'Drie diensten of punten met een link', '<section class="x-sec x-sec--stone"><div class="c"><div class="x-head"><h2>Uw titel</h2><p class="x-lead">Een korte inleiding.</p></div><div class="x-cards"><a class="x-card" href="{{U}}/groepenkast-vervangen/"><span class="x-card-t"><b>Groepenkast vervangen</b><small>Korte omschrijving.</small></span>' + ARW + '</a><a class="x-card" href="{{U}}/keuken-voorbereiden/"><span class="x-card-t"><b>Keuken voorbereiden</b><small>Korte omschrijving.</small></span>' + ARW + '</a><a class="x-card" href="{{U}}/thuisbatterij/"><span class="x-card-t"><b>Thuisbatterij</b><small>Korte omschrijving.</small></span>' + ARW + '</a></div></div></section>'],
+    ['Foto\'s', 'Drie foto\'s met een onderschrift', '<section class="x-sec"><div class="c"><div class="x-head"><h2>Uit ons werk</h2></div><div class="pf-g pf-g3"><figure><img src="{{T}}/img/meterkast-nieuw.webp" alt="Nieuwe meterkast" loading="lazy"><figcaption><b>Titel foto</b>Korte uitleg.</figcaption></figure><figure><img src="{{T}}/img/groepenkast-abb.webp" alt="Groepenkast" loading="lazy"><figcaption><b>Titel foto</b>Korte uitleg.</figcaption></figure><figure><img src="{{T}}/img/thuisbatterij-installatie.webp" alt="Thuisbatterij" loading="lazy"><figcaption><b>Titel foto</b>Korte uitleg.</figcaption></figure></div></div></section>'],
+    ['Veelgestelde vragen', 'Vragen die openklappen', '<section class="x-sec x-sec--stone"><div class="c x-split"><div><h2>Veelgestelde vragen</h2></div><div class="x-faq"><details><summary>Uw eerste vraag?</summary><p>Het antwoord op de vraag.</p></details><details><summary>Uw tweede vraag?</summary><p>Het antwoord op de vraag.</p></details><details><summary>Uw derde vraag?</summary><p>Het antwoord op de vraag.</p></details></div></div></section>'],
+    ['Opvallende balk', 'Korte melding met link', '<section class="x-sec x-sec--tight"><div class="c"><a class="x-strip" href="{{U}}/meterkast-check/"><span class="x-strip-t"><b>Uw opvallende zin</b><span>Een korte toelichting.</span></span></a></div></section>'],
+    ['Knoppenbalk', 'Groene balk met offerte en telefoon', '<section class="x-cta"><div class="c"><h2>Hulp nodig van een elektricien?</h2><div class="x-cta-b"><a class="btn btn-cta" href="{{U}}/offerte/">Offerte aanvragen</a><a class="x-cta-tel" href="tel:+31853039293">085 303 92 93</a></div></div></section>']
+  ];
+  var lib = mk('div', 've-ui ve-lib');
+  lib.innerHTML = '<div class="ve-lib-in"><div class="ve-lib-h"><b>Blok toevoegen</b><button type="button" class="ve-b ve-x">Sluiten</button></div><p>Kies een blok. Het komt onder het gekozen blok te staan; daarna past u tekst, foto\'s en links aan.</p><div class="ve-lib-g">' +
+    LIB.map(function (b, i) { return '<button type="button" class="ve-lib-o" data-i="' + i + '"><b>' + b[0] + '</b><span>' + b[1] + '</span></button>'; }).join('') + '</div></div>';
+  D.body.appendChild(lib); var libAfter = null;
+  function openLib(after) { libAfter = after || null; lib.classList.add('on'); }
+  lib.querySelector('.ve-x').onclick = function () { lib.classList.remove('on'); };
+  lib.addEventListener('click', function (e) { if (e.target === lib) lib.classList.remove('on'); var o = e.target.closest('.ve-lib-o'); if (o) { insertBlock(LIB[+o.dataset.i][2], libAfter); lib.classList.remove('on'); } });
+  bar.querySelector('.ve-add').onclick = function () { openLib(curSec); };
+  function insertBlock(html, after) {
+    var holder = doc.createElement('div'); holder.innerHTML = html; var src = holder.firstElementChild;
+    [src].concat([].slice.call(src.querySelectorAll('*'))).forEach(function (n) { n.setAttribute('data-ve', String(++maxId)); });
+    var live = D.importNode(src, true);
+    [live].concat([].slice.call(live.querySelectorAll('*'))).forEach(function (n) {
+      ['src', 'href'].forEach(function (a) { var v = n.getAttribute(a); if (v) n.setAttribute(a, v.split('{{T}}').join(VE.assets).split('{{U}}').join(VE.base)); });
+    });
+    var ma = after && M(after);
+    if (after && ma && after.parentNode === main) { main.insertBefore(live, after.nextSibling); ma.parentNode.insertBefore(src, ma.nextSibling); }
+    else {
+      var last = main.querySelector(':scope > section.x-cta:last-of-type');
+      var ml = last && M(last);
+      if (last && ml) { main.insertBefore(live, last); ml.parentNode.insertBefore(src, ml); } else { main.appendChild(live); model.appendChild(src); }
+    }
+    setup(live); mark();
+    live.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    live.classList.add('ve-new'); setTimeout(function () { live.classList.remove('ve-new'); }, 2200);
+  }
   var rs = bar.querySelector('.ve-reset');
   if (rs) rs.onclick = function () {
     if (!confirm('Alle eigen aanpassingen op deze pagina weghalen en de oorspronkelijke versie terugzetten?')) return;

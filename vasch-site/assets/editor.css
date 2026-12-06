@@ -28,3 +28,17 @@
 .ve-outl{position:absolute;z-index:99998;pointer-events:none;border:2px dashed #1d6b55;border-radius:8px;display:none}
 .ve-outl.on{display:block}
 @media (max-width:700px){.ve-hint{display:none}}
+
+.ve-draftb{border-color:#f2b400;color:#f2b400}.ve-draftb:disabled,.ve-b:disabled{opacity:.45;cursor:default}
+.ve-add{background:#1d6b55;border-color:#1d6b55}
+.ve-lib{position:fixed;inset:0;z-index:100001;display:none;align-items:center;justify-content:center;background:rgba(6,24,18,.55);padding:16px}
+.ve-lib.on{display:flex}
+.ve-lib-in{background:#fff;border-radius:18px;max-width:720px;width:100%;max-height:85vh;overflow:auto;padding:20px 22px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.ve-lib-h{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:18px}
+.ve-lib-h .ve-b{color:#0b2c22;border-color:#cfdad5}
+.ve-lib-in p{color:#5a6a64;margin:6px 0 14px}
+.ve-lib-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.ve-lib-o{appearance:none;text-align:left;border:1px solid #dbe4e0;background:#f6faf8;border-radius:12px;padding:14px;cursor:pointer;font:inherit;color:#0b2c22;display:flex;flex-direction:column;gap:4px}
+.ve-lib-o:hover{border-color:#f2b400;background:#fffaf0}
+.ve-lib-o span{font-size:13px;color:#5a6a64}
+.ve-new{outline:3px solid #f2b400;outline-offset:-3px;transition:outline-color 1s}

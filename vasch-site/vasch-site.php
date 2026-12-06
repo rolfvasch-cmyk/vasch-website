@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261206.1751
+ * Version: 2.20261206.1757
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '0d05fdfd');
+define('VASCH_VER', 'bf065517');
 define('VASCH_DIR', __DIR__);
 /* ontvanger van aanvragen: in te stellen onder Instellingen > Van Asch website (standaard aanvraag@vasch.nl) */
 define('VASCH_MAIL_DEFAULT', 'aanvraag@vasch.nl');
@@ -164,6 +164,7 @@ function vasch_render($slug) {
     $main = vasch_main_html($slug);
     if (vasch_edit_mode()) {
         $post = vasch_page_post($slug);
+        if ($post) { $dr = (string) get_post_meta($post->ID, '_vasch_draft', true); if ($dr !== '') $main = $dr; }
         $main = vasch_number($main);
         $p['noindex'] = true; nocache_headers();
         $GLOBALS['vasch_edit'] = ['slug' => $slug, 'post' => $post ? $post->ID : 0, 'src' => $main];
@@ -212,6 +213,12 @@ add_action('rest_api_init', function () {
          'callback' => function ($r) {
             $id = (int) $r['id']; $html = (string) $r->get_param('html');
             if (!metadata_exists('post', $id, '_vasch_slug') || strlen($html) < 50) return new WP_Error('vasch', 'Ongeldige pagina', ['status' => 400]);
+            if ($r->get_param('mode') === 'draft') {
+                update_post_meta($id, '_vasch_draft', wp_slash($html));
+                update_post_meta($id, '_vasch_draft_time', current_time('mysql'));
+                return ['ok' => true, 'mode' => 'draft'];
+            }
+            delete_post_meta($id, '_vasch_draft'); delete_post_meta($id, '_vasch_draft_time');
             update_post_meta($id, '_vasch_html', wp_slash($html));
             update_post_meta($id, '_vasch_html_time', current_time('mysql'));
             vasch_copy_for_yoast($id, $html);
@@ -221,6 +228,8 @@ add_action('rest_api_init', function () {
         ['methods' => 'DELETE', 'permission_callback' => function ($r) { return current_user_can('edit_post', (int) $r['id']); },
          'callback' => function ($r) {
             $id = (int) $r['id']; $slug = (string) get_post_meta($id, '_vasch_slug', true);
+            delete_post_meta($id, '_vasch_draft'); delete_post_meta($id, '_vasch_draft_time');
+            if ($r->get_param('what') === 'draft') return ['ok' => true];
             delete_post_meta($id, '_vasch_html'); delete_post_meta($id, '_vasch_html_time');
             vasch_copy_for_yoast($id, (string) file_get_contents(VASCH_DIR . '/content/' . ($slug === '' ? 'index' : $slug) . '.html'));
             do_action('litespeed_purge_all');
@@ -238,6 +247,7 @@ add_action('wp_enqueue_scripts', function () {
         'rest' => $e['post'] ? rest_url('vasch/v1/edit/' . $e['post']) : '', 'nonce' => wp_create_nonce('wp_rest'),
         'assets' => $T, 'base' => vasch_base(), 'view' => vasch_url($e['slug']),
         'custom' => $e['post'] ? (string) get_post_meta($e['post'], '_vasch_html_time', true) : '',
+        'draft' => $e['post'] ? (string) get_post_meta($e['post'], '_vasch_draft_time', true) : '',
         'seo' => $e['post'] ? get_edit_post_link($e['post'], 'raw') : '',
     ]) . ';', 'before');
 }, 30);
@@ -251,18 +261,23 @@ add_action('admin_bar_menu', function ($bar) {
     if (is_admin() || empty($GLOBALS['vasch_page']) || !vasch_can_edit() || !isset($GLOBALS['vasch_page']['slug']) || $GLOBALS['vasch_page']['slug'] === null) return;
     $slug = $GLOBALS['vasch_page']['slug']; if (!isset(vasch_manifest()[$slug])) return;
     $bar->remove_node('edit');
-    $bar->add_node(['id' => 'vasch-edit', 'title' => '<span class="ab-icon dashicons dashicons-edit" style="margin-top:2px"></span>Pagina bewerken', 'href' => vasch_edit_url($slug)]);
+    $bar->add_node(['id' => 'vasch-edit', 'title' => '<span class="ab-icon dashicons dashicons-edit" style="margin-top:2px"></span>Visueel bewerken', 'href' => vasch_edit_url($slug)]);
 }, 80);
 /* In WordPress > Pagina's: "Bewerken" opent de pagina zelf om te bewerken; SEO apart */
 add_filter('page_row_actions', function ($a, $post) {
     if (!metadata_exists('post', $post->ID, '_vasch_slug')) return $a;
     $slug = (string) get_post_meta($post->ID, '_vasch_slug', true);
     $seo = '<a href="' . esc_url(get_edit_post_link($post->ID)) . '">SEO (Yoast)</a>';
-    $new = ['vasch_edit' => '<a href="' . esc_url(vasch_edit_url($slug)) . '"><b>Pagina bewerken</b></a>', 'vasch_seo' => $seo];
+    $new = ['vasch_edit' => '<a href="' . esc_url(vasch_edit_url($slug)) . '"><b>Visueel bewerken</b></a>', 'vasch_seo' => $seo];
     unset($a['edit'], $a['inline hide-if-no-js']);
     return $new + $a;
 }, 10, 2);
-add_filter('display_post_states', function ($st, $post) { if ($post->post_type === 'page' && get_post_meta($post->ID, '_vasch_html', true) !== '') $st['vasch_custom'] = 'zelf aangepast'; return $st; }, 11, 2);
+add_filter('display_post_states', function ($st, $post) {
+    if ($post->post_type !== 'page') return $st;
+    if (get_post_meta($post->ID, '_vasch_html', true) !== '') $st['vasch_custom'] = 'zelf aangepast';
+    if (get_post_meta($post->ID, '_vasch_draft', true) !== '') $st['vasch_draft'] = 'concept klaar';
+    return $st;
+}, 11, 2);
 
 function vasch_render_wp_page() {
     $post = get_queried_object();
@@ -1220,7 +1235,7 @@ function vasch_seo_override(&$p, $slug) {
 add_action('edit_form_after_title', function ($post) {
     if ($post->post_type !== 'page' || !metadata_exists('post', $post->ID, '_vasch_slug')) return;
     $s = get_post_meta($post->ID, '_vasch_slug', true);
-    echo '<div class="notice notice-info inline" style="margin:12px 0"><p><b>Van Asch-pagina:</b> de inhoud en opmaak komen uit de Van Asch-plugin. U past hier de <b>SEO-titel</b>, <b>metabeschrijving</b> en <b>focus-keyphrase</b> aan in het Yoast-blok onderaan. De tekst in de editor is een kopie van de pagina, zodat Yoast de inhoud kan beoordelen; wijzigingen daarin komen niet op de website. Bekijk de pagina: <a href="' . esc_url(vasch_url($s)) . '" target="_blank">' . esc_html(vasch_url($s)) . '</a></p><p><a class="button button-primary" href="' . esc_url(vasch_edit_url($s)) . '">Pagina bewerken (teksten, afbeeldingen, blokken)</a></p></div>';
+    echo '<div class="notice notice-info inline" style="margin:12px 0"><p><b>Van Asch-pagina:</b> de inhoud en opmaak komen uit de Van Asch-plugin. U past hier de <b>SEO-titel</b>, <b>metabeschrijving</b> en <b>focus-keyphrase</b> aan in het Yoast-blok onderaan. De tekst in de editor is een kopie van de pagina, zodat Yoast de inhoud kan beoordelen; wijzigingen daarin komen niet op de website. Bekijk de pagina: <a href="' . esc_url(vasch_url($s)) . '" target="_blank">' . esc_html(vasch_url($s)) . '</a></p><p><a class="button button-primary" href="' . esc_url(vasch_edit_url($s)) . '">Visueel bewerken (teksten, foto\'s, blokken)</a></p></div>';
 });
 add_filter('use_block_editor_for_post', function ($use, $post) { return metadata_exists('post', $post->ID, '_vasch_slug') ? false : $use; }, 10, 2);
 add_filter('display_post_states', function ($st, $post) { if ($post->post_type === 'page' && metadata_exists('post', $post->ID, '_vasch_slug')) $st['vasch'] = 'Van Asch-pagina'; return $st; }, 10, 2);

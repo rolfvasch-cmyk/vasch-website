@@ -7,23 +7,18 @@
 <div class="x-img"><img src="{{T}}/img/p/verlichting-tv-wand.webp" alt="Verlichting door Van Asch Elektrotechniek" style="object-position:50% 62%" fetchpriority="high"></div>
 </div></section>
 <section class="x-sec fxs"><div class="c">
-<div class="fx fx-lt fx--l" data-fx>
-<div class="fx-t"><h2>Licht dat u zelf regelt</h2><p>Inbouwspots en een hanglamp op een dimmer. Schuif zelf, of kies een lichtscène.</p><div class="fx-c"><div class="fx-tg" role="group" aria-label="Lichtscène"><button type="button" data-v="0">Uit</button><button type="button" data-v="35">Sfeer</button><button type="button" data-v="100">Helder</button></div><label class="fx-dim"><span>Dimmer</span><input type="range" min="0" max="100" value="35" aria-label="Dimmer"></label></div><p class="fx-cap" aria-live="polite"></p></div>
-<div class="fx-v"><svg class="fx-svg" viewBox="0 0 600 340" role="img" aria-label="Kamer met inbouwspots en een hanglamp die u met de dimmer feller of zachter zet">
-<defs><radialGradient id="fxg"><stop offset="0" stop-color="#ffe3a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></radialGradient></defs>
-<rect width="600" height="340" fill="#e9e3d6"/>
-<path d="M0 36H600" stroke="#cfc6b4" stroke-width="3"/><path d="M0 300H600" stroke="#cfc6b4" stroke-width="3"/>
-<rect x="60" y="120" width="120" height="110" rx="4" fill="#cfdde6" stroke="#b9b3a6" stroke-width="3"/><path d="M120 120v110M60 175h120" stroke="#b9b3a6" stroke-width="3"/>
-<path d="M300 36v80" stroke="#55786a" stroke-width="2"/><path d="M276 116h48l-8 22h-32z" fill="#22302a"/>
-<ellipse class="fx-pend" cx="300" cy="190" rx="130" ry="90" fill="url(#fxg)"/>
-<rect x="230" y="236" width="140" height="10" rx="2" fill="#8a6a4a"/><path d="M244 246v54M356 246v54" stroke="#8a6a4a" stroke-width="6"/>
-<path d="M480 300v-90h56v90" fill="#c9c3b6"/><path d="M508 210c-30-20-26-60 0-80c26 20 30 60 0 80z" fill="#3c7a5a"/>
-<g><circle class="fx-spot" cx="150" cy="40" r="5"/><path class="fx-beam" d="M144 44L104 300H196L156 44z"/></g><g><circle class="fx-spot" cx="300" cy="40" r="5"/><path class="fx-beam" d="M294 44L254 300H346L306 44z"/></g><g><circle class="fx-spot" cx="450" cy="40" r="5"/><path class="fx-beam" d="M444 44L404 300H496L456 44z"/></g>
-<rect class="fx-dark" width="600" height="340"/>
-</svg></div>
-</div></div></section><script>(function(){var r=document.currentScript.previousElementSibling.querySelector('[data-fx]'),c=r.querySelector('.fx-cap'),i=r.querySelector('input'),bs=r.querySelectorAll('.fx-tg button');
-function s(v){v=+v;i.value=v;r.style.setProperty('--b',v/100);c.textContent=v===0?'Licht uit.':v<60?'Sfeerlicht: gedimd, voor de avond.':'Helder licht: om te werken of te koken.';bs.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.v===v)})}
-i.oninput=function(){s(i.value)};bs.forEach(function(b){b.onclick=function(){s(b.dataset.v)}});s(35)})();</script>
+<div class="fx fx-lt fx-ph" data-fx>
+<div class="fx-t"><span class="fx-k">Probeer het zelf</span><h2>Licht dat u zelf regelt</h2><p>Echte projecten van ons. Kies een ruimte en schuif met de dimmer: zo werkt verlichting die wij aanleggen, met dimmers, scènes en slimme schakelaars.</p>
+<div class="fx-c"><div class="fx-tg fx-room" role="group" aria-label="Ruimte"><button type="button" data-r="0" aria-pressed="true">Woonkamer</button><button type="button" data-r="1">Hal</button><button type="button" data-r="2">Plafond</button></div>
+<div class="fx-tg" role="group" aria-label="Lichtscène"><button type="button" data-v="0">Uit</button><button type="button" data-v="35">Sfeer</button><button type="button" data-v="100">Helder</button></div>
+<label class="fx-dim"><span>Dimmer</span><input type="range" min="0" max="100" value="35" aria-label="Dimmer"><output class="fx-pct">35%</output></label></div><p class="fx-cap" aria-live="polite"></p></div>
+<div class="fx-v fx-photo"><img src="{{T}}/img/p/verlichting-tv-wand.webp" alt="Tv-wand met verlichte nissen, aangelegd door Van Asch Elektrotechniek" loading="lazy" data-r="0"><img src="{{T}}/img/p/verlichting-wandlampen.webp" alt="Wandlampen in de hal, aangelegd door Van Asch Elektrotechniek" loading="lazy" data-r="1" hidden><img src="{{T}}/img/p/verlichting-cove.webp" alt="Lichtlijn langs het plafond, aangelegd door Van Asch Elektrotechniek" loading="lazy" data-r="2" hidden><span class="fx-glow" aria-hidden="true"></span><span class="fx-sw" aria-hidden="true"><i></i></span></div>
+</div></div></section>
+<script>(function(){var r=document.currentScript.previousElementSibling.querySelector('[data-fx]'),c=r.querySelector('.fx-cap'),i=r.querySelector('input'),o=r.querySelector('.fx-pct'),bs=r.querySelectorAll('.fx-tg:not(.fx-room) button'),rs=r.querySelectorAll('.fx-room button'),im=r.querySelectorAll('.fx-photo img');
+function s(v){v=+v;i.value=v;o.textContent=v+'%';r.style.setProperty('--b',v/100);r.classList.toggle('is-off',v===0);c.textContent=v===0?'Licht uit.':v<60?'Sfeerlicht: gedimd, voor de avond.':'Helder licht: om te werken of te koken.';bs.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.v===v)})}
+i.oninput=function(){s(i.value)};bs.forEach(function(b){b.onclick=function(){s(b.dataset.v)}});
+rs.forEach(function(b){b.onclick=function(){rs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});im.forEach(function(m){m.hidden=m.dataset.r!==b.dataset.r})}});
+s(0);var seen=0;if('IntersectionObserver' in window){new IntersectionObserver(function(e,ob){if(e[0].isIntersecting&&!seen){seen=1;ob.disconnect();var v=0,t=setInterval(function(){v+=5;s(v);if(v>=60)clearInterval(t)},45)}},{threshold:.5}).observe(r)}else s(35)})();</script>
 <section class="x-sec"><div class="c x-split">
 <div><h2>Welke verlichting wij voor u aanleggen</h2><p class="x-lead">Goede verlichting begint bij de plek van de lichtpunten en schakelaars.</p></div>
 <div><ul class="x-ticklist"><li>Inbouwspots in plafond of keuken</li><li>Dimmers en slimme schakelaars</li><li>LED-strips onder kastjes of in nissen</li><li>Tuin- en gevelverlichting met grondkabel</li><li>Bewegingsmelders en tijdschakelaars</li><li>LED-renovatie voor bedrijven</li></ul></div>

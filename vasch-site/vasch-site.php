@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261206.1142
+ * Version: 2.20261206.1204
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '7b38f718');
+define('VASCH_VER', 'e735e64b');
 define('VASCH_DIR', __DIR__);
 define('VASCH_MAIL', 'rolf@vasch.nl');
 
@@ -159,11 +159,108 @@ function vasch_render($slug) {
     $p['slug'] = $slug;
     if (in_array($slug, ['bedankt'], true)) { $p['noindex'] = true; nocache_headers(); }
     vasch_seo_override($p, $slug);
+    $main = vasch_main_html($slug);
+    if (vasch_edit_mode()) {
+        $post = vasch_page_post($slug);
+        $main = vasch_number($main);
+        $p['noindex'] = true; nocache_headers();
+        $GLOBALS['vasch_edit'] = ['slug' => $slug, 'post' => $post ? $post->ID : 0, 'src' => $main];
+    }
     vasch_prepare($p);
     status_header(200);
-    $main = file_get_contents(VASCH_DIR . '/content/' . ($slug === '' ? 'index' : $slug) . '.html');
     vasch_output($p, apply_filters('vasch_main', vasch_fill($main), $slug));
 }
+
+/* =====================================================================
+   VISUEEL BEWERKEN: teksten, afbeeldingen en blokken op de pagina zelf
+   ===================================================================== */
+function vasch_page_post($slug) {
+    $pg = get_posts(['post_type' => 'page', 'name' => $slug === '' ? 'home' : $slug, 'post_status' => 'any', 'numberposts' => 1, 'meta_key' => '_vasch_slug']);
+    return $pg ? $pg[0] : null;
+}
+function vasch_main_html($slug) {
+    $post = vasch_page_post($slug);
+    if ($post) { $o = (string) get_post_meta($post->ID, '_vasch_html', true); if ($o !== '') return $o; }
+    return (string) file_get_contents(VASCH_DIR . '/content/' . ($slug === '' ? 'index' : $slug) . '.html');
+}
+function vasch_can_edit() { return is_user_logged_in() && current_user_can('edit_pages') && current_user_can('unfiltered_html'); }
+function vasch_edit_mode() { return !empty($_GET['vasch_edit']) && vasch_can_edit(); }
+function vasch_edit_url($slug) { return add_query_arg('vasch_edit', '1', vasch_url($slug)); }
+/* elk element een vast nummer geven, zodat de editor wijzigingen op de bron kan terugzetten */
+function vasch_number($html) {
+    $n = 0;
+    $parts = preg_split('~(<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->)~is', $html, -1, PREG_SPLIT_DELIM_CAPTURE);
+    foreach ($parts as $i => &$part) {
+        if ($i % 2) continue;
+        $part = preg_replace_callback('~<([a-zA-Z][a-zA-Z0-9-]*)(?=[\s/>])~', function ($m) use (&$n) { $n++; return '<' . $m[1] . ' data-ve="' . $n . '"'; }, $part);
+    }
+    unset($part);
+    return implode('', $parts);
+}
+function vasch_copy_for_yoast($id, $html) {
+    global $wpdb;
+    $copy = preg_replace('#<script\b[^>]*>.*?</script>#is', '', vasch_fill($html));
+    $wpdb->update($wpdb->posts, ['post_content' => $copy, 'post_modified' => current_time('mysql'), 'post_modified_gmt' => current_time('mysql', 1)], ['ID' => $id]);
+    clean_post_cache($id);
+    update_post_meta($id, '_vasch_content_md5', md5($copy));
+}
+add_action('rest_api_init', function () {
+    register_rest_route('vasch/v1', '/edit/(?P<id>\d+)', [
+        ['methods' => 'POST', 'permission_callback' => function ($r) { return current_user_can('edit_post', (int) $r['id']) && current_user_can('unfiltered_html'); },
+         'callback' => function ($r) {
+            $id = (int) $r['id']; $html = (string) $r->get_param('html');
+            if (!metadata_exists('post', $id, '_vasch_slug') || strlen($html) < 50) return new WP_Error('vasch', 'Ongeldige pagina', ['status' => 400]);
+            update_post_meta($id, '_vasch_html', wp_slash($html));
+            update_post_meta($id, '_vasch_html_time', current_time('mysql'));
+            vasch_copy_for_yoast($id, $html);
+            do_action('litespeed_purge_all');
+            return ['ok' => true];
+         }],
+        ['methods' => 'DELETE', 'permission_callback' => function ($r) { return current_user_can('edit_post', (int) $r['id']); },
+         'callback' => function ($r) {
+            $id = (int) $r['id']; $slug = (string) get_post_meta($id, '_vasch_slug', true);
+            delete_post_meta($id, '_vasch_html'); delete_post_meta($id, '_vasch_html_time');
+            vasch_copy_for_yoast($id, (string) file_get_contents(VASCH_DIR . '/content/' . ($slug === '' ? 'index' : $slug) . '.html'));
+            do_action('litespeed_purge_all');
+            return ['ok' => true];
+         }],
+    ]);
+});
+add_action('wp_enqueue_scripts', function () {
+    if (empty($GLOBALS['vasch_edit'])) return;
+    $e = $GLOBALS['vasch_edit']; $T = vasch_assets();
+    wp_enqueue_media();
+    wp_enqueue_style('vasch-editor', $T . '/editor.css', [], VASCH_VER);
+    wp_enqueue_script('vasch-editor', $T . '/editor.js', ['media-editor'], VASCH_VER, true);
+    wp_add_inline_script('vasch-editor', 'window.VE=' . wp_json_encode([
+        'rest' => $e['post'] ? rest_url('vasch/v1/edit/' . $e['post']) : '', 'nonce' => wp_create_nonce('wp_rest'),
+        'assets' => $T, 'base' => vasch_base(), 'view' => vasch_url($e['slug']),
+        'custom' => $e['post'] ? (string) get_post_meta($e['post'], '_vasch_html_time', true) : '',
+        'seo' => $e['post'] ? get_edit_post_link($e['post'], 'raw') : '',
+    ]) . ';', 'before');
+}, 30);
+add_action('wp_head', function () { if (!empty($GLOBALS['vasch_edit'])) echo "<script>try{sessionStorage.setItem('vi','1')}catch(e){}</script>\n"; }, 1);
+add_action('wp_footer', function () {
+    if (empty($GLOBALS['vasch_edit'])) return;
+    echo '<template id="ve-src">' . $GLOBALS['vasch_edit']['src'] . '</template>';
+}, 1);
+/* "Pagina bewerken" in de zwarte WordPress-balk op de website */
+add_action('admin_bar_menu', function ($bar) {
+    if (is_admin() || empty($GLOBALS['vasch_page']) || !vasch_can_edit() || !isset($GLOBALS['vasch_page']['slug']) || $GLOBALS['vasch_page']['slug'] === null) return;
+    $slug = $GLOBALS['vasch_page']['slug']; if (!isset(vasch_manifest()[$slug])) return;
+    $bar->remove_node('edit');
+    $bar->add_node(['id' => 'vasch-edit', 'title' => '<span class="ab-icon dashicons dashicons-edit" style="margin-top:2px"></span>Pagina bewerken', 'href' => vasch_edit_url($slug)]);
+}, 80);
+/* In WordPress > Pagina's: "Bewerken" opent de pagina zelf om te bewerken; SEO apart */
+add_filter('page_row_actions', function ($a, $post) {
+    if (!metadata_exists('post', $post->ID, '_vasch_slug')) return $a;
+    $slug = (string) get_post_meta($post->ID, '_vasch_slug', true);
+    $seo = '<a href="' . esc_url(get_edit_post_link($post->ID)) . '">SEO (Yoast)</a>';
+    $new = ['vasch_edit' => '<a href="' . esc_url(vasch_edit_url($slug)) . '"><b>Pagina bewerken</b></a>', 'vasch_seo' => $seo];
+    unset($a['edit'], $a['inline hide-if-no-js']);
+    return $new + $a;
+}, 10, 2);
+add_filter('display_post_states', function ($st, $post) { if ($post->post_type === 'page' && get_post_meta($post->ID, '_vasch_html', true) !== '') $st['vasch_custom'] = 'zelf aangepast'; return $st; }, 11, 2);
 
 function vasch_render_wp_page() {
     $post = get_queried_object();
@@ -732,7 +829,8 @@ function vasch_sync_pages($force = false) {
         /* Paginatekst in WordPress zetten zodat de Yoast-analyse de echte inhoud ziet (de site zelf toont de plugin-inhoud) */
         $cf = VASCH_DIR . '/content/' . ($slug === '' ? 'index' : $slug) . '.html';
         if (is_file($cf)) {
-            $html = preg_replace('#<script\b[^>]*>.*?</script>#is', '', vasch_fill(file_get_contents($cf)));
+            $src = (string) get_post_meta($id, '_vasch_html', true); if ($src === '') $src = file_get_contents($cf);
+            $html = preg_replace('#<script\b[^>]*>.*?</script>#is', '', vasch_fill($src));
             $hash = md5($html);
             if (get_post_meta($id, '_vasch_content_md5', true) !== $hash) {
                 global $wpdb;
@@ -754,7 +852,7 @@ function vasch_sync_pages($force = false) {
 }
 add_action('admin_init', function () {
     if (!current_user_can('manage_options')) return;
-    $v = md5_file(VASCH_DIR . '/content/manifest.json');
+    $v = md5(md5_file(VASCH_DIR . '/content/manifest.json') . VASCH_VER);
     if (get_option('vasch_pages_sync') !== $v || get_option('vasch_seo_rev') !== '5') {
         @set_time_limit(300);
         /* Geen datum in het Google-voorbeeld van pagina's: anders telt Yoast de datum mee in de lengte van de metabeschrijving */
@@ -777,7 +875,7 @@ function vasch_seo_override(&$p, $slug) {
 add_action('edit_form_after_title', function ($post) {
     if ($post->post_type !== 'page' || !metadata_exists('post', $post->ID, '_vasch_slug')) return;
     $s = get_post_meta($post->ID, '_vasch_slug', true);
-    echo '<div class="notice notice-info inline" style="margin:12px 0"><p><b>Van Asch-pagina:</b> de inhoud en opmaak komen uit de Van Asch-plugin. U past hier de <b>SEO-titel</b>, <b>metabeschrijving</b> en <b>focus-keyphrase</b> aan in het Yoast-blok onderaan. De tekst in de editor is een kopie van de pagina, zodat Yoast de inhoud kan beoordelen; wijzigingen daarin komen niet op de website. Bekijk de pagina: <a href="' . esc_url(vasch_url($s)) . '" target="_blank">' . esc_html(vasch_url($s)) . '</a></p></div>';
+    echo '<div class="notice notice-info inline" style="margin:12px 0"><p><b>Van Asch-pagina:</b> de inhoud en opmaak komen uit de Van Asch-plugin. U past hier de <b>SEO-titel</b>, <b>metabeschrijving</b> en <b>focus-keyphrase</b> aan in het Yoast-blok onderaan. De tekst in de editor is een kopie van de pagina, zodat Yoast de inhoud kan beoordelen; wijzigingen daarin komen niet op de website. Bekijk de pagina: <a href="' . esc_url(vasch_url($s)) . '" target="_blank">' . esc_html(vasch_url($s)) . '</a></p><p><a class="button button-primary" href="' . esc_url(vasch_edit_url($s)) . '">Pagina bewerken (teksten, afbeeldingen, blokken)</a></p></div>';
 });
 add_filter('use_block_editor_for_post', function ($use, $post) { return metadata_exists('post', $post->ID, '_vasch_slug') ? false : $use; }, 10, 2);
 add_filter('display_post_states', function ($st, $post) { if ($post->post_type === 'page' && metadata_exists('post', $post->ID, '_vasch_slug')) $st['vasch'] = 'Van Asch-pagina'; return $st; }, 10, 2);

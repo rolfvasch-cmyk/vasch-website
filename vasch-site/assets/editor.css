@@ -1,0 +1,30 @@
+/* Van Asch – bewerkmodus */
+.ve-on .ve-t{outline:1px dashed transparent;outline-offset:3px;border-radius:3px;transition:outline-color .15s;cursor:text}
+.ve-on .ve-t:hover{outline-color:rgba(242,180,0,.9)}
+.ve-on .ve-t:focus{outline:2px solid #f2b400;background:rgba(255,236,170,.12)}
+.ve-on .wa,.ve-on .stick,.ve-on .vck{display:none!important}
+.ve-on body{padding-bottom:76px}
+.ve-ui{font:500 14px/1.3 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#0b2c22;letter-spacing:0}
+.ve-top{position:fixed;left:12px;right:12px;bottom:12px;z-index:100000;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#0b2c22;color:#fff;border-radius:16px;padding:10px 12px 10px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.ve-logo{font-weight:800;color:#f2b400}
+.ve-hint{color:rgba(255,255,255,.7);font-size:13px;flex:1;min-width:200px}
+.ve-st{font-size:13px;color:#ffe08a}
+.ve-b{appearance:none;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.ve-b:hover{background:rgba(255,255,255,.1)}
+.ve-save{background:#f2b400;border-color:#f2b400;color:#0b2c22}.ve-save:hover{background:#ffc928}
+.ve-save:disabled{opacity:.45;cursor:default}
+.ve-pop,.ve-img,.ve-blk{position:absolute;z-index:99999;display:none}
+.ve-pop.on,.ve-img.on,.ve-blk.on{display:flex}
+.ve-pop{gap:8px;align-items:center;background:#0b2c22;color:#fff;padding:10px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.ve-pop label{display:flex;align-items:center;gap:8px;font-weight:700}
+.ve-pop input{width:min(360px,60vw);padding:8px 10px;border-radius:8px;border:0;font:inherit;color:#0b2c22}
+.ve-img{gap:6px}.ve-img .ve-b{background:#0b2c22;border-color:#0b2c22;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.ve-blk{gap:2px;align-items:center;background:#0b2c22;border-radius:10px;padding:3px;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.ve-blk button{appearance:none;border:0;background:transparent;color:#fff;font:700 13px Inter,system-ui,Arial,sans-serif;padding:6px 9px;border-radius:7px;cursor:pointer}
+.ve-blk button:hover{background:rgba(255,255,255,.14)}
+.ve-blk button[data-a=del]:hover{background:#b3261e}
+.ve-tag{color:#f2b400;font-size:12px;font-weight:800;padding:0 6px;text-transform:uppercase;letter-spacing:.04em}
+.ve-it{background:#1d6b55}
+.ve-outl{position:absolute;z-index:99998;pointer-events:none;border:2px dashed #1d6b55;border-radius:8px;display:none}
+.ve-outl.on{display:block}
+@media (max-width:700px){.ve-hint{display:none}}

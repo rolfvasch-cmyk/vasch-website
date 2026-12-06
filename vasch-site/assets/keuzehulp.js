@@ -176,10 +176,9 @@
   intro();
   /* vanaf de homepage: direct starten met het gekozen antwoord */
   try{var U=new URLSearchParams(location.search),pre=false;
-    qs.forEach(function(q){var key=q.dataset.key,v=U.get(key);if(v!==null&&key!=='extra'){A[key]=v;pre=true;(window.__khPre=window.__khPre||{})[key]=1}});
+    qs.forEach(function(q){var key=q.dataset.key,v=U.get(key);if(v!==null&&key!=='extra'){A[key]=v;pre=true;(window.__khPre=window.__khPre||{})[key]=1;var r=q.querySelector('input[value="'+v.replace(/"/g,'')+'"]');if(r)r.checked=true}});
     if(pre||U.has('start')){document.body.classList.remove('kh-pre');full(true);card.hidden=false;
-      var first=0;for(var j=0;j<qs.length;j++){if(A[qs[j].dataset.key]===undefined||qs[j].hasAttribute('data-multi')){first=j;break}}
-      show(first);window.__khDirect=1}}catch(e){}
+      show(0);window.__khDirect=1}}catch(e){}
 })();
 
 /* Openingstekst: pagina staat even vast, daarna komt de rest tevoorschijn (zoals Laadpuntsnel) */

@@ -34,6 +34,7 @@
 - Projecten zoals Laadpuntsnel (6 dec avond): in WP bij Projecten > Nieuw: categorie, plaats, soort klant, specificaties (aanvinken per groep), 'tekst laten schrijven' (prompt kopiëren, antwoord plakken → vult kort/vraag/aanpak/resultaat), klantreactie, extra foto's. Verschijnt automatisch op /projecten/ en in sitemap. Projectpagina toont meta (plaats/opgeleverd/klant), korte tekst, specs, oude tekst, vraag/aanpak/resultaat, reactie, foto's. Fout hersteld: commit 13b5b31 toonde de tekst van bestaande projecten niet meer (kort live) — nu weer ok, alle 36 projecten 200 + tekst. Testproject 395 in prullenbak.
 - Mail in spam (Rolf, 6 dec): DNS ok (SPF incl. server-IP 23.88.83.52, DKIM selector x, DMARC p=none, MX mail.vasch.nl); php-mail stuurt met -f vasch9187@vasch.nl. Toegevoegd: envelop-afzender = From (info@vasch.nl), tekstversie (AltBody) bij elke html-mail, Hostname vasch.nl. mail-tester.com klantmail: 10/10. Advies Rolf: info@vasch.nl als veilige afzender markeren. Later eventueel DMARC naar quarantine. Endpoints: admin-post vasch_mail_diag, vasch_mail_tester (alleen mail-tester.com).
 - 21:40 Rolf: bij klanten nog spam. Geen blacklist, PTR server4.wpprovider.nl ok; oorzaak vooral gedeelde Hetzner-webserver (reputatie) + grote bijlagen. Gedaan: pdf's gecomprimeerd (klantmail 4,0 → 1,5 MB), SMTP-instelling in Instellingen > Van Asch website (#verzenden) + testmail naar eigen adres + laatste fout. Plan: Brevo (gratis 300/dag): Rolf maakt account, domein vasch.nl authenticeren (DNS bij wpprovider: brevo-code TXT + DKIM), SMTP-login + sleutel invullen door Rolf zelf. Microsoft 365-tenant bestaat (laadpuntsnel.nl), vasch.nl-mail staat bij wpprovider.
+- Avond 6 dec, inhoud en vindbaarheid (akkoord Rolf 'puur inhoud en vindbaarheid'): alle ~85 korte kennisbankartikelen uitgebreid (tools/kb2_a..g.py via tools/kb_run.py; daarna altijd tools/kb_author.py draaien, kb_run overschrijft de auteurskaart). Alle 100 artikelen: byline 'Door Rolf van Asch' + auteurskaart + Article.author = Person (@id over-ons/#rolf); over-ons alinea over Rolf + Person-schema. 15 plaatspagina's aangevuld (tools/towns_plus2.py): wijken, netbeheerder (Utrecht-provincie Stedin; Barneveld/Scherpenzeel/Hilversum Liander; Veenendaal grotendeels Stedin, oosten Liander), 2 FAQ. Live gecontroleerd: 193 URL's 200, 123 FAQ-schema's geldig, 100 Person-auteurs. Geen prijzen genoemd. Nog kort: alleen /diensten/ (hub).
 - Google Ads: betaalmethode/onbetaalde facturen, belextensie afgekeurd (melden aan Rolf).
 - Overige GBP-profielen in account: 033laadpalen.nl, Prestige Elektrotechniek, Thuisaccusnel (2x, 1 dubbel), Laadpuntsnel.
 
@@ -70,7 +71,6 @@
 
 ## Nog te doen (SEO)
 - Reviews Laadpuntsnel overnemen (via Chrome; geen AggregateRating-schema).
-- Kennisbank: nog ~59 pagina's <300 woorden.
 - Zoekwoorden valideren (Keyword Planner) en posities volgen.
 - Utrecht, Leusden, Soest, Nijkerk versterken; VvE-pagina overwegen.
 - Google Ads negatieve zoekwoorden uit onderzoek.

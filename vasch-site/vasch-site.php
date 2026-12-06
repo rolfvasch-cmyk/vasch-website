@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261206.2126
+ * Version: 2.20261206.2137
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', 'a4d87555');
+define('VASCH_VER', '0de9949b');
 define('VASCH_DIR', __DIR__);
 /* ontvanger van aanvragen: in te stellen onder Instellingen > Van Asch website (standaard aanvraag@vasch.nl) */
 define('VASCH_MAIL_DEFAULT', 'aanvraag@vasch.nl');
@@ -422,6 +422,17 @@ function vasch_html_naar_tekst($html) {
     $t = preg_replace("~ *\n *~", "\n", $t);
     return trim(preg_replace("~\n{3,}~", "\n\n", $t));
 }
+function vasch_smtp() { $o = get_option('vasch_smtp'); return is_array($o) ? $o + ['host' => '', 'port' => '587', 'user' => '', 'pass' => '', 'aan' => '0'] : ['host' => '', 'port' => '587', 'user' => '', 'pass' => '', 'aan' => '0']; }
+add_action('phpmailer_init', function ($m) {
+    // Verzenden via een mailservice (bijv. Brevo) i.p.v. de gedeelde webserver
+    $o = vasch_smtp();
+    if ($o['aan'] === '1' && $o['host'] && $o['user'] && $o['pass']) {
+        $m->isSMTP(); $m->Host = $o['host']; $m->Port = (int) $o['port'] ?: 587; $m->SMTPAuth = true;
+        $m->Username = $o['user']; $m->Password = $o['pass'];
+        $m->SMTPSecure = ((int) $m->Port === 465) ? 'ssl' : 'tls'; $m->Timeout = 20;
+    }
+}, 98);
+add_action('wp_mail_failed', function ($e) { update_option('vasch_mail_fout', wp_date('d-m-Y H:i') . ' – ' . $e->get_error_message(), false); });
 add_action('phpmailer_init', function ($m) {
     // Afzender op de envelop gelijk aan het From-adres: dan klopt SPF voor vasch.nl
     // en ondertekent de mailserver het bericht met de DKIM-sleutel van vasch.nl.
@@ -1084,6 +1095,23 @@ function vasch_settings_page() {
         update_option('vasch_mail_to', is_email($m) ? $m : '');
         echo '<div class="updated"><p>Ontvanger van aanvragen opgeslagen: ' . esc_html(vasch_mail_to()) . '</p></div>';
     }
+    if (isset($_POST['vasch_smtpset']) && check_admin_referer('vasch_smtpset')) {
+        $o = vasch_smtp(); $in = wp_unslash($_POST);
+        $o['aan'] = !empty($in['vasch_smtp_aan']) ? '1' : '0';
+        $o['host'] = sanitize_text_field($in['vasch_smtp_host'] ?? ''); $o['port'] = (string) absint($in['vasch_smtp_port'] ?? 587);
+        $o['user'] = sanitize_text_field($in['vasch_smtp_user'] ?? '');
+        if (trim((string) ($in['vasch_smtp_pass'] ?? '')) !== '') $o['pass'] = trim((string) $in['vasch_smtp_pass']);
+        update_option('vasch_smtp', $o, false); delete_option('vasch_mail_fout');
+        echo '<div class="updated"><p>Mailinstellingen opgeslagen.</p></div>';
+    }
+    if (isset($_POST['vasch_mtest']) && check_admin_referer('vasch_mtest')) {
+        $to = sanitize_email(wp_unslash($_POST['vasch_mtest_to'] ?? ''));
+        if (is_email($to)) {
+            [$d, $pairs, $notes] = vasch_mail_sample('thuisbatterij'); $nr = 'VA-' . wp_date('Y') . '-0001';
+            $ok = wp_mail($to, vasch_mail_cfg()['onderwerp'] . ' (' . $nr . ')', vasch_mail_klant('Jan Jansen', 'Offerte', $d, $pairs, $notes, $nr), ['Content-Type: text/html; charset=UTF-8', 'From: "Rolf van Asch | Van Asch Elektrotechniek" <info@vasch.nl>', 'Reply-To: Van Asch Elektrotechniek <info@vasch.nl>'], vasch_mail_bijlagen($d, 'Offerte'));
+            echo $ok ? '<div class="updated"><p>Testmail verstuurd naar ' . esc_html($to) . '.</p></div>' : '<div class="error"><p>Testmail mislukt: ' . esc_html(get_option('vasch_mail_fout', '')) . '</p></div>';
+        }
+    }
     if (isset($_POST['vasch_social']) && check_admin_referer('vasch_social')) {
         foreach (['facebook', 'linkedin', 'instagram'] as $k) update_option('vasch_social_' . $k, esc_url_raw(trim(wp_unslash($_POST['vasch_social_' . $k] ?? ''))));
         do_action('litespeed_purge_all');
@@ -1103,6 +1131,19 @@ function vasch_settings_page() {
     echo '<h2>Aanvragen</h2><form method="post">'; wp_nonce_field('vasch_mailset');
     echo '<input type="hidden" name="vasch_mailset" value="1"><table class="form-table"><tr><th><label for="vmt">Aanvragen sturen naar</label></th><td><input type="email" class="regular-text" id="vmt" name="vasch_mail_to" value="' . esc_attr(vasch_mail_to()) . '"><p class="description">Offerte-, contact- en terugbelaanvragen van de website komen op dit adres binnen.</p></td></tr></table>';
     submit_button('Opslaan'); echo '</form>';
+    $o = vasch_smtp(); $fout = get_option('vasch_mail_fout', '');
+    echo '<h2 id="verzenden">Mail verzenden via mailservice (tegen spam)</h2><p>Zonder mailservice gaan mails via de gedeelde webserver van uw hosting. Via een mailservice als Brevo komen ze veel vaker in de inbox. Status: <b>' . ($o['aan'] === '1' && $o['pass'] ? 'via ' . esc_html($o['host']) : 'via de webserver') . '</b>' . ($fout ? '<br><span style="color:#b32d2e">Laatste fout: ' . esc_html($fout) . '</span>' : '') . '</p><form method="post">';
+    wp_nonce_field('vasch_smtpset');
+    echo '<input type="hidden" name="vasch_smtpset" value="1"><table class="form-table">'
+        . '<tr><th>Aan</th><td><label><input type="checkbox" name="vasch_smtp_aan" value="1"' . checked($o['aan'], '1', false) . '> Mails versturen via de mailservice</label></td></tr>'
+        . '<tr><th><label for="vsh">SMTP-server</label></th><td><input class="regular-text" id="vsh" name="vasch_smtp_host" value="' . esc_attr($o['host'] ?: 'smtp-relay.brevo.com') . '"></td></tr>'
+        . '<tr><th><label for="vsp">Poort</label></th><td><input class="small-text" id="vsp" name="vasch_smtp_port" value="' . esc_attr($o['port']) . '"></td></tr>'
+        . '<tr><th><label for="vsu">Gebruikersnaam (SMTP-login)</label></th><td><input class="regular-text" id="vsu" name="vasch_smtp_user" value="' . esc_attr($o['user']) . '" autocomplete="off"></td></tr>'
+        . '<tr><th><label for="vspw">Wachtwoord (SMTP-sleutel)</label></th><td><input type="password" class="regular-text" id="vspw" name="vasch_smtp_pass" value="" autocomplete="new-password" placeholder="' . ($o['pass'] ? 'opgeslagen – leeg laten om te bewaren' : '') . '"></td></tr></table>';
+    submit_button('Mailinstellingen opslaan'); echo '</form>';
+    echo '<form method="post">'; wp_nonce_field('vasch_mtest');
+    echo '<input type="hidden" name="vasch_mtest" value="1"><p><label>Testmail (bevestigingsmail) sturen naar <input type="email" class="regular-text" name="vasch_mtest_to" placeholder="bijv. uw Gmail- of Hotmail-adres"></label> ';
+    submit_button('Verstuur testmail', 'secondary', 'submit', false); echo '</p></form>';
     echo '<h2>Social media in de footer</h2><p>Vul de volledige adressen in (bijv. https://www.facebook.com/...). Lege velden worden niet getoond.</p><form method="post">';
     wp_nonce_field('vasch_social');
     echo '<input type="hidden" name="vasch_social" value="1"><table class="form-table">';

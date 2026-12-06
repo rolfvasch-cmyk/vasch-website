@@ -1,4 +1,4 @@
-# vasch.nl – stand van zaken (6 december 2026, 18:40)
+# vasch.nl – stand van zaken (6 december 2026, 19:05)
 
 ## Live
 - Nieuwe site live op vasch.nl (plugin "vasch-site"). Repo rolfvasch-cmyk/vasch-website; `vasch-site/` is de bron (HTML in content/, manifest.json), `python3 repack.py` maakt de zip. Zip ~9,6 MB → Rolf uploadt zelf of Claude via WordPress-koppeling.
@@ -29,7 +29,8 @@
 - GBP Van Asch: beschrijving vervangen (goedgekeurd), categorieën Elektricien (primair) + Elektrotechnisch installatiebedrijf + Service voor zonne-energiesystemen + Installateur van beveiligingssystemen (in beoordeling), website https://vasch.nl/?utm_source=google&utm_medium=organic&utm_campaign=bedrijfsprofiel (in beoordeling). Openingstijden stonden al goed. Naam NIET gewijzigd (Google keurde eerdere naamwijziging af; vraag aan Rolf). Diensten nog toevoegen na goedkeuring categorie.
 - Reviewlink Van Asch: https://g.page/r/CUSOZhNLhjOJEBM/review (ingevuld bij vervolgmails). LinkedIn in footer/sameAs: linkedin.com/company/vanasch-elektrotechnisch-installatie-bedrijf.
 - Testaanvraag VA-2026-0001 (contactformulier) verstuurd naar aanvraag@vasch.nl (Email Log ok); Rolf moet ontvangst bevestigen. Eerder gingen mails naar rolf@vasch.nl.
-- PageSpeed mobiel: prestaties 95, CLS 0, FCP 1,1 s; LCP niet meetbaar (NO_LCP) door intro-animatie.
+- PageSpeed mobiel na fixes: 99 / 100 / 100 / 100 (home en elektricien-amersfoort; LCP 2,0–2,1 s). Oorzaak NO_LCP was scroll-snap op de reviewslider (snap bij laden stopt LCP-meting); snap nu pas na eerste interactie (html.ux). Verder: contrast dl8-n, footer h4→h3, logo.webp, 11 zware foto's verkleind, AdSense-code van Site Kit geblokkeerd (filter googlesitekit_adsense_tag_blocked), Hello/Elementor-scripts niet geladen op onze pagina's, LiteSpeed browsercache aan.
+- Visueel bewerken (keuze: eigen editor i.p.v. Elementor/Divi, vanwege snelheid/SEO; Laadpuntsnel draait op Divi): knop 'Visueel bewerken' bij elke pagina, '+ Blok toevoegen' met 7 blokken (tekst, tekst+foto, 3 kaarten, foto's, vragen, opvallende balk, knoppenbalk), 'Concept opslaan' (meta _vasch_draft, alleen zichtbaar in bewerkmodus, status 'concept klaar') en 'Publiceren'. Getest op /werkwijze/ en concept weer verwijderd.
 - Google Ads: betaalmethode/onbetaalde facturen, belextensie afgekeurd (melden aan Rolf).
 - Overige GBP-profielen in account: 033laadpalen.nl, Prestige Elektrotechniek, Thuisaccusnel (2x, 1 dubbel), Laadpuntsnel.
 

@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261206.1319
+ * Version: 2.20261206.1326
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '736e4c31');
+define('VASCH_VER', '0ca2ae3a');
 define('VASCH_DIR', __DIR__);
 /* ontvanger van aanvragen: in te stellen onder Instellingen > Van Asch website (standaard aanvraag@vasch.nl) */
 define('VASCH_MAIL_DEFAULT', 'aanvraag@vasch.nl');
@@ -488,74 +488,135 @@ function vasch_mail_intern($form, $naam, $dienst, $pairs, $notes, $email, $tel, 
 }
 
 /* Bevestiging aan de klant */
+/* =====================================================================
+   BEVESTIGINGSMAIL AAN DE KLANT – teksten en bijlagen zijn aan te passen
+   onder Instellingen > Bevestigingsmail (geen code nodig)
+   ===================================================================== */
+function vasch_mail_groups() {
+    return ['algemeen' => 'Algemeen (meterkast, elektra, verlichting e.d.)', 'thuisbatterij' => 'Thuisbatterij en zonne-energie', 'keuken' => 'Keuken', 'zakelijk' => 'Zakelijk, VvE en inspecties', 'storing' => 'Storing'];
+}
+function vasch_mail_defaults() {
+    $docs = VASCH_DIR . '/assets/img/docs/';
+    return [
+        'onderwerp' => 'Wij hebben uw aanvraag ontvangen – Van Asch Elektrotechniek',
+        'onderwerp_cb' => 'Wij bellen u terug – Van Asch Elektrotechniek',
+        'kop' => 'Bedankt, {voornaam}!',
+        'intro' => 'Wij hebben uw aanvraag voor {dienst} goed ontvangen en gaan direct voor u aan de slag.',
+        'intro_cb' => 'Wij hebben uw terugbelverzoek ontvangen. U hoort binnen 1 werkdag van ons.',
+        's1_t' => 'Aanvraag ontvangen', 's1' => 'Wij bekijken uw gegevens en eventuele foto\'s.',
+        's2_t' => 'U ontvangt een offerte', 's2' => 'Binnen 1 werkdag: een vaste prijs, of een voorstel om eerst te komen kijken.',
+        's3_t' => 'Akkoord en planning', 's3' => 'Na uw akkoord plannen wij samen een datum die u uitkomt.',
+        's4_t' => 'Uitvoering en oplevering', 's4' => 'Volgens NEN 1010, met een groepenschema bij oplevering.',
+        'algemeen_t' => 'Heeft u nog foto\'s?', 'algemeen' => 'Bijvoorbeeld van uw meterkast met het deurtje open. Dan kunnen wij nog sneller een goede offerte maken.',
+        'thuisbatterij_t' => 'Heeft u nog foto\'s?', 'thuisbatterij' => 'Bijvoorbeeld van uw meterkast, uw omvormer en de plek waar de batterij kan komen. Een jaarafrekening of verbruiksoverzicht helpt ons het juiste formaat te adviseren. Goed om te weten: u betaalt pas na de installatie.',
+        'keuken_t' => 'Heeft u het leidingschema al?', 'keuken' => 'Stuur ons het leidingschema van uw keukenzaak, de leverdatum en een paar foto\'s van de huidige keuken en de meterkast. Dan plannen wij terug vanaf de leverdatum.',
+        'zakelijk_t' => 'Heeft u extra informatie?', 'zakelijk' => 'Een plattegrond, foto\'s van de verdeelkast of een eerder inspectierapport helpen ons om snel een passend voorstel te maken.',
+        'storing_t' => 'Is het spoed?', 'storing' => 'Bel ons direct, ook \'s avonds en in het weekend. Foto\'s van de meterkast helpen ons de oorzaak sneller te vinden.',
+        'algemeen_doc' => '', 'thuisbatterij_doc' => '', 'keuken_doc' => '', 'zakelijk_doc' => '', 'storing_doc' => '',
+        'reviews' => '1', 'reviews_tekst' => 'Klanten waarderen onze installaties met een 4,9 uit 77 Google-reviews (via ons zusterbedrijf Laadpuntsnel).',
+        'groet' => 'Met vriendelijke groet,', 'naam' => 'Rolf van Asch', 'functie' => 'Van Asch Elektrotechniek',
+        'av' => '1', 'brochure_bijlage' => '1',
+        '_doc_default' => ['algemeen' => $docs . 'van-asch-informatie-bij-uw-aanvraag.pdf', 'thuisbatterij' => $docs . 'van-asch-brochure-thuisbatterij.pdf'],
+    ];
+}
+function vasch_mail_cfg() {
+    $d = vasch_mail_defaults(); $o = get_option('vasch_mailcfg', []);
+    if (is_array($o)) foreach ($o as $k => $v) if (array_key_exists($k, $d) && $k[0] !== '_' && trim((string) $v) !== '') $d[$k] = $v;
+    return $d;
+}
+function vasch_mail_group($dienst, $form) {
+    $d = strtolower($dienst . ' ' . $form);
+    if (preg_match('~batterij|zonne|duurzaam|energie~', $d)) return 'thuisbatterij';
+    if (preg_match('~keuken|kookeiland~', $d)) return 'keuken';
+    if (preg_match('~zakelijk|bedrijf|nen|vve|inspectie|beheer~', $d)) return 'zakelijk';
+    if (preg_match('~storing~', $d)) return 'storing';
+    return 'algemeen';
+}
+/* brochure per groep: eigen upload uit de mediabibliotheek, anders de standaardbrochure */
+function vasch_mail_brochure($g) {
+    $c = vasch_mail_cfg(); $id = (int) ($c[$g . '_doc'] ?? 0);
+    if ($id && ($p = get_attached_file($id)) && file_exists($p)) return ['path' => $p, 'url' => wp_get_attachment_url($id), 'naam' => get_the_title($id)];
+    $def = $c['_doc_default'][$g] ?? $c['_doc_default']['algemeen'];
+    if ($g !== 'algemeen' && !isset($c['_doc_default'][$g])) {
+        $id = (int) $c['algemeen_doc'];
+        if ($id && ($p = get_attached_file($id)) && file_exists($p)) return ['path' => $p, 'url' => wp_get_attachment_url($id), 'naam' => get_the_title($id)];
+    }
+    if (!file_exists($def)) return null;
+    $nm = strpos($def, 'thuisbatterij') !== false ? 'Brochure thuisbatterij' : 'Informatie bij uw aanvraag';
+    return ['path' => $def, 'url' => vasch_assets() . '/img/docs/' . basename($def), 'naam' => $nm];
+}
+function vasch_mail_bijlagen($dienst, $form) {
+    $c = vasch_mail_cfg(); $att = [];
+    if ($c['av'] === '1') { $av = VASCH_DIR . '/assets/img/docs/algemene-voorwaarden-van-asch-elektrotechniek.pdf'; if (file_exists($av)) $att[] = $av; }
+    if ($c['brochure_bijlage'] === '1' && stripos($form, 'terugbel') === false) { $b = vasch_mail_brochure(vasch_mail_group($dienst, $form)); if ($b) $att[] = $b['path']; }
+    return $att;
+}
 function vasch_mail_klant($naam, $form, $dienst, $pairs, $notes) {
+    $c = vasch_mail_cfg();
     $voornaam = trim(strtok($naam, ' ')) ?: $naam;
     $is_cb = (stripos($form, 'terugbel') !== false);
+    $g = vasch_mail_group($dienst, $form);
     $A = vasch_assets();
     $av_url = esc_url(vasch_url('algemene-voorwaarden'));
     $F = 'font-family:Arial,Helvetica,sans-serif;';
-    $intro = $is_cb
-        ? 'Wij hebben uw terugbelverzoek ontvangen. U hoort op werkdagen binnen 1 werkdag van ons.'
-        : 'Wij hebben uw aanvraag' . ($dienst ? ' voor <b style="color:#ffd98a">' . esc_html($dienst) . '</b>' : '') . ' goed ontvangen en gaan direct voor u aan de slag.';
-    // voortgangsbalk (zoals op de bedankpagina)
+    $fill = function ($t) use ($voornaam, $dienst) {
+        $t = esc_html($t);
+        return strtr($t, ['{voornaam}' => esc_html($voornaam), '{dienst}' => $dienst !== '' ? '<b style="color:#ffd98a">' . esc_html($dienst) . '</b>' : 'uw klus']);
+    };
+    $intro = $is_cb ? $fill($c['intro_cb']) : $fill($c['intro']);
     $pb = function ($lbl, $st) {
         $dot = $st === 'done' ? '<span style="display:inline-block;width:22px;height:22px;border-radius:11px;background:#3da886;color:#fff;font-size:12px;font-weight:700;line-height:22px;text-align:center">&#10003;</span>'
              : ($st === 'now' ? '<span style="display:inline-block;width:22px;height:22px;border-radius:11px;background:#f2b200;color:#16241f;font-size:12px;font-weight:700;line-height:22px;text-align:center">&#9679;</span>'
              : '<span style="display:inline-block;width:20px;height:20px;border-radius:11px;border:1px solid #5b8c79;color:#9fc2b4;font-size:11px;line-height:20px;text-align:center">&#8226;</span>');
-        $c = $st === 'todo' ? '#9fc2b4' : '#ffffff';
-        return '<td style="width:33%;text-align:center;vertical-align:top;padding:0 4px">' . $dot . '<div style="margin-top:6px;font-size:12px;line-height:1.3;color:' . $c . ';font-weight:700">' . $lbl . '</div></td>';
+        $col = $st === 'todo' ? '#9fc2b4' : '#ffffff';
+        return '<td style="width:33%;text-align:center;vertical-align:top;padding:0 4px">' . $dot . '<div style="margin-top:6px;font-size:12px;line-height:1.3;color:' . $col . ';font-weight:700">' . $lbl . '</div></td>';
     };
     $bar = $is_cb ? '' : '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin-top:22px;border-collapse:collapse"><tr>'
         . $pb('Ontvangen', 'done') . $pb('Offerte in de maak', 'now') . $pb('Uitvoering', 'todo') . '</tr></table>';
     $stap = '<tr><td style="vertical-align:top;width:40px;padding:0 0 16px"><span style="display:inline-block;width:28px;height:28px;border-radius:14px;background:%s;color:%s;font-weight:700;font-size:13px;text-align:center;line-height:28px">%s</span></td><td style="vertical-align:top;padding:3px 0 16px;font-size:15px;line-height:1.45;color:#16241f"><b>%s</b><br><span style="color:#5a6a64;font-size:14px">%s</span></td></tr>';
-    $stappen = sprintf($stap, '#1d6b55', '#fff', '&#10003;', 'Aanvraag ontvangen', 'Wij bekijken uw gegevens en eventuele foto\'s.')
-        . sprintf($stap, '#f2b200', '#16241f', '2', 'U ontvangt een offerte', 'Binnen 1 werkdag: een vaste prijs, of een voorstel om eerst te komen kijken.')
-        . sprintf($stap, '#edf7f3', '#1d6b55', '3', 'Akkoord en planning', 'Na uw akkoord plannen wij samen een datum die u uitkomt.')
-        . sprintf($stap, '#edf7f3', '#1d6b55', '4', 'Uitvoering en oplevering', 'Volgens NEN 1010, met een groepenschema bij oplevering.');
+    $stappen = sprintf($stap, '#1d6b55', '#fff', '&#10003;', esc_html($c['s1_t']), esc_html($c['s1']))
+        . sprintf($stap, '#f2b200', '#16241f', '2', esc_html($c['s2_t']), esc_html($c['s2']))
+        . sprintf($stap, '#edf7f3', '#1d6b55', '3', esc_html($c['s3_t']), esc_html($c['s3']))
+        . sprintf($stap, '#edf7f3', '#1d6b55', '4', esc_html($c['s4_t']), esc_html($c['s4']));
     $tr = ''; $i = 0; $n = count($pairs) + ($notes !== '' ? 1 : 0);
     $row = function ($k, $v, $bold, $last) {
         return '<tr><td style="padding:11px 16px;font-size:13px;color:#5a6a64;width:38%;vertical-align:top;' . ($last ? '' : 'border-bottom:1px solid #e8eeeb;') . '">' . $k . '</td><td style="padding:11px 16px;font-size:14px;color:#16241f;vertical-align:top;' . ($bold ? 'font-weight:700;' : '') . ($last ? '' : 'border-bottom:1px solid #e8eeeb;') . '">' . $v . '</td></tr>';
     };
     foreach ($pairs as $pr) { $i++; $tr .= $row(esc_html($pr[0]), nl2br(esc_html($pr[1])), true, $i === $n); }
     if ($notes !== '') $tr .= $row('Opmerkingen', nl2br(esc_html($notes)), false, true);
-    /* tip per dienst: wat de klant nu al kan sturen */
-    $d = strtolower($dienst . ' ' . $form);
-    $tip = ['Heeft u nog foto\'s?', 'Bijvoorbeeld van uw meterkast met het deurtje open. Dan kunnen wij nog sneller een goede offerte maken.'];
-    if (preg_match('~batterij|zonne|duurzaam|energie~', $d)) $tip = ['Heeft u nog foto\'s?', 'Bijvoorbeeld van uw meterkast, uw omvormer en de plek waar de batterij kan komen. Een jaarafrekening of verbruiksoverzicht helpt ons het juiste formaat te adviseren. Goed om te weten: u betaalt pas na de installatie.'];
-    elseif (preg_match('~keuken|kookeiland~', $d)) $tip = ['Heeft u het leidingschema al?', 'Stuur ons het leidingschema van uw keukenzaak, de leverdatum en een paar foto\'s van de huidige keuken en de meterkast. Dan plannen wij terug vanaf de leverdatum.'];
-    elseif (preg_match('~zakelijk|bedrijf|nen|vve|inspectie|beheer~', $d)) $tip = ['Heeft u extra informatie?', 'Een plattegrond, foto\'s van de verdeelkast of een eerder inspectierapport helpen ons om snel een passend voorstel te maken.'];
-    elseif (preg_match('~storing~', $d)) $tip = ['Is het spoed?', 'Bel ons direct, ook \'s avonds en in het weekend. Foto\'s van de meterkast helpen ons de oorzaak sneller te vinden.'];
     $wa = 'https://wa.me/31639246625?text=' . rawurlencode('Hallo Van Asch, hierbij nog aanvullende foto\'s voor mijn aanvraag.');
     $btn = '<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:separate;margin:4px 0 0"><tr>'
         . '<td style="background:#25d366;border-radius:8px"><a href="' . esc_url($wa) . '" style="display:inline-block;padding:13px 18px;' . $F . 'font-size:14px;font-weight:700;color:#ffffff;text-decoration:none">Foto\'s sturen via WhatsApp</a></td>'
         . '<td style="width:10px"></td>'
         . '<td style="border:1px solid #cfdad5;border-radius:8px"><a href="tel:+31853039293" style="display:inline-block;padding:12px 18px;' . $F . 'font-size:14px;font-weight:700;color:#16241f;text-decoration:none">Bel 085 303 92 93</a></td>'
         . '</tr></table>';
+    $broch = $is_cb ? null : vasch_mail_brochure($g);
+    $brochure = $broch ? '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:22px 0 0;border-collapse:separate;border:1px solid #e3e9e6;border-radius:12px"><tr>'
+        . '<td style="padding:16px 18px;vertical-align:middle"><div style="font-size:12px;font-weight:700;color:#1d6b55;letter-spacing:.04em">BROCHURE</div><div style="font-size:15px;font-weight:700;color:#16241f;margin-top:2px">' . esc_html($broch['naam']) . '</div><div style="font-size:13px;color:#5a6a64;margin-top:2px">' . ($g === 'thuisbatterij' ? 'Alles over thuisbatterijen: waarom nu, welke batterij past en hoe wij hem installeren.' : 'Alles over onze werkwijze, wat u kunt verwachten en wat u alvast kunt voorbereiden.') . ($c['brochure_bijlage'] === '1' ? ' Ook als bijlage bij deze mail.' : '') . '</div></td>'
+        . '<td style="padding:16px 18px;text-align:right;vertical-align:middle;white-space:nowrap"><a href="' . esc_url($broch['url']) . '" style="display:inline-block;background:#0e2a21;color:#ffffff;border-radius:8px;padding:11px 16px;font-size:14px;font-weight:700;text-decoration:none">Bekijk pdf</a></td></tr></table>' : '';
+    $rev = ($c['reviews'] === '1' && !$is_cb) ? '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:22px 0 0;border-collapse:separate"><tr><td style="background:#f3f7f5;border-radius:12px;padding:14px 16px;font-size:14px;color:#16241f"><span style="color:#f2b200;font-size:16px;letter-spacing:1px">&#9733;&#9733;&#9733;&#9733;&#9733;</span><br>' . esc_html($c['reviews_tekst']) . '</td></tr></table>' : '';
     $keur = '';
-    foreach (['vca' => 'VCA', 'nen-1010' => 'NEN 1010', 'nen-3140' => 'NEN 3140'] as $f => $alt) $keur .= '<img src="' . esc_url($A . '/img/keur/' . $f . '.png') . '" alt="' . $alt . '" height="34" style="height:34px;width:auto;margin:0 10px;vertical-align:middle">';
+    foreach (['vca' => 'VCA', 'nen-1010' => 'NEN 1010', 'nen-3140' => 'NEN 3140'] as $kf => $alt) $keur .= '<img src="' . esc_url($A . '/img/keur/' . $kf . '.png') . '" alt="' . $alt . '" height="34" style="height:34px;width:auto;margin:0 10px;vertical-align:middle">';
     return '<div style="background:#eef2f0;padding:24px 10px;' . $F . '">'
         . '<table role="presentation" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;margin:0 auto;background:#ffffff;border-collapse:separate;border-radius:14px;overflow:hidden">'
-        // logo
         . '<tr><td style="background:#ffffff;padding:18px 24px 14px;text-align:center"><img src="' . esc_url($A . '/img/logo-mail.gif') . '" alt="Van Asch Elektrotechniek" width="210" style="display:inline-block;width:210px;height:auto"></td></tr>'
-        // hero
         . '<tr><td style="background:#0e2a21;background-image:radial-gradient(80% 120% at 90% 0%,#1d5a45 0%,#0e2a21 65%);padding:30px 28px 26px;border-top:4px solid #f2b200;color:#ffffff">'
-        . '<div style="font-size:26px;line-height:1.2;font-weight:700;color:#ffffff">Bedankt, ' . esc_html($voornaam) . '!</div>'
+        . '<div style="font-size:26px;line-height:1.2;font-weight:700;color:#ffffff">' . $fill($c['kop']) . '</div>'
         . '<div style="margin-top:10px;font-size:15px;line-height:1.6;color:#d6e6df">' . $intro . '</div>' . $bar . '</td></tr>'
-        // inhoud
         . '<tr><td style="padding:28px 28px 8px;font-size:15px;line-height:1.6;color:#16241f">'
         . ($is_cb ? '' : '<div style="margin:0 0 14px;font-size:17px;font-weight:700">Zo gaat het nu verder</div><table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse">' . $stappen . '</table>')
-        . ($is_cb ? '' : '<div style="margin:6px 0 0;padding:18px;background:#edf7f3;border-radius:12px"><div style="font-size:15px;font-weight:700;margin-bottom:4px">' . esc_html($tip[0]) . '</div><div style="font-size:14px;color:#4d5b55;margin-bottom:12px">' . esc_html($tip[1]) . '</div>' . $btn . '</div>')
+        . ($is_cb ? '' : '<div style="margin:6px 0 0;padding:18px;background:#edf7f3;border-radius:12px"><div style="font-size:15px;font-weight:700;margin-bottom:4px">' . esc_html($c[$g . '_t']) . '</div><div style="font-size:14px;color:#4d5b55;margin-bottom:12px">' . esc_html($c[$g]) . '</div>' . $btn . '</div>')
+        . $brochure
         . ($is_cb || !$tr ? '' : '<div style="margin:26px 0 10px;font-size:17px;font-weight:700">Uw aanvraag</div><table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;border:1px solid #e3e9e6;border-radius:12px;overflow:hidden">' . $tr . '</table>')
+        . $rev
         . '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:22px 0 0;border-collapse:separate"><tr><td style="background:#fff8e1;border-left:4px solid #f2b200;border-radius:8px;padding:14px 16px;font-size:14px;color:#16241f">&#9889; <b>Storing met spoed?</b> Bel <a href="tel:+31853039293" style="color:#16241f;font-weight:700">085 303 92 93</a>, wij zijn 24/7 bereikbaar.</td></tr></table>'
-        . '<p style="margin:22px 0 0;font-size:15px;line-height:1.6;color:#16241f">Met vriendelijke groet,<br><b>Rolf van Asch</b><br><span style="color:#5a6a64">Van Asch Elektrotechniek</span></p>'
-        . '<p style="margin:18px 0 22px;font-size:13px;line-height:1.55;color:#5a6a64">Op al onze offertes en opdrachten zijn onze <a href="' . $av_url . '" style="color:#1d6b55">algemene voorwaarden</a> van toepassing. U vindt ze als pdf in de bijlage van deze mail.</p>'
+        . '<p style="margin:22px 0 0;font-size:15px;line-height:1.6;color:#16241f">' . esc_html($c['groet']) . '<br><b>' . esc_html($c['naam']) . '</b><br><span style="color:#5a6a64">' . esc_html($c['functie']) . '</span></p>'
+        . ($c['av'] === '1' ? '<p style="margin:18px 0 22px;font-size:13px;line-height:1.55;color:#5a6a64">Op al onze offertes en opdrachten zijn onze <a href="' . $av_url . '" style="color:#1d6b55">algemene voorwaarden</a> van toepassing. U vindt ze als pdf in de bijlage van deze mail.</p>' : '<p style="margin:0 0 22px"></p>')
         . '</td></tr>'
-        // keurmerken
         . '<tr><td style="padding:16px 20px;text-align:center;border-top:1px solid #e8eeeb">' . $keur . '</td></tr>'
-        // footer
         . '<tr><td style="background:#0e2a21;padding:20px 28px;text-align:center;font-size:12px;line-height:1.7;color:#9fc2b4">'
         . '<b style="color:#ffffff;font-size:13px">Van Asch Elektrotechniek</b><br>Bitterkruid 23, 3824 ND Amersfoort<br>'
-        . '<a href="tel:+31853039293" style="color:#ffd98a;text-decoration:none">085 303 92 93</a> &nbsp;·&nbsp; <a href="mailto:info@vasch.nl" style="color:#ffd98a;text-decoration:none">info@vasch.nl</a> &nbsp;·&nbsp; <a href="https://vasch.nl" style="color:#ffd98a;text-decoration:none">vasch.nl</a><br>Bereikbaar ma t/m zo 08:00&ndash;22:00 &middot; storingen 24/7<br>KvK 78403855</td></tr>'
+        . '<a href="tel:+31853039293" style="color:#ffd98a;text-decoration:none">085 303 92 93</a> &nbsp;&middot;&nbsp; <a href="mailto:info@vasch.nl" style="color:#ffd98a;text-decoration:none">info@vasch.nl</a> &nbsp;&middot;&nbsp; <a href="https://vasch.nl" style="color:#ffd98a;text-decoration:none">vasch.nl</a><br>Bereikbaar ma t/m zo 08:00&ndash;22:00 &middot; storingen 24/7<br>KvK 78403855</td></tr>'
         . '</table></div>';
 }
 
@@ -662,12 +723,90 @@ function vasch_aanvraag(WP_REST_Request $r) {
     // bevestiging aan klant
     if ($sent && $email) {
         $is_cb = (stripos($form, 'terugbel') !== false);
-        $av_pdf = VASCH_DIR . '/assets/img/docs/algemene-voorwaarden-van-asch-elektrotechniek.pdf';
-        wp_mail($email, $is_cb ? 'Wij bellen u terug – Van Asch Elektrotechniek' : 'Wij hebben uw aanvraag ontvangen – Van Asch Elektrotechniek',
+        $mc = vasch_mail_cfg();
+        wp_mail($email, $is_cb ? $mc['onderwerp_cb'] : $mc['onderwerp'],
             vasch_mail_klant($naam, $form, $dienst, $pairs, $notes),
-            ['Content-Type: text/html; charset=UTF-8', $from, 'Reply-To: Van Asch Elektrotechniek <info@vasch.nl>'], file_exists($av_pdf) ? [$av_pdf] : []);
+            ['Content-Type: text/html; charset=UTF-8', $from, 'Reply-To: Van Asch Elektrotechniek <info@vasch.nl>'], vasch_mail_bijlagen($dienst, $form));
     }
     return ['ok' => true];
+}
+
+/* ---------- Instellingen > Bevestigingsmail: teksten en brochures zelf aanpassen ---------- */
+add_action('admin_menu', function () {
+    add_options_page('Bevestigingsmail', 'Bevestigingsmail', 'manage_options', 'vasch-mail', 'vasch_mail_settings_page');
+});
+function vasch_mail_sample($g) {
+    $d = ['algemeen' => 'Groepenkast vervangen', 'thuisbatterij' => 'Thuisbatterij', 'keuken' => 'Keuken voorbereiden', 'zakelijk' => 'Zakelijk', 'storing' => 'Storing'][$g] ?? 'Groepenkast vervangen';
+    return [$d, [['Naam', 'Jan Jansen'], ['E-mail', 'jan@voorbeeld.nl'], ['Telefoon', '06 12345678'], ['Plaats', 'Amersfoort'], ['Dienst', $d]], 'Dit is een voorbeeld.'];
+}
+add_action('admin_post_vasch_mail_preview', function () {
+    if (!current_user_can('manage_options')) wp_die('Geen toegang');
+    $g = sanitize_key($_GET['g'] ?? 'algemeen'); [$d, $pairs, $notes] = vasch_mail_sample($g);
+    echo '<!doctype html><meta charset="utf-8"><title>Voorbeeld bevestigingsmail</title><body style="margin:0">' . vasch_mail_klant('Jan Jansen', 'Offerte', $d, $pairs, $notes) . '</body>';
+    exit;
+});
+add_action('admin_post_vasch_mail_test', function () {
+    if (!current_user_can('manage_options') || !check_admin_referer('vasch_mail_test')) wp_die('Geen toegang');
+    $g = sanitize_key($_POST['g'] ?? 'algemeen'); [$d, $pairs, $notes] = vasch_mail_sample($g);
+    $to = wp_get_current_user()->user_email; $c = vasch_mail_cfg();
+    $ok = wp_mail($to, '[TEST] ' . $c['onderwerp'], vasch_mail_klant('Jan Jansen', 'Offerte', $d, $pairs, $notes),
+        ['Content-Type: text/html; charset=UTF-8', 'From: "Rolf van Asch | Van Asch Elektrotechniek" <info@vasch.nl>'], vasch_mail_bijlagen($d, 'Offerte'));
+    wp_safe_redirect(add_query_arg(['page' => 'vasch-mail', 'test' => $ok ? 'ok' : 'fout', 'to' => rawurlencode($to)], admin_url('options-general.php'))); exit;
+});
+function vasch_mail_settings_page() {
+    if (!current_user_can('manage_options')) return;
+    $d = vasch_mail_defaults();
+    if (isset($_POST['vasch_mailcfg']) && check_admin_referer('vasch_mailcfg')) {
+        $in = (array) wp_unslash($_POST['vasch_mailcfg']); $o = [];
+        foreach ($d as $k => $v) {
+            if ($k[0] === '_') continue;
+            if (in_array($k, ['reviews', 'av', 'brochure_bijlage'], true)) { $o[$k] = !empty($in[$k]) ? '1' : '0'; continue; }
+            if (substr($k, -4) === '_doc') { $o[$k] = (string) absint($in[$k] ?? 0) ?: ''; continue; }
+            $val = (string) ($in[$k] ?? '');
+            $o[$k] = in_array($k, ['onderwerp', 'onderwerp_cb', 'kop', 'groet', 'naam', 'functie'], true) || substr($k, -2) === '_t' ? sanitize_text_field($val) : sanitize_textarea_field($val);
+        }
+        update_option('vasch_mailcfg', $o, false);
+        echo '<div class="updated"><p>Bevestigingsmail opgeslagen.</p></div>';
+    }
+    if (isset($_POST['vasch_mail_reset']) && check_admin_referer('vasch_mail_reset')) { delete_option('vasch_mailcfg'); echo '<div class="updated"><p>Standaardteksten teruggezet.</p></div>'; }
+    if (isset($_GET['test'])) echo '<div class="' . ($_GET['test'] === 'ok' ? 'updated' : 'error') . '"><p>' . ($_GET['test'] === 'ok' ? 'Testmail verstuurd naar ' . esc_html(rawurldecode($_GET['to'] ?? '')) . '.' : 'Testmail kon niet worden verstuurd.') . '</p></div>';
+    $c = vasch_mail_cfg(); $o = get_option('vasch_mailcfg', []); $o = is_array($o) ? $o : [];
+    $val = function ($k) use ($c) { return esc_attr($c[$k]); };
+    $txt = function ($k, $label, $help = '') use ($val) { echo '<tr><th><label for="vm-' . $k . '">' . $label . '</label></th><td><input type="text" class="large-text" id="vm-' . $k . '" name="vasch_mailcfg[' . $k . ']" value="' . $val($k) . '">' . ($help ? '<p class="description">' . $help . '</p>' : '') . '</td></tr>'; };
+    $area = function ($k, $label, $help = '') use ($c) { echo '<tr><th><label for="vm-' . $k . '">' . $label . '</label></th><td><textarea class="large-text" rows="3" id="vm-' . $k . '" name="vasch_mailcfg[' . $k . ']">' . esc_textarea($c[$k]) . '</textarea>' . ($help ? '<p class="description">' . $help . '</p>' : '') . '</td></tr>'; };
+    $chk = function ($k, $label) use ($c) { echo '<label style="display:block;margin:4px 0"><input type="checkbox" name="vasch_mailcfg[' . $k . ']" value="1"' . checked($c[$k], '1', false) . '> ' . $label . '</label>'; };
+    wp_enqueue_media();
+    echo '<div class="wrap"><h1>Bevestigingsmail aan de klant</h1><p>Deze mail krijgt de klant direct na een aanvraag op de website. Pas hier de teksten en brochures aan; u hoeft niets met code te doen. Gebruik <code>{voornaam}</code> en <code>{dienst}</code> om de naam en de gekozen dienst in te vullen.</p>';
+    echo '<p>';
+    foreach (vasch_mail_groups() as $g => $lbl) echo '<a class="button" target="_blank" href="' . esc_url(admin_url('admin-post.php?action=vasch_mail_preview&g=' . $g)) . '">Voorbeeld: ' . esc_html(strtok($lbl, ' (')) . '</a> ';
+    echo '</p>';
+    echo '<form method="post">'; wp_nonce_field('vasch_mailcfg'); echo '<input type="hidden" name="vasch_mailcfg[_]" value="1">';
+    echo '<h2>Algemeen</h2><table class="form-table">';
+    $txt('onderwerp', 'Onderwerp (offerte/contact)'); $txt('onderwerp_cb', 'Onderwerp (terugbelverzoek)'); $txt('kop', 'Kop', 'Bijvoorbeeld: Bedankt, {voornaam}!');
+    $area('intro', 'Introtekst'); $area('intro_cb', 'Introtekst terugbelverzoek');
+    echo '</table><h2>Zo gaat het nu verder</h2><table class="form-table">';
+    for ($i = 1; $i <= 4; $i++) { $txt('s' . $i . '_t', 'Stap ' . $i . ' – titel'); $area('s' . $i, 'Stap ' . $i . ' – tekst'); }
+    echo '</table><h2>Per dienst: tip en brochure</h2><p>De mail kiest automatisch de juiste tip en brochure bij de dienst die de klant aanvraagt. Upload een eigen pdf in de mediabibliotheek, of laat leeg voor de standaardbrochure.</p><table class="form-table">';
+    foreach (vasch_mail_groups() as $g => $lbl) {
+        echo '<tr><th colspan="2" style="padding-bottom:0"><h3 style="margin:10px 0 0">' . esc_html($lbl) . '</h3></th></tr>';
+        $txt($g . '_t', 'Titel tip'); $area($g, 'Tekst tip');
+        $id = (int) ($o[$g . '_doc'] ?? 0); $def = $d['_doc_default'][$g] ?? null;
+        $cur = $id ? get_the_title($id) . ' (eigen upload)' : ($def ? basename($def) . ' (standaard)' : ($g === 'algemeen' ? '—' : 'Zelfde als Algemeen'));
+        echo '<tr><th>Brochure (pdf)</th><td><input type="hidden" name="vasch_mailcfg[' . $g . '_doc]" value="' . ($id ?: '') . '" class="vm-doc"><span class="vm-doc-n">' . esc_html($cur) . '</span> &nbsp;<button type="button" class="button vm-pick">Kies pdf</button> <button type="button" class="button-link vm-clear">Standaard gebruiken</button></td></tr>';
+    }
+    echo '</table><h2>Overig</h2><table class="form-table"><tr><th>Opties</th><td>';
+    $chk('brochure_bijlage', 'Brochure als bijlage meesturen (anders alleen een downloadknop)');
+    $chk('av', 'Algemene voorwaarden als bijlage meesturen');
+    $chk('reviews', 'Blok met reviews tonen');
+    echo '</td></tr>';
+    $area('reviews_tekst', 'Tekst reviews'); $txt('groet', 'Afsluiting'); $txt('naam', 'Naam'); $txt('functie', 'Functie of bedrijf');
+    echo '</table>'; submit_button('Opslaan'); echo '</form>';
+    echo '<h2>Testmail</h2><form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">'; wp_nonce_field('vasch_mail_test');
+    echo '<input type="hidden" name="action" value="vasch_mail_test"><select name="g">';
+    foreach (vasch_mail_groups() as $g => $lbl) echo '<option value="' . $g . '">' . esc_html($lbl) . '</option>';
+    echo '</select> '; submit_button('Stuur testmail naar mij', 'secondary', 'submit', false); echo '</form>';
+    echo '<form method="post" style="margin-top:24px">'; wp_nonce_field('vasch_mail_reset'); echo '<input type="hidden" name="vasch_mail_reset" value="1">'; submit_button('Standaardteksten terugzetten', 'link-delete', 'submit', false); echo '</form></div>';
+    echo "<script>jQuery(function($){\$('.vm-pick').on('click',function(){var r=\$(this).closest('td'),f=wp.media({title:'Kies een brochure (pdf)',library:{type:'application/pdf'},button:{text:'Gebruiken'},multiple:false});f.on('select',function(){var a=f.state().get('selection').first().toJSON();r.find('.vm-doc').val(a.id);r.find('.vm-doc-n').text(a.title+' (eigen upload)')});f.open()});\$('.vm-clear').on('click',function(){var r=\$(this).closest('td');r.find('.vm-doc').val('');r.find('.vm-doc-n').text('Standaard (na opslaan)')})});</script>";
 }
 
 /* ---------- instellingenpagina ---------- */
@@ -700,6 +839,7 @@ function vasch_settings_page() {
     echo '<input type="hidden" name="vasch_live" value="' . ($live ? '0' : '1') . '">';
     submit_button($live ? 'Terug naar testmodus' : 'Zet de nieuwe website live', $live ? 'secondary' : 'primary');
     echo '</form><p>Aanvragen gaan naar ' . esc_html(vasch_mail_to()) . ' en worden ook bewaard onder <a href="' . esc_url(admin_url('edit.php?post_type=vasch_aanvraag')) . '">Aanvragen</a>.</p>';
+    echo '<p><a class="button" href="' . esc_url(admin_url('options-general.php?page=vasch-mail')) . '">Bevestigingsmail aan de klant aanpassen</a></p>';
     echo '<h2>Aanvragen</h2><form method="post">'; wp_nonce_field('vasch_mailset');
     echo '<input type="hidden" name="vasch_mailset" value="1"><table class="form-table"><tr><th><label for="vmt">Aanvragen sturen naar</label></th><td><input type="email" class="regular-text" id="vmt" name="vasch_mail_to" value="' . esc_attr(vasch_mail_to()) . '"><p class="description">Offerte-, contact- en terugbelaanvragen van de website komen op dit adres binnen.</p></td></tr></table>';
     submit_button('Opslaan'); echo '</form>';

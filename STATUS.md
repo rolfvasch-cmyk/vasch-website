@@ -1,4 +1,4 @@
-# vasch.nl – stand van zaken (6 december 2026, 16:55)
+# vasch.nl – stand van zaken (6 december 2026, 17:45)
 
 ## Live
 - Nieuwe site live op vasch.nl (plugin "vasch-site"). Repo rolfvasch-cmyk/vasch-website; `vasch-site/` is de bron (HTML in content/, manifest.json), `python3 repack.py` maakt de zip. Zip ~9,6 MB → Rolf uploadt zelf of Claude via WordPress-koppeling.
@@ -47,9 +47,15 @@
 - Site en mails: overal "meestal binnen 1 werkdag" i.p.v. harde belofte (besluit Rolf 6 dec).
 - Let op: brochure (en flyer) noemen nog Thuisaccusnel.nl (p. 2, 3, 7, 12); aanpassen bij nieuwe druk.
 
+## Laatste ronde vóór livegang (6 dec, akkoord Rolf: 2 en 4 doen, 1 en 3 niet)
+- 15 kennisbankartikelen uitgebreid naar 600+ woorden (thuisbatterij, salderen, zonnepanelen, warmtepomp, verzwaren, 1/3-fase, groep valt uit, hoofdzekering, groep bijplaatsen, meterkast-eisen, aantal groepen, gas→inductie, krachtstroom/perilex, laadpaal, elektrakeuring); FAQ + schema bijgewerkt; feiten gecheckt (salderen 50% tot 2030, capaciteitstarief t/m 3x25A gelijk, 0800-9009). Bron: tools/kb_plus_data.py.
+- Leusden, Soest, Nijkerk, Utrecht: blokken 'wat wij het vaakst doen' + 'uw elektricien voor' + 2 FAQ (Nijkerk = Liander). Bron: tools/towns_plus.py.
+- Geen brochurefoto's op site en geen VvE-pagina (besluit Rolf).
+- 3x gecontroleerd: 158 pagina's 0 problemen, geen JS-fouten, links/ankers/FAQ-schema/keyphrase ok.
+
 ## Nog te doen (SEO)
 - Reviews Laadpuntsnel overnemen (via Chrome; geen AggregateRating-schema).
-- Kennisbank: ~66 artikelen <300 woorden uitbreiden (thuisbatterij-artikelen eerst).
+- Kennisbank: nog ~59 pagina's <300 woorden.
 - Zoekwoorden valideren (Keyword Planner) en posities volgen.
 - Utrecht, Leusden, Soest, Nijkerk versterken; VvE-pagina overwegen.
 - Google Ads negatieve zoekwoorden uit onderzoek.

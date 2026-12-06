@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261206.2125
+ * Version: 2.20261206.2126
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
@@ -429,6 +429,17 @@ add_action('phpmailer_init', function ($m) {
     if (stripos((string) $m->ContentType, 'html') !== false && trim((string) $m->AltBody) === '') $m->AltBody = vasch_html_naar_tekst($m->Body);
     if (empty($m->Hostname)) $m->Hostname = 'vasch.nl';
 }, 99);
+add_action('admin_post_vasch_mail_tester', function () {
+    // alleen voor een afleverbaarheidstest via mail-tester.com
+    if (!current_user_can('manage_options')) wp_die('Geen toegang');
+    $to = sanitize_email($_GET['to'] ?? ''); $w = sanitize_key($_GET['w'] ?? 'klant');
+    if (!preg_match('~@(srv\d+\.)?mail-tester\.com$~', $to)) wp_die('Alleen mail-tester.com');
+    $from = 'From: "Rolf van Asch | Van Asch Elektrotechniek" <info@vasch.nl>';
+    [$d, $pairs, $notes] = vasch_mail_sample('thuisbatterij'); $nr = 'VA-' . wp_date('Y') . '-0001';
+    if ($w === 'intern') $ok = wp_mail($to, 'Nieuwe offerteaanvraag ' . $nr . ' – Jan Jansen – ' . $d, vasch_mail_intern('Offerte', 'Jan Jansen', $d, $pairs, $notes, 'jan@voorbeeld.nl', '06 12345678', admin_url(), $nr), ['Content-Type: text/html; charset=UTF-8', $from, 'Reply-To: Jan Jansen <jan@voorbeeld.nl>']);
+    else $ok = wp_mail($to, vasch_mail_cfg()['onderwerp'] . ' (' . $nr . ')', vasch_mail_klant('Jan Jansen', 'Offerte', $d, $pairs, $notes, $nr), ['Content-Type: text/html; charset=UTF-8', $from, 'Reply-To: Van Asch Elektrotechniek <info@vasch.nl>'], vasch_mail_bijlagen($d, 'Offerte'));
+    wp_send_json(['ok' => $ok]);
+});
 add_action('admin_post_vasch_mail_diag', function () {
     if (!current_user_can('manage_options')) wp_die('Geen toegang');
     $info = ['sendmail_path' => ini_get('sendmail_path'), 'sendmail_from' => ini_get('sendmail_from'), 'host' => php_uname('n')];

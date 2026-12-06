@@ -3000,3 +3000,7 @@ html.ux .pj-st-r,html.ux .rv-sl .rv-tr{scroll-snap-type:x mandatory}
 .pjd-q{margin:0;background:var(--mint,#edf7f3);border-radius:16px;padding:22px 24px;align-self:start}.pjd-q p{font-size:17px;line-height:1.55;margin:8px 0}.pjd-q cite{font-style:normal;color:#5a6a64;font-size:14px}.pjd-q .rv-st{color:#f2b200}
 .pjd-gal2{margin-top:32px}
 @media (max-width:640px){.pjd-spec{grid-template-columns:1fr}}
+.kb-by{margin:14px 0 0;font-size:14.5px;color:var(--lo-mut,#5a6a64)}.kb-by a{color:inherit;font-weight:600}
+.kb-auth{display:flex;gap:16px;align-items:flex-start;margin:36px 0 0;padding:20px 22px;border:1px solid #dbe4e0;border-radius:16px;background:#f6f9f7}
+.kb-auth-i{flex:0 0 48px;height:48px;border-radius:50%;background:#16241f;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.kb-auth p{margin:0;font-size:15px;line-height:1.6;color:#40504a}.kb-auth .kb-auth-n{font-weight:700;color:#16241f;margin-bottom:4px}

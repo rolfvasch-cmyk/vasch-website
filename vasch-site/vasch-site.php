@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261206.1126
+ * Version: 2.20261206.1142
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '923f43d9');
+define('VASCH_VER', '7b38f718');
 define('VASCH_DIR', __DIR__);
 define('VASCH_MAIL', 'rolf@vasch.nl');
 
@@ -35,7 +35,32 @@ function vasch_fill($s) {
         '{{T}}' => vasch_assets(),
         '{{U}}' => vasch_base(),
         '{{REST}}' => esc_url(rest_url('vasch/v1/aanvraag')),
+        '{{SOCIAL}}' => vasch_social_html(),
+        '"{{SAMEAS}}"' => wp_json_encode(array_values(array_map(function ($l) { return $l[1]; }, vasch_social_links())), JSON_UNESCAPED_SLASHES),
     ]);
+}
+/* ---------- social media (in te vullen onder Instellingen > Van Asch website) ---------- */
+function vasch_social_links() {
+    $out = [];
+    foreach (['facebook' => 'Facebook', 'linkedin' => 'LinkedIn', 'instagram' => 'Instagram'] as $k => $n) {
+        $u = trim((string) get_option('vasch_social_' . $k, ''));
+        if ($u !== '') $out[$k] = [$n, $u];
+    }
+    return $out;
+}
+function vasch_social_html() {
+    static $h = null; if ($h !== null) return $h;
+    $ic = [
+        'facebook' => '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/>',
+        'linkedin' => '<path d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm4 6h4v1.7c.6-1 1.9-2 3.8-2 4 0 4.2 2.6 4.2 6V21h-4v-5.6c0-1.5 0-3.3-2-3.3s-2.3 1.5-2.3 3.2V21h-4z"/>',
+        'instagram' => '<path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>',
+    ];
+    $h = '';
+    foreach (vasch_social_links() as $k => $l) {
+        $h .= '<a href="' . esc_url($l[1]) . '" target="_blank" rel="noopener" aria-label="Van Asch Elektrotechniek op ' . esc_attr($l[0]) . '"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">' . $ic[$k] . '</svg></a>';
+    }
+    if ($h !== '') $h = '<div class="f4-so">' . $h . '</div>';
+    return $h;
 }
 function vasch_is_live() { return get_option('vasch_live') === '1'; }
 function vasch_preview() {
@@ -548,6 +573,11 @@ function vasch_settings_page() {
         do_action('litespeed_purge_all');
         echo '<div class="updated"><p>Opgeslagen.</p></div>';
     }
+    if (isset($_POST['vasch_social']) && check_admin_referer('vasch_social')) {
+        foreach (['facebook', 'linkedin', 'instagram'] as $k) update_option('vasch_social_' . $k, esc_url_raw(trim(wp_unslash($_POST['vasch_social_' . $k] ?? ''))));
+        do_action('litespeed_purge_all');
+        echo '<div class="updated"><p>Social media opgeslagen.</p></div>';
+    }
     $live = vasch_is_live();
     $prev = esc_url(add_query_arg('vasch_preview', '1', vasch_url('')));
     echo '<div class="wrap"><h1>Van Asch website</h1>';
@@ -557,7 +587,16 @@ function vasch_settings_page() {
     wp_nonce_field('vasch_live');
     echo '<input type="hidden" name="vasch_live" value="' . ($live ? '0' : '1') . '">';
     submit_button($live ? 'Terug naar testmodus' : 'Zet de nieuwe website live', $live ? 'secondary' : 'primary');
-    echo '</form><p>Aanvragen gaan naar ' . esc_html(VASCH_MAIL) . ' en worden ook bewaard onder <a href="' . esc_url(admin_url('edit.php?post_type=vasch_aanvraag')) . '">Aanvragen</a>.</p></div>';
+    echo '</form><p>Aanvragen gaan naar ' . esc_html(VASCH_MAIL) . ' en worden ook bewaard onder <a href="' . esc_url(admin_url('edit.php?post_type=vasch_aanvraag')) . '">Aanvragen</a>.</p>';
+    echo '<h2>Social media in de footer</h2><p>Vul de volledige adressen in (bijv. https://www.facebook.com/...). Lege velden worden niet getoond.</p><form method="post">';
+    wp_nonce_field('vasch_social');
+    echo '<input type="hidden" name="vasch_social" value="1"><table class="form-table">';
+    foreach (['facebook' => 'Facebook', 'linkedin' => 'LinkedIn', 'instagram' => 'Instagram'] as $k => $n) {
+        echo '<tr><th><label for="vs-' . $k . '">' . $n . '</label></th><td><input type="url" class="regular-text" id="vs-' . $k . '" name="vasch_social_' . $k . '" value="' . esc_attr(get_option('vasch_social_' . $k, '')) . '"></td></tr>';
+    }
+    echo '</table>';
+    submit_button('Social media opslaan');
+    echo '</form></div>';
 }
 
 /* =====================================================================

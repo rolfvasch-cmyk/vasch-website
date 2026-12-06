@@ -119,6 +119,14 @@
 "scripts": [],
 "focus": "Elektricien Eemnes"
 },
+"elektricien-hilversum": {
+"title": "Elektricien Hilversum | 24/7 storingsdienst | Van Asch",
+"desc": "Elektricien in Hilversum nodig? Van Asch voor groepenkast, keuken, verbouwing en bedrijfspanden. Vaste prijs vooraf. Storing? 24/7: 085 303 92 93.",
+"ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Service\", \"name\": \"Elektricien Hilversum\", \"serviceType\": \"Elektrotechnische installaties, keukenvoorbereiding en storingen\", \"provider\": {\"@id\": \"{{U}}/#org\"}, \"areaServed\": {\"@type\": \"City\", \"name\": \"Hilversum\"}, \"url\": \"{{U}}/elektricien-hilversum/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Hoe snel zijn jullie in Hilversum?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hilversum ligt op ongeveer een half uur rijden van Amersfoort. Geplande klussen stemmen wij met u af; bij een storing bent u 24/7 welkom om te bellen.\"}}, {\"@type\": \"Question\", \"name\": \"Doen jullie ook bedrijfspanden en VvE's in Hilversum?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Voor bedrijven doen wij aanleg, onderhoud, storingen en NEN 3140-inspecties. Voor VvE's verzorgen wij onder meer de meterruimtes en algemene installaties.\"}}, {\"@type\": \"Question\", \"name\": \"Wat kost een elektricien in Hilversum?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"U krijgt altijd een vaste prijs vooraf, na een opname of op basis van foto's.\"}}, {\"@type\": \"Question\", \"name\": \"Zijn jullie in Hilversum ook 's nachts bereikbaar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Bij een storing zijn wij 24/7 bereikbaar op 085 303 92 93.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Werkgebied\", \"item\": \"{{U}}/werkgebied/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Hilversum\", \"item\": \"{{U}}/elektricien-hilversum/\"}]}]}",
+"bodycls": "page-lp2",
+"scripts": [],
+"focus": "Elektricien Hilversum"
+},
 "elektricien-hoogland": {
 "title": "Elektricien Hoogland | 24/7 storingsdienst | Van Asch",
 "desc": "Elektricien in Hoogland? Van Asch komt snel langs in Hoogland-West en Hooglanderveen voor groepenkast, keuken en elektra. Storing? 24/7: 085 303 92 93.",
@@ -242,7 +250,7 @@
 "": {
 "title": "Van Asch Elektrotechniek | Elektricien in Amersfoort",
 "desc": "Elektricien in Amersfoort en Midden-Nederland: groepenkast vervangen, elektra, keuken voorbereiden, bedrijven en 24/7 storingsdienst. Bel 085 303 92 93.",
-"ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Electrician\", \"@id\": \"{{U}}/#org\", \"name\": \"Van Asch Elektrotechniek\", \"url\": \"{{U}}/\", \"telephone\": \"+31 85 303 92 93\", \"email\": \"info@vasch.nl\", \"logo\": \"{{T}}/img/logo.png\", \"image\": \"{{T}}/img/groepenkast-abb.webp\", \"address\": {\"@type\": \"PostalAddress\", \"streetAddress\": \"Bitterkruid 23\", \"postalCode\": \"3824 ND\", \"addressLocality\": \"Amersfoort\", \"addressCountry\": \"NL\"}, \"areaServed\": [{\"@type\": \"City\", \"name\": \"Amersfoort\"}, {\"@type\": \"City\", \"name\": \"Hoogland\"}, {\"@type\": \"City\", \"name\": \"Leusden\"}, {\"@type\": \"City\", \"name\": \"Soest\"}, {\"@type\": \"City\", \"name\": \"Baarn\"}, {\"@type\": \"City\", \"name\": \"Bunschoten-Spakenburg\"}, {\"@type\": \"City\", \"name\": \"Woudenberg\"}, {\"@type\": \"City\", \"name\": \"Nijkerk\"}, {\"@type\": \"City\", \"name\": \"Eemnes\"}, {\"@type\": \"City\", \"name\": \"Utrecht\"}, {\"@type\": \"City\", \"name\": \"Zeist\"}, {\"@type\": \"City\", \"name\": \"De Bilt\"}, {\"@type\": \"City\", \"name\": \"Bunnik\"}, {\"@type\": \"City\", \"name\": \"Houten\"}, {\"@type\": \"City\", \"name\": \"Nieuwegein\"}, {\"@type\": \"City\", \"name\": \"Utrechtse Heuvelrug\"}, {\"@type\": \"City\", \"name\": \"Veenendaal\"}, {\"@type\": \"City\", \"name\": \"Scherpenzeel\"}, {\"@type\": \"City\", \"name\": \"Barneveld\"}, {\"@type\": \"Country\", \"name\": \"Nederland\"}], \"vatID\": \"NL003329515B66\", \"identifier\": \"KvK 78403855\", \"legalName\": \"Van Asch Elektrotechniek B.V.\", \"openingHoursSpecification\": [{\"@type\": \"OpeningHoursSpecification\", \"dayOfWeek\": [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\"], \"opens\": \"08:00\", \"closes\": \"17:00\"}], \"subOrganization\": {\"@type\": \"Organization\", \"name\": \"Laadpuntsnel\", \"url\": \"https://laadpuntsnel.nl\"}, \"hasOfferCatalog\": {\"@type\": \"OfferCatalog\", \"name\": \"Werkzaamheden\", \"itemListElement\": [{\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Storing verhelpen\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Groepenkast vervangen\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Extra groep bijplaatsen\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Kookgroep & perilex\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Krachtstroom (3-fase)\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Stopcontacten & schakelaars\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Verlichting\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Woning herbedraden\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Keukeninstallatie\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Data & netwerk\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Camera, alarm & intercom\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"NEN 3140-inspectie\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Elektrotechnische installaties\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"NEN 3140-inspectie\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Storingsdienst bedrijven\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Krachtstroom & machines\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"LED-verlichting\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Data & netwerk\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Beveiliging & toegang\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Beheer & onderhoud\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Nieuwbouw\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Renovatie & verbouw\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Keukens\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"VvE & verhuurders\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Grondkabels\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Laadpalen\"}}]}, \"knowsAbout\": [\"NEN 1010\", \"NEN 3140\", \"groepenkast vervangen\", \"storing verhelpen\", \"perilex\", \"krachtstroom\", \"verlichting\"]}, {\"@type\": \"WebSite\", \"@id\": \"{{U}}/#web\", \"url\": \"{{U}}/\", \"name\": \"Van Asch Elektrotechniek\", \"inLanguage\": \"nl-NL\", \"publisher\": {\"@id\": \"{{U}}/#org\"}}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Mijn aardlekschakelaar slaat steeds af. Wat nu?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Zet alle groepen uit en schakel de aardlek weer in. Zet daarna de groepen één voor één aan. Slaat hij af bij een bepaalde groep, haal dan op die groep alle stekkers eruit. Lukt het niet of ruikt u iets branderigs? Bel ons, ook buiten kantoortijd.\"}}, {\"@type\": \"Question\", \"name\": \"Wanneer moet ik mijn groepenkast vervangen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Bij smeltzekeringen (stoppen), ontbrekende aardlekschakelaars, een kast zonder hoofdschakelaar of geen ruimte voor extra groepen. Ook als u gaat koken op inductie of een warmtepomp of thuisbatterij plaatst, kijken wij of uw kast het aankan.\"}}, {\"@type\": \"Question\", \"name\": \"Hoe lang duurt het vervangen van een groepenkast?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Meestal één werkdag. U zit een deel van de dag zonder stroom; dat stemmen wij vooraf met u af.\"}}, {\"@type\": \"Question\", \"name\": \"Wat heb ik nodig voor een inductiekookplaat?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Een aparte kookgroep, vaak met een perilex-aansluiting op 2-fase of 3-fase. Wij kijken wat uw aansluiting aankan en leggen de groep veilig aan.\"}}, {\"@type\": \"Question\", \"name\": \"Wat kost een elektricien in Amersfoort?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dat hangt af van de klus. Wij geven een vaste prijs vooraf, na een opname of op basis van foto's. Zo weet u wat het kost voordat wij beginnen.\"}}, {\"@type\": \"Question\", \"name\": \"Mag ik zelf een stopcontact in de badkamer plaatsen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Liever niet. In de badkamer gelden strenge eisen voor afstand tot bad en douche, aarding en aardlekbeveiliging. Wij plaatsen het veilig volgens NEN 1010.\"}}, {\"@type\": \"Question\", \"name\": \"Is NEN 3140-inspectie verplicht voor mijn bedrijf?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Werkgevers moeten aantonen dat hun elektrische installatie en arbeidsmiddelen veilig zijn. Een periodieke inspectie volgens NEN 3140 is daarvoor de gangbare manier. Wij voeren hem uit en leveren een rapport.\"}}, {\"@type\": \"Question\", \"name\": \"In welke plaatsen werken jullie?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vanuit Amersfoort werken wij in Hoogland, Leusden, Soest, Baarn, Bunschoten-Spakenburg, Woudenberg, Nijkerk, Utrecht, Zeist, De Bilt en omgeving.\"}}]}]}",
+"ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Electrician\", \"@id\": \"{{U}}/#org\", \"name\": \"Van Asch Elektrotechniek\", \"url\": \"{{U}}/\", \"telephone\": \"+31 85 303 92 93\", \"email\": \"info@vasch.nl\", \"logo\": \"{{T}}/img/logo.png\", \"image\": \"{{T}}/img/groepenkast-abb.webp\", \"address\": {\"@type\": \"PostalAddress\", \"streetAddress\": \"Bitterkruid 23\", \"postalCode\": \"3824 ND\", \"addressLocality\": \"Amersfoort\", \"addressCountry\": \"NL\"}, \"areaServed\": [{\"@type\": \"City\", \"name\": \"Amersfoort\"}, {\"@type\": \"City\", \"name\": \"Hoogland\"}, {\"@type\": \"City\", \"name\": \"Leusden\"}, {\"@type\": \"City\", \"name\": \"Soest\"}, {\"@type\": \"City\", \"name\": \"Baarn\"}, {\"@type\": \"City\", \"name\": \"Bunschoten-Spakenburg\"}, {\"@type\": \"City\", \"name\": \"Woudenberg\"}, {\"@type\": \"City\", \"name\": \"Nijkerk\"}, {\"@type\": \"City\", \"name\": \"Eemnes\"}, {\"@type\": \"City\", \"name\": \"Hilversum\"}, {\"@type\": \"City\", \"name\": \"Utrecht\"}, {\"@type\": \"City\", \"name\": \"Zeist\"}, {\"@type\": \"City\", \"name\": \"De Bilt\"}, {\"@type\": \"City\", \"name\": \"Bunnik\"}, {\"@type\": \"City\", \"name\": \"Houten\"}, {\"@type\": \"City\", \"name\": \"Nieuwegein\"}, {\"@type\": \"City\", \"name\": \"Utrechtse Heuvelrug\"}, {\"@type\": \"City\", \"name\": \"Veenendaal\"}, {\"@type\": \"City\", \"name\": \"Scherpenzeel\"}, {\"@type\": \"City\", \"name\": \"Barneveld\"}, {\"@type\": \"Country\", \"name\": \"Nederland\"}], \"vatID\": \"NL003329515B66\", \"identifier\": \"KvK 78403855\", \"legalName\": \"Van Asch Elektrotechniek B.V.\", \"openingHoursSpecification\": [{\"@type\": \"OpeningHoursSpecification\", \"dayOfWeek\": [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\"], \"opens\": \"08:00\", \"closes\": \"17:00\"}], \"subOrganization\": {\"@type\": \"Organization\", \"name\": \"Laadpuntsnel\", \"url\": \"https://laadpuntsnel.nl\"}, \"hasOfferCatalog\": {\"@type\": \"OfferCatalog\", \"name\": \"Werkzaamheden\", \"itemListElement\": [{\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Storing verhelpen\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Groepenkast vervangen\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Extra groep bijplaatsen\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Kookgroep & perilex\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Krachtstroom (3-fase)\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Stopcontacten & schakelaars\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Verlichting\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Woning herbedraden\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Keukeninstallatie\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Data & netwerk\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Camera, alarm & intercom\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"NEN 3140-inspectie\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Elektrotechnische installaties\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"NEN 3140-inspectie\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Storingsdienst bedrijven\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Krachtstroom & machines\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"LED-verlichting\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Data & netwerk\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Beveiliging & toegang\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Beheer & onderhoud\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Nieuwbouw\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Renovatie & verbouw\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Keukens\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"VvE & verhuurders\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Grondkabels\"}}, {\"@type\": \"Offer\", \"itemOffered\": {\"@type\": \"Service\", \"name\": \"Laadpalen\"}}]}, \"knowsAbout\": [\"NEN 1010\", \"NEN 3140\", \"groepenkast vervangen\", \"storing verhelpen\", \"perilex\", \"krachtstroom\", \"verlichting\"], \"sameAs\": \"{{SAMEAS}}\"}, {\"@type\": \"WebSite\", \"@id\": \"{{U}}/#web\", \"url\": \"{{U}}/\", \"name\": \"Van Asch Elektrotechniek\", \"inLanguage\": \"nl-NL\", \"publisher\": {\"@id\": \"{{U}}/#org\"}}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Mijn aardlekschakelaar slaat steeds af. Wat nu?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Zet alle groepen uit en schakel de aardlek weer in. Zet daarna de groepen één voor één aan. Slaat hij af bij een bepaalde groep, haal dan op die groep alle stekkers eruit. Lukt het niet of ruikt u iets branderigs? Bel ons, ook buiten kantoortijd.\"}}, {\"@type\": \"Question\", \"name\": \"Wanneer moet ik mijn groepenkast vervangen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Bij smeltzekeringen (stoppen), ontbrekende aardlekschakelaars, een kast zonder hoofdschakelaar of geen ruimte voor extra groepen. Ook als u gaat koken op inductie of een warmtepomp of thuisbatterij plaatst, kijken wij of uw kast het aankan.\"}}, {\"@type\": \"Question\", \"name\": \"Hoe lang duurt het vervangen van een groepenkast?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Meestal één werkdag. U zit een deel van de dag zonder stroom; dat stemmen wij vooraf met u af.\"}}, {\"@type\": \"Question\", \"name\": \"Wat heb ik nodig voor een inductiekookplaat?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Een aparte kookgroep, vaak met een perilex-aansluiting op 2-fase of 3-fase. Wij kijken wat uw aansluiting aankan en leggen de groep veilig aan.\"}}, {\"@type\": \"Question\", \"name\": \"Wat kost een elektricien in Amersfoort?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dat hangt af van de klus. Wij geven een vaste prijs vooraf, na een opname of op basis van foto's. Zo weet u wat het kost voordat wij beginnen.\"}}, {\"@type\": \"Question\", \"name\": \"Mag ik zelf een stopcontact in de badkamer plaatsen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Liever niet. In de badkamer gelden strenge eisen voor afstand tot bad en douche, aarding en aardlekbeveiliging. Wij plaatsen het veilig volgens NEN 1010.\"}}, {\"@type\": \"Question\", \"name\": \"Is NEN 3140-inspectie verplicht voor mijn bedrijf?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Werkgevers moeten aantonen dat hun elektrische installatie en arbeidsmiddelen veilig zijn. Een periodieke inspectie volgens NEN 3140 is daarvoor de gangbare manier. Wij voeren hem uit en leveren een rapport.\"}}, {\"@type\": \"Question\", \"name\": \"In welke plaatsen werken jullie?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vanuit Amersfoort werken wij in Hoogland, Leusden, Soest, Baarn, Bunschoten-Spakenburg, Woudenberg, Nijkerk, Utrecht, Zeist, De Bilt en omgeving.\"}}]}]}",
 "bodycls": "",
 "scripts": [],
 "focus": "elektricien in Amersfoort"
@@ -261,7 +269,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Heb ik een 1-fase of 3-fase aansluiting? Zo ziet u het\", \"description\": \"Zo ziet u op uw meter of in de groepenkast of u een 1-fase of 3-fase aansluiting heeft, en wanneer overstappen verstandig is.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-1-fase-of-3-fase/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan ik zelf overstappen naar 3-fase?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"De aanvraag doet u bij de netbeheerder. Het werk in de groepenkast doet een installateur.\"}}, {\"@type\": \"Question\", \"name\": \"Is 3-fase duurder in gebruik?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dat hangt af van de netbeheerder en uw contract. Bekijk de tarieven bij uw netbeheerder.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Heb ik een 1-fase of 3-fase aansluiting? Zo ziet u het\", \"item\": \"{{U}}/kennisbank-1-fase-of-3-fase/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "1-fase 3-fase aansluiting"
+"focus": "3-fase aansluiting"
 },
 "kennisbank-aansluiting-verzwaren": {
 "title": "Aansluiting verzwaren: wanneer en hoe werkt het? | Van Asch",
@@ -273,11 +281,11 @@
 },
 "kennisbank-aardlek-slaat-af-bij-regen": {
 "title": "Aardlek slaat af bij regen: waar zit het lek? | Van Asch",
-"desc": "Slaat uw aardlekschakelaar af als het regent of na een natte nacht? Lees waar het vocht meestal binnenkomt en hoe u de oorzaak buiten vindt.",
+"desc": "Aardlek slaat af bij regen of na een natte nacht? Lees waar het vocht meestal binnenkomt en hoe u de oorzaak buiten vindt.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Aardlek slaat af bij regen: waar zit het lek?\", \"description\": \"Slaat uw aardlekschakelaar af als het regent of na een natte nacht? Lees waar het vocht meestal binnenkomt en hoe u de oorzaak buiten vindt.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-aardlek-slaat-af-bij-regen/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is het gevaarlijk?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"De aardlek beschermt u, maar een onderdeel waar vocht in zit moet worden gerepareerd.\"}}, {\"@type\": \"Question\", \"name\": \"Waarom pas na een paar uur regen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vocht dringt langzaam in een doos of armatuur. Pas als het genoeg is, lekt er stroom weg.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Aardlek slaat af bij regen: waar zit het lek?\", \"item\": \"{{U}}/kennisbank-aardlek-slaat-af-bij-regen/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "aardlek slaat af regen"
+"focus": "aardlek slaat af bij regen"
 },
 "kennisbank-aardlek-slaat-af": {
 "title": "Aardlekschakelaar slaat af: oorzaken en oplossing",
@@ -301,23 +309,23 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Aardlekautomaat of aardlekschakelaar: wat is het verschil?\", \"description\": \"Aardlekschakelaar, installatieautomaat of aardlekautomaat: wat doen ze en waarom heeft een moderne groepenkast een aardlekautomaat per groep? Simpel uitgelegd.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-aardlekautomaat-of-aardlekschakelaar/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Moet ik overstappen op aardlekautomaten?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Het is niet verplicht voor een bestaande installatie, maar wel veiliger en prettiger. Bij vervanging van de groepenkast is het de standaard.\"}}, {\"@type\": \"Question\", \"name\": \"Hoe vaak moet ik de testknop gebruiken?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Druk een paar keer per jaar op de testknop. Schakelt hij niet uit, laat hem dan vervangen.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Aardlekautomaat of aardlekschakelaar: wat is het verschil?\", \"item\": \"{{U}}/kennisbank-aardlekautomaat-of-aardlekschakelaar/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "aardlekautomaat aardlekschakelaar"
+"focus": "aardlekautomaat of aardlekschakelaar"
 },
 "kennisbank-afzuigkap-aansluiten": {
 "title": "Afzuigkap aansluiten | Van Asch",
-"desc": "Afzuigkap met afvoer naar buiten, recirculatie of een kookplaat met afzuiging? Lees wat er elektrisch en bouwkundig nodig is per variant.",
+"desc": "Afzuigkap aansluiten met afvoer naar buiten, recirculatie of een kookplaat met afzuiging? Lees wat er elektrisch en bouwkundig nodig is.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Afzuigkap aansluiten: afvoer naar buiten of recirculatie?\", \"description\": \"Kiest u voor een afzuigkap met afvoer naar buiten, recirculatie of een kookplaat met afzuiging? Lees wat er elektrisch en bouwkundig nodig is voor elke variant.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-afzuigkap-aansluiten/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Mag ik een afzuigkap op de mechanische ventilatie aansluiten?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nee, dat is meestal niet toegestaan en werkt niet goed.\"}}, {\"@type\": \"Question\", \"name\": \"Moet een afzuigkap op een eigen groep?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Meestal niet, tenzij het een zware uitvoering is.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Afzuigkap aansluiten: afvoer naar buiten of recirculatie?\", \"item\": \"{{U}}/kennisbank-afzuigkap-aansluiten/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "afzuigkap"
+"focus": "afzuigkap aansluiten"
 },
 "kennisbank-airco-aansluiten": {
 "title": "Airco laten aansluiten: eigen groep en buitenunit | Van Asch",
-"desc": "Een airco of split-unit laten plaatsen? Lees wat er elektrisch nodig is: een eigen groep, de voeding naar de buitenunit en een werkschakelaar.",
+"desc": "Airco aansluiten of een split-unit laten plaatsen? Lees wat er elektrisch nodig is: een eigen groep, voeding naar de buitenunit en een werkschakelaar.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Airco laten aansluiten: eigen groep en buitenunit\", \"description\": \"Een airco of split-unit laten plaatsen? Lees wat er elektrisch nodig is: een eigen groep, de voeding naar de buitenunit en een werkschakelaar.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-airco-aansluiten/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Plaatsen jullie airco's?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Wij leggen de elektra aan. De airco zelf plaatst een gecertificeerd koeltechnisch bedrijf.\"}}, {\"@type\": \"Question\", \"name\": \"Kan een mobiele airco op een stopcontact?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, maar liever niet op een stekkerdoos.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Airco laten aansluiten: eigen groep en buitenunit\", \"item\": \"{{U}}/kennisbank-airco-aansluiten/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "airco laten"
+"focus": "airco aansluiten"
 },
 "kennisbank-alarmsysteem-kiezen": {
 "title": "Een alarmsysteem kiezen voor woning of bedrijf | Van Asch",
@@ -325,27 +333,27 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Een alarmsysteem kiezen voor woning of bedrijf\", \"description\": \"Draadloos of bedraad alarmsysteem, met of zonder doormelding naar een meldkamer? Lees waar u op let bij het kiezen van een alarmsysteem en hoe het wordt geplaatst.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-alarmsysteem-kiezen/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan ik het alarm combineren met camera's?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, veel systemen werken samen.\"}}, {\"@type\": \"Question\", \"name\": \"Hoe lang gaan de batterijen van draadloze sensoren mee?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vaak een paar jaar, afhankelijk van het systeem.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Een alarmsysteem kiezen voor woning of bedrijf\", \"item\": \"{{U}}/kennisbank-alarmsysteem-kiezen/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "alarmsysteem kiezen woning bedrijf"
+"focus": "alarmsysteem kiezen"
 },
 "kennisbank-asbest-in-meterkast": {
 "title": "Asbest in de meterkast: waar let u op? | Van Asch",
-"desc": "In oudere woningen zit soms een asbesthoudende plaat achter de groepenkast. Lees hoe u dat herkent, wat de regels zijn en wat het betekent voor vervanging.",
+"desc": "Asbest in de meterkast? In oudere woningen zit soms een asbesthoudende plaat achter de groepenkast. Lees hoe u dat herkent en wat de regels zijn.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Asbest in de meterkast: waar let u op?\", \"description\": \"In oudere woningen zit soms een asbesthoudende plaat achter de groepenkast. Lees hoe u dat herkent, wat de regels zijn en wat het betekent voor vervanging.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-asbest-in-meterkast/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Hoe weet ik zeker of het asbest is?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Laat een monster onderzoeken door een gecertificeerd inventarisatiebureau.\"}}, {\"@type\": \"Question\", \"name\": \"Kan de groepenkast toch vervangen worden?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vaak wel. Wij bekijken vooraf met u hoe dat veilig kan.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Asbest in de meterkast: waar let u op?\", \"item\": \"{{U}}/kennisbank-asbest-in-meterkast/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "asbest"
+"focus": "asbest in de meterkast"
 },
 "kennisbank-bedrijfspand-elektra-huren": {
 "title": "Een bedrijfspand huren of kopen: let op de elektra",
-"desc": "Gaat u een bedrijfsunit, winkel of kantoor huren of kopen? Lees waar u op let bij de elektra: aansluitwaarde, groepen, krachtstroom en inspectierapporten.",
+"desc": "Een bedrijfspand huren of kopen? Lees waar u op let bij de elektra: aansluitwaarde, groepen, krachtstroom en inspectierapporten.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Een bedrijfspand huren of kopen: let op de elektra\", \"description\": \"Gaat u een bedrijfsunit, winkel of kantoor huren of kopen? Lees waar u op let bij de elektra: aansluitwaarde, groepen, krachtstroom en inspectierapporten.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-bedrijfspand-elektra-huren/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Wie betaalt de NEN 3140-inspectie bij huur?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dat hangt af van de afspraken in het huurcontract.\"}}, {\"@type\": \"Question\", \"name\": \"Kan de aansluiting worden verzwaard?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Meestal wel, via de netbeheerder.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Een bedrijfspand huren of kopen: let op de elektra\", \"item\": \"{{U}}/kennisbank-bedrijfspand-elektra-huren/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "huren kopen"
+"focus": "bedrijfspand huren of kopen"
 },
 "kennisbank-bewegingsmelder": {
 "title": "Bewegingsmelder voor verlichting: binnen en buiten",
-"desc": "Licht dat vanzelf aangaat in de gang, de trapkast of bij de voordeur? Lees welke soorten bewegingsmelders er zijn en waar u op let bij het plaatsen.",
+"desc": "Een bewegingsmelder laat het licht vanzelf aangaan in de gang, de trapkast of bij de voordeur. Lees welke soorten er zijn en waar u op let bij plaatsen.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Bewegingsmelder voor verlichting: binnen en buiten\", \"description\": \"Licht dat vanzelf aangaat in de gang, de trapkast of bij de voordeur? Lees welke soorten bewegingsmelders er zijn en waar u op let bij het plaatsen.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-bewegingsmelder/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Werkt een bewegingsmelder met ledlampen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, als de melder geschikt is voor led.\"}}, {\"@type\": \"Question\", \"name\": \"Kan ik het licht ook handmatig aanzetten?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Veel melders hebben een stand voor altijd aan.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Bewegingsmelder voor verlichting: binnen en buiten\", \"item\": \"{{U}}/kennisbank-bewegingsmelder/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
@@ -357,15 +365,15 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Brandlucht bij stopcontact of meterkast: wat nu?\", \"description\": \"Ruikt u een brandlucht bij een stopcontact, schakelaar of de meterkast? Lees wat u direct moet doen, wat de oorzaak kan zijn en waarom snel handelen belangrijk is.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-brandlucht-stopcontact-of-meterkast/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Waarom slaat de groep niet af bij een warme verbinding?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Een automaat reageert op te veel stroom, niet op een slechte verbinding. Daarom kan een verbinding warm worden zonder dat er iets afslaat.\"}}, {\"@type\": \"Question\", \"name\": \"Kan ik de groep weer aanzetten als de lucht weg is?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Liever niet. Laat eerst de oorzaak vinden.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Brandlucht bij stopcontact of meterkast: wat nu?\", \"item\": \"{{U}}/kennisbank-brandlucht-stopcontact-of-meterkast/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "brandlucht stopcontact meterkast"
+"focus": "brandlucht"
 },
 "kennisbank-buitenstopcontact": {
 "title": "Een buitenstopcontact plaatsen: waar let u op? | Van Asch",
-"desc": "Een stopcontact buiten voor tuin, hogedrukreiniger of kerstverlichting? Lees welke uitvoering u nodig heeft en waarom aardlekbeveiliging belangrijk is.",
+"desc": "Een buitenstopcontact voor tuin, hogedrukreiniger of kerstverlichting? Lees welke uitvoering u nodig heeft en waarom aardlekbeveiliging belangrijk is.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Een buitenstopcontact plaatsen: waar let u op?\", \"description\": \"Een stopcontact buiten voor tuin, hogedrukreiniger of kerstverlichting? Lees welke uitvoering u nodig heeft en waarom aardlekbeveiliging belangrijk is.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-buitenstopcontact/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan een buitenstopcontact schakelbaar zijn?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, met een schakelaar binnen of een slimme module.\"}}, {\"@type\": \"Question\", \"name\": \"Mag ik een verlengsnoer van binnen gebruiken?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Liever niet structureel. Een vast buitenstopcontact is veiliger.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Een buitenstopcontact plaatsen: waar let u op?\", \"item\": \"{{U}}/kennisbank-buitenstopcontact/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "stopcontact buiten"
+"focus": "buitenstopcontact"
 },
 "kennisbank-buitenverlichting": {
 "title": "Buitenverlichting aanleggen: tips voor gevel en tuin",
@@ -377,11 +385,11 @@
 },
 "kennisbank-camera-ophangen-regels": {
 "title": "Een beveiligingscamera ophangen: wat mag wel en niet?",
-"desc": "Een camera aan uw huis of bedrijfspand? Lees wat u mag filmen, waarom de openbare weg en de buren lastig zijn, en waar u op let bij plaatsing en opslag.",
+"desc": "Een beveiligingscamera ophangen aan huis of bedrijfspand? Lees wat u mag filmen, waarom de openbare weg en de buren lastig zijn en waar u op let.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Een beveiligingscamera ophangen: wat mag wel en niet?\", \"description\": \"Een camera aan uw huis of bedrijfspand? Lees wat u mag filmen, waarom de openbare weg en de buren lastig zijn, en waar u op let bij plaatsing en opslag.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-camera-ophangen-regels/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Mag ik de stoep filmen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Een klein stukje als dat niet anders kan, maar niet bewust en structureel de openbare weg.\"}}, {\"@type\": \"Question\", \"name\": \"Hoe lang mag ik beelden bewaren?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Niet langer dan nodig. Voor bedrijven geldt meestal een korte termijn, tenzij er een incident is.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Een beveiligingscamera ophangen: wat mag wel en niet?\", \"item\": \"{{U}}/kennisbank-camera-ophangen-regels/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "camera"
+"focus": "beveiligingscamera ophangen"
 },
 "kennisbank-draaistoppen-vervangen": {
 "title": "Draaistoppen of smeltzekeringen: tijd om te vervangen?",
@@ -389,7 +397,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Draaistoppen of smeltzekeringen: tijd om te vervangen?\", \"description\": \"Heeft u nog draaistoppen of smeltzekeringen in de meterkast? Lees waarom die verouderd zijn, welke risico's er zijn en wat een nieuwe groepenkast u oplevert.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-draaistoppen-vervangen/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is vervangen verplicht?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nee, niet voor een bestaande woning. Wel kan uw verzekeraar of een koper ernaar vragen.\"}}, {\"@type\": \"Question\", \"name\": \"Moet de bedrading ook vervangen worden?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Niet altijd. Dat hangt af van de staat en of er aarde aanwezig is. Dat meten wij door.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Draaistoppen of smeltzekeringen: tijd om te vervangen?\", \"item\": \"{{U}}/kennisbank-draaistoppen-vervangen/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "draaistoppen smeltzekeringen"
+"focus": "draaistoppen"
 },
 "kennisbank-elektra-aanbouw": {
 "title": "Elektra in een aanbouw of uitbouw: waar denkt u aan?",
@@ -397,15 +405,15 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Elektra in een aanbouw of uitbouw: waar denkt u aan?\", \"description\": \"Een aanbouw of uitbouw laten maken? Lees hoe u de elektra plant: lichtpunten, stopcontacten, vloerverwarming, groepen en het moment waarop de elektricien komt.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-elektra-aanbouw/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Moet ik een tekening hebben?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Een simpele schets met de plek van meubels helpt al veel.\"}}, {\"@type\": \"Question\", \"name\": \"Werken jullie samen met de aannemer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, wij stemmen de planning af met de aannemer.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Elektra in een aanbouw of uitbouw: waar denkt u aan?\", \"item\": \"{{U}}/kennisbank-elektra-aanbouw/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "elektra aanbouw uitbouw"
+"focus": "elektra in een aanbouw"
 },
 "kennisbank-elektra-badkamer-verbouwen": {
 "title": "Badkamer verbouwen: de elektra op een rij | Van Asch",
-"desc": "Een nieuwe badkamer? Lees welke elektra u moet plannen: verlichting, stopcontacten, ventilator, elektrische vloerverwarming, handdoekradiator en de zones.",
+"desc": "Badkamer verbouwen? Lees welke elektra u moet plannen: verlichting, stopcontacten, ventilator, vloerverwarming, handdoekradiator en de zones.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Badkamer verbouwen: de elektra op een rij\", \"description\": \"Een nieuwe badkamer? Lees welke elektra u moet plannen: verlichting, stopcontacten, ventilator, elektrische vloerverwarming, handdoekradiator en de zones.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-elektra-badkamer-verbouwen/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is elektrische vloerverwarming zuinig?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Het is comfortabel, maar het verbruikt stroom. Een thermostaat met klok helpt.\"}}, {\"@type\": \"Question\", \"name\": \"Moet een handdoekradiator op een eigen groep?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Een elektrische wel bij voorkeur.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Badkamer verbouwen: de elektra op een rij\", \"item\": \"{{U}}/kennisbank-elektra-badkamer-verbouwen/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "badkamer"
+"focus": "badkamer verbouwen"
 },
 "kennisbank-elektra-garage-oprit": {
 "title": "Elektra in de garage: licht, stopcontacten en meer",
@@ -413,7 +421,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Elektra in de garage: licht, stopcontacten en meer\", \"description\": \"Een garage als werkplaats, bergruimte of laadplek? Lees welke elektra u nodig heeft: verlichting, stopcontacten, een eigen groep en eventueel krachtstroom.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-elektra-garage-oprit/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan de garage een eigen verdeelkast krijgen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, bij veel groepen is een onderverdeelkast handig.\"}}, {\"@type\": \"Question\", \"name\": \"Kan er een laadpaal in de garage?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, via Laadpuntsnel.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Elektra in de garage: licht, stopcontacten en meer\", \"item\": \"{{U}}/kennisbank-elektra-garage-oprit/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "elektra garage"
+"focus": "elektra in de garage"
 },
 "kennisbank-elektra-keuring-woning-kopen": {
 "title": "Elektrakeuring bij het kopen van een huis | Van Asch",
@@ -421,55 +429,55 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Elektrakeuring bij het kopen van een huis\", \"description\": \"Een woning kopen? Een bouwkundige keuring kijkt maar beperkt naar de elektra. Lees wat een elektrakeuring laat zien en waarom dat u verrassingen bespaart.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-elektra-keuring-woning-kopen/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is een elektrakeuring verplicht?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nee, het is vrijwillig.\"}}, {\"@type\": \"Question\", \"name\": \"Hoe lang duurt het?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Voor een gemiddelde woning een paar uur.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Elektrakeuring bij het kopen van een huis\", \"item\": \"{{U}}/kennisbank-elektra-keuring-woning-kopen/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "elektrakeuring kopen"
+"focus": "elektrakeuring"
 },
 "kennisbank-elektra-nieuwbouw-meerwerk": {
-"title": "Nieuwbouwwoning | Van Asch",
+"title": "Nieuwbouwwoning: elektra via meerwerk of later? | Van Asch",
 "desc": "Koopt u een nieuwbouwwoning? Lees welke elektra u beter via meerwerk regelt en wat u na de oplevering nog kunt laten aanpassen.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Nieuwbouwwoning: elektra aanpassen via meerwerk of later?\", \"description\": \"Koopt u een nieuwbouwwoning? Lees welke elektra u beter via meerwerk regelt en wat u na de oplevering nog kunt laten aanpassen.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-elektra-nieuwbouw-meerwerk/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Mag ik zelf een installateur kiezen na oplevering?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, na de oplevering mag u zelf een installateur inschakelen.\"}}, {\"@type\": \"Question\", \"name\": \"Vervalt mijn garantie?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Lees de voorwaarden van de aannemer. Werk op de installatie door derden kan gevolgen hebben voor de garantie op dat deel.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Nieuwbouwwoning: elektra aanpassen via meerwerk of later?\", \"item\": \"{{U}}/kennisbank-elektra-nieuwbouw-meerwerk/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "nieuwbouwwoning"
+"focus": "nieuwbouwwoning meerwerk"
 },
 "kennisbank-elektra-oud-huis": {
 "title": "Elektra in een oud huis: waar moet u op letten? | Van Asch",
-"desc": "Een oudere woning gekocht of verbouwplannen? Lees waar u op let bij de elektra: groepenkast, aarding, oude bedrading en het aantal groepen. Met checklist.",
+"desc": "Elektra in een oud huis: lees waar u op let bij de groepenkast, aarding, oude bedrading en het aantal groepen. Met handige checklist.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Elektra in een oud huis: waar moet u op letten?\", \"description\": \"Een oudere woning gekocht of verbouwplannen? Lees waar u op let bij de elektra: groepenkast, aarding, oude bedrading en het aantal groepen. Met checklist.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-elektra-oud-huis/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Moet bij verbouwen alles worden vervangen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Niet altijd. Wat goed is, kan blijven. Nieuwe delen moeten voldoen aan de huidige NEN 1010.\"}}, {\"@type\": \"Question\", \"name\": \"Hoe herken ik oude bedrading?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aan stugge, verkleurde of stoffen isolatie en draden zonder geel-groene aarde.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Elektra in een oud huis: waar moet u op letten?\", \"item\": \"{{U}}/kennisbank-elektra-oud-huis/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "elektra oud"
+"focus": "elektra in een oud huis"
 },
 "kennisbank-elektra-renovatie-bewoond": {
 "title": "Elektra vernieuwen in een bewoond huis | Van Asch",
-"desc": "Kan de elektra worden vernieuwd terwijl u er woont? Lees hoe dat in fases gaat, hoe lang u zonder stroom zit en hoe stof en rommel worden beperkt.",
+"desc": "Elektra vernieuwen terwijl u er woont? Lees hoe dat in fases gaat, hoe lang u zonder stroom zit en hoe stof en rommel worden beperkt.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Elektra vernieuwen in een bewoond huis\", \"description\": \"Kan de elektra worden vernieuwd terwijl u er woont? Lees hoe dat in fases gaat, hoe lang u zonder stroom zit en hoe stof en rommel worden beperkt.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-elektra-renovatie-bewoond/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Hoe lang duurt een complete woning?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Afhankelijk van de grootte een aantal dagen tot een paar weken.\"}}, {\"@type\": \"Question\", \"name\": \"Moet al het stucwerk opnieuw?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Meestal alleen plaatselijk herstel waar gefreesd is.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Elektra vernieuwen in een bewoond huis\", \"item\": \"{{U}}/kennisbank-elektra-renovatie-bewoond/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "elektra"
+"focus": "elektra vernieuwen"
 },
 "kennisbank-elektra-verzekering-schade": {
 "title": "Schade door elektra en uw verzekering | Van Asch",
-"desc": "Brand- of waterschade door een elektrische oorzaak? Lees wat uw verzekeraar kan vragen, waarom een rapport helpt en hoe u schade voorkomt.",
+"desc": "Schade door elektra, zoals brand- of waterschade? Lees wat uw verzekeraar kan vragen, waarom een rapport helpt en hoe u schade voorkomt.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Schade door elektra en uw verzekering\", \"description\": \"Brand- of waterschade door een elektrische oorzaak? Lees wat uw verzekeraar kan vragen, waarom een rapport van de installateur helpt en hoe u schade voorkomt.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-elektra-verzekering-schade/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Moet ik foto's maken?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, maak foto's van de schade voordat er iets wordt opgeruimd, als dat veilig kan.\"}}, {\"@type\": \"Question\", \"name\": \"Kunnen jullie snel herstellen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, bij spoed ook buiten kantoortijd.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Schade door elektra en uw verzekering\", \"item\": \"{{U}}/kennisbank-elektra-verzekering-schade/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "schade door"
+"focus": "schade door elektra"
 },
 "kennisbank-elektra-zolder": {
 "title": "Zolder verbouwen tot slaapkamer of werkplek: de elektra",
-"desc": "Maakt u van de zolder een slaapkamer, werkplek of hobbyruimte? Lees welke elektra er nodig is: groepen, stopcontacten, verlichting en airco of verwarming.",
+"desc": "Zolder verbouwen tot slaapkamer, werkplek of hobbyruimte? Lees welke elektra er nodig is: groepen, stopcontacten, verlichting en verwarming.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Zolder verbouwen tot slaapkamer of werkplek: de elektra\", \"description\": \"Maakt u van de zolder een slaapkamer, werkplek of hobbyruimte? Lees welke elektra er nodig is: groepen, stopcontacten, verlichting en airco of verwarming.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-elektra-zolder/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Moet een airco op een eigen groep?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, in de meeste gevallen.\"}}, {\"@type\": \"Question\", \"name\": \"Kan de groep naar zolder via de trapkast?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vaak wel, of via een bestaande leidingkoker.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Zolder verbouwen tot slaapkamer of werkplek: de elektra\", \"item\": \"{{U}}/kennisbank-elektra-zolder/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "zolder slaapkamer werkplek"
+"focus": "zolder verbouwen"
 },
 "kennisbank-elektrische-boiler": {
 "title": "Elektrische boiler of close-in boiler aansluiten | Van Asch",
-"desc": "Een elektrische boiler of close-in boiler onder het aanrecht? Lees wat er elektrisch nodig is en waarom een eigen groep vaak verstandig is.",
+"desc": "Elektrische boiler aansluiten, of een close-in boiler onder het aanrecht? Lees wat er nodig is en waarom een eigen groep vaak verstandig is.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Elektrische boiler of close-in boiler aansluiten\", \"description\": \"Een elektrische boiler voor warm water of een close-in boiler onder het aanrecht? Lees wat er elektrisch nodig is en waarom een eigen groep vaak verstandig is.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-elektrische-boiler/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan een close-in boiler op dezelfde groep als de vaatwasser?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Liever niet.\"}}, {\"@type\": \"Question\", \"name\": \"Plaatsen jullie de boiler ook?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Wij verzorgen de elektra en de wateraansluiting.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Elektrische boiler of close-in boiler aansluiten\", \"item\": \"{{U}}/kennisbank-elektrische-boiler/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "elektrische boiler close-in"
+"focus": "elektrische boiler aansluiten"
 },
 "kennisbank-elektrische-schok": {
 "title": "Een schok gehad van een apparaat of stopcontact: wat nu?",
@@ -477,23 +485,23 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Een schok gehad van een apparaat of stopcontact: wat nu?\", \"description\": \"Een tik of schok gekregen van een apparaat, kraan of stopcontact? Lees wat u direct moet doen, wat de oorzaak kan zijn en waarom u het altijd laat nakijken.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-elektrische-schok/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Waarom sloeg de aardlek niet af?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dat kan betekenen dat er geen aardlekbeveiliging op die groep zit of dat hij defect is. Laat dat altijd controleren.\"}}, {\"@type\": \"Question\", \"name\": \"Kan ik een statische tik verwarren met een schok?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Een korte tik bij het aanraken van een deurklink is meestal statisch. Bij een apparaat of kraan is het verstandig om het te laten meten.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Een schok gehad van een apparaat of stopcontact: wat nu?\", \"item\": \"{{U}}/kennisbank-elektrische-schok/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "schok apparaat stopcontact"
+"focus": "schok van stopcontact"
 },
 "kennisbank-geen-aarding": {
 "title": "Geen aarding in huis | Van Asch",
-"desc": "Stopcontacten zonder randaarde of een installatie zonder goede aarde? Lees waarom aarding belangrijk is, hoe u het herkent en hoe het wordt opgelost.",
+"desc": "Geen aarding of stopcontacten zonder randaarde? Lees waarom aarding belangrijk is, hoe u het herkent en hoe de elektricien het oplost.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Geen aarding in huis: hoe weet u het en wat doet u eraan?\", \"description\": \"Stopcontacten zonder randaarde of een installatie zonder goede aarde? Lees waarom aarding belangrijk is, hoe u het herkent en hoe het wordt opgelost.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-geen-aarding/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Mag ik een stopcontact met randaarde plaatsen zonder aarde?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nee. Dan lijkt het veilig, maar is het dat niet.\"}}, {\"@type\": \"Question\", \"name\": \"Is een aardlekschakelaar genoeg?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Een aardlekschakelaar helpt, maar werkt het best in combinatie met goede aarding.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Geen aarding in huis: hoe weet u het en wat doet u eraan?\", \"item\": \"{{U}}/kennisbank-geen-aarding/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "aarding"
+"focus": "geen aarding"
 },
 "kennisbank-groep-bijplaatsen": {
 "title": "Een extra groep bijplaatsen: wanneer is dat nodig?",
-"desc": "Valt een groep steeds uit of komt er een nieuw apparaat bij? Lees wanneer een extra groep nodig is, hoe het in zijn werk gaat en hoe lang het duurt.",
+"desc": "Een extra groep bijplaatsen voor een nieuw apparaat of omdat een groep steeds uitvalt? Lees wanneer het nodig is en hoe lang het duurt.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Een extra groep bijplaatsen: wanneer is dat nodig?\", \"description\": \"Valt een groep steeds uit of komt er een nieuw apparaat bij? Lees wanneer een extra groep nodig is, hoe het in zijn werk gaat en hoe lang het duurt.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-groep-bijplaatsen/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Moet de muur open voor een nieuwe groep?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Soms. Vaak kunnen wij gebruikmaken van bestaande leidingen of een nette opbouwgoot.\"}}, {\"@type\": \"Question\", \"name\": \"Krijg ik een nieuw groepenschema?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, wij werken het schema bij.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Een extra groep bijplaatsen: wanneer is dat nodig?\", \"item\": \"{{U}}/kennisbank-groep-bijplaatsen/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "extra groep"
+"focus": "extra groep bijplaatsen"
 },
 "kennisbank-groep-valt-steeds-uit": {
 "title": "Groep valt steeds uit: overbelasting of kortsluiting?",
@@ -505,19 +513,19 @@
 },
 "kennisbank-groepenkast-merk": {
 "title": "Welk merk groepenkast is goed? | Van Asch",
-"desc": "Hager, ABB, Schneider of Eaton: welke groepenkast kiest u? Lees waar u op let bij een nieuwe kast: aardlekautomaten, ruimte voor uitbreiding en kwaliteit.",
+"desc": "Welk merk groepenkast kiest u: Hager, ABB, Schneider of Eaton? Lees waar u op let: aardlekautomaten, ruimte voor uitbreiding en kwaliteit.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Welk merk groepenkast is goed?\", \"description\": \"Hager, ABB, Schneider of Eaton: welke groepenkast kiest u? Lees waar u op let bij een nieuwe kast: aardlekautomaten, ruimte voor uitbreiding en kwaliteit.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-groepenkast-merk/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan ik onderdelen van verschillende merken combineren?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Liever niet. Binnen één kast werken wij met één merk.\"}}, {\"@type\": \"Question\", \"name\": \"Hoe lang gaat een groepenkast mee?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Een goede kast gaat tientallen jaren mee.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Welk merk groepenkast is goed?\", \"item\": \"{{U}}/kennisbank-groepenkast-merk/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "welk groepenkast"
+"focus": "merk groepenkast"
 },
 "kennisbank-groepenkast-vervangen-kosten": {
 "title": "Wat kost een groepenkast vervangen? Dit bepaalt de prijs",
-"desc": "Wat bepaalt de prijs van een nieuwe groepenkast? Aantal groepen, 1- of 3-fase, de staat van de bedrading en meer. Zo krijgt u snel een vaste prijs.",
+"desc": "Wat kost een groepenkast vervangen? Lees wat de prijs bepaalt: aantal groepen, 1- of 3-fase en de staat van de bedrading. Met vaste prijs vooraf.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Wat kost een groepenkast vervangen? Dit bepaalt de prijs\", \"description\": \"Wat bepaalt de prijs van een nieuwe groepenkast? Aantal groepen, 1- of 3-fase, de staat van de bedrading en meer. Zo krijgt u snel een vaste prijs.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-groepenkast-vervangen-kosten/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Hoe lang duurt het vervangen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Meestal één werkdag.\"}}, {\"@type\": \"Question\", \"name\": \"Betaal ik ook voor de netbeheerder?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Alleen als u de aansluiting wilt verzwaren. Die kosten rekent de netbeheerder zelf.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Wat kost een groepenkast vervangen? Dit bepaalt de prijs\", \"item\": \"{{U}}/kennisbank-groepenkast-vervangen-kosten/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "groepenkast"
+"focus": "wat kost een groepenkast vervangen"
 },
 "kennisbank-groepenkast-warmtepomp": {
 "title": "Groepenkast en warmtepomp: wat heeft u nodig? | Van Asch",
@@ -557,7 +565,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Hoeveel groepen heeft een woning nodig?\", \"description\": \"Hoeveel groepen heeft uw woning nodig voor keuken, wasmachine, verlichting en duurzame installaties? Lees hoe u het aantal groepen bepaalt en wat een vuistregel is.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-hoeveel-groepen-woning/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Hoeveel stopcontacten mogen op één groep?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dat hangt af van het gebruik. Als vuistregel houden wij het aantal punten per groep beperkt, zodat de groep niet overbelast raakt.\"}}, {\"@type\": \"Question\", \"name\": \"Kan mijn kast worden uitgebreid?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Als er ruimte is en de kast in goede staat is, vaak wel.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Hoeveel groepen heeft een woning nodig?\", \"item\": \"{{U}}/kennisbank-hoeveel-groepen-woning/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "hoeveel groepen heeft woning"
+"focus": "hoeveel groepen woning"
 },
 "kennisbank-hoofdschakelaar-meterkast": {
 "title": "De hoofdschakelaar in de meterkast | Van Asch",
@@ -581,7 +589,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Huurwoning: wie is verantwoordelijk voor de elektra?\", \"description\": \"Een storing of gebrek aan de elektra in uw huurwoning? Lees wat de verhuurder moet regelen, wat de huurder zelf doet en hoe u een gebrek meldt.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-huurwoning-elektra/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Mag ik als huurder zelf een stopcontact bijplaatsen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Overleg altijd eerst met de verhuurder.\"}}, {\"@type\": \"Question\", \"name\": \"Werken jullie voor verhuurders?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, ook voor woningverhuurders en beheerders.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Huurwoning: wie is verantwoordelijk voor de elektra?\", \"item\": \"{{U}}/kennisbank-huurwoning-elektra/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "huurwoning"
+"focus": "huurwoning elektra"
 },
 "kennisbank-inbouwspots-plaatsen": {
 "title": "Inbouwspots plaatsen: waar let u op? | Van Asch",
@@ -597,7 +605,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Infraroodpanelen en elektrische verwarming aansluiten\", \"description\": \"Elektrisch verwarmen met infraroodpanelen of elektrische radiatoren? Lees wat dat vraagt van uw groepen en aansluiting, en waar u op let bij het aansluiten.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-infraroodpanelen/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan een infraroodpaneel in de badkamer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, met de juiste beschermingsklasse en buiten de verkeerde zones.\"}}, {\"@type\": \"Question\", \"name\": \"Is infrarood zuinig?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Het verwarmt gericht, maar verbruikt wel stroom. Gebruik een thermostaat.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Infraroodpanelen en elektrische verwarming aansluiten\", \"item\": \"{{U}}/kennisbank-infraroodpanelen/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "infraroodpanelen elektrische aansluiten"
+"focus": "infraroodpanelen aansluiten"
 },
 "kennisbank-kabelkleuren": {
 "title": "Kleuren van elektriciteitsdraden: wat betekenen ze?",
@@ -613,15 +621,15 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Keuken met inductie op een 1-fase aansluiting: kan dat?\", \"description\": \"Heeft u een 1-fase aansluiting en wilt u inductie koken met oven, vaatwasser en kokendwaterkraan? Lees wat er kan, waar de grens ligt en wanneer 3-fase slimmer is.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-keuken-groepen-1-fase/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan ik de kookplaat begrenzen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Veel kookplaten hebben een instelling om het maximale vermogen te beperken.\"}}, {\"@type\": \"Question\", \"name\": \"Hoe weet ik wat ik heb?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Lees ons artikel over 1-fase of 3-fase herkennen.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Keuken met inductie op een 1-fase aansluiting: kan dat?\", \"item\": \"{{U}}/kennisbank-keuken-groepen-1-fase/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "inductie 1-fase aansluiting"
+"focus": "inductie op 1-fase"
 },
 "kennisbank-keuken-planning-weken": {
 "title": "Hoe lang duurt het voorbereiden van een keuken? | Van Asch",
-"desc": "Hoeveel dagen kost het voorwerk voor een nieuwe keuken, van sloop tot schilderwerk? Lees een realistische planning en waarom droogtijd belangrijk is.",
+"desc": "Hoe lang duurt het voorbereiden van een keuken, van sloop tot schilderwerk? Lees een realistische planning en waarom droogtijd belangrijk is.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Hoe lang duurt het voorbereiden van een keuken?\", \"description\": \"Hoeveel dagen kost het voorwerk voor een nieuwe keuken, van sloop tot schilderwerk? Lees een realistische planning en waarom droogtijd belangrijk is.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-keuken-planning-weken/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan ik in de tussentijd koken?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Met een tijdelijke kookplaat of magnetron op een ander stopcontact vaak wel.\"}}, {\"@type\": \"Question\", \"name\": \"Wat als de levering uitloopt?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dan schuiven wij mee waar dat kan.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Hoe lang duurt het voorbereiden van een keuken?\", \"item\": \"{{U}}/kennisbank-keuken-planning-weken/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "lang keuken"
+"focus": "voorbereiden van een keuken"
 },
 "kennisbank-keuken-slopen": {
 "title": "Oude keuken slopen: waar let u op? | Van Asch",
@@ -641,19 +649,19 @@
 },
 "kennisbank-keuken-stucwerk-schilderen": {
 "title": "Stucwerk en schilderwerk vóór de keuken komt | Van Asch",
-"desc": "Waarom wordt de keukenwand gestuct en geschilderd vóór de montage? Lees over de volgorde, droogtijd en welke verf geschikt is voor een keuken.",
+"desc": "Waarom komt stucwerk en schilderwerk vóór de keuken? Lees over de volgorde, droogtijd en welke verf geschikt is voor een keuken.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Stucwerk en schilderwerk vóór de keuken komt\", \"description\": \"Waarom wordt de keukenwand gestuct en geschilderd vóór de montage? Lees over de volgorde, droogtijd en welke verf geschikt is voor een keuken.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-keuken-stucwerk-schilderen/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Hoeft de wand achter de kasten ook gestuct?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Strak stucwerk is niet altijd nodig achter hoge kasten, wel waar de wand zichtbaar blijft.\"}}, {\"@type\": \"Question\", \"name\": \"Doen jullie ook het schilderwerk?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, als onderdeel van de keukenvoorbereiding.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Stucwerk en schilderwerk vóór de keuken komt\", \"item\": \"{{U}}/kennisbank-keuken-stucwerk-schilderen/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "vóór keuken"
+"focus": "stucwerk en schilderwerk keuken"
 },
 "kennisbank-keuken-voorbereiden-checklist": {
 "title": "Keuken voorbereiden: planning en checklist | Van Asch",
-"desc": "Een nieuwe keuken besteld? Met deze checklist en planning weet u wat er vóór de montage moet gebeuren: sloop, elektra, water, stucwerk en schilderwerk.",
+"desc": "Keuken voorbereiden met deze checklist en planning: wat moet er vóór de montage gebeuren? Sloop, elektra, water, stucwerk en schilderwerk.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Keuken voorbereiden: planning en checklist\", \"description\": \"Een nieuwe keuken besteld? Met deze checklist en planning weet u wat er vóór de montage moet gebeuren: sloop, elektra, water, stucwerk en schilderwerk.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-keuken-voorbereiden-checklist/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Wanneer moet ik het voorwerk inplannen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Zodra u de leverdatum weet.\"}}, {\"@type\": \"Question\", \"name\": \"Wat als ik nog geen leidingschema heb?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Stuur foto's en een plattegrond, dan maken wij een inschatting.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Keuken voorbereiden: planning en checklist\", \"item\": \"{{U}}/kennisbank-keuken-voorbereiden-checklist/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "keuken"
+"focus": "keuken voorbereiden checklist"
 },
 "kennisbank-keuken-water-afvoer-verleggen": {
 "title": "Water en afvoer verleggen voor een nieuwe keuken | Van Asch",
@@ -661,15 +669,15 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Water en afvoer verleggen voor een nieuwe keuken\", \"description\": \"Komt de spoelbak op een andere plek in uw nieuwe keuken? Lees wat er nodig is om water en afvoer te verleggen en waarom afschot bij de afvoer belangrijk is.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-keuken-water-afvoer-verleggen/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan de spoelbak in het kookeiland?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, mits de afvoer via de vloer kan.\"}}, {\"@type\": \"Question\", \"name\": \"Doen jullie ook het loodgieterswerk?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, als onderdeel van de keukenvoorbereiding.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Water en afvoer verleggen voor een nieuwe keuken\", \"item\": \"{{U}}/kennisbank-keuken-water-afvoer-verleggen/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "water afvoer verleggen nieuwe"
+"focus": "water en afvoer verleggen"
 },
 "kennisbank-keuken-zelf-plaatsen-elektra": {
 "title": "Keuken zelf plaatsen? Laat de elektra wel doen | Van Asch",
-"desc": "Plaatst u de keuken zelf, bijvoorbeeld een IKEA-keuken? Lees welk voorwerk u beter door een elektricien laat doen en hoe u de planning op elkaar afstemt.",
+"desc": "Keuken zelf plaatsen, bijvoorbeeld een IKEA-keuken? Lees welk voorwerk u beter door een elektricien laat doen en hoe u de planning afstemt.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Keuken zelf plaatsen? Laat de elektra wel doen\", \"description\": \"Plaatst u de keuken zelf, bijvoorbeeld een IKEA-keuken? Lees welk voorwerk u beter door een elektricien laat doen en hoe u de planning op elkaar afstemt.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-keuken-zelf-plaatsen-elektra/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kunnen jullie alleen de elektra doen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Wij kunnen ook het complete voorwerk doen, als u dat wilt.\"}}, {\"@type\": \"Question\", \"name\": \"Werken jullie met een IKEA-planning?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, wij werken met het schema uit de IKEA-planner.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Keuken zelf plaatsen? Laat de elektra wel doen\", \"item\": \"{{U}}/kennisbank-keuken-zelf-plaatsen-elektra/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "keuken zelf"
+"focus": "keuken zelf plaatsen"
 },
 "kennisbank-koelkast-vriezer-groep": {
 "title": "Koelkast en vriezer: eigen groep of niet? | Van Asch",
@@ -677,7 +685,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Koelkast en vriezer: eigen groep of niet?\", \"description\": \"Moet een koelkast of vriezer op een eigen groep? Lees waarom het slim kan zijn om ze niet op dezelfde groep als storingsgevoelige apparaten te zetten.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-koelkast-vriezer-groep/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Mag een amerikaanse koelkast op een gewoon stopcontact?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, meestal wel.\"}}, {\"@type\": \"Question\", \"name\": \"Wat als de aardlek 's nachts afslaat?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Met een aardlekautomaat per groep blijft de vriezer werken bij een storing op een andere groep.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Koelkast en vriezer: eigen groep of niet?\", \"item\": \"{{U}}/kennisbank-koelkast-vriezer-groep/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "koelkast vriezer"
+"focus": "koelkast eigen groep"
 },
 "kennisbank-kokendwaterkraan-aansluiten": {
 "title": "Kokendwaterkraan aansluiten: wat is er nodig? | Van Asch",
@@ -729,15 +737,15 @@
 },
 "kennisbank-led-dimmer-kiezen": {
 "title": "Een dimmer voor led: welke kiest u? | Van Asch",
-"desc": "Uw ledlampen flikkeren of zoemen op de dimmer? Lees wat een leddimmer anders doet, waar u op let bij het kiezen en hoe u problemen met dimmen voorkomt.",
+"desc": "Welke dimmer voor led kiest u? Lees waarom ledlampen flikkeren of zoemen op een oude dimmer en hoe u problemen met dimmen voorkomt.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Een dimmer voor led: welke kiest u?\", \"description\": \"Uw ledlampen flikkeren of zoemen op de dimmer? Lees wat een leddimmer anders doet, waar u op let bij het kiezen en hoe u problemen met dimmen voorkomt.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-led-dimmer-kiezen/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan een leddimmer in een bestaande inbouwdoos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Meestal wel.\"}}, {\"@type\": \"Question\", \"name\": \"Werken alle ledlampen op elke leddimmer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nee. Raadpleeg de compatibiliteitslijst van de fabrikant of laat u adviseren.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Een dimmer voor led: welke kiest u?\", \"item\": \"{{U}}/kennisbank-led-dimmer-kiezen/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "dimmer led"
+"focus": "dimmer voor led"
 },
 "kennisbank-leidingschema-lezen": {
 "title": "Een leidingschema van de keuken lezen: zo werkt het",
-"desc": "De keukenzaak stuurt een leidingschema mee. Lees wat de symbolen en maten betekenen en hoe u controleert of alles klopt voordat het voorwerk begint.",
+"desc": "Een leidingschema van de keuken lezen: wat betekenen de symbolen en maten, en hoe controleert u of alles klopt voordat het voorwerk begint?",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Een leidingschema van de keuken lezen: zo werkt het\", \"description\": \"De keukenzaak stuurt een leidingschema mee. Lees wat de symbolen en maten betekenen en hoe u controleert of alles klopt voordat het voorwerk begint.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-leidingschema-lezen/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Wat als ik geen leidingschema heb?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Stuur dan foto's en een plattegrond. Wij maken een inschatting en stemmen af met de keukenzaak.\"}}, {\"@type\": \"Question\", \"name\": \"Wie maakt het leidingschema?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Meestal de keukenzaak, op basis van uw keukenontwerp.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Een leidingschema van de keuken lezen: zo werkt het\", \"item\": \"{{U}}/kennisbank-leidingschema-lezen/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
@@ -745,11 +753,11 @@
 },
 "kennisbank-meterkast-eisen": {
 "title": "Aan welke eisen moet een meterkast voldoen? | Van Asch",
-"desc": "Hoe groot moet een meterkast zijn, wat mag er wel en niet in staan en waar let u op bij een verbouwing? Praktische uitleg over de meterkast in uw woning.",
+"desc": "Aan welke eisen moet een meterkast voldoen? Hoe groot moet hij zijn, wat mag er wel en niet in staan en waar let u op bij een verbouwing?",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Aan welke eisen moet een meterkast voldoen?\", \"description\": \"Hoe groot moet een meterkast zijn, wat mag er wel en niet in staan en waar let u op bij een verbouwing? Praktische uitleg over de meterkast in uw woning.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-meterkast-eisen/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Mag de router in de meterkast?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dat mag, als er een goed stopcontact is en het niet in de weg zit. Voor wifi is een andere plek vaak beter.\"}}, {\"@type\": \"Question\", \"name\": \"Wie mag de meterkast verplaatsen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"De netbeheerder verplaatst de meter, de installateur de groepenkast.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Aan welke eisen moet een meterkast voldoen?\", \"item\": \"{{U}}/kennisbank-meterkast-eisen/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "meterkast"
+"focus": "eisen meterkast"
 },
 "kennisbank-meterkast-opruimen-verplaatsen": {
 "title": "Meterkast verplaatsen bij een verbouwing | Van Asch",
@@ -757,7 +765,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Meterkast verplaatsen bij een verbouwing\", \"description\": \"Wilt u de meterkast verplaatsen bij een verbouwing of aanbouw? Lees wat erbij komt kijken, wie wat doet en waarom vroeg plannen belangrijk is.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-meterkast-opruimen-verplaatsen/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan ik de meterkast zelf verplaatsen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nee. De aansluiting en meter zijn van de netbeheerder.\"}}, {\"@type\": \"Question\", \"name\": \"Wordt de groepenkast dan ook vervangen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dat is vaak een logisch moment.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Meterkast verplaatsen bij een verbouwing\", \"item\": \"{{U}}/kennisbank-meterkast-opruimen-verplaatsen/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "meterkast verplaatsen verbouwing"
+"focus": "meterkast verplaatsen"
 },
 "kennisbank-meterkast-vol": {
 "title": "Meterkast vol: wat zijn de mogelijkheden? | Van Asch",
@@ -769,27 +777,27 @@
 },
 "kennisbank-nen-3140-verplicht": {
 "title": "Is een NEN 3140-inspectie verplicht voor mijn bedrijf?",
-"desc": "Moet uw bedrijf de installatie laten keuren volgens NEN 3140? Lees wat de Arbowet vraagt, hoe vaak inspectie gebruikelijk is en wat het oplevert.",
+"desc": "Is een NEN 3140-inspectie verplicht voor uw bedrijf? Lees wat de Arbowet vraagt, hoe vaak inspectie gebruikelijk is en wat het oplevert.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Is een NEN 3140-inspectie verplicht voor mijn bedrijf?\", \"description\": \"Moet uw bedrijf de elektrische installatie laten keuren volgens NEN 3140? Lees wat de Arbowet vraagt, hoe vaak inspectie gebruikelijk is en wat het u oplevert.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-nen-3140-verplicht/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Geldt dit ook voor een zzp'er?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Werkt u zonder personeel, dan gelden niet alle verplichtingen. Veilig werken blijft natuurlijk belangrijk.\"}}, {\"@type\": \"Question\", \"name\": \"Kunnen jullie gebreken direct herstellen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, vaak direct of in overleg op een later moment.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Is een NEN 3140-inspectie verplicht voor mijn bedrijf?\", \"item\": \"{{U}}/kennisbank-nen-3140-verplicht/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "NEN bedrijf"
+"focus": "NEN 3140-inspectie verplicht"
 },
 "kennisbank-netbeheerder-midden-nederland": {
 "title": "Wie is mijn netbeheerder in Midden-Nederland? | Van Asch",
-"desc": "Stedin, Liander of Enexis: welke netbeheerder heeft u in Amersfoort, Utrecht, Nijkerk of Barneveld? Zo zoekt u het op en hiervoor belt u hen.",
+"desc": "Wie is uw netbeheerder in Midden-Nederland: Stedin, Liander of Enexis? Zo zoekt u het op voor Amersfoort, Utrecht of Nijkerk en hiervoor belt u hen.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Wie is mijn netbeheerder in Midden-Nederland?\", \"description\": \"Stedin, Liander of Enexis: welke netbeheerder heeft u in Amersfoort, Utrecht, Nijkerk of Barneveld? Lees hoe u het opzoekt en waarvoor u bij hen terechtkunt.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-netbeheerder-midden-nederland/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan ik kiezen welke netbeheerder ik heb?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nee, dat ligt vast per gebied.\"}}, {\"@type\": \"Question\", \"name\": \"Is de netbeheerder hetzelfde als mijn energieleverancier?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nee. De leverancier levert de stroom, de netbeheerder beheert het net.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Wie is mijn netbeheerder in Midden-Nederland?\", \"item\": \"{{U}}/kennisbank-netbeheerder-midden-nederland/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "netbeheerder"
+"focus": "netbeheerder Midden-Nederland"
 },
 "kennisbank-netwerkkabel-aanleggen": {
 "title": "Netwerkkabel aanleggen in huis: beter dan wifi? | Van Asch",
-"desc": "Thuiswerken, streamen of gamen met wisselende wifi? Lees wanneer een netwerkkabel (UTP) beter is en hoe die netjes door het huis wordt aangelegd.",
+"desc": "Netwerkkabel aanleggen in huis voor thuiswerken, streamen of gamen? Lees wanneer een UTP-kabel beter is dan wifi en hoe hij netjes wordt weggewerkt.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Netwerkkabel aanleggen in huis: beter dan wifi?\", \"description\": \"Thuiswerken, streamen of gamen met wisselende wifi? Lees wanneer een netwerkkabel (UTP) beter is en hoe die netjes door het huis wordt aangelegd.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-netwerkkabel-aanleggen/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan de kabel in dezelfde buis als stroom?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Liever een eigen buis.\"}}, {\"@type\": \"Question\", \"name\": \"Kunnen jullie wifi-accesspoints plaatsen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Wij leggen de bekabeling en aansluitpunten aan.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Netwerkkabel aanleggen in huis: beter dan wifi?\", \"item\": \"{{U}}/kennisbank-netwerkkabel-aanleggen/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "netwerkkabel huis"
+"focus": "netwerkkabel aanleggen"
 },
 "kennisbank-noodverlichting": {
 "title": "Noodverlichting: wanneer verplicht en hoe onderhouden?",
@@ -825,11 +833,11 @@
 },
 "kennisbank-salderen-stopt-thuisbatterij": {
 "title": "Salderen stopt in 2027: is een thuisbatterij slim?",
-"desc": "De salderingsregeling stopt per 1 januari 2027. Wat betekent dat voor uw zonnepanelen, wanneer loont een thuisbatterij en wat moet er in de meterkast?",
+"desc": "Salderen stopt per 1 januari 2027. Wat betekent dat voor uw zonnepanelen, wanneer loont een thuisbatterij en wat moet er in de meterkast?",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Salderen stopt in 2027: is een thuisbatterij slim?\", \"description\": \"De salderingsregeling stopt per 1 januari 2027. Wat betekent dat voor uw zonnepanelen en wanneer kan een thuisbatterij lonen?\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-salderen-stopt-thuisbatterij/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Wanneer stopt salderen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Per 1 januari 2027.\"}}, {\"@type\": \"Question\", \"name\": \"Moet ik direct een batterij kopen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Niet per se. Laat eerst uitrekenen of het voor uw situatie loont.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Salderen stopt in 2027: is een thuisbatterij slim?\", \"item\": \"{{U}}/kennisbank-salderen-stopt-thuisbatterij/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "stopt 2027"
+"focus": "salderen stopt"
 },
 "kennisbank-schakelmateriaal-vervangen": {
 "title": "Schakelaars en stopcontacten vervangen voor een nieuwe look",
@@ -837,7 +845,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Schakelaars en stopcontacten vervangen voor een nieuwe look\", \"description\": \"Verouderde of vergeelde schakelaars en stopcontacten vervangen door zwart, wit of rvs? Lees wat er kan, welke series er zijn en waar u op let.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-schakelmateriaal-vervangen/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan ik alleen de afdekramen vervangen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Soms, als het dezelfde serie is.\"}}, {\"@type\": \"Question\", \"name\": \"Hoe lang duurt een heel huis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Afhankelijk van het aantal punten één tot enkele dagen.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Schakelaars en stopcontacten vervangen voor een nieuwe look\", \"item\": \"{{U}}/kennisbank-schakelmateriaal-vervangen/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "schakelaars stopcontacten vervangen"
+"focus": "schakelaars en stopcontacten vervangen"
 },
 "kennisbank-scios-scope-8-10": {
 "title": "Scios Scope 8 en Scope 10: wat is het verschil? | Van Asch",
@@ -845,7 +853,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Scios Scope 8 en Scope 10: wat is het verschil?\", \"description\": \"Uw verzekeraar vraagt om een Scios Scope 10 of Scope 8 inspectie? Lees wat deze inspecties inhouden, wat het verschil is en wat u met de uitkomst moet doen.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-scios-scope-8-10/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Wie mag een Scios-inspectie uitvoeren?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Een gecertificeerd inspectiebedrijf met een gecertificeerde inspecteur.\"}}, {\"@type\": \"Question\", \"name\": \"Doen jullie herstel na een inspectie?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Wij herstellen gebreken en leggen vast wat er is gedaan.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Scios Scope 8 en Scope 10: wat is het verschil?\", \"item\": \"{{U}}/kennisbank-scios-scope-8-10/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "Scios Scope 10"
+"focus": "Scios Scope 8 en Scope 10"
 },
 "kennisbank-slimme-meter": {
 "title": "De slimme meter: wat ziet u erop en wat kunt u ermee?",
@@ -885,7 +893,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Stopcontact doet het niet: zo zoekt u de oorzaak\", \"description\": \"Doet één stopcontact of een hele reeks het niet meer? Zo controleert u stap voor stap de groep, de aardlek en het apparaat, en weet u wanneer u ons belt.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-stopcontact-doet-het-niet/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Mag ik zelf een stopcontact openschroeven?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Wij raden het af. Bij twijfel over de oorzaak is het veiliger om een elektricien te laten meten.\"}}, {\"@type\": \"Question\", \"name\": \"Kan een stopcontact slijten?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Door vaak in- en uitsteken kunnen de contacten slap worden, waardoor stekkers los zitten en warm worden.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Stopcontact doet het niet: zo zoekt u de oorzaak\", \"item\": \"{{U}}/kennisbank-stopcontact-doet-het-niet/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "stopcontact doet"
+"focus": "stopcontact doet het niet"
 },
 "kennisbank-stopcontact-verplaatsen": {
 "title": "Een stopcontact verplaatsen of bijplaatsen | Van Asch",
@@ -901,7 +909,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Stopcontacten in de keuken: hoeveel en op welke hoogte?\", \"description\": \"Hoeveel stopcontacten heeft u nodig boven het aanrecht en op welke hoogte komen ze? Praktische tips voor een keuken waar u niet te weinig stopcontacten heeft.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-stopcontacten-keuken-hoogte/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Mogen stopcontacten vlak naast de spoelbak?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Er moet voldoende afstand zijn tot de spoelbak. Wij houden ons aan de NEN 1010.\"}}, {\"@type\": \"Question\", \"name\": \"Kan er een stopcontact met usb?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, die zijn er in veel uitvoeringen.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Stopcontacten in de keuken: hoeveel en op welke hoogte?\", \"item\": \"{{U}}/kennisbank-stopcontacten-keuken-hoogte/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "stopcontacten keuken"
+"focus": "stopcontacten in de keuken"
 },
 "kennisbank-storing-bedrijf-stilstand": {
 "title": "Stroomstoring in uw bedrijf: zo beperkt u stilstand",
@@ -913,27 +921,27 @@
 },
 "kennisbank-storing-buiten-kantoortijd": {
 "title": "Storing buiten kantoortijd | Van Asch",
-"desc": "Stroomstoring &#x27;s avonds, in het weekend of &#x27;s nachts? Lees wanneer u direct de storingsdienst belt, wat u zelf kunt doen en wat kan wachten.",
+"desc": "Storing buiten kantoortijd, &#x27;s avonds of in het weekend? Lees wanneer u direct de storingsdienst belt, wat u zelf kunt doen en wat kan wachten.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Storing buiten kantoortijd: wanneer belt u de storingsdienst?\", \"description\": \"Stroomstoring 's avonds, in het weekend of 's nachts? Lees wanneer u direct de storingsdienst belt, wat u zelf kunt doen en wat er kan wachten tot de volgende dag.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-storing-buiten-kantoortijd/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Komen jullie ook 's nachts?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, bij spoed en calamiteiten zijn wij dag en nacht bereikbaar.\"}}, {\"@type\": \"Question\", \"name\": \"Wat moet ik doorgeven als ik bel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uw adres, wat er aan de hand is en wat u al heeft geprobeerd. Een foto van de meterkast helpt.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Storing buiten kantoortijd: wanneer belt u de storingsdienst?\", \"item\": \"{{U}}/kennisbank-storing-buiten-kantoortijd/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "storing"
+"focus": "storing buiten kantoortijd"
 },
 "kennisbank-stroomstoring-netbeheerder": {
 "title": "Stroomstoring in de wijk: netbeheerder of elektricien?",
-"desc": "Stroomstoring en de buren ook zonder stroom? Dan ligt het vaak aan het net van de netbeheerder. Zo checkt u het, en dan belt u toch een elektricien.",
+"desc": "Stroomstoring in de wijk en de buren ook zonder stroom? Dan ligt het vaak aan het net. Zo checkt u het, en wanneer u toch een elektricien belt.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Stroomstoring in de wijk: netbeheerder of elektricien?\", \"description\": \"Geen stroom en de buren ook niet? Dan ligt het vaak aan het net. Lees hoe u dat checkt, waar u een storing meldt en wanneer u toch een elektricien nodig heeft.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-stroomstoring-netbeheerder/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Mag ik de hoofdzekering zelf vervangen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nee. De hoofdzekering en de meter zijn van de netbeheerder.\"}}, {\"@type\": \"Question\", \"name\": \"Wat doe ik met de koelkast tijdens een storing?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Houd de deur zo veel mogelijk dicht. Dan blijft het een aantal uren koud.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Stroomstoring in de wijk: netbeheerder of elektricien?\", \"item\": \"{{U}}/kennisbank-stroomstoring-netbeheerder/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "stroomstoring netbeheerder"
+"focus": "stroomstoring in de wijk"
 },
 "kennisbank-stroomstoring-wat-te-doen": {
 "title": "Stroomstoring in huis: wat kunt u zelf doen? | Van Asch",
-"desc": "Geen stroom in huis of in een deel van het huis? Zo checkt u of het aan uw installatie of aan het net ligt, en wanneer u een elektricien belt.",
+"desc": "Stroomstoring in huis of in een deel van het huis? Zo checkt u of het aan uw installatie of aan het net ligt, en wanneer u een elektricien belt.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Stroomstoring in huis: wat kunt u zelf doen?\", \"description\": \"Geen stroom in huis of in een deel van het huis? Zo checkt u of het aan uw installatie of aan het net ligt, en wanneer u een elektricien belt.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-stroomstoring-wat-te-doen/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Wie is mijn netbeheerder?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In de provincie Utrecht meestal Stedin, in delen van Gelderland Liander.\"}}, {\"@type\": \"Question\", \"name\": \"Komen jullie ook 's nachts?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, onze storingsdienst is dag en nacht bereikbaar.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Stroomstoring in huis: wat kunt u zelf doen?\", \"item\": \"{{U}}/kennisbank-stroomstoring-wat-te-doen/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "huis"
+"focus": "stroomstoring in huis"
 },
 "kennisbank-thermografie-elektra": {
 "title": "Thermografie in de verdeelkast: warmte zichtbaar maken",
@@ -945,11 +953,11 @@
 },
 "kennisbank-thuisbatterij-hoe-werkt-het": {
 "title": "Hoe werkt een thuisbatterij? | Van Asch",
-"desc": "Wat doet een thuisbatterij, hoe slaat hij zonnestroom op en hoe wordt hij aangesloten op uw groepenkast? Heldere uitleg zonder verkooppraat.",
+"desc": "Hoe werkt een thuisbatterij? Lees hoe hij zonnestroom opslaat en hoe hij wordt aangesloten op uw groepenkast. Heldere uitleg zonder verkooppraat.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Hoe werkt een thuisbatterij?\", \"description\": \"Wat doet een thuisbatterij, hoe slaat hij zonnestroom op en hoe wordt hij aangesloten op uw groepenkast? Heldere uitleg zonder verkooppraat.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-thuisbatterij-hoe-werkt-het/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Werkt een thuisbatterij bij stroomuitval?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Alleen als het systeem een noodstroomfunctie heeft. Dat is niet bij elk systeem zo.\"}}, {\"@type\": \"Question\", \"name\": \"Waar koop ik een thuisbatterij?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Via ons zusterbedrijf Thuisaccusnel.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Hoe werkt een thuisbatterij?\", \"item\": \"{{U}}/kennisbank-thuisbatterij-hoe-werkt-het/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "thuisbatterij"
+"focus": "hoe werkt een thuisbatterij"
 },
 "kennisbank-tuinhuis-stroom": {
 "title": "Stroom naar het tuinhuis of de schuur | Van Asch",
@@ -957,7 +965,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Stroom naar het tuinhuis of de schuur\", \"description\": \"Stroom nodig in het tuinhuis, de schuur of de overkapping? Lees hoe een grondkabel wordt aangelegd, welke beveiliging nodig is en wat er in het tuinhuis komt.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-tuinhuis-stroom/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan ik een verlengsnoer naar het tuinhuis leggen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tijdelijk misschien, maar niet als vaste oplossing.\"}}, {\"@type\": \"Question\", \"name\": \"Kan een laadpaal bij het tuinhuis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Met de juiste kabeldikte wel. Laadpalen doen wij via Laadpuntsnel.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Stroom naar het tuinhuis of de schuur\", \"item\": \"{{U}}/kennisbank-tuinhuis-stroom/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "stroom tuinhuis schuur"
+"focus": "stroom naar tuinhuis"
 },
 "kennisbank-tussenmeter": {
 "title": "Een tussenmeter plaatsen: wanneer is dat handig? | Van Asch",
@@ -969,19 +977,19 @@
 },
 "kennisbank-usb-stopcontact": {
 "title": "Stopcontact met usb: handig of niet? | Van Asch",
-"desc": "Een stopcontact met ingebouwde usb-A of usb-C poorten: handig naast het bed of in de keuken? Lees de voor- en nadelen en waar u op let bij het kiezen.",
+"desc": "Een stopcontact met usb voor de telefoon, naast het bed of in de keuken? Lees de voor- en nadelen van usb-A en usb-C en waar u op let bij het kiezen.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Stopcontact met usb: handig of niet?\", \"description\": \"Een stopcontact met ingebouwde usb-A of usb-C poorten: handig naast het bed of in de keuken? Lees de voor- en nadelen en waar u op let bij het kiezen.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-usb-stopcontact/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Verbruikt een usb-stopcontact stroom als er niets aan hangt?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Een heel klein beetje.\"}}, {\"@type\": \"Question\", \"name\": \"Kan ik er een laptop mee laden?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Met een krachtige usb-C uitvoering soms wel.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Stopcontact met usb: handig of niet?\", \"item\": \"{{U}}/kennisbank-usb-stopcontact/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "stopcontact usb"
+"focus": "stopcontact met usb"
 },
 "kennisbank-vaatwasser-aansluiten": {
 "title": "Vaatwasser aansluiten: stroom, water en afvoer | Van Asch",
-"desc": "Wat is er nodig om een vaatwasser aan te sluiten? Lees over de eigen groep, de waterkraan, de afvoer en de plek van het stopcontact in de keuken.",
+"desc": "Vaatwasser aansluiten: wat is er nodig? Lees over de eigen groep, de waterkraan, de afvoer en de plek van het stopcontact in de keuken.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Vaatwasser aansluiten: stroom, water en afvoer\", \"description\": \"Wat is er nodig om een vaatwasser aan te sluiten? Lees over de eigen groep, de waterkraan, de afvoer en de plek van het stopcontact in de keuken.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-vaatwasser-aansluiten/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Mag het stopcontact achter de vaatwasser?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Liever niet. Het is dan niet bereikbaar en kan door de warmte of vocht beschadigen.\"}}, {\"@type\": \"Question\", \"name\": \"Kan de vaatwasser op warm water?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sommige wel, maar de meeste worden op koud water aangesloten.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Vaatwasser aansluiten: stroom, water en afvoer\", \"item\": \"{{U}}/kennisbank-vaatwasser-aansluiten/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "vaatwasser"
+"focus": "vaatwasser aansluiten"
 },
 "kennisbank-van-gas-naar-inductie-stappen": {
 "title": "Van gas naar inductie koken: de stappen op een rij",
@@ -989,7 +997,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Van gas naar inductie koken: de stappen op een rij\", \"description\": \"Overstappen van gas naar inductie? Lees welke stappen nodig zijn: kookgroep, groepenkast, gasleiding afdoppen en pannen. Met een praktische volgorde.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-van-gas-naar-inductie-stappen/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Hoe lang duurt het aanleggen van een kookgroep?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Meestal een dagdeel, als er ruimte is in de groepenkast.\"}}, {\"@type\": \"Question\", \"name\": \"Werken al mijn pannen op inductie?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Niet altijd. Een magneet die aan de bodem blijft plakken is een goede test.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Van gas naar inductie koken: de stappen op een rij\", \"item\": \"{{U}}/kennisbank-van-gas-naar-inductie-stappen/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "gas inductie"
+"focus": "van gas naar inductie"
 },
 "kennisbank-verlengsnoer-en-stekkerdoos": {
 "title": "Verlengsnoeren en stekkerdozen veilig gebruiken | Van Asch",
@@ -997,7 +1005,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Verlengsnoeren en stekkerdozen veilig gebruiken\", \"description\": \"Stekkerdozen aan elkaar of een opgerolde haspel? Lees hoe u verlengsnoeren en stekkerdozen veilig gebruikt en wanneer een extra stopcontact beter is.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-verlengsnoer-en-stekkerdoos/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Hoeveel mag ik op een stekkerdoos aansluiten?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Kijk naar het maximale vermogen op de stekkerdoos en tel de vermogens van de apparaten op. Zware verbruikers horen er niet op.\"}}, {\"@type\": \"Question\", \"name\": \"Is een stekkerdoos met schakelaar veiliger?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Het is handig om apparaten helemaal uit te zetten, maar het verandert niets aan de maximale belasting.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Verlengsnoeren en stekkerdozen veilig gebruiken\", \"item\": \"{{U}}/kennisbank-verlengsnoer-en-stekkerdoos/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "verlengsnoeren stekkerdozen veilig"
+"focus": "verlengsnoeren en stekkerdozen"
 },
 "kennisbank-verlichting-keuken": {
 "title": "Verlichting in de keuken | Van Asch",
@@ -1005,7 +1013,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Verlichting in de keuken: spots, ledstrips en boven het eiland\", \"description\": \"Hoe plant u de verlichting in een nieuwe keuken? Lees over werklicht boven het blad, ledstrips onder de kastjes, hanglampen boven het eiland en dimmen.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-verlichting-keuken/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Hebben ledstrips een eigen voeding nodig?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, een driver of transformator. Die moet bereikbaar blijven.\"}}, {\"@type\": \"Question\", \"name\": \"Kan alles achteraf?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Deels, maar met het voorwerk meenemen is netter.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Verlichting in de keuken: spots, ledstrips en boven het eiland\", \"item\": \"{{U}}/kennisbank-verlichting-keuken/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "verlichting keuken"
+"focus": "verlichting in de keuken"
 },
 "kennisbank-vermogen-berekenen": {
 "title": "Hoeveel vermogen kan mijn aansluiting aan? | Van Asch",
@@ -1013,7 +1021,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Hoeveel vermogen kan mijn aansluiting aan?\", \"description\": \"Hoeveel apparaten kunt u tegelijk gebruiken op een 1-fase of 3-fase aansluiting? Lees hoe u het vermogen van uw aansluiting en uw groepen eenvoudig inschat.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-vermogen-berekenen/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Waar zie ik mijn aansluitwaarde?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Op de meter of de hoofdzekering, of in de gegevens van uw netbeheerder.\"}}, {\"@type\": \"Question\", \"name\": \"Gebruikt een kookplaat altijd het maximale vermogen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nee. Kookplaten verdelen het vermogen en gebruiken alleen het maximum als alles vol staat.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Hoeveel vermogen kan mijn aansluiting aan?\", \"item\": \"{{U}}/kennisbank-vermogen-berekenen/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "hoeveel vermogen aansluiting"
+"focus": "vermogen aansluiting"
 },
 "kennisbank-video-intercom": {
 "title": "Video-intercom of slimme deurbel: wat past bij u? | Van Asch",
@@ -1021,7 +1029,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Video-intercom of slimme deurbel: wat past bij u?\", \"description\": \"Een slimme deurbel of een volledige video-intercom? Lees de verschillen, wat er elektrisch nodig is en wat handig is voor een woning of appartementencomplex.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-video-intercom/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Werkt mijn oude beltransformator?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Niet altijd. Een slimme deurbel vraagt soms een sterkere transformator.\"}}, {\"@type\": \"Question\", \"name\": \"Kan de intercom op mijn telefoon?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Bij veel systemen wel.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Video-intercom of slimme deurbel: wat past bij u?\", \"item\": \"{{U}}/kennisbank-video-intercom/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "video-intercom slimme deurbel"
+"focus": "video-intercom"
 },
 "kennisbank-vve-elektra-verantwoordelijk": {
 "title": "VvE en elektra: wie is waarvoor verantwoordelijk? | Van Asch",
@@ -1029,23 +1037,23 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"VvE en elektra: wie is waarvoor verantwoordelijk?\", \"description\": \"Wie is verantwoordelijk voor de elektra in een appartementencomplex: de VvE of de bewoner? Lees wat gemeenschappelijk is en wat bij een appartement hoort.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-vve-elektra-verantwoordelijk/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan de VvE een onderhoudscontract afsluiten?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, wij werken met vaste afspraken voor onderhoud en storingen.\"}}, {\"@type\": \"Question\", \"name\": \"Wie betaalt bij een storing in het trappenhuis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Meestal de VvE.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"VvE en elektra: wie is waarvoor verantwoordelijk?\", \"item\": \"{{U}}/kennisbank-vve-elektra-verantwoordelijk/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "vve elektra"
+"focus": "VvE en elektra"
 },
 "kennisbank-wasmachine-droger-eigen-groep": {
 "title": "Wasmachine en droger: elk een eigen groep? | Van Asch",
-"desc": "Moeten wasmachine en wasdroger op een eigen groep? Lees waarom dat verstandig is, wat er gebeurt als ze samen op één groep staan en hoe het wordt opgelost.",
+"desc": "Moeten wasmachine en droger elk een eigen groep? Lees waarom dat verstandig is, wat er gebeurt op één groep en hoe het wordt opgelost.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Wasmachine en droger: elk een eigen groep?\", \"description\": \"Moeten wasmachine en wasdroger op een eigen groep? Lees waarom dat verstandig is, wat er gebeurt als ze samen op één groep staan en hoe het wordt opgelost.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-wasmachine-droger-eigen-groep/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Mag een warmtepompdroger op dezelfde groep?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Die verbruikt minder, maar een eigen groep blijft verstandig.\"}}, {\"@type\": \"Question\", \"name\": \"Kan dit op zolder?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, wij trekken de groep door naar zolder.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Wasmachine en droger: elk een eigen groep?\", \"item\": \"{{U}}/kennisbank-wasmachine-droger-eigen-groep/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "wasmachine droger"
+"focus": "wasmachine en droger eigen groep"
 },
 "kennisbank-water-en-elektra": {
 "title": "Waterlekkage bij elektra: wat moet u doen? | Van Asch",
-"desc": "Lekt er water bij een stopcontact, lamp of de meterkast? Lees wat u direct moet doen om veilig te blijven, en waarom u daarna altijd laat meten.",
+"desc": "Waterlekkage bij elektra, zoals een stopcontact, lamp of de meterkast? Lees wat u direct doet om veilig te blijven en waarom u daarna laat meten.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Waterlekkage bij elektra: wat moet u doen?\", \"description\": \"Lekt er water bij een stopcontact, lamp of de meterkast? Lees wat u direct moet doen om veilig te blijven, en waarom u daarna altijd een elektricien laat meten.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-water-en-elektra/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Slaat de aardlek af door water?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vaak wel, en dat is goed: hij beschermt u. Zet hem niet steeds opnieuw aan.\"}}, {\"@type\": \"Question\", \"name\": \"Kan ik met een föhn drogen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Liever niet. Laat het eerst nakijken.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Waterlekkage bij elektra: wat moet u doen?\", \"item\": \"{{U}}/kennisbank-water-en-elektra/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "water"
+"focus": "waterlekkage bij elektra"
 },
 "kennisbank-zonnepanelen-groepenkast": {
 "title": "Zonnepanelen en de groepenkast: wat is er nodig? | Van Asch",
@@ -1053,7 +1061,7 @@
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Zonnepanelen en de groepenkast: wat is er nodig?\", \"description\": \"Zonnepanelen laten plaatsen? Lees waarom de omvormer een eigen groep krijgt, wat er in de groepenkast verandert en waar u op let bij een oudere kast.\", \"inLanguage\": \"nl-NL\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/kennisbank-zonnepanelen-groepenkast/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kan de omvormer op een bestaand stopcontact?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nee, altijd op een eigen groep.\"}}, {\"@type\": \"Question\", \"name\": \"Heeft de omvormer aardlekbeveiliging nodig?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, de groep wordt beveiligd volgens de NEN 1010.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Kennisbank\", \"item\": \"{{U}}/kennisbank/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Zonnepanelen en de groepenkast: wat is er nodig?\", \"item\": \"{{U}}/kennisbank-zonnepanelen-groepenkast/\"}]}]}",
 "bodycls": "page-kba",
 "scripts": [],
-"focus": "zonnepanelen groepenkast"
+"focus": "zonnepanelen en groepenkast"
 },
 "kennisbank": {
 "title": "Kennisbank elektra: antwoorden van uw elektricien",
@@ -1185,7 +1193,7 @@
 },
 "verlichting": {
 "title": "Verlichting aanleggen: spots, dimmers en tuin | Van Asch",
-"desc": "Inbouwspots, dimmers, ledstrips of tuinverlichting laten aanleggen? Netjes weggewerkt en veilig aangesloten door uw elektricien uit Amersfoort.",
+"desc": "Verlichting aanleggen: inbouwspots, dimmers, ledstrips of tuinverlichting. Netjes weggewerkt en veilig aangesloten door uw elektricien uit Amersfoort.",
 "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Service\", \"name\": \"Verlichting\", \"serviceType\": \"Verlichting\", \"provider\": {\"@id\": \"{{U}}/#org\"}, \"areaServed\": [\"Amersfoort\", \"Hoogland\", \"Leusden\", \"Soest\", \"Baarn\", \"Bunschoten-Spakenburg\", \"Woudenberg\", \"Nijkerk\", \"Eemnes\", \"Utrecht\", \"Zeist\", \"De Bilt\", \"Bunnik\", \"Houten\", \"Nieuwegein\", \"Utrechtse Heuvelrug\", \"Veenendaal\", \"Scherpenzeel\", \"Barneveld\"], \"url\": \"{{U}}/verlichting/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Kunnen inbouwspots in elk plafond?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In de meeste plafonds wel. Bij een betonplafond kijken wij naar een verlaagd plafond of opbouwspots.\"}}, {\"@type\": \"Question\", \"name\": \"Waarom flikkert mijn LED-lamp met dimmer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Meestal past de dimmer niet bij de lamp. Een LED-dimmer met de juiste lamp lost dat op.\"}}, {\"@type\": \"Question\", \"name\": \"Leggen jullie ook tuinverlichting aan?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, inclusief grondkabel, buitenstopcontacten en bediening met schakelaar, tijdklok of bewegingsmelder.\"}}, {\"@type\": \"Question\", \"name\": \"Doen jullie ook verlichting voor bedrijven?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, bijvoorbeeld het vervangen van oude TL-verlichting door zuinige LED-armaturen.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Diensten\", \"item\": \"{{U}}/diensten/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Verlichting\", \"item\": \"{{U}}/verlichting/\"}]}]}",
 "bodycls": "page-ds2",
 "scripts": [],

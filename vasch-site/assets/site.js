@@ -1,3 +1,4 @@
+(function(){var H=document.documentElement,f=function(){H.classList.add('ux');['pointerdown','touchstart','wheel','keydown'].forEach(function(e){removeEventListener(e,f,true)})};['pointerdown','touchstart','wheel','keydown'].forEach(function(e){addEventListener(e,f,{capture:true,passive:true})})})();
 (function(){
   var b=document.body, mb=document.querySelector('.menu-btn');
   if(mb) mb.addEventListener('click',function(){var o=b.classList.toggle('open');var n=document.getElementById('mnav');if(o&&n)n.style.top=document.querySelector('.hd').getBoundingClientRect().bottom+'px';mb.setAttribute('aria-expanded',o)});

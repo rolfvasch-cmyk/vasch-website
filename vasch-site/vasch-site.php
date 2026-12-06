@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261206.1749
+ * Version: 2.20261206.1751
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
@@ -371,6 +371,14 @@ add_action('wp_enqueue_scripts', function () {
             || strpos($h, get_stylesheet()) === 0 || strpos($h, get_template()) === 0) wp_dequeue_style($h);
     }
 }, 999);
+/* thema-scripts van Hello/Elementor zijn niet nodig op onze pagina's (sneller laden) */
+add_action('wp_enqueue_scripts', function () {
+    if (!$GLOBALS['vasch_page']) return;
+    global $wp_scripts;
+    foreach ((array)($wp_scripts->queue ?? []) as $h) if (preg_match('~^(hello-theme|hello-elementor|elementor)~', $h)) wp_dequeue_script($h);
+}, 999);
+/* AdSense-code van Site Kit niet plaatsen: geen advertenties op de bedrijfssite en scheelt veel laadtijd */
+add_filter('googlesitekit_adsense_tag_blocked', '__return_true');
 
 /* "AI vragen"-knop van Microsoft Clarity (brand agent) niet laden */
 add_action('wp_enqueue_scripts', function () {

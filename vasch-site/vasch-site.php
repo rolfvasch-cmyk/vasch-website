@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261206.1716
+ * Version: 2.20261206.1720
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
@@ -418,7 +418,7 @@ function vasch_sitemap() {
         $pr = $s === '' ? '1.0' : (strpos($s, 'elektricien-') === 0 || strpos($s, 'kennisbank-') === 0 ? '0.7' : '0.8');
         echo '<url><loc>' . esc_url(vasch_url($s)) . '</loc><lastmod>' . $d . '</lastmod><priority>' . $pr . "</priority></url>\n";
     }
-    if (function_exists('vasch_pj_posts')) foreach (vasch_pj_posts() as $pp) echo '<url><loc>' . esc_url(get_permalink($pp)) . '</loc><lastmod>' . get_the_modified_date('Y-m-d', $pp) . "</lastmod><priority>0.6</priority></url>\n";
+    if (function_exists('vasch_pj_posts')) foreach (vasch_pj_posts() as $pp) echo '<url><loc>' . esc_url($pp->post_name ? home_url('/projecten/' . $pp->post_name . '/') : get_permalink($pp)) . '</loc><lastmod>' . get_the_modified_date('Y-m-d', $pp) . "</lastmod><priority>0.6</priority></url>\n";
     echo '</urlset>';
 }
 add_filter('wpseo_enable_xml_sitemap', function ($on) { return vasch_is_live() ? false : $on; });

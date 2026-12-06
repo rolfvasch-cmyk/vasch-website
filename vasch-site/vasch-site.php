@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261206.1807
+ * Version: 2.20261206.2125
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
@@ -405,6 +405,42 @@ add_action('wp_enqueue_scripts', function () {
 }, 999);
 /* AdSense-code van Site Kit niet plaatsen: geen advertenties op de bedrijfssite en scheelt veel laadtijd */
 add_filter('googlesitekit_adsense_tag_blocked', '__return_true');
+
+/* ---------- mail: afleverbaarheid (SPF/DKIM-uitlijning + tekstversie) ---------- */
+function vasch_html_naar_tekst($html) {
+    $t = preg_replace('~<(style|script|head)[^>]*>.*?</\1>~is', '', (string) $html);
+    $t = preg_replace_callback('~<a\s[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>~is', function ($m) {
+        $txt = trim(wp_strip_all_tags($m[2])); $url = html_entity_decode($m[1]);
+        if (strpos($url, 'mailto:') === 0 || strpos($url, 'tel:') === 0) return $txt;
+        return ($txt && $txt !== $url) ? $txt . ' (' . $url . ')' : $url;
+    }, $t);
+    $t = preg_replace('~<br\s*/?>~i', "\n", $t);
+    $t = preg_replace('~</(p|div|tr|h[1-6]|li|table|blockquote)>~i', "\n", $t);
+    $t = preg_replace('~</t[hd]>~i', "  ", $t);
+    $t = html_entity_decode(wp_strip_all_tags($t), ENT_QUOTES, 'UTF-8');
+    $t = preg_replace("~[ \t\x{00A0}]+~u", ' ', $t);
+    $t = preg_replace("~ *\n *~", "\n", $t);
+    return trim(preg_replace("~\n{3,}~", "\n\n", $t));
+}
+add_action('phpmailer_init', function ($m) {
+    // Afzender op de envelop gelijk aan het From-adres: dan klopt SPF voor vasch.nl
+    // en ondertekent de mailserver het bericht met de DKIM-sleutel van vasch.nl.
+    if (stripos((string) $m->From, '@vasch.nl') !== false && empty($m->Sender)) $m->Sender = $m->From;
+    if (stripos((string) $m->ContentType, 'html') !== false && trim((string) $m->AltBody) === '') $m->AltBody = vasch_html_naar_tekst($m->Body);
+    if (empty($m->Hostname)) $m->Hostname = 'vasch.nl';
+}, 99);
+add_action('admin_post_vasch_mail_diag', function () {
+    if (!current_user_can('manage_options')) wp_die('Geen toegang');
+    $info = ['sendmail_path' => ini_get('sendmail_path'), 'sendmail_from' => ini_get('sendmail_from'), 'host' => php_uname('n')];
+    global $phpmailer;
+    $cap = function ($m) use (&$info) { $info['mailer'] = $m->Mailer; $info['host_smtp'] = $m->Host; $info['sender'] = $m->Sender; $info['from'] = $m->From; $info['alt_len'] = strlen($m->AltBody); $info['alt'] = $m->AltBody; $m->clearAllRecipients(); };
+    add_action('phpmailer_init', $cap, 1000);
+    wp_mail('diag@example.invalid', 'diag', '<p>diag <a href="https://vasch.nl/">link</a></p>', ['Content-Type: text/html; charset=UTF-8', 'From: "Van Asch" <info@vasch.nl>']);
+    remove_action('phpmailer_init', $cap, 1000);
+    $wpo = get_option('wpo365_options'); $info['wpo365_mail'] = [];
+    if (is_array($wpo)) foreach ($wpo as $k => $v) if (stripos($k, 'mail') !== false && !is_array($v) && stripos($k, 'secret') === false) $info['wpo365_mail'][$k] = $v;
+    wp_send_json($info);
+});
 
 /* "AI vragen"-knop van Microsoft Clarity (brand agent) niet laden */
 add_action('wp_enqueue_scripts', function () {
@@ -1157,7 +1193,7 @@ function vasch_pj_page_box($post) {
   };
   $('#vpj-fill').onclick=function(){
     var t=$('#vpj-ans').value,map={KORT:'#vpj-kort',VRAAG:'#vpj-vraag',AANPAK:'#vpj-aanpak',RESULTAAT:'#vpj-resultaat'},n=0;
-    Object.keys(map).forEach(function(k){var m=t.match(new RegExp('\\*{0,2}'+k+'\\*{0,2}:\\s*([\\s\\S]*?)(?=\\n\\s*\\*{0,2}(KORT|VRAAG|AANPAK|RESULTAAT)\\*{0,2}:|$)','i'));if(m&&m[1].trim()){$(map[k]).value=m[1].trim();n++}});
+    Object.keys(map).forEach(function(k){var m=t.match(new RegExp('\\*{0,2}'+k+'\\*{0,2}:\\*{0,2}\\s*([\\s\\S]*?)(?=\\n\\s*\\*{0,2}(KORT|VRAAG|AANPAK|RESULTAAT)\\*{0,2}:|$)','i'));var val=m?m[1].replace(/^[\s*]+|[\s*]+$/g,''):'';if(val){$(map[k]).value=val;n++}});
     $('#vpj-ok').textContent=n?n+' onderdelen ingevuld ✓ Controleer de tekst en sla op.':'Niets gevonden. Staat KORT:, VRAAG:, AANPAK: en RESULTAAT: in het antwoord?';
   };
   var fr;$('#vpj-galb').onclick=function(){if(!window.wp||!wp.media)return;fr=fr||wp.media({title:'Kies foto\'s',button:{text:'Gebruiken'},library:{type:'image'},multiple:'add'});
@@ -1257,6 +1293,28 @@ function vasch_render_project($post) {
     vasch_prepare($p); $GLOBALS['vasch_canon'] = get_permalink($post);
     status_header(200);
     $content = apply_filters('the_content', $post->post_content);
+    $g = function ($k) use ($post) { return trim((string) get_post_meta($post->ID, '_vasch_' . $k, true)); };
+    $par = function ($txt) { $o = ''; foreach (preg_split("~\n\s*\n~", trim($txt)) as $b) if (trim($b) !== '') $o .= '<p>' . nl2br(esc_html(trim($b))) . '</p>'; return $o; };
+    $kort = $g('kort');
+    $on = get_post_meta($post->ID, '_vasch_spec_on', true); $on = is_array($on) ? $on : [];
+    $labels = array_merge(...array_values(vasch_pj_specs()));
+    $specs = ''; $opg = '';
+    foreach ($on as $k) {
+        if (!isset($labels[$k]) || ($v = $g('spec_' . $k)) === '') continue;
+        if ($k === 'opgeleverd') { $opg = $v; continue; }
+        $specs .= '<div><dt>' . esc_html($labels[$k]) . '</dt><dd>' . esc_html($v) . '</dd></div>';
+    }
+    $meta = ($pl ? '<span>📍 ' . esc_html($pl) . '</span>' : '') . ($opg ? '<span>📅 Opgeleverd ' . esc_html($opg) . '</span>' : '') . ($g('klant') ? '<span>🏠 ' . esc_html($g('klant')) . '</span>' : '');
+    $body = trim(wp_strip_all_tags($content)) !== '' || strpos($content, '<img') !== false ? '<div class="pjd-body">' . $content . '</div>' : '';
+    $secs = '';
+    foreach (['vraag' => 'De vraag', 'aanpak' => 'Onze aanpak', 'resultaat' => 'Het resultaat'] as $k => $h) if ($g($k) !== '') $secs .= '<div class="pjd-s"><h2>' . $h . '</h2>' . $par($g($k)) . '</div>';
+    if ($g('quote') !== '') $secs .= '<blockquote class="pjd-q"><span class="rv-st" aria-hidden="true">★★★★★</span><p>“' . esc_html($g('quote')) . '”</p>' . ($g('quote_naam') ? '<cite>— ' . esc_html($g('quote_naam')) . '</cite>' : '') . '</blockquote>';
+    $gal = '';
+    foreach (array_filter(array_map('absint', explode(',', $g('gal')))) as $aid) {
+        $im = wp_get_attachment_image($aid, 'large', false, ['loading' => 'lazy', 'alt' => trim((string) get_post_meta($aid, '_wp_attachment_image_alt', true)) ?: $t]);
+        if ($im) $gal .= '<figure>' . $im . '</figure>';
+    }
+    $extra = ($secs || $gal) ? '<section class="x-sec pjd-more"><div class="c">' . ($secs ? '<div class="pjd-cols">' . $secs . '</div>' : '') . ($gal ? '<div class="pf-g pf-g3 pjd-gal2">' . $gal . '</div>' : '') . '</div></section>' : '';
     $rel = vasch_pj_posts(['numberposts' => 3, 'exclude' => [$post->ID], 'meta_key' => '_vasch_cat', 'meta_value' => $c]);
     if (count($rel) < 3) $rel = array_merge($rel, vasch_pj_posts(['numberposts' => 3 - count($rel), 'exclude' => array_merge([$post->ID], wp_list_pluck($rel, 'ID'))]));
     $rc = ''; foreach ($rel as $r) $rc .= vasch_pj_card($r, 'h3', false);
@@ -1266,6 +1324,7 @@ function vasch_render_project($post) {
         . ($meta ? '<p class="pjd-meta">' . $meta . '</p>' : '')
         . ($kort ? '<p class="pjd-lead">' . esc_html($kort) . '</p>' : '')
         . ($specs ? '<dl class="pjd-spec">' . $specs . '</dl>' : '')
+        . $body
         . '<div class="pjd-cta"><a class="btn btn-cta" href="' . $u('offerte') . '">Offerte aanvragen</a><a class="btn btn-line" href="' . $u($ds) . '">Meer over ' . esc_html(strtolower($dn)) . '</a></div></div>'
         . '<figure class="pjd-img"><img src="' . esc_url($img) . '" alt="' . esc_attr($t) . '" style="object-position:' . esc_attr($pos) . '"></figure></div></div></section>'
         . $extra

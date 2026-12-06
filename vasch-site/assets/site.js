@@ -167,7 +167,7 @@ document.querySelectorAll('.sd-st').forEach(function(s){if(!('IntersectionObserv
 /* inhoudsopgave actief kopje */
 (function(){var t=document.querySelector('.lf-toc');if(!t||!('IntersectionObserver' in window))return;var L=t.querySelectorAll('a');var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)L.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-20% 0px -70% 0px'});document.querySelectorAll('.lf-a h2[id]').forEach(function(h){o.observe(h)})})();
 /* footer: op mobiel ingeklapt, op desktop altijd open */
-(function(){var ds=document.querySelectorAll('.f2-d');if(!ds.length)return;var mob=matchMedia('(max-width:700px)');
+(function(){var ds=document.querySelectorAll('.f2-d,.f4-d');if(!ds.length)return;var mob=matchMedia('(max-width:700px)');
 function set(){ds.forEach(function(d){d.open=!mob.matches})}set();mob.addEventListener&&mob.addEventListener('change',set);
 ds.forEach(function(d){d.querySelector('summary').addEventListener('click',function(e){if(!mob.matches)e.preventDefault()})})})();
 

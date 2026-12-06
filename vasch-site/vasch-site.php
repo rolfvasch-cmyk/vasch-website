@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261206.2231
+ * Version: 2.20261206.2241
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '297774e7');
+define('VASCH_VER', '58a07d9f');
 define('VASCH_DIR', __DIR__);
 /* ontvanger van aanvragen: in te stellen onder Instellingen > Van Asch website (standaard aanvraag@vasch.nl) */
 define('VASCH_MAIL_DEFAULT', 'aanvraag@vasch.nl');
@@ -609,7 +609,7 @@ function vasch_mail_defaults() {
         'onderwerp_cb' => 'Wij bellen u terug – Van Asch Elektrotechniek',
         'kop' => 'Bedankt, {voornaam}!',
         'intro' => 'Wij hebben uw aanvraag voor {dienst} goed ontvangen en gaan direct voor u aan de slag.',
-        'intro_cb' => 'Wij hebben uw terugbelverzoek ontvangen. U hoort binnen 1 werkdag van ons.',
+        'intro_cb' => 'Wij hebben uw terugbelverzoek ontvangen. U hoort meestal binnen 1 werkdag van ons.',
         's1_t' => 'Aanvraag ontvangen', 's1' => 'Wij bekijken uw gegevens en eventuele foto\'s.',
         's2_t' => 'U ontvangt een offerte', 's2' => 'Meestal binnen 1 werkdag: een vaste prijs, of een voorstel om eerst te komen kijken.',
         's3_t' => 'Akkoord en planning', 's3' => 'Na uw akkoord plannen wij samen een datum die u uitkomt.',

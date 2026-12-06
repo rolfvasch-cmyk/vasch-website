@@ -1,0 +1,66 @@
+{
+  "nummer": "VOORBEELD-2026-002",
+  "datum": "6 december 2026",
+  "geldig_tot": "5 januari 2027",
+  "titel": "Thuisbatterij\ninstalleren",
+  "subtitel": "Sigenergy SigenStor, aangesloten op uw zonnepanelen",
+  "klant": {
+    "naam": "Voorbeeldklant",
+    "aanhef": "meneer/mevrouw Voorbeeld",
+    "adres": "Voorbeeldstraat 1",
+    "plaats": "Amersfoort"
+  },
+  "contact": {
+    "naam": "Rolf van Asch",
+    "functie": "Eigenaar",
+    "mail": "info@vasch.nl"
+  },
+  "inleiding": [
+    "Hartelijk dank voor uw interesse in een thuisbatterij. Op basis van uw verbruik, uw zonnepanelen en uw aansluiting adviseren wij onderstaand systeem.",
+    "Per 1 januari 2027 stopt de salderingsregeling. Met een thuisbatterij slaat u uw zonnestroom op en gebruikt u die later zelf."
+  ],
+  "situatie": [
+    "U heeft zonnepanelen op het dak en een 3-fase aansluiting. Overdag levert u veel terug; 's avonds neemt u stroom af van het net. In de groepenkast is ruimte voor een extra groep."
+  ],
+  "werkzaamheden": [
+    "Levering van een Sigenergy SigenStor thuisbatterij met 2 modules van 8,06 kWh (totaal 16,12 kWh)",
+    "Plaatsen op een droge, vorstvrije plek en netjes wegwerken van de bekabeling",
+    "Eigen groep met de juiste beveiliging in de groepenkast",
+    "Koppelen aan uw zonnepanelen en instellen van het energiebeheer",
+    "Testen, in bedrijf stellen en uitleg van de app"
+  ],
+  "posten": [
+    {
+      "omschrijving": "Sigenergy SigenStor met 2 batterijmodules",
+      "toelichting": "2 x 8,06 kWh, uit te breiden met extra modules",
+      "aantal": 1,
+      "eenheid": "st",
+      "prijs": 8437.0
+    },
+    {
+      "omschrijving": "Installatie, groep in de groepenkast en bekabeling",
+      "toelichting": "Tot 10 meter kabel tussen batterij en groepenkast",
+      "aantal": 1,
+      "eenheid": "st",
+      "prijs": 867.0
+    },
+    {
+      "omschrijving": "Inbedrijfstelling en instellen energiebeheer",
+      "aantal": 1,
+      "eenheid": "st",
+      "prijs": 189.0
+    }
+  ],
+  "btw": 21,
+  "niet_inbegrepen": [
+    "Aanpassingen aan de groepenkast als die bij de installatie niet geschikt blijkt (u krijgt dan eerst een voorstel)",
+    "Bouwkundig werk, zoals een plateau of doorvoering door een muur",
+    "Kosten van uw energieleverancier of netbeheerder"
+  ],
+  "doorlooptijd": "de installatie duurt meestal één dag",
+  "betaling": [
+    "U betaalt pas na de installatie en oplevering, als alles naar wens werkt",
+    "Factuur na oplevering, te voldoen binnen 14 dagen",
+    "Meerwerk alleen na uw akkoord vooraf"
+  ]
+}

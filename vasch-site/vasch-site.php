@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261206.1312
+ * Version: 2.20261206.1319
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
@@ -518,6 +518,13 @@ function vasch_mail_klant($naam, $form, $dienst, $pairs, $notes) {
     };
     foreach ($pairs as $pr) { $i++; $tr .= $row(esc_html($pr[0]), nl2br(esc_html($pr[1])), true, $i === $n); }
     if ($notes !== '') $tr .= $row('Opmerkingen', nl2br(esc_html($notes)), false, true);
+    /* tip per dienst: wat de klant nu al kan sturen */
+    $d = strtolower($dienst . ' ' . $form);
+    $tip = ['Heeft u nog foto\'s?', 'Bijvoorbeeld van uw meterkast met het deurtje open. Dan kunnen wij nog sneller een goede offerte maken.'];
+    if (preg_match('~batterij|zonne|duurzaam|energie~', $d)) $tip = ['Heeft u nog foto\'s?', 'Bijvoorbeeld van uw meterkast, uw omvormer en de plek waar de batterij kan komen. Een jaarafrekening of verbruiksoverzicht helpt ons het juiste formaat te adviseren. Goed om te weten: u betaalt pas na de installatie.'];
+    elseif (preg_match('~keuken|kookeiland~', $d)) $tip = ['Heeft u het leidingschema al?', 'Stuur ons het leidingschema van uw keukenzaak, de leverdatum en een paar foto\'s van de huidige keuken en de meterkast. Dan plannen wij terug vanaf de leverdatum.'];
+    elseif (preg_match('~zakelijk|bedrijf|nen|vve|inspectie|beheer~', $d)) $tip = ['Heeft u extra informatie?', 'Een plattegrond, foto\'s van de verdeelkast of een eerder inspectierapport helpen ons om snel een passend voorstel te maken.'];
+    elseif (preg_match('~storing~', $d)) $tip = ['Is het spoed?', 'Bel ons direct, ook \'s avonds en in het weekend. Foto\'s van de meterkast helpen ons de oorzaak sneller te vinden.'];
     $wa = 'https://wa.me/31639246625?text=' . rawurlencode('Hallo Van Asch, hierbij nog aanvullende foto\'s voor mijn aanvraag.');
     $btn = '<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:separate;margin:4px 0 0"><tr>'
         . '<td style="background:#25d366;border-radius:8px"><a href="' . esc_url($wa) . '" style="display:inline-block;padding:13px 18px;' . $F . 'font-size:14px;font-weight:700;color:#ffffff;text-decoration:none">Foto\'s sturen via WhatsApp</a></td>'
@@ -537,9 +544,10 @@ function vasch_mail_klant($naam, $form, $dienst, $pairs, $notes) {
         // inhoud
         . '<tr><td style="padding:28px 28px 8px;font-size:15px;line-height:1.6;color:#16241f">'
         . ($is_cb ? '' : '<div style="margin:0 0 14px;font-size:17px;font-weight:700">Zo gaat het nu verder</div><table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse">' . $stappen . '</table>')
-        . ($is_cb ? '' : '<div style="margin:6px 0 0;padding:18px;background:#edf7f3;border-radius:12px"><div style="font-size:15px;font-weight:700;margin-bottom:4px">Heeft u nog foto\'s?</div><div style="font-size:14px;color:#4d5b55;margin-bottom:12px">Bijvoorbeeld van uw meterkast met het deurtje open. Dan kunnen wij nog sneller een goede offerte maken.</div>' . $btn . '</div>')
+        . ($is_cb ? '' : '<div style="margin:6px 0 0;padding:18px;background:#edf7f3;border-radius:12px"><div style="font-size:15px;font-weight:700;margin-bottom:4px">' . esc_html($tip[0]) . '</div><div style="font-size:14px;color:#4d5b55;margin-bottom:12px">' . esc_html($tip[1]) . '</div>' . $btn . '</div>')
         . ($is_cb || !$tr ? '' : '<div style="margin:26px 0 10px;font-size:17px;font-weight:700">Uw aanvraag</div><table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;border:1px solid #e3e9e6;border-radius:12px;overflow:hidden">' . $tr . '</table>')
         . '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:22px 0 0;border-collapse:separate"><tr><td style="background:#fff8e1;border-left:4px solid #f2b200;border-radius:8px;padding:14px 16px;font-size:14px;color:#16241f">&#9889; <b>Storing met spoed?</b> Bel <a href="tel:+31853039293" style="color:#16241f;font-weight:700">085 303 92 93</a>, wij zijn 24/7 bereikbaar.</td></tr></table>'
+        . '<p style="margin:22px 0 0;font-size:15px;line-height:1.6;color:#16241f">Met vriendelijke groet,<br><b>Rolf van Asch</b><br><span style="color:#5a6a64">Van Asch Elektrotechniek</span></p>'
         . '<p style="margin:18px 0 22px;font-size:13px;line-height:1.55;color:#5a6a64">Op al onze offertes en opdrachten zijn onze <a href="' . $av_url . '" style="color:#1d6b55">algemene voorwaarden</a> van toepassing. U vindt ze als pdf in de bijlage van deze mail.</p>'
         . '</td></tr>'
         // keurmerken
@@ -547,7 +555,7 @@ function vasch_mail_klant($naam, $form, $dienst, $pairs, $notes) {
         // footer
         . '<tr><td style="background:#0e2a21;padding:20px 28px;text-align:center;font-size:12px;line-height:1.7;color:#9fc2b4">'
         . '<b style="color:#ffffff;font-size:13px">Van Asch Elektrotechniek</b><br>Bitterkruid 23, 3824 ND Amersfoort<br>'
-        . '<a href="tel:+31853039293" style="color:#ffd98a;text-decoration:none">085 303 92 93</a> &nbsp;·&nbsp; <a href="mailto:info@vasch.nl" style="color:#ffd98a;text-decoration:none">info@vasch.nl</a> &nbsp;·&nbsp; <a href="https://vasch.nl" style="color:#ffd98a;text-decoration:none">vasch.nl</a><br>KvK 78403855</td></tr>'
+        . '<a href="tel:+31853039293" style="color:#ffd98a;text-decoration:none">085 303 92 93</a> &nbsp;·&nbsp; <a href="mailto:info@vasch.nl" style="color:#ffd98a;text-decoration:none">info@vasch.nl</a> &nbsp;·&nbsp; <a href="https://vasch.nl" style="color:#ffd98a;text-decoration:none">vasch.nl</a><br>Bereikbaar ma t/m zo 08:00&ndash;22:00 &middot; storingen 24/7<br>KvK 78403855</td></tr>'
         . '</table></div>';
 }
 

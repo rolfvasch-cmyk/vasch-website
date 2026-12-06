@@ -137,7 +137,7 @@
   e.preventDefault();var ok=true,err=f.querySelector('.of-err');
   f.querySelectorAll('[required]').forEach(function(i){if(i.closest('[hidden]')&&i.closest('[hidden]')!==f)return;var v=i.value.trim(),g=!!v;if(i.type==='email')g=/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v);i.classList.toggle('bad',!g);if(!g)ok=false});
   if(!ok){err.textContent='Vul de gemarkeerde velden in.';return}
-  function done(){if(window.gtag)gtag('event','generate_lead',{form_name:(f.formulier&&f.formulier.value)||'formulier'});f.innerHTML='<div class="ct2-ok"><h3>Bedankt, wij hebben het ontvangen</h3><p>Wij nemen binnen 1 werkdag contact met u op. Bij een storing: bel <a href="tel:+31853039293">085 303 92 93</a>.</p></div>'}
+  function done(){if(window.gtag)gtag('event','generate_lead',{form_name:(f.formulier&&f.formulier.value)||'formulier'});f.innerHTML='<div class="ct2-ok"><h3>Bedankt, wij hebben het ontvangen</h3><p>Wij nemen meestal binnen 1 werkdag contact met u op. Bij een storing: bel <a href="tel:+31853039293">085 303 92 93</a>.</p></div>'}
   if(f.website&&f.website.value||!f.dataset.endpoint){done();return}
   fetch(f.dataset.endpoint,{method:'POST',body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;done()}).catch(function(){err.textContent='Versturen lukte niet. Bel ons op 085 303 92 93.'});
 })})})();

@@ -92,7 +92,7 @@
       try{sessionStorage.setItem('vasch_naam',f.naam.value||'');sessionStorage.setItem('vasch_dienst',dienst()||'')}catch(e){}
       if(!f.dataset.nobedankt){location.href=(window.VB||'')+'/bedankt/';return}
       var naam=(f.naam.value||'').split(' ')[0];
-      f.innerHTML='<div class="of-done"><span class="of-done-i">✓</span><h2>Bedankt'+(naam?', '+esc(naam):'')+'</h2><p>Wij hebben uw aanvraag ontvangen en nemen binnen 1 werkdag contact met u op.</p><p>Heeft u een storing met spoed? Bel dan direct <a href="tel:+31853039293">085 303 92 93</a>.</p><a class="btn btn-dark" href="'+(window.VB||'')+'/">Terug naar de homepage</a></div>';
+      f.innerHTML='<div class="of-done"><span class="of-done-i">✓</span><h2>Bedankt'+(naam?', '+esc(naam):'')+'</h2><p>Wij hebben uw aanvraag ontvangen en nemen meestal binnen 1 werkdag contact met u op.</p><p>Heeft u een storing met spoed? Bel dan direct <a href="tel:+31853039293">085 303 92 93</a>.</p><a class="btn btn-dark" href="'+(window.VB||'')+'/">Terug naar de homepage</a></div>';
       scrollTo({top:f.getBoundingClientRect().top+scrollY-120,behavior:'smooth'});
     }
     if(f.website.value){done();return}

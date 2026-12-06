@@ -6,7 +6,7 @@
 - Search Console: sitemap 1 dec; indexering 1 dec voor home, elektricien-amersfoort, groepenkast-vervangen, storingen, keuken-voorbereiden, contact.
 - GA4 G-04ZV2CK0HD via Site Kit (Consent Mode v2), events generate_lead, click_tel, click_whatsapp; Clarity na toestemming.
 
-## Klaar in repo, nog niet geüpload (plugin 2.20261206.1642, commit 107cdd1; zip ~15,9 MB, te groot voor upload via Chrome → via WordPress-koppeling of Rolf zelf)
+## Klaar in repo, nog niet geüpload (plugin 2.20261206.1702, commit volgt; zip ~15,9 MB, te groot voor upload via Chrome → via WordPress-koppeling of Rolf zelf)
 - Thuisaccusnel valt weg (besluit Rolf 6 dec): alle vermeldingen verwijderd. Thuisbatterijen en zonnepanelen doet Van Asch zelf; laadpalen via Laadpuntsnel. Rolf akkoord met doorsturen thuisaccusnel.nl → vasch.nl: repo `thuisaccusnel-redirect/` (WP-plugin thuisaccusnel-naar-vasch.zip met 301 per pagina-type, of 301 bij domeinregistratie; zie LEESMIJ.md). Domein blijft geregistreerd. Bedrijfsprofiel/vermeldingen Thuisaccusnel sluiten (via Chrome).
 - Thuisbatterijen: betalen pas na installatie en oplevering (bevestigd door Rolf) – op /thuisbatterij/, /thuisbatterij-amersfoort/ (ticks + FAQ + schema) en homepageblok.
 - Extra focus thuisbatterijen: /thuisbatterij/ uitgebreid (focus "thuisbatterij installeren"; uitleg salderen 2027, keuze, Sigenergy 8,06 kWh-modules en Bliq, meterkast, slim laden, zakelijk/VvE, installatie; 8 FAQ's), nieuwe /thuisbatterij-amersfoort/, homepageblok met badge "Salderen stopt 1 januari 2027".
@@ -42,9 +42,10 @@
 - Teksten, aan/uit, aantal dagen en voorbeeld aanpasbaar in dezelfde instellingen.
 
 ## Brochure en flyer van Rolf (6 dec)
-- docs/van-asch-brochure-particulier.pdf (2,3 MB) = standaard bijlage voor algemeen, keuken en storing; thuisbatterij houdt eigen thuisbatterij-brochure; zakelijk houdt informatie-pdf. Flyer docs/van-asch-flyer-particulier.pdf op bedankpagina.
-- Klantmail: brochure-kaart met omslag, teamfoto (uit brochure) met slogan "Gebouwd op techniek. Gedreven door zekerheid.". "U hoort uiterlijk" verwijderd; stap 2 nu "Meestal binnen 1 werkdag".
-- Let op: brochure en flyer noemen nog Thuisaccusnel.nl (p. 2, 3, 7, 12); aanpassen bij nieuwe druk.
+- docs/van-asch-brochure-particulier.pdf (2,3 MB) = standaard bijlage voor algemeen, keuken en storing; thuisbatterij houdt eigen thuisbatterij-brochure; zakelijk houdt informatie-pdf. Flyer NIET meesturen of aanbieden (besluit Rolf): alleen de brochure (+ algemene voorwaarden).
+- Klantmail: brochure-kaart met omslag, teamfoto (uit brochure) met slogan "Gebouwd op techniek. Gedreven door zekerheid.". "U hoort uiterlijk" verwijderd; blok "Uit ons eigen werk" verwijderd (te lang, besluit Rolf).
+- Site en mails: overal "meestal binnen 1 werkdag" i.p.v. harde belofte (besluit Rolf 6 dec).
+- Let op: brochure (en flyer) noemen nog Thuisaccusnel.nl (p. 2, 3, 7, 12); aanpassen bij nieuwe druk.
 
 ## Nog te doen (SEO)
 - Reviews Laadpuntsnel overnemen (via Chrome; geen AggregateRating-schema).

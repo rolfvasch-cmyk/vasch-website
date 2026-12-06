@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261206.1642
+ * Version: 2.20261206.1702
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '2e80dbc5');
+define('VASCH_VER', '0ce68489');
 define('VASCH_DIR', __DIR__);
 /* ontvanger van aanvragen: in te stellen onder Instellingen > Van Asch website (standaard aanvraag@vasch.nl) */
 define('VASCH_MAIL_DEFAULT', 'aanvraag@vasch.nl');
@@ -616,14 +616,6 @@ function vasch_mail_klant($naam, $form, $dienst, $pairs, $notes, $nr = '') {
         . '<td style="border:1px solid #cfdad5;border-radius:8px"><a href="tel:+31853039293" style="display:inline-block;padding:12px 18px;' . $F . 'font-size:14px;font-weight:700;color:#16241f;text-decoration:none">Bel 085 303 92 93</a></td>'
         . '</tr></table>';
     $broch = $is_cb ? null : vasch_mail_brochure($g);
-    $fotolijst = ['algemeen' => ['groepenkast-schneider-20', 'groepenkast-abb-detail', 'verlichting-tv-wand'], 'thuisbatterij' => ['thuisbatterij-sigenergy-1', 'groepenkast-uitgebreid', 'batterijopslag-bedrijf'],
-        'keuken' => ['keuken-sloop', 'keuken-leidingen', 'keuken-klaar-1'], 'zakelijk' => ['verdeelkast-bedrijf', 'meterruimte-vve', 'batterijopslag-bedrijf'], 'storing' => ['groepenkast-oud-stoppen', 'groepenkast-uitgebreid', 'verdeelkast-vve']];
-    $fotos = '';
-    if (!$is_cb && $c['fotos'] === '1') {
-        $cells = '';
-        foreach ($fotolijst[$g] as $k => $fn) $cells .= ($k ? '<td style="width:8px"></td>' : '') . '<td style="width:33%"><img src="' . esc_url($A . '/img/mail/' . $fn . '.jpg') . '" alt="Uit ons eigen werk" width="176" style="display:block;width:100%;height:auto;border-radius:10px"></td>';
-        $fotos = '<div style="margin:26px 0 10px;font-size:17px;font-weight:700">Uit ons eigen werk</div><table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse"><tr>' . $cells . '</tr></table>';
-    }
     $covers = ['van-asch-brochure-particulier.pdf' => 'cover-brochure-particulier', 'van-asch-brochure-thuisbatterij.pdf' => 'cover-brochure-thuisbatterij', 'van-asch-informatie-bij-uw-aanvraag.pdf' => 'cover-informatie-bij-uw-aanvraag'];
     $cov = $broch ? ($covers[basename($broch['path'])] ?? '') : '';
     $btekst = ['thuisbatterij' => 'Alles over thuisbatterijen: waarom nu, welke batterij past en hoe wij hem installeren.', 'zakelijk' => 'Onze werkwijze, wat u kunt verwachten en wat u alvast kunt voorbereiden.'][$g] ?? 'Onze diensten, hoe wij werken en wat u van ons kunt verwachten.';
@@ -650,7 +642,6 @@ function vasch_mail_klant($naam, $form, $dienst, $pairs, $notes, $nr = '') {
         . '<tr><td style="padding:28px 28px 8px;font-size:15px;line-height:1.6;color:#16241f">'
         . ($is_cb ? '' : '<div style="margin:0 0 14px;font-size:17px;font-weight:700">Zo gaat het nu verder</div><table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse">' . $stappen . '</table>')
         . ($is_cb ? '' : '<div style="margin:6px 0 0;padding:18px;background:#edf7f3;border-radius:12px"><div style="font-size:15px;font-weight:700;margin-bottom:4px">' . esc_html($c[$g . '_t']) . '</div><div style="font-size:14px;color:#4d5b55;margin-bottom:12px">' . esc_html($c[$g]) . '</div>' . $btn . '</div>')
-        . $fotos
         . $brochure
         . ($is_cb || !$tr ? '' : '<div style="margin:26px 0 10px;font-size:17px;font-weight:700">Uw aanvraag</div><table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;border:1px solid #e3e9e6;border-radius:12px;overflow:hidden">' . $tr . '</table>')
         . $rev
@@ -976,7 +967,7 @@ function vasch_mail_settings_page() {
     $chk('brochure_bijlage', 'Brochure als bijlage meesturen (anders alleen een downloadknop)');
     $chk('av', 'Algemene voorwaarden als bijlage meesturen');
     $chk('reviews', 'Blok met reviews tonen');
-    $chk('fotos', 'Drie projectfoto\'s passend bij de dienst tonen');
+    $chk('fotos', 'Teamfoto met slogan tonen');
     echo '</td></tr>';
     $txt('reviews_score', 'Reviewcijfer', 'Bijvoorbeeld 4,9'); $area('reviews_tekst', 'Tekst onder de sterren'); $txt('reviews_link', 'Link naar de reviews'); $txt('groet', 'Afsluiting'); $txt('naam', 'Naam'); $txt('functie', 'Functie of bedrijf');
     echo '</table><h2>Vervolgmails</h2><p>Zet in WordPress › Aanvragen de status van een aanvraag. Bij <b>Offerte verstuurd</b> gaat er na het ingestelde aantal werkdagen een herinnering, tenzij u de status eerder op Akkoord of Afgewezen zet. Bij <b>Opgeleverd</b> gaat er een reviewverzoek. Mails gaan alleen overdag (9–20 uur). Extra: <code>{nummer}</code> voor het aanvraagnummer.</p><table class="form-table"><tr><th>Herinnering na offerte</th><td>';

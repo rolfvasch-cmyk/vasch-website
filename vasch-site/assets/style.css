@@ -2800,8 +2800,8 @@ html.ksp-on{overflow:hidden}
 .ab3-now{font-size:13.5px!important;color:#5a6a64!important}
 .ab3-now i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#f28c00;margin-right:6px}
 .ab3-now.open i{background:#2aa772}
-.ab3-st{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:14px;font-weight:600;color:#b3261e}
-.ab3-st span{width:8px;height:8px;border-radius:50%;background:#d93025}
+.ab3-sto{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:14px;font-weight:600;color:#b3261e}
+.ab3-sto span{width:8px;height:8px;border-radius:50%;background:#d93025}
 @media (max-width:900px){.ab3-hg,.ab3-gg{grid-template-columns:1fr}.ab3-vg{grid-template-columns:1fr}.ab3-dg,.ab3-w,.ab3-dl{grid-template-columns:1fr}.ab3-facts{grid-template-columns:repeat(2,1fr)}.ab3-st{grid-template-columns:1fr!important}}
 .wg3-hero{padding:24px 0 30px}.wg3-hero h1{margin:14px 0 12px;max-width:16em}
 .wg3-g{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}

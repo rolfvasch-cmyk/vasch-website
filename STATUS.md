@@ -48,7 +48,7 @@
 - Let op: brochure (en flyer) noemen nog Thuisaccusnel.nl (p. 2, 3, 7, 12); aanpassen bij nieuwe druk.
 
 ## Laatste ronde vóór livegang (6 dec, akkoord Rolf: 2 en 4 doen, 1 en 3 niet)
-- 15 kennisbankartikelen uitgebreid naar 600+ woorden (thuisbatterij, salderen, zonnepanelen, warmtepomp, verzwaren, 1/3-fase, groep valt uit, hoofdzekering, groep bijplaatsen, meterkast-eisen, aantal groepen, gas→inductie, krachtstroom/perilex, laadpaal, elektrakeuring); FAQ + schema bijgewerkt; feiten gecheckt (salderen 50% tot 2030, capaciteitstarief t/m 3x25A gelijk, 0800-9009). Bron: tools/kb_plus_data.py.
+- 15 kennisbankartikelen uitgebreid naar 600+ woorden (thuisbatterij, salderen, zonnepanelen, warmtepomp, verzwaren, 1/3-fase, groep valt uit, hoofdzekering, groep bijplaatsen, meterkast-eisen, aantal groepen, gas→inductie, krachtstroom/perilex, laadpaal, elektrakeuring); FAQ + schema bijgewerkt; feiten gecheckt (salderen 50% tot 2030, capaciteitstarief t/m 3x25A gelijk). Landelijk storingsnummer (0800-9009) NIET op de site noemen (besluit Rolf); bij twijfel naar Van Asch 085 303 92 93 verwijzen. Bron: tools/kb_plus_data.py.
 - Leusden, Soest, Nijkerk, Utrecht: blokken 'wat wij het vaakst doen' + 'uw elektricien voor' + 2 FAQ (Nijkerk = Liander). Bron: tools/towns_plus.py.
 - Geen brochurefoto's op site en geen VvE-pagina (besluit Rolf).
 - 3x gecontroleerd: 158 pagina's 0 problemen, geen JS-fouten, links/ankers/FAQ-schema/keyphrase ok.

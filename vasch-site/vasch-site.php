@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261206.1757
+ * Version: 2.20261206.1807
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', 'bf065517');
+define('VASCH_VER', 'a4d87555');
 define('VASCH_DIR', __DIR__);
 /* ontvanger van aanvragen: in te stellen onder Instellingen > Van Asch website (standaard aanvraag@vasch.nl) */
 define('VASCH_MAIL_DEFAULT', 'aanvraag@vasch.nl');
@@ -284,6 +284,17 @@ function vasch_render_wp_page() {
     $p = ['title' => get_the_title($post) . ' | Van Asch Elektrotechniek', 'desc' => '', 'ld' => '', 'bodycls' => 'page-wp', 'scripts' => [], 'slug' => $post->post_name, 'noindex' => vasch_is_live() ? false : true];
     vasch_prepare($p);
     $content = apply_filters('the_content', $post->post_content);
+    $g = function ($k) use ($post) { return trim((string) get_post_meta($post->ID, '_vasch_' . $k, true)); };
+    $kort = $g('kort'); $on = (array) get_post_meta($post->ID, '_vasch_spec_on', true);
+    $meta = ($pl ? '<span>📍 ' . esc_html($pl) . '</span>' : '') . ($g('spec_opgeleverd') && in_array('opgeleverd', $on, true) ? '<span>Opgeleverd: ' . esc_html($g('spec_opgeleverd')) . '</span>' : '') . ($g('klant') ? '<span>' . esc_html($g('klant')) . '</span>' : '');
+    $specs = ''; foreach (vasch_pj_specs() as $fields) foreach ($fields as $k => $lbl) { if ($k === 'opgeleverd' || !in_array($k, $on, true) || $g('spec_' . $k) === '') continue; $specs .= '<div><dt>' . esc_html($lbl) . '</dt><dd>' . esc_html($g('spec_' . $k)) . '</dd></div>'; }
+    $secs = '';
+    foreach (['vraag' => 'De vraag van de klant', 'aanpak' => 'Onze aanpak', 'resultaat' => 'Het resultaat'] as $k => $h) if ($g($k) !== '') $secs .= '<div class="pjd-s"><h2>' . $h . '</h2>' . wpautop(esc_html($g($k))) . '</div>';
+    if ($g('quote') !== '') $secs .= '<blockquote class="pjd-q"><span class="rv-st" aria-hidden="true">★★★★★</span><p>“' . esc_html($g('quote')) . '”</p>' . ($g('quote_naam') ? '<cite>' . esc_html($g('quote_naam')) . '</cite>' : '') . '</blockquote>';
+    $gal = ''; foreach (array_filter(array_map('absint', explode(',', $g('gal')))) as $gid) { $u2 = wp_get_attachment_image_url($gid, 'large'); if ($u2) $gal .= '<figure><img src="' . esc_url($u2) . '" alt="' . esc_attr(get_post_meta($gid, '_wp_attachment_image_alt', true) ?: $t) . '" loading="lazy"></figure>'; }
+    $plain = trim(wp_strip_all_tags($content));
+    $extra = ($secs || $gal || ($plain !== '' && $plain !== trim(wp_strip_all_tags(get_the_excerpt($post))))) ? '<section class="x-sec pjd-more"><div class="c"><div class="pjd-cols">' . $secs . ($plain !== '' && $plain !== trim(wp_strip_all_tags(get_the_excerpt($post))) ? '<div class="pjd-s pjd-free">' . $content . '</div>' : '') . '</div>' . ($gal ? '<div class="pf-g pf-g3 pjd-gal2">' . $gal . '</div>' : '') . '</div></section>' : '';
+    if (!$kort && !$secs) $kort = trim(wp_strip_all_tags(get_the_excerpt($post)));
     $main = '<section class="x-sec"><div class="c lf-art wp-tekst"><h1>' . esc_html(get_the_title($post)) . '</h1>' . $content . '</div></section>';
     vasch_output($p, $main);
 }
@@ -1069,21 +1080,120 @@ add_action('init', function () {
     if (get_option('vasch_pj_flush') !== '2') { flush_rewrite_rules(false); update_option('vasch_pj_flush', '2'); }
 });
 function vasch_pj_cats() { return ['Groepenkast','Uitbreiding','Meterkast','Keuken','Verlichting','Renovatie','Nieuwbouw','Zakelijk','VvE','Thuisbatterij','Beveiliging','Grondkabel']; }
+/* Projectvelden, zoals bij Laadpuntsnel: specificaties aanvinken, tekst laten schrijven, alles optioneel */
+function vasch_pj_specs() {
+    return [
+        'Meterkast en groepenkast' => ['merk' => 'Merk groepenkast', 'groepen' => 'Aantal groepen', 'aardlek' => 'Beveiliging', 'fase' => 'Aansluiting (1-fase / 3-fase)', 'hoofd' => 'Hoofdaansluiting'],
+        'Installatie' => ['werk' => 'Werkzaamheden', 'materiaal' => 'Materiaal en merken', 'punten' => 'Aantal punten (stopcontacten, lampen)', 'kabel' => 'Kabel en graafwerk', 'apparaten' => 'Aangesloten apparaten'],
+        'Duurzaam' => ['batterij' => 'Thuisbatterij', 'capaciteit' => 'Opslagcapaciteit', 'omvormer' => 'Omvormer', 'panelen' => 'Zonnepanelen'],
+        'Project' => ['pand' => 'Type woning of pand', 'bouwjaar' => 'Bouwjaar', 'probleem' => 'Opgelost probleem', 'duur' => 'Installatietijd', 'opgeleverd' => 'Opgeleverd'],
+    ];
+}
+function vasch_pj_groups_for($cat) {
+    $m = ['Groepenkast' => ['Meterkast en groepenkast', 'Project'], 'Uitbreiding' => ['Meterkast en groepenkast', 'Project'], 'Meterkast' => ['Meterkast en groepenkast', 'Project'],
+          'Keuken' => ['Installatie', 'Project'], 'Verlichting' => ['Installatie', 'Project'], 'Renovatie' => ['Installatie', 'Meterkast en groepenkast', 'Project'],
+          'Nieuwbouw' => ['Installatie', 'Meterkast en groepenkast', 'Project'], 'Zakelijk' => ['Installatie', 'Meterkast en groepenkast', 'Project'], 'VvE' => ['Installatie', 'Meterkast en groepenkast', 'Project'],
+          'Thuisbatterij' => ['Duurzaam', 'Meterkast en groepenkast', 'Project'], 'Beveiliging' => ['Installatie', 'Project'], 'Grondkabel' => ['Installatie', 'Project']];
+    return $m[$cat] ?? array_keys(vasch_pj_specs());
+}
 add_action('add_meta_boxes', function () {
     add_meta_box('vasch_pj', 'Projectgegevens', function ($post) {
         wp_nonce_field('vasch_pj', 'vasch_pj_n');
-        $c = get_post_meta($post->ID, '_vasch_cat', true); $pl = get_post_meta($post->ID, '_vasch_plaats', true);
-        echo '<p><label><b>Categorie</b><br><select name="vasch_cat" style="width:100%">';
+        $c = get_post_meta($post->ID, '_vasch_cat', true); $pl = get_post_meta($post->ID, '_vasch_plaats', true); $kl = get_post_meta($post->ID, '_vasch_klant', true);
+        echo '<p><label><b>Categorie</b><br><select name="vasch_cat" id="vasch_cat" style="width:100%">';
         foreach (vasch_pj_cats() as $o) echo '<option' . selected($c, $o, false) . '>' . esc_html($o) . '</option>';
-        echo '</select></label></p><p><label><b>Plaats</b> (optioneel)<br><input name="vasch_plaats" value="' . esc_attr($pl) . '" style="width:100%" placeholder="Bijv. Amersfoort"></label></p>';
-        echo '<p style="color:#666">Foto: stel een <b>uitgelichte afbeelding</b> in. Extra foto\'s kunt u in de tekst toevoegen met een galerij-blok. De korte samenvatting komt op het overzicht.</p>';
+        echo '</select></label></p><p><label><b>Plaats</b><br><input name="vasch_plaats" id="vasch_plaats" value="' . esc_attr($pl) . '" style="width:100%" placeholder="Bijv. Amersfoort"></label></p>';
+        echo '<p><label><b>Soort klant</b><br><select name="vasch_klant" style="width:100%"><option value="">—</option>';
+        foreach (['Particulier', 'Zakelijk', 'VvE', 'Aannemer'] as $o) echo '<option' . selected($kl, $o, false) . '>' . $o . '</option>';
+        echo '</select></label></p><p style="color:#666">Foto: stel een <b>uitgelichte afbeelding</b> in. Meer foto\'s kiest u onder <b>Projectpagina</b>.</p>';
     }, 'vasch_project', 'side');
+    add_meta_box('vasch_pj_page', 'Projectpagina (alles is optioneel)', 'vasch_pj_page_box', 'vasch_project', 'normal', 'high');
 });
+function vasch_pj_page_box($post) {
+    $v = function ($k) use ($post) { return (string) get_post_meta($post->ID, '_vasch_' . $k, true); };
+    $on = (array) get_post_meta($post->ID, '_vasch_spec_on', true);
+    $groups = vasch_pj_groups_for($v('cat') ?: 'Groepenkast');
+    echo '<style>.vpj h4{margin:18px 0 6px;font-size:14px}.vpj .grp h5{color:#1d6b55;margin:14px 0 4px;font-size:13px}.vpj .row{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #f0f0f0}.vpj .row label{min-width:260px}.vpj .row input[type=text]{flex:1;display:none}.vpj .row.on input[type=text]{display:block}.vpj textarea{width:100%}.vpj .ai{background:#edf7f3;border-left:4px solid #1d6b55;padding:12px 14px;margin:8px 0}.vpj .gal img{width:90px;height:68px;object-fit:cover;border-radius:6px;margin:4px}.vpj .grp.hid{display:none}</style><div class="vpj">';
+    echo '<h4>1. Specificaties</h4><p class="description">Vink aan wat u wilt laten zien en vul het in. Niet aangevinkt of leeg? Dan staat het niet op de site. U ziet de velden die passen bij de gekozen categorie.</p>';
+    foreach (vasch_pj_specs() as $g => $fields) {
+        echo '<div class="grp' . (in_array($g, $groups, true) ? '' : ' hid') . '" data-g="' . esc_attr($g) . '"><h5>' . esc_html($g) . '</h5>';
+        foreach ($fields as $k => $lbl) {
+            $is = in_array($k, $on, true);
+            echo '<div class="row' . ($is ? ' on' : '') . '"><label><input type="checkbox" name="vasch_spec_on[]" value="' . $k . '"' . checked($is, true, false) . '> ' . esc_html($lbl) . '</label><input type="text" name="vasch_spec[' . $k . ']" data-l="' . esc_attr($lbl) . '" value="' . esc_attr($v('spec_' . $k)) . '"></div>';
+        }
+        echo '</div>';
+    }
+    echo '<p><label><input type="checkbox" id="vpj-all"> Alle velden tonen</label></p>';
+    echo '<h4>2. Tekst laten schrijven (optioneel)</h4><div class="ai"><p>Typ steekwoorden, kopieer de prompt en plak die in ChatGPT of Claude. Plak het antwoord hieronder en klik op Invullen. Controleer de tekst altijd even.</p>'
+        . '<textarea id="vpj-kw" rows="3" placeholder="Bijv. oude kast met stoppen, 12 groepen, 3-fase voor inductie, klant thuis, binnen 1 dag klaar"></textarea>'
+        . '<p><button type="button" class="button button-primary" id="vpj-copy">Kopieer prompt</button> <span id="vpj-ok" style="color:#1d6b55"></span></p>'
+        . '<textarea id="vpj-ans" rows="5" placeholder="Plak hier het antwoord"></textarea><p><button type="button" class="button" id="vpj-fill">Invullen</button></p></div>';
+    echo '<h4>3. Korte tekst</h4><p class="description">Eén of twee zinnen. Staat in grote letters bovenaan de pagina en op het projectenoverzicht.</p><textarea name="vasch_kort" id="vpj-kort" rows="2">' . esc_textarea($v('kort') ?: $post->post_excerpt) . '</textarea>';
+    echo '<h4>4. De vraag van de klant</h4><textarea name="vasch_vraag" id="vpj-vraag" rows="3">' . esc_textarea($v('vraag')) . '</textarea>';
+    echo '<h4>5. Onze aanpak</h4><textarea name="vasch_aanpak" id="vpj-aanpak" rows="4">' . esc_textarea($v('aanpak')) . '</textarea>';
+    echo '<h4>6. Het resultaat</h4><textarea name="vasch_resultaat" id="vpj-resultaat" rows="3">' . esc_textarea($v('resultaat')) . '</textarea>';
+    echo '<h4>7. Reactie van de klant</h4><textarea name="vasch_quote" rows="2" placeholder="Wat zei de klant?">' . esc_textarea($v('quote')) . '</textarea><p><input type="text" name="vasch_quote_naam" value="' . esc_attr($v('quote_naam')) . '" placeholder="Naam (bijv. Familie Jansen, Leusden)" style="width:100%"></p>';
+    $gal = array_filter(array_map('absint', explode(',', $v('gal'))));
+    echo '<h4>8. Meer foto\'s</h4><input type="hidden" name="vasch_gal" id="vpj-gal" value="' . esc_attr(implode(',', $gal)) . '"><div class="gal" id="vpj-galv">';
+    foreach ($gal as $g) echo wp_get_attachment_image($g, 'thumbnail');
+    echo '</div><p><button type="button" class="button" id="vpj-galb">Foto\'s kiezen</button> <button type="button" class="button-link" id="vpj-galx">Leegmaken</button></p>';
+    echo '<p class="description">Extra tekst kunt u ook nog in het tekstvak bovenaan kwijt; die komt onder deze onderdelen.</p></div>';
+    wp_enqueue_media();
+    $groupsJs = []; foreach (vasch_pj_cats() as $c) $groupsJs[$c] = vasch_pj_groups_for($c);
+    ?>
+<script>
+(function(){
+  var G=<?php echo wp_json_encode($groupsJs); ?>,$=function(s){return document.querySelector(s)},all=$('#vpj-all'),cat=$('#vasch_cat');
+  function show(){var gs=G[cat.value]||[];document.querySelectorAll('.vpj .grp').forEach(function(d){d.classList.toggle('hid',!all.checked&&gs.indexOf(d.dataset.g)<0)})}
+  cat&&cat.addEventListener('change',show);all.addEventListener('change',show);
+  document.querySelectorAll('.vpj .row input[type=checkbox]').forEach(function(c){c.addEventListener('change',function(){c.closest('.row').classList.toggle('on',c.checked)})});
+  function title(){try{if(window.wp&&wp.data&&wp.data.select('core/editor'))return wp.data.select('core/editor').getEditedPostAttribute('title')||''}catch(e){}var t=document.querySelector('#title');return t?t.value.trim():''}
+  $('#vpj-copy').onclick=function(){
+    var sp=[];document.querySelectorAll('.vpj .row.on input[type=text]').forEach(function(i){if(i.value.trim())sp.push(i.dataset.l+': '+i.value.trim())});
+    var p='Je schrijft een korte projectomschrijving voor de website van Van Asch Elektrotechniek, een gecertificeerd elektrotechnisch installatiebedrijf uit Amersfoort. Schrijf in het Nederlands, in de wij-vorm, met u voor de lezer. Korte zinnen, feitelijk, geen overdreven reclametaal, geen prijzen en geen beloftes over tijden.\n\n'
+      +'Project: '+(title()||'(titel)')+'\nCategorie: '+cat.value+'\nPlaats: '+(($('#vasch_plaats')||{}).value||'')+'\n'+(sp.length?'Gegevens:\n- '+sp.join('\n- ')+'\n':'')+'Steekwoorden: '+$('#vpj-kw').value+'\n\n'
+      +'Geef je antwoord precies in deze vorm, zonder extra tekst:\nKORT: (1 of 2 zinnen, noem de plaats)\nVRAAG: (2 tot 3 zinnen: wat wilde de klant en waarom)\nAANPAK: (3 tot 5 zinnen: wat hebben wij gedaan)\nRESULTAAT: (2 zinnen: wat heeft de klant nu)';
+    (navigator.clipboard?navigator.clipboard.writeText(p):Promise.reject()).then(function(){$('#vpj-ok').textContent='Gekopieerd ✓ Plak in ChatGPT of Claude.'},function(){$('#vpj-ans').value=p;$('#vpj-ok').textContent='Kopiëren lukte niet: de prompt staat in het antwoordvak, kopieer hem daar.'});
+  };
+  $('#vpj-fill').onclick=function(){
+    var t=$('#vpj-ans').value,map={KORT:'#vpj-kort',VRAAG:'#vpj-vraag',AANPAK:'#vpj-aanpak',RESULTAAT:'#vpj-resultaat'},n=0;
+    Object.keys(map).forEach(function(k){var m=t.match(new RegExp('\\*{0,2}'+k+'\\*{0,2}:\\s*([\\s\\S]*?)(?=\\n\\s*\\*{0,2}(KORT|VRAAG|AANPAK|RESULTAAT)\\*{0,2}:|$)','i'));if(m&&m[1].trim()){$(map[k]).value=m[1].trim();n++}});
+    $('#vpj-ok').textContent=n?n+' onderdelen ingevuld ✓ Controleer de tekst en sla op.':'Niets gevonden. Staat KORT:, VRAAG:, AANPAK: en RESULTAAT: in het antwoord?';
+  };
+  var fr;$('#vpj-galb').onclick=function(){if(!window.wp||!wp.media)return;fr=fr||wp.media({title:'Kies foto\'s',button:{text:'Gebruiken'},library:{type:'image'},multiple:'add'});
+    fr.off('select').on('select',function(){var ids=[],h='';fr.state().get('selection').each(function(a){a=a.toJSON();ids.push(a.id);h+='<img src="'+((a.sizes&&a.sizes.thumbnail)||a).url+'">'});$('#vpj-gal').value=ids.join(',');$('#vpj-galv').innerHTML=h});fr.open()};
+  $('#vpj-galx').onclick=function(){$('#vpj-gal').value='';$('#vpj-galv').innerHTML=''};
+})();
+</script>
+<?php
+}
 add_action('save_post_vasch_project', function ($id) {
     if (!isset($_POST['vasch_pj_n']) || !wp_verify_nonce($_POST['vasch_pj_n'], 'vasch_pj') || !current_user_can('edit_post', $id)) return;
     update_post_meta($id, '_vasch_cat', sanitize_text_field($_POST['vasch_cat'] ?? ''));
     update_post_meta($id, '_vasch_plaats', sanitize_text_field($_POST['vasch_plaats'] ?? ''));
+    update_post_meta($id, '_vasch_klant', sanitize_text_field($_POST['vasch_klant'] ?? ''));
+    if (!isset($_POST['vasch_kort'])) return; // oude editor zonder projectpagina-box
+    $on = array_values(array_intersect((array) ($_POST['vasch_spec_on'] ?? []), array_merge(...array_map('array_keys', array_values(vasch_pj_specs())))));
+    update_post_meta($id, '_vasch_spec_on', $on);
+    foreach ((array) ($_POST['vasch_spec'] ?? []) as $k => $val) update_post_meta($id, '_vasch_spec_' . sanitize_key($k), sanitize_text_field(wp_unslash($val)));
+    foreach (['kort', 'vraag', 'aanpak', 'resultaat', 'quote'] as $k) update_post_meta($id, '_vasch_' . $k, sanitize_textarea_field(wp_unslash($_POST['vasch_' . $k] ?? '')));
+    update_post_meta($id, '_vasch_quote_naam', sanitize_text_field(wp_unslash($_POST['vasch_quote_naam'] ?? '')));
+    update_post_meta($id, '_vasch_gal', implode(',', array_filter(array_map('absint', explode(',', (string) ($_POST['vasch_gal'] ?? ''))))));
+    $kort = trim(sanitize_textarea_field(wp_unslash($_POST['vasch_kort'] ?? '')));
+    if ($kort !== '' && $kort !== get_post_field('post_excerpt', $id)) {
+        remove_all_actions('save_post_vasch_project');
+        wp_update_post(['ID' => $id, 'post_excerpt' => $kort]);
+    }
+    do_action('litespeed_purge_all');
 });
+/* projecten in de klassieke editor, net als bij Laadpuntsnel */
+add_filter('use_block_editor_for_post_type', function ($u, $pt) { return $pt === 'vasch_project' ? false : $u; }, 10, 2);
+/* kolommen in WordPress > Projecten */
+add_filter('manage_vasch_project_posts_columns', function ($c) { $n = []; foreach ($c as $k => $v) { $n[$k] = $v; if ($k === 'title') { $n['vpj_plaats'] = 'Plaats'; $n['vpj_cat'] = 'Categorie'; } } return $n; });
+add_action('manage_vasch_project_posts_custom_column', function ($col, $id) {
+    if ($col === 'vpj_plaats') echo esc_html(get_post_meta($id, '_vasch_plaats', true) ?: '—');
+    if ($col === 'vpj_cat') echo esc_html(get_post_meta($id, '_vasch_cat', true) ?: '—');
+}, 10, 2);
 /* eenmalig de bestaande projecten importeren */
 add_action('admin_init', function () {
     if (get_option('vasch_pj_imported') === '1' || !current_user_can('manage_options')) return;
@@ -1153,10 +1263,12 @@ function vasch_render_project($post) {
     $u = function ($s) { return esc_url(vasch_url($s)); };
     $main = '<section class="pjd-top"><div class="c"><nav class="crumb" aria-label="Kruimelpad"><a href="' . $u('') . '">Home</a> / <a href="' . $u('projecten') . '">Projecten</a> / <span>' . esc_html($t) . '</span></nav>'
         . '<div class="pjd-g"><div class="pjd-t"><span class="pj-tag">' . esc_html($c) . '</span><h1>' . esc_html($t) . '</h1>'
-        . ($pl ? '<p class="pjd-meta"><span>📍 ' . esc_html($pl) . '</span></p>' : '')
-        . '<div class="pjd-body">' . $content . '</div>'
+        . ($meta ? '<p class="pjd-meta">' . $meta . '</p>' : '')
+        . ($kort ? '<p class="pjd-lead">' . esc_html($kort) . '</p>' : '')
+        . ($specs ? '<dl class="pjd-spec">' . $specs . '</dl>' : '')
         . '<div class="pjd-cta"><a class="btn btn-cta" href="' . $u('offerte') . '">Offerte aanvragen</a><a class="btn btn-line" href="' . $u($ds) . '">Meer over ' . esc_html(strtolower($dn)) . '</a></div></div>'
         . '<figure class="pjd-img"><img src="' . esc_url($img) . '" alt="' . esc_attr($t) . '" style="object-position:' . esc_attr($pos) . '"></figure></div></div></section>'
+        . $extra
         . '<section class="x-sec x-sec--stone"><div class="c"><div class="x-head"><h2>Meer projecten</h2><a class="x-headlink" href="' . $u('projecten') . '">Alle projecten →</a></div><div class="pj-g pjd-rel">' . $rc . '</div></div></section>'
         . '<section class="x-cta"><div class="c"><h2>Ook zo\'n project?</h2><div class="x-cta-b"><a class="btn btn-cta" href="' . $u('offerte') . '">Offerte aanvragen</a><a class="x-cta-tel" href="tel:+31853039293">085 303 92 93</a></div></div></section>';
     vasch_output($p, $main);

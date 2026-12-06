@@ -2957,3 +2957,24 @@ html.ksp-on{overflow:hidden}
 @media (max-width:600px){.hh-steps b{display:none}.hh-steps li{padding:5px 10px}.hh-steps{gap:5px}}
 @media (max-width:360px){.hh-steps li{font-size:10.5px;padding:4px 7px}}
 @media (max-width:600px){.hh-steps{padding-left:10px}}
+
+/* ===== Koetsier-stijl inhoud: disciplines, sectoren, groep (6 dec) ===== */
+.eb2{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1d6b55;margin-bottom:8px}
+.dl8{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #dfe7e3}
+.dl8 li{border-bottom:1px solid #dfe7e3}.dl8 li:nth-child(odd){border-right:1px solid #dfe7e3}
+.dl8 a{display:flex;align-items:center;gap:18px;padding:20px 22px;text-decoration:none;color:var(--ink);transition:background .15s}
+.dl8 a:hover{background:#f3f7f5}.dl8 a:hover .ic{transform:translateX(4px)}
+.dl8-n{font-family:var(--f-head);font-weight:800;font-size:22px;color:#c9a100;min-width:2.2em}
+.dl8-t{flex:1;display:flex;flex-direction:column;gap:3px}.dl8-t b{font-size:17px}.dl8-t small{font-size:14.5px;color:#5d6b65}
+.dl8 .ic{width:18px;height:18px;color:#1d6b55;transition:transform .2s}
+.sct{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sct li{background:#fff;border:1px solid #dfe7e3;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:4px;border-left:4px solid var(--y)}
+.sct b{font-size:16.5px}.sct small{font-size:14px;color:#5d6b65}
+.grp-g{margin-top:40px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:center;background:#0b2c22;color:#fff;border-radius:22px;padding:clamp(22px,3.5vw,40px)}
+.grp-t .eb2{color:var(--y)}.grp-t h3{font-family:var(--f-head);font-size:clamp(22px,2.4vw,30px);margin:0 0 10px;color:#fff}.grp-t p{margin:0;color:rgba(255,255,255,.78);line-height:1.6}
+.grp-c{display:grid;gap:10px}
+.grp-i{display:flex;flex-direction:column;gap:3px;padding:14px 18px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none}
+.grp-i b{font-size:16px}.grp-i small{color:rgba(255,255,255,.7);font-size:14px}
+a.grp-i:hover{background:rgba(255,255,255,.12)}.grp-i--va{border-color:var(--y);background:rgba(255,204,0,.1)}
+@media (max-width:860px){.dl8{grid-template-columns:1fr}.dl8 li:nth-child(odd){border-right:0}.sct{grid-template-columns:1fr 1fr}.grp-g{grid-template-columns:1fr}}
+@media (max-width:520px){.sct{grid-template-columns:1fr}.dl8 a{padding:16px 6px;gap:12px}}

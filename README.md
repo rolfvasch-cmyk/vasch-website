@@ -10,4 +10,7 @@
 2. Ingelogd als beheerder: open `https://vasch.nl/?vasch_preview=1` om de nieuwe site te zien (`?vasch_preview=0` zet het uit).
 3. Live: Instellingen › Permalinks op "Berichtnaam" zetten, Elementor-onderhoudsmodus uit, daarna Instellingen › Van Asch website › "Zet de nieuwe website live".
 
-Formulieren gaan naar rolf@vasch.nl en worden ook bewaard onder "Aanvragen" in WordPress.
+Formulieren gaan naar aanvraag@vasch.nl (aan te passen onder Instellingen › Van Asch website) en worden ook bewaard onder "Aanvragen" in WordPress.
+
+## Offertes
+`offerte/offerte.py` maakt een offerte-pdf in de huisstijl uit een json-bestand (zie `offerte/voorbeeld.json`): `python3 offerte/offerte.py offerte/voorbeeld.json`.

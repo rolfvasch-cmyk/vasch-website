@@ -1,0 +1,40 @@
+{
+  "nummer": "VOORBEELD-2026-001",
+  "datum": "6 december 2026",
+  "geldig_tot": "5 januari 2027",
+  "titel": "Groepenkast\nvervangen",
+  "subtitel": "Nieuwe 3-fase groepenkast met aardlekautomaten",
+  "klant": {"naam": "Voorbeeldklant", "aanhef": "meneer/mevrouw Voorbeeld", "adres": "Voorbeeldstraat 1", "plaats": "Amersfoort"},
+  "contact": {"naam": "Rolf van Asch", "functie": "Eigenaar", "mail": "info@vasch.nl"},
+  "inleiding": [
+    "Hartelijk dank voor uw aanvraag. Naar aanleiding van onze opname sturen wij u graag een offerte voor het vervangen van uw groepenkast.",
+    "Hieronder leest u wat wij doen, wat het kost en hoe wij het plannen. Heeft u vragen, bel of mail ons gerust."
+  ],
+  "situatie": [
+    "In de huidige kast zitten nog draaistoppen en één aardlekschakelaar voor de hele woning. Er is geen ruimte voor een kookgroep voor inductie."
+  ],
+  "werkzaamheden": [
+    "Demonteren en afvoeren van de bestaande groepenkast",
+    "Plaatsen van een nieuwe 3-fase groepenkast met hoofdschakelaar",
+    "Een aardlekautomaat per groep, met reserveplaatsen voor later",
+    "Aanleggen van een kookgroep (perilex) voor inductie",
+    "Doormeten en testen van alle groepen volgens NEN 1010",
+    "Groepenschema in de kast en uitleg bij oplevering"
+  ],
+  "posten": [
+    {"omschrijving": "Nieuwe groepenkast 3-fase", "toelichting": "Inclusief hoofdschakelaar, aardlekautomaten en montage", "aantal": 1, "eenheid": "st", "prijs": 1187.0},
+    {"omschrijving": "Kookgroep met perilex-aansluiting", "toelichting": "Tot 10 meter leiding, inclusief wandcontactdoos", "aantal": 1, "eenheid": "st", "prijs": 289.0},
+    {"omschrijving": "Doormeten, groepenschema en oplevering", "aantal": 1, "eenheid": "st", "prijs": 97.0}
+  ],
+  "btw": 21,
+  "niet_inbegrepen": [
+    "Verzwaren van de aansluiting bij de netbeheerder (vraagt u zelf aan bij Stedin)",
+    "Herstel van gebreken in de bestaande bedrading buiten de groepenkast",
+    "Stucwerk of schilderwerk rond de meterkast"
+  ],
+  "doorlooptijd": "meestal binnen twee weken, het werk zelf duurt één dag",
+  "betaling": [
+    "Betaling na oplevering, binnen 14 dagen na factuurdatum",
+    "Meerwerk alleen na uw akkoord vooraf"
+  ]
+}

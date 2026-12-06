@@ -2,15 +2,17 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261206.1249
+ * Version: 2.20261206.1302
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '4f7f0d3f');
+define('VASCH_VER', 'ac47cdfa');
 define('VASCH_DIR', __DIR__);
-define('VASCH_MAIL', 'rolf@vasch.nl');
+/* ontvanger van aanvragen: in te stellen onder Instellingen > Van Asch website (standaard aanvraag@vasch.nl) */
+define('VASCH_MAIL_DEFAULT', 'aanvraag@vasch.nl');
+function vasch_mail_to() { $m = trim((string) get_option('vasch_mail_to', '')); return is_email($m) ? $m : VASCH_MAIL_DEFAULT; }
 
 /* ---------- basis ---------- */
 function vasch_manifest() {
@@ -643,7 +645,7 @@ function vasch_aanvraag(WP_REST_Request $r) {
     $from = 'From: "Rolf van Asch | Van Asch Elektrotechniek" <info@vasch.nl>';
     $headers = ['Content-Type: text/html; charset=UTF-8', $from];
     if ($email) $headers[] = 'Reply-To: ' . str_replace(['"', "\r", "\n"], '', $naam) . ' <' . $email . '>';
-    $sent = wp_mail(VASCH_MAIL, $mail_subject, $html, $headers, $att);
+    $sent = wp_mail(vasch_mail_to(), $mail_subject, $html, $headers, $att);
     if (!$sent && $post_id) wp_update_post(['ID' => $post_id, 'post_title' => $subject . ' (MAIL MISLUKT)']);
 
     foreach ($att as $a) @unlink($a);
@@ -670,6 +672,11 @@ function vasch_settings_page() {
         do_action('litespeed_purge_all');
         echo '<div class="updated"><p>Opgeslagen.</p></div>';
     }
+    if (isset($_POST['vasch_mailset']) && check_admin_referer('vasch_mailset')) {
+        $m = sanitize_email(wp_unslash($_POST['vasch_mail_to'] ?? ''));
+        update_option('vasch_mail_to', is_email($m) ? $m : '');
+        echo '<div class="updated"><p>Ontvanger van aanvragen opgeslagen: ' . esc_html(vasch_mail_to()) . '</p></div>';
+    }
     if (isset($_POST['vasch_social']) && check_admin_referer('vasch_social')) {
         foreach (['facebook', 'linkedin', 'instagram'] as $k) update_option('vasch_social_' . $k, esc_url_raw(trim(wp_unslash($_POST['vasch_social_' . $k] ?? ''))));
         do_action('litespeed_purge_all');
@@ -684,7 +691,10 @@ function vasch_settings_page() {
     wp_nonce_field('vasch_live');
     echo '<input type="hidden" name="vasch_live" value="' . ($live ? '0' : '1') . '">';
     submit_button($live ? 'Terug naar testmodus' : 'Zet de nieuwe website live', $live ? 'secondary' : 'primary');
-    echo '</form><p>Aanvragen gaan naar ' . esc_html(VASCH_MAIL) . ' en worden ook bewaard onder <a href="' . esc_url(admin_url('edit.php?post_type=vasch_aanvraag')) . '">Aanvragen</a>.</p>';
+    echo '</form><p>Aanvragen gaan naar ' . esc_html(vasch_mail_to()) . ' en worden ook bewaard onder <a href="' . esc_url(admin_url('edit.php?post_type=vasch_aanvraag')) . '">Aanvragen</a>.</p>';
+    echo '<h2>Aanvragen</h2><form method="post">'; wp_nonce_field('vasch_mailset');
+    echo '<input type="hidden" name="vasch_mailset" value="1"><table class="form-table"><tr><th><label for="vmt">Aanvragen sturen naar</label></th><td><input type="email" class="regular-text" id="vmt" name="vasch_mail_to" value="' . esc_attr(vasch_mail_to()) . '"><p class="description">Offerte-, contact- en terugbelaanvragen van de website komen op dit adres binnen.</p></td></tr></table>';
+    submit_button('Opslaan'); echo '</form>';
     echo '<h2>Social media in de footer</h2><p>Vul de volledige adressen in (bijv. https://www.facebook.com/...). Lege velden worden niet getoond.</p><form method="post">';
     wp_nonce_field('vasch_social');
     echo '<input type="hidden" name="vasch_social" value="1"><table class="form-table">';

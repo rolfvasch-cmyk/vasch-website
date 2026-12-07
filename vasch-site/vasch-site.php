@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261207.1740
+ * Version: 2.20261207.1746
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '6cc6a57b');
+define('VASCH_VER', '5b5db4ca');
 define('VASCH_DIR', __DIR__);
 /* ontvanger van aanvragen: in te stellen onder Instellingen > Van Asch website (standaard aanvraag@vasch.nl) */
 define('VASCH_MAIL_DEFAULT', 'aanvraag@vasch.nl');
@@ -702,10 +702,9 @@ function vasch_mail_brochure($g) {
     return ['path' => $def, 'url' => vasch_assets() . '/img/docs/' . basename($def), 'naam' => $nm];
 }
 function vasch_mail_bijlagen($dienst, $form) {
-    $c = vasch_mail_cfg(); $att = [];
-    if ($c['av'] === '1') { $av = VASCH_DIR . '/assets/img/docs/algemene-voorwaarden-van-asch-elektrotechniek.pdf'; if (file_exists($av)) $att[] = $av; }
-    if ($c['brochure_bijlage'] === '1' && stripos($form, 'terugbel') === false) { $b = vasch_mail_brochure(vasch_mail_group($dienst, $form)); if ($b) $att[] = $b['path']; }
-    return $att;
+    // Geen pdf-bijlagen meer: bijlagen van een nieuwe afzender zorgen bij Hotmail/Outlook voor spam.
+    // Brochure en algemene voorwaarden staan als downloadknoppen in de mail.
+    return [];
 }
 function vasch_mail_klant($naam, $form, $dienst, $pairs, $notes, $nr = '') {
     $c = vasch_mail_cfg();
@@ -750,10 +749,13 @@ function vasch_mail_klant($naam, $form, $dienst, $pairs, $notes, $nr = '') {
     $covers = ['van-asch-brochure-particulier.pdf' => 'cover-brochure-particulier', 'van-asch-brochure-thuisbatterij.pdf' => 'cover-brochure-thuisbatterij', 'van-asch-informatie-bij-uw-aanvraag.pdf' => 'cover-informatie-bij-uw-aanvraag'];
     $cov = $broch ? ($covers[basename($broch['path'])] ?? '') : '';
     $btekst = ['thuisbatterij' => 'Alles over thuisbatterijen: waarom nu, welke batterij past en hoe wij hem installeren.', 'zakelijk' => 'Onze werkwijze, wat u kunt verwachten en wat u alvast kunt voorbereiden.'][$g] ?? 'Onze diensten, hoe wij werken en wat u van ons kunt verwachten.';
-    $brochure = $broch ? '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:22px 0 0;border-collapse:separate;border:1px solid #e3e9e6;border-radius:12px"><tr>'
-        . ($cov ? '<td style="padding:14px 0 14px 14px;vertical-align:middle;width:96px"><a href="' . esc_url($broch['url']) . '"><img src="' . esc_url($A . '/img/mail/' . $cov . '.jpg') . '" alt="Brochure" width="96" style="display:block;width:96px;height:auto;border-radius:6px;border:1px solid #e3e9e6"></a></td>' : '')
-        . '<td style="padding:16px 18px;vertical-align:middle"><div style="font-size:12px;font-weight:700;color:#1d6b55;letter-spacing:.04em">BROCHURE</div><div style="font-size:15px;font-weight:700;color:#16241f;margin-top:2px">' . esc_html($broch['naam']) . '</div><div style="font-size:13px;color:#5a6a64;margin-top:2px">' . esc_html($btekst) . ($c['brochure_bijlage'] === '1' ? ' Ook als bijlage bij deze mail.' : '') . '</div></td>'
-        . '<td style="padding:16px 18px;text-align:right;vertical-align:middle;white-space:nowrap"><a href="' . esc_url($broch['url']) . '" style="display:inline-block;background:#0e2a21;color:#ffffff;border-radius:8px;padding:11px 16px;font-size:14px;font-weight:700;text-decoration:none">Bekijk pdf</a></td></tr></table>' : '';
+    $avpdf = vasch_assets() . '/img/docs/algemene-voorwaarden-van-asch-elektrotechniek.pdf';
+    $dl = function ($href, $txt) { return '<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:separate"><tr><td bgcolor="#0e2a21" style="background:#0e2a21;border-radius:8px"><a href="' . esc_url($href) . '" style="display:block;padding:11px 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;white-space:nowrap">' . $txt . '</a></td></tr></table>'; };
+    $rij = function ($img, $kop, $naam, $tekst, $knop) { return '<tr>' . ($img ? '<td style="padding:14px 0 14px 14px;vertical-align:middle;width:80px">' . $img . '</td>' : '') . '<td style="padding:14px 16px;vertical-align:middle"' . ($img ? '' : ' colspan="1"') . '><div style="font-size:12px;font-weight:700;color:#1d6b55;letter-spacing:.04em">' . $kop . '</div><div style="font-size:15px;font-weight:700;color:#16241f;margin-top:2px">' . $naam . '</div><div style="font-size:13px;color:#5a6a64;margin-top:2px">' . $tekst . '</div></td><td style="padding:14px 16px;text-align:right;vertical-align:middle">' . $knop . '</td></tr>'; };
+    $rows = '';
+    if ($broch) $rows .= $rij($cov ? '<a href="' . esc_url($broch['url']) . '"><img src="' . esc_url($A . '/img/mail/' . $cov . '.jpg') . '" alt="Brochure" width="72" style="display:block;width:72px;height:auto;border-radius:6px;border:1px solid #e3e9e6"></a>' : '', 'BROCHURE', esc_html($broch['naam']), esc_html($btekst), $dl($broch['url'], 'Download brochure'));
+    if ($c['av'] === '1') $rows .= ($rows ? '<tr><td colspan="3" style="border-top:1px solid #e3e9e6;font-size:0;line-height:0;height:1px">&nbsp;</td></tr>' : '') . $rij('', 'VOORWAARDEN', 'Algemene voorwaarden', 'Op al onze offertes en opdrachten van toepassing.', $dl($avpdf, 'Download pdf'));
+    $brochure = $rows ? '<div style="margin:24px 0 10px;font-size:17px;font-weight:700">Downloads</div><table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;border:1px solid #e3e9e6;border-radius:12px">' . $rows . '</table>' : '';
     $rev = ($c['reviews'] === '1' && !$is_cb) ? '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:24px 0 0;border-collapse:separate"><tr><td style="background:#0e2a21;border-radius:14px;padding:18px 20px">'
         . '<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td style="vertical-align:middle;padding-right:16px"><div style="font-size:40px;line-height:1;font-weight:700;color:#ffffff">' . esc_html($c['reviews_score']) . '</div></td>'
         . '<td style="vertical-align:middle"><div style="color:#f2b200;font-size:22px;letter-spacing:2px;line-height:1">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div style="font-size:13px;color:#d6e6df;margin-top:6px">' . esc_html($c['reviews_tekst']) . '</div></td></tr></table>'
@@ -779,7 +781,7 @@ function vasch_mail_klant($naam, $form, $dienst, $pairs, $notes, $nr = '') {
         . '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:22px 0 0;border-collapse:separate"><tr><td style="background:#fff8e1;border-left:4px solid #f2b200;border-radius:8px;padding:14px 16px;font-size:14px;color:#16241f">&#9889; <b>Storing met spoed?</b> Bel <a href="tel:+31853039293" style="color:#16241f;font-weight:700">085 303 92 93</a>, wij zijn 24/7 bereikbaar.</td></tr></table>'
         . ($is_cb || $c['fotos'] !== '1' ? '' : '<img src="' . esc_url($A . '/img/mail/team-van-asch.jpg') . '" alt="Van Asch Elektrotechniek" width="544" style="display:block;width:100%;max-width:544px;height:auto;margin:24px 0 0;border-radius:12px"><div style="margin-top:8px;font-size:13px;font-weight:700;color:#1d6b55">Gebouwd op techniek. Gedreven door zekerheid.</div>')
         . '<p style="margin:22px 0 0;font-size:15px;line-height:1.6;color:#16241f">' . esc_html($c['groet']) . '<br><b>' . esc_html($c['naam']) . '</b><br><span style="color:#5a6a64">' . esc_html($c['functie']) . '</span></p>'
-        . ($c['av'] === '1' ? '<p style="margin:18px 0 22px;font-size:13px;line-height:1.55;color:#5a6a64">Op al onze offertes en opdrachten zijn onze <a href="' . $av_url . '" style="color:#1d6b55">algemene voorwaarden</a> van toepassing. U vindt ze als pdf in de bijlage van deze mail.</p>' : '<p style="margin:0 0 22px"></p>')
+        . '<p style="margin:0 0 22px"></p>'
         . '</td></tr>'
         . '<tr><td style="padding:16px 20px;text-align:center;border-top:1px solid #e8eeeb">' . $keur . '</td></tr>'
         . '<tr><td style="background:#0e2a21;padding:20px 28px;text-align:center;font-size:12px;line-height:1.7;color:#9fc2b4">'
@@ -1101,8 +1103,8 @@ function vasch_mail_settings_page() {
         echo '<tr><th>Brochure (pdf)</th><td><input type="hidden" name="vasch_mailcfg[' . $g . '_doc]" value="' . ($id ?: '') . '" class="vm-doc"><span class="vm-doc-n">' . esc_html($cur) . '</span> &nbsp;<button type="button" class="button vm-pick">Kies pdf</button> <button type="button" class="button-link vm-clear">Standaard gebruiken</button></td></tr>';
     }
     echo '</table><h2>Overig</h2><table class="form-table"><tr><th>Opties</th><td>';
-    $chk('brochure_bijlage', 'Brochure als bijlage meesturen (anders alleen een downloadknop)');
-    $chk('av', 'Algemene voorwaarden als bijlage meesturen');
+    
+    $chk('av', 'Downloadknop algemene voorwaarden tonen');
     $chk('reviews', 'Blok met reviews tonen');
     $chk('fotos', 'Teamfoto met slogan tonen');
     echo '</td></tr>';

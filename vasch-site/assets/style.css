@@ -3043,3 +3043,13 @@ main h1,main h2,main h3{overflow-wrap:break-word}main h1{hyphens:auto;-webkit-hy
 @media (max-width:600px){.kb-zk~.pj-fs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-16px;padding-right:16px}.kb-zk~.pj-fs::-webkit-scrollbar{display:none}.kb-zk~.pj-fs .pj-f{flex:0 0 auto}}
 .kb-more{display:flex;justify-content:center;margin-top:26px}.kb-more[hidden]{display:none}
 @media (max-width:600px){.kb-zk~.pj-fs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-16px;padding-right:16px}.kb-zk~.pj-fs::-webkit-scrollbar{display:none}.kb-zk~.pj-fs .pj-f{flex:0 0 auto}}
+
+/* bedankpagina: overzicht van de aanvraag */
+.bd-ov{max-width:860px;border:1px solid #dbe4e0;border-radius:20px;background:#fff;padding:clamp(20px,3vw,32px);box-shadow:0 10px 30px rgba(14,42,33,.06)}
+.bd-ov-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}.bd-ov-h h2{margin:0}
+.bd-ov-nr{flex:none;background:#fff3c4;color:#16241f;font:800 14px var(--f-head);padding:8px 12px;border-radius:10px;letter-spacing:.02em}
+.bd-ov-l{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);margin:0;border-top:1px solid #eef2f0}
+.bd-ov-l dt,.bd-ov-l dd{margin:0;padding:12px 0;border-bottom:1px solid #eef2f0;font-size:15.5px;line-height:1.45}
+.bd-ov-l dt{color:#5d6b65;padding-right:14px}.bd-ov-l dd{font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.bd-ov-f{margin:16px 0 0;font-size:14.5px;color:#4d5b55;line-height:1.55}
+@media(max-width:560px){.bd-ov-l{grid-template-columns:1fr}.bd-ov-l dt{padding:12px 0 0;border-bottom:0;font-size:13.5px}.bd-ov-l dd{padding:2px 0 12px}.bd-ov-h{flex-direction:column}}

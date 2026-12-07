@@ -9,6 +9,12 @@
 <div class="bd-act"><a class="btn btn-cta" href="https://wa.me/31639246625?text=Hallo%20Van%20Asch%2C%20hierbij%20nog%20aanvullende%20foto%27s%20voor%20mijn%20aanvraag.">Stuur foto's na via WhatsApp</a><a class="btn bd-ghost" href="{{U}}/">Naar de homepage</a></div>
 </div></section>
 
+<section class="x-sec bd-ov-s" hidden><div class="c">
+<div class="bd-ov"><div class="bd-ov-h"><div><p class="bd-eb">Uw aanvraag</p><h2>Dit heeft u ingevuld</h2></div><span class="bd-ov-nr" hidden></span></div>
+<dl class="bd-ov-l"></dl>
+<p class="bd-ov-f">Klopt er iets niet of wilt u iets aanvullen? Stuur het via <a href="https://wa.me/31639246625?text=Hallo%20Van%20Asch%2C%20ik%20wil%20iets%20aanvullen%20op%20mijn%20aanvraag.">WhatsApp</a> of mail naar <a href="mailto:aanvraag@vasch.nl?subject=Aanvulling%20op%20mijn%20aanvraag">aanvraag@vasch.nl</a>, met uw aanvraagnummer erbij.</p></div>
+</div></section>
+
 <section class="x-sec"><div class="c">
 <p class="bd-eb">Even belangrijk</p>
 <div class="bd-3">
@@ -45,3 +51,4 @@
 </div></section>
 <script>(function(){try{var nr=sessionStorage.getItem('vasch_nr');if(nr){var e=document.querySelector('.bd-nr');e.querySelector('b').textContent=nr;e.hidden=false}var n=sessionStorage.getItem('vasch_naam');if(n){document.querySelector('.bd-n').textContent=', '+n.split(' ')[0]}var d=sessionStorage.getItem('vasch_dienst')||'';if(!/keuken/i.test(d)){var t=document.querySelector('.bd-ck[data-k=tekening]');t&&t.closest('li').remove()}}catch(e){}
 document.querySelectorAll('.bd-ck').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')})})})();</script>
+<script>(function(){try{var ov=JSON.parse(sessionStorage.getItem('vasch_ov')||'[]');if(!ov.length)return;var dl=document.querySelector('.bd-ov-l');ov.forEach(function(r){if(!r||!r[1]||/gevonden/i.test(r[0]))return;var dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=String(r[0]).replace(/[?:]\s*$/,'');dd.textContent=r[1];dl.appendChild(dt);dl.appendChild(dd)});var nf=+sessionStorage.getItem('vasch_fotos')||0;if(nf){var dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent="Foto's";dd.textContent=nf+(nf===1?' foto meegestuurd':" foto's meegestuurd");dl.appendChild(dt);dl.appendChild(dd)}var nr=sessionStorage.getItem('vasch_nr');if(nr){var b=document.querySelector('.bd-ov-nr');b.textContent=nr;b.hidden=false}document.querySelector('.bd-ov-s').hidden=false}catch(e){}})();</script>

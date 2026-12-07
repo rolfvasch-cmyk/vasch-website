@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261207.1831
+ * Version: 2.20261207.1934
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', 'ab199fe1');
+define('VASCH_VER', 'cab8e063');
 define('VASCH_DIR', __DIR__);
 /* ontvanger van aanvragen: in te stellen onder Instellingen > Van Asch website (standaard aanvraag@vasch.nl) */
 define('VASCH_MAIL_DEFAULT', 'aanvraag@vasch.nl');

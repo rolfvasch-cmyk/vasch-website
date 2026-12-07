@@ -3053,3 +3053,38 @@ main h1,main h2,main h3{overflow-wrap:break-word}main h1{hyphens:auto;-webkit-hy
 .bd-ov-l dt{color:#5d6b65;padding-right:14px}.bd-ov-l dd{font-weight:700;color:var(--ink);overflow-wrap:anywhere}
 .bd-ov-f{margin:16px 0 0;font-size:14.5px;color:#4d5b55;line-height:1.55}
 @media(max-width:560px){.bd-ov-l{grid-template-columns:1fr}.bd-ov-l dt{padding:12px 0 0;border-bottom:0;font-size:13.5px}.bd-ov-l dd{padding:2px 0 12px}.bd-ov-h{flex-direction:column}}
+
+/* keuken-check: inzoomen per vraag (viewBox-animatie in keuken-check.js) */
+.kc2[data-f] .kl-k{transform:none!important}
+.kc2 .kl-k .lb text{font-size:var(--lbfs,17px);stroke-width:calc(6px / var(--kz,1))}
+@media (max-width:1000px){.kc2.is-full .kc2-v{overflow:hidden}}
+.kc2 .kl-k .lb path{stroke-width:calc(1px / var(--kz,1))}
+.kc2 .kl-k.zoomed [data-k].on:not(.foc):not([data-k=main]){opacity:.22;transition:opacity .5s}
+.kc2 .kl-k.zoomed .lb.foc{opacity:1;display:inline!important}
+.kc2 .kl-k .kast .ln{opacity:.85}
+.kc2 .kl-k .kast-t{fill:#cfe0d8;font-size:13px;font-weight:600}
+.kc2 .kl-k .kast.foc .ln{stroke:#ffd98a;opacity:1}
+.kc2 .kl-k .zd{opacity:0;transition:opacity .5s}
+.kc2 .kl-k .zd circle{fill:#16241f}.kc2 .kl-k .zd .zd-f{fill:#ffd98a;stroke:#fff;stroke-width:1}
+.kc2 .kl-k .zd.foc{opacity:1}
+.kc2 .kl-k.zoomed .pt.foc[data-k=inductie]{opacity:0}
+
+/* homepage keukenblok: stappen die de tekening laten veranderen */
+.kb-play .kb-t>p{max-width:34em}
+.kb-st2{grid-template-columns:1fr 1fr 1fr;gap:0;margin:24px 0 0}
+.kb-st2 li{padding:0!important;display:block;border-bottom:1px solid rgba(255,255,255,.12)}
+.kb-st2 button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:baseline;width:100%;padding:13px 10px 13px 0;color:#cfe0d8;font-weight:600;font-size:15.5px;position:relative;transition:color .25s}
+.kb-st2 button span{font-family:var(--f-head);font-size:12.5px;color:#7f9a8f;font-weight:700;transition:color .25s}
+.kb-st2 button:hover,.kb-st2 button.on{color:#fff}.kb-st2 button.on span{color:var(--y)}
+.kb-st2 button::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--y)}
+.kb-st2 button.on::after{width:100%}
+.kb-play.auto .kb-st2 button.on::after{animation:kbprog 3.6s linear both}
+@keyframes kbprog{from{width:0}to{width:100%}}
+.kb-st2 button:focus-visible{outline:2px solid var(--y);outline-offset:2px;border-radius:4px}
+.kb-desc{min-height:3.2em;margin:16px 0 18px;color:#e6efeb;font-size:16px;line-height:1.55;animation:kbd .4s ease}
+@keyframes kbd{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.kb-usp{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:8px}
+.kb-usp li{position:relative;padding-left:26px;font-size:15px;color:#bfd0c8}
+.kb-usp li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2px solid var(--y);border-bottom:2px solid var(--y);transform:rotate(-45deg)}
+.kb-play .ks-stage{width:100%}
+@media (max-width:640px){.kb-st2{grid-template-columns:1fr 1fr}.kb-st2 button{font-size:15px}}

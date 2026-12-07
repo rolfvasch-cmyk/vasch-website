@@ -264,3 +264,20 @@ if(h.indexOf('tel:')===0)gtag('event','click_tel',{link_url:h});else if(/wa\.me|
 })();
 /* over ons: vandaag in openingstijden */
 (function(){var t=document.querySelector('.ab3-ot');if(!t)return;try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var d=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(o.weekday)+1,m=(+o.hour%24)*60+(+o.minute),open=m>=480&&m<1320;var r=t.querySelector('tr[data-d="'+d+'"]');if(!r)return;r.classList.add('today');var c=r.querySelector('.ab3-now');c.innerHTML='<i></i>'+(open?'Nu geopend':'Nu gesloten');c.classList.toggle('open',open)}catch(e){}})();
+
+/* homepage keukenblok: stap voor stap door het voorbereiden, de tekening verandert mee */
+(function(){
+  var w=document.querySelector('.kb-play'); if(!w) return;
+  var st=w.querySelector('.ks-stage'), bs=[].slice.call(w.querySelectorAll('.kb-st2 button')), d=w.querySelector('.kb-desc'), i=0, t=0, user=false, vis=false,
+      rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!st||!bs.length) return;
+  function go(n){
+    i=n; bs.forEach(function(b,j){b.classList.toggle('on',j===n);b.setAttribute('aria-pressed',j===n?'true':'false')});
+    st.dataset.st=bs[n].dataset.st; d.textContent=bs[n].dataset.d; d.style.animation='none'; void d.offsetWidth; d.style.animation='';
+    var b=bs[n]; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
+  }
+  function tick(){clearTimeout(t); if(user||!vis||rm) return; w.classList.add('auto'); t=setTimeout(function(){go((i+1)%bs.length);tick()},3600)}
+  bs.forEach(function(b,j){b.addEventListener('click',function(){user=true;clearTimeout(t);w.classList.remove('auto');go(j)})});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting; if(vis){go(i);tick()} else clearTimeout(t)})},{threshold:.35}).observe(w)}
+  go(0);
+})();

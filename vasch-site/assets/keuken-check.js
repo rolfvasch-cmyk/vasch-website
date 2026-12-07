@@ -11,9 +11,24 @@
     svg.querySelectorAll('[data-k]').forEach(function(e){e.classList.toggle('on',!!on[e.dataset.k])});
     svg.classList.toggle('all',!!all);
   }
+  /* inzoomen: de tekening schuift per vraag (en per gekozen apparaat) naar het juiste onderdeel */
+  var FULL=[0,-10,900,520], VB=FULL.slice(), anim=0, RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var Z={inductie:[420,300,380,220],oven:[390,320,380,220],combi:[390,320,380,220],vaat:[110,300,380,220],quooker:[0,290,380,220],
+         koel:[520,170,380,220],kap:[360,-10,380,220],licht:[60,-10,380,220],wcd:[190,190,380,220],kast:[0,96,330,190],eiland:null,full:null};
+  function setVB(v){VB=v;svg.setAttribute('viewBox',v.map(function(x){return Math.round(x*10)/10}).join(' '));var z=FULL[2]/v[2];svg.style.setProperty('--kz',z.toFixed(3));svg.style.setProperty('--lbfs',(z>1.05?28/z:17).toFixed(2)+'px')}
+  function zoom(k){
+    var t=(k&&Z[k])||FULL, f=VB.slice(), t0=null, D=RM?1:850;
+    svg.querySelectorAll('.foc').forEach(function(e){e.classList.remove('foc')});
+    svg.classList.toggle('zoomed',!!(k&&Z[k]));
+    if(k&&Z[k]){svg.querySelectorAll('[data-k="'+(k==='combi'?'oven':k)+'"]').forEach(function(e){e.classList.add('foc','on')})}
+    cancelAnimationFrame(anim);
+    function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/D),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+      setVB(f.map(function(x,i){return x+(t[i]-x)*e}));if(p<1)anim=requestAnimationFrame(step)}
+    anim=requestAnimationFrame(step);
+  }
   function lock(on){
     H.classList.toggle('kh-lock',on); root.classList.toggle('is-full',on);
-    if(!on){root.dataset.state='intro';root.dataset.f='';card.hidden=true;light([],false)}
+    if(!on){root.dataset.state='intro';root.dataset.f='';card.hidden=true;light([],false);zoom(null)}
   }
   function show(i){
     cur=i; root.dataset.state='q'; card.hidden=false; res.hidden=true;
@@ -22,10 +37,10 @@
     back.hidden=i===0; card.scrollTop=0;
     var h=qs[i].querySelector('h2'); h&&h.focus({preventScroll:true});
     light(apps(),false);
-    var F=['apps','inductie','main','main','main','all'][i]||'all';
-    root.dataset.f=F; svg.classList.remove('kf-in');void svg.getBoundingClientRect();svg.classList.add('kf-in');
-    if(F==='inductie'||F==='main'){svg.querySelectorAll('[data-k="'+F+'"]').forEach(function(e){e.classList.add('on')})}
+    var F=['apps','inductie','kast','kast','kast','all'][i]||'all';
+    root.dataset.f=F;
     if(F==='all')light(apps(),true);
+    zoom(F==='apps'||F==='all'?null:F);
   }
   function start(){lock(true);show(0)}
   root.querySelector('.kc2-start').addEventListener('click',start);
@@ -34,7 +49,7 @@
   back.addEventListener('click',function(){if(!res.hidden){show(qs.length-1);return}if(cur>0)show(cur-1)});
   root.addEventListener('change',function(e){
     var t=e.target;
-    if(t.name==='app'){light(apps(),false);return}
+    if(t.name==='app'){light(apps(),false);zoom(t.checked?t.value:null);return}
     if(t.type==='radio'){A[t.name]=t.value;setTimeout(function(){show(cur+1)},260)}
   });
   root.querySelectorAll('.kq-next').forEach(function(b){b.addEventListener('click',function(){if(cur<qs.length-1)show(cur+1);else result()})});
@@ -49,7 +64,7 @@
     var a=apps(), ded=a.filter(function(k){return NAMES[k]}), wcd=ded.length>=3?2:1, n=ded.length+wcd;
     root.dataset.state='res'; qs.forEach(function(q){q.hidden=true}); res.hidden=false; back.hidden=false; card.scrollTop=0;
     seg.forEach(function(s){s.className='done'});
-    light(a,true);
+    light(a,true); zoom(null);
     document.getElementById('kcn').textContent=n;
     var L=document.getElementById('kcl'); L.innerHTML='';
     li(L,wcd===2?'2 groepen stopcontacten boven het werkblad':'Groep stopcontacten boven het werkblad');

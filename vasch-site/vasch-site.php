@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261207.1746
+ * Version: 2.20261207.1747
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '5b5db4ca');
+define('VASCH_VER', 'f4d4e07d');
 define('VASCH_DIR', __DIR__);
 /* ontvanger van aanvragen: in te stellen onder Instellingen > Van Asch website (standaard aanvraag@vasch.nl) */
 define('VASCH_MAIL_DEFAULT', 'aanvraag@vasch.nl');
@@ -765,12 +765,12 @@ function vasch_mail_klant($naam, $form, $dienst, $pairs, $notes, $nr = '') {
     foreach (['vca' => 'VCA', 'nen-1010' => 'NEN 1010', 'nen-3140' => 'NEN 3140'] as $kf => $alt) $keur .= '<img src="' . esc_url($A . '/img/keur/' . $kf . '.png') . '" alt="' . $alt . '" height="34" style="height:34px;width:auto;margin:0 10px;vertical-align:middle">';
     return '<div style="background:#eef2f0;padding:24px 10px;' . $F . '">'
         . '<table role="presentation" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;margin:0 auto;background:#ffffff;border-collapse:separate;border-radius:14px;overflow:hidden">'
-        . '<tr><td style="background:#ffffff;padding:18px 24px 14px;text-align:center"><img src="' . esc_url($A . '/img/logo-mail.gif') . '" alt="Van Asch Elektrotechniek" width="210" style="display:inline-block;width:210px;height:auto"></td></tr>'
+        . '<tr><td style="background:#ffffff;padding:18px 24px 14px;text-align:center"><img src="' . esc_url($A . '/img/mail/logo-van-asch.png') . '" alt="Van Asch Elektrotechniek" width="210" style="display:inline-block;width:210px;height:auto"></td></tr>'
         . '<tr><td style="background:#0e2a21;background-image:radial-gradient(80% 120% at 90% 0%,#1d5a45 0%,#0e2a21 65%);padding:30px 28px 26px;border-top:4px solid #f2b200;color:#ffffff">'
         . '<div style="font-size:26px;line-height:1.2;font-weight:700;color:#ffffff">' . $fill($c['kop']) . '</div>'
         . '<div style="margin-top:10px;font-size:15px;line-height:1.6;color:#d6e6df">' . $intro . '</div>'
         . ($nr ? '<div style="margin-top:16px"><span style="display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:13px;color:#d6e6df">Aanvraagnummer <b style="color:#ffd98a;letter-spacing:.02em">' . esc_html($nr) . '</b></span></div>' : '')
-        . ($is_cb ? '' : '<img src="' . esc_url($A . '/img/mail/animatie-licht-aan.gif') . '" alt="Van Asch Elektrotechniek: van meterkast tot licht aan" width="544" style="display:block;width:100%;max-width:544px;height:auto;margin:20px 0 0;border-radius:12px;border:1px solid rgba(255,255,255,.12)">')
+        . ($is_cb ? '' : '<img src="' . esc_url($A . '/img/mail/licht-aan.jpg') . '" alt="Van Asch Elektrotechniek: van meterkast tot licht aan" width="544" style="display:block;width:100%;max-width:544px;height:auto;margin:20px 0 0;border-radius:12px;border:1px solid rgba(255,255,255,.12)">')
         . $bar . '</td></tr>'
         . '<tr><td style="padding:28px 28px 8px;font-size:15px;line-height:1.6;color:#16241f">'
         . ($is_cb ? '' : '<div style="margin:0 0 14px;font-size:17px;font-weight:700">Zo gaat het nu verder</div><table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse">' . $stappen . '</table>')
@@ -1025,7 +1025,7 @@ function vasch_mail_vervolg($soort, $naam, $nr, $dienst) {
     }
     return '<div style="background:#eef2f0;padding:24px 10px;font-family:Arial,Helvetica,sans-serif">'
         . '<table role="presentation" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;margin:0 auto;background:#ffffff;border-collapse:separate;border-radius:14px;overflow:hidden">'
-        . '<tr><td style="padding:18px 24px 14px;text-align:center"><img src="' . esc_url($A . '/img/logo-mail.gif') . '" alt="Van Asch Elektrotechniek" width="210" style="display:inline-block;width:210px;height:auto"></td></tr>'
+        . '<tr><td style="padding:18px 24px 14px;text-align:center"><img src="' . esc_url($A . '/img/mail/logo-van-asch.png') . '" alt="Van Asch Elektrotechniek" width="210" style="display:inline-block;width:210px;height:auto"></td></tr>'
         . '<tr><td style="background:#0e2a21;background-image:radial-gradient(80% 120% at 90% 0%,#1d5a45 0%,#0e2a21 65%);padding:30px 28px;border-top:4px solid #f2b200;color:#ffffff"><div style="font-size:24px;line-height:1.25;font-weight:700">' . $kop . '</div>'
         . ($nr ? '<div style="margin-top:14px"><span style="display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 13px;font-size:13px;color:#d6e6df">Aanvraagnummer <b style="color:#ffd98a">' . esc_html($nr) . '</b></span></div>' : '') . $extra . '</td></tr>'
         . '<tr><td style="padding:28px;font-size:15px;line-height:1.65;color:#16241f">' . $tekst . '<div style="margin:24px 0 4px">' . $knop . '</div>'

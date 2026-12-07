@@ -39,6 +39,9 @@
 - Google Ads: betaalmethode/onbetaalde facturen, belextensie afgekeurd (melden aan Rolf).
 - Overige GBP-profielen in account: 033laadpalen.nl, Prestige Elektrotechniek, Thuisaccusnel (2x, 1 dubbel), Laadpuntsnel.
 
+- 7 dec 17:30 MAIL VIA BREVO LIVE: gratis Brevo-account (Rolf), domein vasch.nl geauthenticeerd (DNS via login.wpprovider.nl > dienst vasch.nl > DNS Management: TXT brevo-code, CNAME brevo1/brevo2._domainkey → b1/b2.vasch-nl.dkim.brevo.com., bestaande DMARC aangepast naar 'v=DMARC1; p=none; sp=none; rua=mailto:rua@dmarc.brevo.com'; MX/SPF/x._domainkey ongewijzigd). SMTP smtp-relay.brevo.com:587, login c72b01001@smtp-brevo.com, sleutel door Rolf zelf ingevuld (sleutel verloopt na 1 jaar of 90 dagen zonder gebruik). mail-tester 8,8/10 (aftrek: Brevo-telpixel zonder alt, Hostkarma brown op Brevo-IP, From/bounce-domein verschil). DirectAdmin-login werkt niet met e-mail: gebruik klantenportaal login.wpprovider.nl (One Click Login).
+- 7 dec: alle aanvraagmails (intern, klantbevestiging, vervolgmails, testmails) vanaf en met antwoordadres aanvraag@vasch.nl (constante VASCH_MAIL_FROM); ontvangst blijft aanvraag@vasch.nl; footer klantmail, bedankt- en offertepagina verwijzen naar aanvraag@. Mailboxen bij wpprovider: aanvraag@, administratie@, info@, rolf@.
+
 ## Oorspronkelijke volgorde na WP-koppeling
 1. Plugin uploaden/vervangen, LiteSpeed-cache legen, één keer WP-admin openen (Yoast-sync).
 2. Mailroute testen (testaanvraag → aanvraag@vasch.nl; zoeken naar rolf@laadpuntsnel.nl).

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261207.1801
+ * Version: 2.20261207.1806
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
@@ -447,7 +447,7 @@ add_action('admin_post_vasch_mail_tester', function () {
     if (!current_user_can('manage_options')) wp_die('Geen toegang');
     $to = sanitize_email($_GET['to'] ?? ''); $w = sanitize_key($_GET['w'] ?? 'klant');
     if (!preg_match('~@(srv\d+\.)?mail-tester\.com$~', $to)) wp_die('Alleen mail-tester.com');
-    $from = 'From: "Rolf van Asch | Van Asch Elektrotechniek" <' . VASCH_MAIL_FROM . '>';
+    $from = 'From: "Van Asch Elektrotechniek" <' . VASCH_MAIL_FROM . '>';
     [$d, $pairs, $notes] = vasch_mail_sample('thuisbatterij'); $nr = vasch_voorbeeld_nr();
     if ($w === 'intern') $ok = wp_mail($to, 'Nieuwe offerteaanvraag ' . $nr . ' – Jan Jansen – ' . $d, vasch_mail_intern('Offerte', 'Jan Jansen', $d, $pairs, $notes, 'jan@voorbeeld.nl', '06 12345678', admin_url(), $nr), ['Content-Type: text/html; charset=UTF-8', $from, 'Reply-To: Jan Jansen <jan@voorbeeld.nl>']);
     else $ok = wp_mail($to, vasch_mail_cfg()['onderwerp'] . ' (' . $nr . ')', vasch_mail_klant('Jan Jansen', 'Offerte', $d, $pairs, $notes, $nr), ['Content-Type: text/html; charset=UTF-8', $from, 'Reply-To: Van Asch Elektrotechniek <' . VASCH_MAIL_FROM . '>'], vasch_mail_bijlagen($d, 'Offerte'));
@@ -645,7 +645,7 @@ function vasch_mail_defaults() {
         'storing_t' => 'Is het spoed?', 'storing' => 'Bel ons direct, ook \'s avonds en in het weekend. Foto\'s van de meterkast helpen ons de oorzaak sneller te vinden.',
         'algemeen_doc' => '', 'thuisbatterij_doc' => '', 'keuken_doc' => '', 'zakelijk_doc' => '', 'storing_doc' => '',
         'reviews' => '1', 'reviews_score' => '4,9', 'reviews_tekst' => 'Gemiddeld uit 77 Google-reviews van onze klanten (via ons zusterbedrijf Laadpuntsnel)', 'reviews_link' => 'https://share.google/sDWwsvbrtWpIWtB0k',
-        'groet' => 'Met vriendelijke groet,', 'naam' => 'Rolf van Asch', 'functie' => 'Van Asch Elektrotechniek',
+        'groet' => 'Met vriendelijke groet,', 'naam' => 'Namens het team van Van Asch Elektrotechniek', 'functie' => '',
         'av' => '1', 'brochure_bijlage' => '1', 'fotos' => '1',
         'herinnering_aan' => '1', 'herinnering_dagen' => '3', 'herinnering_onderwerp' => 'Heeft u nog vragen over uw offerte? ({nummer})',
         'herinnering_kop' => 'Heeft u nog vragen, {voornaam}?',
@@ -663,6 +663,9 @@ Wilt u anderen helpen met een korte review op Google? Het kost u een minuut en h
 function vasch_mail_cfg() {
     $d = vasch_mail_defaults(); $o = get_option('vasch_mailcfg', []);
     if (is_array($o)) foreach ($o as $k => $v) if (array_key_exists($k, $d) && $k[0] !== '_' && trim((string) $v) !== '') $d[$k] = $v;
+    // ondertekening namens het team (niet meer persoonlijk)
+    if (in_array(trim($d['naam']), ['Rolf van Asch', 'Rolf'], true)) { $d['naam'] = 'Namens het team van Van Asch Elektrotechniek'; }
+    if (trim($d['functie']) === 'Van Asch Elektrotechniek') $d['functie'] = '';
     return $d;
 }
 function vasch_mail_group($dienst, $form) {
@@ -750,12 +753,12 @@ function vasch_mail_klant($naam, $form, $dienst, $pairs, $notes, $nr = '') {
         . '<tr><td bgcolor="#f2b200" style="background-color:#f2b200;height:4px;line-height:4px;font-size:4px">&nbsp;</td></tr>'
         . '<tr><td bgcolor="#ffffff" style="background-color:#ffffff;padding:8px 28px 24px">'
         . $stappen . $tip . $tabel . $downloads . $rev . $spoed
-        . '<p style="margin:24px 0 0;' . $F . 'font-size:15px;line-height:22px;color:#16241f">' . esc_html($c['groet']) . '<br><b>' . esc_html($c['naam']) . '</b><br><span style="color:#5a6a64">' . esc_html($c['functie']) . '</span></p>'
+        . '<p style="margin:24px 0 0;' . $F . 'font-size:15px;line-height:22px;color:#16241f">' . esc_html($c['groet']) . '<br><b>' . esc_html($c['naam']) . '</b>' . ($c['functie'] !== '' ? '<br><span style="color:#5a6a64">' . esc_html($c['functie']) . '</span>' : '') . '</p>'
         . '</td></tr>'
         . '<tr><td bgcolor="#0e2a21" align="center" style="background-color:#0e2a21;padding:18px 24px;' . $F . 'font-size:12px;line-height:19px;color:#b9d3c8">'
         . '<b style="color:#ffffff">Van Asch Elektrotechniek</b> &middot; Bitterkruid 23, 3824 ND Amersfoort<br>'
         . '<a href="tel:+31853039293" style="color:#ffd98a;text-decoration:none">085 303 92 93</a> &middot; <a href="mailto:aanvraag@vasch.nl" style="color:#ffd98a;text-decoration:none">aanvraag@vasch.nl</a> &middot; <a href="https://vasch.nl" style="color:#ffd98a;text-decoration:none">vasch.nl</a><br>'
-        . 'Gecertificeerd volgens NEN 1010, NEN 3140 en VCA &middot; KvK 78403855</td></tr>'
+        . '<span style="color:#8fb0a3">Op al onze offertes en opdrachten zijn onze <a href="' . esc_url($avpdf) . '" style="color:#b9d3c8">algemene voorwaarden</a> van toepassing.<br>&copy; ' . esc_html(wp_date('Y')) . ' Van Asch Elektrotechniek B.V. &middot; Alle rechten voorbehouden &middot; KvK 78403855</span></td></tr>'
         . '</table></td></tr></table>';
 }
 
@@ -873,7 +876,7 @@ function vasch_aanvraag(WP_REST_Request $r) {
     elseif (strpos($fl, 'check') !== false) $soort = 'Nieuwe ' . $fl;
     else $soort = 'Nieuwe aanvraag';
     $mail_subject = $soort . ' ' . $nr . ' – ' . $naam . ($dienst ? ' – ' . $dienst : '') . ($plaats ? ' – ' . $plaats : '');
-    $from = 'From: "Rolf van Asch | Van Asch Elektrotechniek" <' . VASCH_MAIL_FROM . '>';
+    $from = 'From: "Van Asch Elektrotechniek" <' . VASCH_MAIL_FROM . '>';
     $headers = ['Content-Type: text/html; charset=UTF-8', $from];
     if ($email) $headers[] = 'Reply-To: ' . str_replace(['"', "\r", "\n"], '', $naam) . ' <' . $email . '>';
     $sent = wp_mail(vasch_mail_to(), $mail_subject, $html, $headers, $att);
@@ -961,7 +964,7 @@ add_action('init', function () { if (!wp_next_scheduled('vasch_vervolgmails')) w
 add_action('vasch_vervolgmails', 'vasch_vervolgmails_run');
 function vasch_vervolgmails_run() {
     $c = vasch_mail_cfg(); $nu = time();
-    $from = ['Content-Type: text/html; charset=UTF-8', 'From: "Rolf van Asch | Van Asch Elektrotechniek" <' . VASCH_MAIL_FROM . '>', 'Reply-To: Van Asch Elektrotechniek <' . VASCH_MAIL_FROM . '>'];
+    $from = ['Content-Type: text/html; charset=UTF-8', 'From: "Van Asch Elektrotechniek" <' . VASCH_MAIL_FROM . '>', 'Reply-To: Van Asch Elektrotechniek <' . VASCH_MAIL_FROM . '>'];
     $uur = (int) wp_date('G', $nu); if ($uur < 9 || $uur > 19) return; // alleen overdag versturen
     $q = get_posts(['post_type' => 'vasch_aanvraag', 'post_status' => 'any', 'numberposts' => 50, 'meta_query' => [['key' => '_vasch_status', 'value' => ['offerte', 'opgeleverd'], 'compare' => 'IN']]]);
     foreach ($q as $p) {
@@ -998,7 +1001,7 @@ function vasch_mail_vervolg($soort, $naam, $nr, $dienst) {
         . '<tr><td style="background:#0e2a21;background-image:radial-gradient(80% 120% at 90% 0%,#1d5a45 0%,#0e2a21 65%);padding:30px 28px;border-top:4px solid #f2b200;color:#ffffff"><div style="font-size:24px;line-height:1.25;font-weight:700">' . $kop . '</div>'
         . ($nr ? '<div style="margin-top:14px"><span style="display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 13px;font-size:13px;color:#d6e6df">Aanvraagnummer <b style="color:#ffd98a">' . esc_html($nr) . '</b></span></div>' : '') . $extra . '</td></tr>'
         . '<tr><td style="padding:28px;font-size:15px;line-height:1.65;color:#16241f">' . $tekst . '<div style="margin:24px 0 4px">' . $knop . '</div>'
-        . '<p style="margin:24px 0 0">' . esc_html($c['groet']) . '<br><b>' . esc_html($c['naam']) . '</b><br><span style="color:#5a6a64">' . esc_html($c['functie']) . '</span></p></td></tr>'
+        . '<p style="margin:24px 0 0">' . esc_html($c['groet']) . '<br><b>' . esc_html($c['naam']) . '</b>' . ($c['functie'] !== '' ? '<br><span style="color:#5a6a64">' . esc_html($c['functie']) . '</span>' : '') . '</p></td></tr>'
         . '<tr><td style="background:#0e2a21;padding:18px 28px;text-align:center;font-size:12px;line-height:1.7;color:#9fc2b4"><b style="color:#ffffff">Van Asch Elektrotechniek</b> &middot; Bitterkruid 23, 3824 ND Amersfoort<br><a href="tel:+31853039293" style="color:#ffd98a;text-decoration:none">085 303 92 93</a> &middot; <a href="mailto:aanvraag@vasch.nl" style="color:#ffd98a;text-decoration:none">aanvraag@vasch.nl</a> &middot; <a href="https://vasch.nl" style="color:#ffd98a;text-decoration:none">vasch.nl</a></td></tr>'
         . '</table></div>';
 }
@@ -1024,7 +1027,7 @@ add_action('admin_post_vasch_mail_test', function () {
     $g = sanitize_key($_POST['g'] ?? 'algemeen'); [$d, $pairs, $notes] = vasch_mail_sample($g);
     $to = wp_get_current_user()->user_email; $c = vasch_mail_cfg();
     $ok = wp_mail($to, '[TEST] ' . $c['onderwerp'] . ' (' . vasch_voorbeeld_nr() . ')', vasch_mail_klant('Jan Jansen', 'Offerte', $d, $pairs, $notes, vasch_voorbeeld_nr()),
-        ['Content-Type: text/html; charset=UTF-8', 'From: "Rolf van Asch | Van Asch Elektrotechniek" <' . VASCH_MAIL_FROM . '>'], vasch_mail_bijlagen($d, 'Offerte'));
+        ['Content-Type: text/html; charset=UTF-8', 'From: "Van Asch Elektrotechniek" <' . VASCH_MAIL_FROM . '>'], vasch_mail_bijlagen($d, 'Offerte'));
     wp_safe_redirect(add_query_arg(['page' => 'vasch-mail', 'test' => $ok ? 'ok' : 'fout', 'to' => rawurlencode($to)], admin_url('options-general.php'))); exit;
 });
 function vasch_mail_settings_page() {
@@ -1124,7 +1127,7 @@ function vasch_settings_page() {
         $to = sanitize_email(wp_unslash($_POST['vasch_mtest_to'] ?? ''));
         if (is_email($to)) {
             [$d, $pairs, $notes] = vasch_mail_sample('thuisbatterij'); $nr = vasch_voorbeeld_nr();
-            $ok = wp_mail($to, vasch_mail_cfg()['onderwerp'] . ' (' . $nr . ')', vasch_mail_klant('Jan Jansen', 'Offerte', $d, $pairs, $notes, $nr), ['Content-Type: text/html; charset=UTF-8', 'From: "Rolf van Asch | Van Asch Elektrotechniek" <' . VASCH_MAIL_FROM . '>', 'Reply-To: Van Asch Elektrotechniek <' . VASCH_MAIL_FROM . '>'], vasch_mail_bijlagen($d, 'Offerte'));
+            $ok = wp_mail($to, vasch_mail_cfg()['onderwerp'] . ' (' . $nr . ')', vasch_mail_klant('Jan Jansen', 'Offerte', $d, $pairs, $notes, $nr), ['Content-Type: text/html; charset=UTF-8', 'From: "Van Asch Elektrotechniek" <' . VASCH_MAIL_FROM . '>', 'Reply-To: Van Asch Elektrotechniek <' . VASCH_MAIL_FROM . '>'], vasch_mail_bijlagen($d, 'Offerte'));
             echo $ok ? '<div class="updated"><p>Testmail verstuurd naar ' . esc_html($to) . '.</p></div>' : '<div class="error"><p>Testmail mislukt: ' . esc_html(get_option('vasch_mail_fout', '')) . '</p></div>';
         }
     }

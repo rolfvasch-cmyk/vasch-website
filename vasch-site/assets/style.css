@@ -3088,3 +3088,22 @@ main h1,main h2,main h3{overflow-wrap:break-word}main h1{hyphens:auto;-webkit-hy
 .kb-usp li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2px solid var(--y);border-bottom:2px solid var(--y);transform:rotate(-45deg)}
 .kb-play .ks-stage{width:100%}
 @media (max-width:640px){.kb-st2{grid-template-columns:1fr 1fr}.kb-st2 button{font-size:15px}}
+/* keuken-check: duidelijkere tekening in een kader, met water en onderschrift */
+.kc2.is-full .kc2-v{position:relative;background:radial-gradient(120% 90% at 30% 40%,#14402f,#0b2a21 72%);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px 18px 54px;overflow:hidden}
+.kc2.is-full .kc2-v svg{overflow:hidden}
+.kc2 .kl-k .ln{stroke-width:calc(2.6px / var(--kz,1));opacity:.95}
+.kc2 .kl-k .cb{stroke-width:calc(3.4px / var(--kz,1))}
+.kc2 .kl-k.zoomed .cb.foc{stroke:#ffd23f;stroke-width:calc(5px / var(--kz,1));opacity:1}
+.kc2 .kl-k.zoomed .ln{opacity:.6}
+.kc2 .kl-k.zoomed [data-k].on:not(.foc):not(.kast){opacity:.12}
+.kc2 .kl-k .wl{opacity:0;transition:opacity .45s}
+.kc2 .kl-k .wl.on{opacity:1}
+.kl .wl path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:calc(3.4px / var(--kz,1))}
+.kl .wl .wl-k{stroke:#5ab4ff}.kl .wl .wl-w{stroke:#ff8a6b}.kl .wl .wl-a{stroke:#9fb3ad;stroke-width:calc(6px / var(--kz,1))}
+.kl .wl-p{fill:#fff}
+.kc2-cap{display:none}
+.kc2.is-full .kc2-cap{display:flex;position:absolute;left:20px;right:20px;bottom:16px;margin:0;gap:10px;align-items:center;font-size:15px;line-height:1.35;color:#e9f2ee;font-weight:500}
+.kc2.is-full .kc2-cap::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--y);box-shadow:0 0 0 4px rgba(255,210,63,.2);flex:none}
+@media (max-width:1000px){.kc2.is-full .kc2-v{padding:8px 8px 34px;border-radius:14px;max-height:none}.kc2.is-full .kc2-v svg{max-height:calc(28vh - 40px)}.kc2.is-full .kc2-cap{font-size:13px;left:12px;right:12px;bottom:10px}}
+.kc2 .kl-k:not(.zoomed) .lb[data-k=water]{display:none}
+@media (max-width:1000px){.kc2.is-full .kc2-v{padding-bottom:46px}}

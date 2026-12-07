@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261207.1806
+ * Version: 2.20261207.1831
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
@@ -524,6 +524,42 @@ add_action('init', function () {
     if ($p === '/sitemap.xml') { vasch_sitemap(); exit; }
     if (preg_match('~^/([a-z0-9_-]*sitemap[a-z0-9_-]*\.xml|wp-sitemap[a-z0-9_-]*\.xml)$~', $p)) { wp_redirect(home_url('/sitemap.xml'), 301); exit; }
 }, 0);
+/* ---------- IndexNow: Bing (en daarmee ook ChatGPT-zoeken, DuckDuckGo, Yahoo) direct laten weten wat er nieuw is ---------- */
+define('VASCH_INDEXNOW_KEY', '5ad17fe5a62580f6b83e35e592003434');
+add_action('init', function () {
+    $p = strtok($_SERVER['REQUEST_URI'] ?? '', '?');
+    if ($p === '/' . VASCH_INDEXNOW_KEY . '.txt') { header('Content-Type: text/plain; charset=UTF-8'); echo VASCH_INDEXNOW_KEY; exit; }
+}, 0);
+function vasch_sitemap_urls() {
+    $u = [];
+    foreach (array_keys(vasch_manifest()) as $s) if ($s !== 'bedankt') $u[] = vasch_url($s);
+    if (function_exists('vasch_pj_posts')) foreach (vasch_pj_posts() as $pp) $u[] = $pp->post_name ? home_url('/projecten/' . $pp->post_name . '/') : get_permalink($pp);
+    return array_values(array_unique($u));
+}
+function vasch_indexnow($urls) {
+    $urls = array_values(array_filter(array_unique((array) $urls)));
+    if (!$urls || !vasch_is_live()) return 0;
+    $ok = 0;
+    foreach (array_chunk($urls, 1000) as $part) {
+        $r = wp_remote_post('https://api.indexnow.org/indexnow', ['timeout' => 15, 'headers' => ['Content-Type' => 'application/json; charset=utf-8'],
+            'body' => wp_json_encode(['host' => wp_parse_url(home_url(), PHP_URL_HOST), 'key' => VASCH_INDEXNOW_KEY, 'keyLocation' => home_url('/' . VASCH_INDEXNOW_KEY . '.txt'), 'urlList' => $part])]);
+        $code = is_wp_error($r) ? $r->get_error_message() : wp_remote_retrieve_response_code($r);
+        update_option('vasch_indexnow_laatst', wp_date('d-m-Y H:i') . ' – ' . count($part) . ' URL\'s – antwoord ' . $code, false);
+        if (!is_wp_error($r) && in_array((int) $code, [200, 202], true)) $ok += count($part);
+    }
+    return $ok;
+}
+// bij opslaan van een project of pagina direct melden
+add_action('save_post', function ($id, $post) {
+    if (wp_is_post_revision($id) || $post->post_status !== 'publish' || !in_array($post->post_type, ['vasch_project', 'page', 'post'], true)) return;
+    $url = $post->post_type === 'vasch_project' && $post->post_name ? home_url('/projecten/' . $post->post_name . '/') : get_permalink($post);
+    vasch_indexnow([$url, home_url('/projecten/')]);
+}, 20, 2);
+// alles in één keer melden (beheerder)
+add_action('admin_post_vasch_indexnow_alles', function () {
+    if (!current_user_can('manage_options')) wp_die('Geen toegang');
+    wp_send_json(['ok' => vasch_indexnow(vasch_sitemap_urls()), 'laatst' => get_option('vasch_indexnow_laatst')]);
+});
 add_filter('robots_txt', function ($out) {
     if (!vasch_is_live()) return $out;
     $out = preg_replace('~^Sitemap:.*$\R?~mi', '', $out);

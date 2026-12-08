@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261208.0821
+ * Version: 2.20261208.0833
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '7292020a');
+define('VASCH_VER', '026e2471');
 
 /* www.vasch.nl -> vasch.nl (301), zodat Google één versie van de site ziet */
 add_action('init', function () {
@@ -354,7 +354,7 @@ function vasch_output($p, $main) {
 <?php if ($desc): ?><meta name="description" content="<?php echo esc_attr(html_entity_decode($desc, ENT_QUOTES, 'UTF-8')); ?>">
 <?php endif; ?>
 <?php if ($noindex): ?><meta name="robots" content="noindex,follow">
-<?php elseif ($canon): ?><link rel="canonical" href="<?php echo esc_url($canon); ?>">
+<?php elseif ($canon): ?><link rel="canonical" href="<?php echo esc_url($canon); ?>"><link rel="alternate" hreflang="nl-NL" href="<?php echo esc_url($canon); ?>"><link rel="alternate" hreflang="x-default" href="<?php echo esc_url($canon); ?>">
 <?php endif; ?>
 <meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:site_name" content="Van Asch Elektrotechniek">
 <meta property="og:title" content="<?php echo esc_attr(html_entity_decode($title, ENT_QUOTES, 'UTF-8')); ?>">

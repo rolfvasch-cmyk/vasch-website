@@ -2,13 +2,21 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261207.2005
+ * Version: 2.20261208.0821
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '034f8896');
+define('VASCH_VER', '7292020a');
+
+/* www.vasch.nl -> vasch.nl (301), zodat Google één versie van de site ziet */
+add_action('init', function () {
+    $h = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+    if (strpos($h, 'www.') !== 0 || (defined('WP_CLI') && WP_CLI) || wp_doing_cron()) return;
+    $base = untrailingslashit(home_url()); if (stripos($base, '://www.') !== false) return;
+    wp_redirect($base . ($_SERVER['REQUEST_URI'] ?? '/'), 301, 'Van Asch'); exit;
+}, 0);
 define('VASCH_DIR', __DIR__);
 /* ontvanger van aanvragen: in te stellen onder Instellingen > Van Asch website (standaard aanvraag@vasch.nl) */
 define('VASCH_MAIL_DEFAULT', 'aanvraag@vasch.nl');

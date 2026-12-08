@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261208.0833
+ * Version: 2.20261208.0840
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
@@ -537,7 +537,28 @@ define('VASCH_INDEXNOW_KEY', '5ad17fe5a62580f6b83e35e592003434');
 add_action('init', function () {
     $p = strtok($_SERVER['REQUEST_URI'] ?? '', '?');
     if ($p === '/' . VASCH_INDEXNOW_KEY . '.txt') { header('Content-Type: text/plain; charset=UTF-8'); echo VASCH_INDEXNOW_KEY; exit; }
+    if ($p === '/llms.txt') { header('Content-Type: text/plain; charset=UTF-8'); header('X-Robots-Tag: noindex'); echo vasch_llms_txt(); exit; }
 }, 0);
+/* llms.txt: korte wegwijzer voor AI-assistenten (ChatGPT, Claude, Perplexity) */
+function vasch_llms_txt() {
+    $m = vasch_manifest(); $t = function ($x) { return trim(explode('|', html_entity_decode((string) $x, ENT_QUOTES, 'UTF-8'))[0]); };
+    $d = function ($x) { return trim(html_entity_decode((string) $x, ENT_QUOTES, 'UTF-8')); };
+    $o = "# Van Asch Elektrotechniek\n\n> Gecertificeerd elektrotechnisch installatiebedrijf en elektricien uit Amersfoort (Van Asch Elektrotechniek B.V.). Werkt voor particulieren, bedrijven, VvE's en aannemers in Amersfoort en Midden-Nederland: groepenkast vervangen en uitbreiden, elektra aanleggen, krachtstroom en kookgroepen, keuken voorbereiden (sloop, elektra, water, stucwerk, schilderwerk), thuisbatterijen, verlichting, beveiliging, NEN 3140-inspecties en beheer en onderhoud. Storingsdienst 24/7.\n\n";
+    $o .= "- Adres: Bitterkruid 23, 3824 ND Amersfoort\n- Telefoon: 085 303 92 93 (ook voor storingen, dag en nacht)\n- E-mail: info@vasch.nl\n- KvK: 78403855\n- Werkt volgens NEN 1010 en NEN 3140, VCA-gecertificeerd\n- Vaste prijs vooraf; offerte aanvragen via " . vasch_url('offerte') . "\n- Reactie meestal binnen 1 werkdag\n- Laadpalen via zusterbedrijf Laadpuntsnel: https://laadpuntsnel.nl/\n\n";
+    $g = ['Belangrijkste pagina\'s' => [], 'Diensten' => [], 'Werkgebied' => [], 'Kennisbank' => []];
+    $top = ['', 'elektricien-amersfoort', 'diensten', 'werkwijze', 'over-ons', 'projecten', 'contact', 'offerte', 'keuken-check'];
+    foreach ($m as $slug => $p) {
+        if (in_array($slug, ['bedankt'], true) || !empty($p['noindex'])) continue;
+        $line = '- [' . ($slug === '' ? 'Home' : $t($p['title'])) . '](' . vasch_url($slug) . ')' . (!empty($p['desc']) ? ': ' . $d($p['desc']) : '');
+        if (in_array($slug, $top, true)) $g['Belangrijkste pagina\'s'][] = $line;
+        elseif (strpos($slug, 'kennisbank') === 0) $g['Kennisbank'][] = $line;
+        elseif (strpos($slug, 'elektricien-') === 0 || preg_match('/-(amersfoort|leusden|soest|utrecht|nijkerk)$/', $slug) || $slug === 'werkgebied') $g['Werkgebied'][] = $line;
+        elseif (in_array($slug, ['privacy', 'cookies', 'algemene-voorwaarden', 'sitemap'], true)) continue;
+        else $g['Diensten'][] = $line;
+    }
+    foreach ($g as $h => $rows) if ($rows) $o .= '## ' . ($h === 'Kennisbank' ? 'Optional' : $h) . "\n\n" . implode("\n", $rows) . "\n\n";
+    return $o;
+}
 function vasch_sitemap_urls() {
     $u = [];
     foreach (array_keys(vasch_manifest()) as $s) if ($s !== 'bedankt') $u[] = vasch_url($s);

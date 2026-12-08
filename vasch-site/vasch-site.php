@@ -553,7 +553,7 @@ function vasch_llms_txt() {
         if (in_array($slug, $top, true)) $g['Belangrijkste pagina\'s'][] = $line;
         elseif (strpos($slug, 'kennisbank') === 0) $g['Kennisbank'][] = $line;
         elseif (strpos($slug, 'elektricien-') === 0 || preg_match('/-(amersfoort|leusden|soest|utrecht|nijkerk)$/', $slug) || $slug === 'werkgebied') $g['Werkgebied'][] = $line;
-        elseif (in_array($slug, ['privacy', 'cookies', 'algemene-voorwaarden', 'sitemap'], true)) continue;
+        elseif (preg_match('/^(privacy|cookie|algemene|sitemap)/', $slug)) continue;
         else $g['Diensten'][] = $line;
     }
     foreach ($g as $h => $rows) if ($rows) $o .= '## ' . ($h === 'Kennisbank' ? 'Optional' : $h) . "\n\n" . implode("\n", $rows) . "\n\n";

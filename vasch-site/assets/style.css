@@ -3107,3 +3107,7 @@ main h1,main h2,main h3{overflow-wrap:break-word}main h1{hyphens:auto;-webkit-hy
 @media (max-width:1000px){.kc2.is-full .kc2-v{padding:8px 8px 34px;border-radius:14px;max-height:none}.kc2.is-full .kc2-v svg{max-height:calc(28vh - 40px)}.kc2.is-full .kc2-cap{font-size:13px;left:12px;right:12px;bottom:10px}}
 .kc2 .kl-k:not(.zoomed) .lb[data-k=water]{display:none}
 @media (max-width:1000px){.kc2.is-full .kc2-v{padding-bottom:46px}}
+/* tikdoelen footer: minimaal 24px hoog en ruimte tot de volgende kop */
+.f4-d ul a{display:inline-block;min-height:24px;line-height:24px}
+.f4-d ul{margin-bottom:24px!important}
+.f4-d>summary{min-height:24px}

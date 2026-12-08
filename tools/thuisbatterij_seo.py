@@ -2,6 +2,8 @@
 import json,re,sys,html
 sys.path.insert(0,'/home/claude/vasch-website/tools')
 from thuisbatterij_kb import A, L, ul, P
+from thuisbatterij_kb2 import A as A2
+A={**A, **A2}
 C='/home/claude/vasch-website/vasch-site/content/'
 ARROW='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 CARD='<div class="kb-auth"><span class="kb-auth-i" aria-hidden="true">RvA</span><div><p class="kb-auth-n">Geschreven door Rolf van Asch</p><p>Eigenaar van Van Asch Elektrotechniek in Amersfoort. Wij werken volgens NEN 1010 en NEN 3140 en zijn VCA-gecertificeerd. Dit artikel is gebaseerd op wat wij dagelijks bij klanten in Amersfoort en omgeving tegenkomen. <a href="{{U}}/over-ons/">Meer over ons</a></p></div></div>'
@@ -85,8 +87,14 @@ if 'id="wat-kost-een-thuisbatterij"' not in t:
     toc=''.join(f'<li><a href="#{i}">{h}</a></li>' for i,h,_ in NEWSECS)
     t=t.replace('<li><a href="#zo-gaat-de-installatie">',toc+'<li><a href="#zo-gaat-de-installatie">',1)
     # wegwijzer naar alle artikelen, direct na 'Zo gaat de installatie'
-    rows=''.join(f'<a class="x-row" href="{{{{U}}}}/{k}/"><b>{A[k[11:]]["h1"]}</b><span></span>{ARROW}</a>' for k in keys)+f'<a class="x-row" href="{{{{U}}}}/kennisbank-salderen-stopt-thuisbatterij/"><b>Salderen stopt in 2027: is een thuisbatterij slim?</b><span></span>{ARROW}</a>'
-    t=re.sub(r'(<h2 id="zo-gaat-de-installatie">Zo gaat de installatie</h2><p>.*?</p>)',lambda m:m.group(1)+'<h2 id="alles-over-thuisbatterijen">Alles over thuisbatterijen</h2><div class="x-rows x-rows--1">'+rows+'</div>',t,count=1,flags=re.S)
+BR=['kennisbank-sigenergy-thuisbatterij','kennisbank-enphase-thuisbatterij','kennisbank-dyness-thuisbatterij','kennisbank-solis-thuisbatterij','kennisbank-pylontech-thuisbatterij']
+row=lambda k:f'<a class="x-row" href="{{{{U}}}}/{k}/"><b>{A[k[11:]]["h1"]}</b><span></span>{ARROW}</a>'
+qa=[k for k in keys if k not in BR]
+alles=('<h2 id="alles-over-thuisbatterijen">Alles over thuisbatterijen</h2><div class="x-rows x-rows--1">'+''.join(row(k) for k in qa)
+ +f'<a class="x-row" href="{{{{U}}}}/kennisbank-salderen-stopt-thuisbatterij/"><b>Salderen stopt in 2027: is een thuisbatterij slim?</b><span></span>{ARROW}</a></div>'
+ +'<h2 id="merken-uitgelegd">Merken uitgelegd</h2><div class="x-rows x-rows--1">'+''.join(row(k) for k in BR)+'</div>')
+t=re.sub(r'<h2 id="alles-over-thuisbatterijen">.*?(?=</article>)','',t,count=1,flags=re.S)
+t=re.sub(r'(<h2 id="zo-gaat-de-installatie">Zo gaat de installatie</h2><p>.*?</p>)',lambda m:m.group(1)+alles,t,count=1,flags=re.S)
 HUBFAQ=[('Is er subsidie voor een thuisbatterij?','Er is geen landelijke subsidie. Soms heeft een provincie of gemeente een eigen regeling met een beperkt budget.'),
  ('Moet ik mijn thuisbatterij aanmelden?','Ja. Een thuisbatterij van 0,8 kW of meer meldt u na de installatie aan bij Energieleveren.nl. Wij geven u de gegevens die u nodig heeft.'),
  ('Stekkerbatterij of vaste thuisbatterij?','Een stekkerbatterij is kleiner en eenvoudiger. Een vaste thuisbatterij kan meer vermogen leveren, is vaak uit te breiden en heeft soms noodstroom.'),

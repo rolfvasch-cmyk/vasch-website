@@ -284,3 +284,13 @@ if(h.indexOf('tel:')===0)gtag('event','click_tel',{link_url:h});else if(/wa\.me|
 /* Homepage: salderen-badge telt af tot 1 januari 2027, daarna 'gestopt' */
 (function(){var b=document.querySelector('[data-salderen]');if(!b)return;var end=new Date(2027,0,1),now=new Date(),d=Math.ceil((end-now)/864e5);
 if(d>1)b.textContent='Salderen stopt over '+d+' dagen';else if(d===1)b.textContent='Salderen stopt morgen';else b.textContent='Salderen is gestopt: sla uw zonnestroom op';})();
+/* Merkenslider: pijlen + rustig automatisch doorschuiven als hij in beeld is */
+(function(){document.querySelectorAll('[data-mrk]').forEach(function(w){var s=w.querySelector('.mrk-s'),p=w.querySelector('[data-mrk-prev]'),n=w.querySelector('[data-mrk-next]');if(!s)return;
+function step(){var c=s.querySelector('.mrk-c');return c?c.getBoundingClientRect().width+20:300}
+function go(d){var max=s.scrollWidth-s.clientWidth-2;if(d>0&&s.scrollLeft>=max)s.scrollTo({left:0,behavior:'smooth'});else if(d<0&&s.scrollLeft<=2)s.scrollTo({left:max,behavior:'smooth'});else s.scrollBy({left:d*step(),behavior:'smooth'})}
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,t=null,vis=false,hov=false,off=false;
+function stop(){clearInterval(t);t=null}
+function start(){if(rm||off||t||!vis)return;t=setInterval(function(){if(!hov&&document.visibilityState==='visible')go(1)},4000)}
+p&&p.addEventListener('click',function(){off=true;stop();go(-1)});n&&n.addEventListener('click',function(){off=true;stop();go(1)});
+s.addEventListener('mouseenter',function(){hov=true});s.addEventListener('mouseleave',function(){hov=false});s.addEventListener('focusin',function(){hov=true});s.addEventListener('focusout',function(){hov=false});s.addEventListener('touchstart',function(){off=true;stop()},{passive:true});
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;vis?start():stop()},{threshold:.3}).observe(s)}});})();

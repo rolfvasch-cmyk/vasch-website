@@ -3111,3 +3111,12 @@ main h1,main h2,main h3{overflow-wrap:break-word}main h1{hyphens:auto;-webkit-hy
 .f4-d ul a{display:inline-block;min-height:24px;line-height:24px}
 .f4-d ul{margin-bottom:24px!important}
 .f4-d>summary{min-height:24px}
+/* homepage thuisbatterij: links naar veelgestelde vragen */
+.tbh-more{margin:14px 0 0;font-size:15px;line-height:1.7;color:var(--muted)}
+.tbh-more span{font-weight:600;color:inherit;margin-right:4px}
+.tbh-more a{color:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-block;min-height:24px}
+.tbh-more a:hover{color:var(--ink)}
+/* genummerde lijsten in artikelen: cijfer in gele cirkel i.p.v. vinkje + nummer */
+.lf-a ol{list-style:none;counter-reset:lfo;padding-left:0}
+.lf-a ol>li{counter-increment:lfo;padding-left:32px}
+.lf-a ol>li::before{content:counter(lfo);background-image:none;width:20px;height:20px;top:4px;font-size:12px;font-weight:700;line-height:20px;text-align:center;color:#0e1d17}

@@ -281,3 +281,6 @@ if(h.indexOf('tel:')===0)gtag('event','click_tel',{link_url:h});else if(/wa\.me|
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting; if(vis){go(i);tick()} else clearTimeout(t)})},{threshold:.35}).observe(w)}
   go(0);
 })();
+/* Homepage: salderen-badge telt af tot 1 januari 2027, daarna 'gestopt' */
+(function(){var b=document.querySelector('[data-salderen]');if(!b)return;var end=new Date(2027,0,1),now=new Date(),d=Math.ceil((end-now)/864e5);
+if(d>1)b.textContent='Salderen stopt over '+d+' dagen';else if(d===1)b.textContent='Salderen stopt morgen';else b.textContent='Salderen is gestopt: sla uw zonnestroom op';})();

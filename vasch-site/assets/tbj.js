@@ -49,3 +49,14 @@ f('name',c.name);f('cap',nl(c.tot)+' kWh ('+nl(c.use)+' bruikbaar)');f('kw',(c.k
 f('extra',[c.gw?'noodstroom':'',c.dc?'DC-lader':''].filter(Boolean).join(', ')||'geen');var a=o4.querySelector('[data-q=cta]');a.href=a.href.split('&uitslag=')[0].replace(/&fase=\w/,'')+'&fase='+c.fase+'&uitslag='+encodeURIComponent('Keuzehulp thuisbatterij: '+c.u)}
 document.addEventListener('vasgc',fill);fill();
 })();
+/* tbki */
+(function(){var B=document.body,H=document.documentElement;if(!B.classList.contains('tbk-pre'))return;
+if(location.hash||/[?&]merk=/.test(location.search)||matchMedia('(prefers-reduced-motion:reduce)').matches){B.classList.remove('tbk-pre');return}
+var on=true;if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);H.classList.add('kh-lock');
+function block(e){if(on)e.preventDefault()}
+addEventListener('wheel',block,{passive:false});addEventListener('touchmove',block,{passive:false});
+addEventListener('keydown',function(e){if(on&&[32,33,34,35,36,38,40].indexOf(e.keyCode)>-1)e.preventDefault()});
+function done(){if(!on)return;on=false;B.classList.remove('tbk-pre');H.classList.remove('kh-lock')}
+setTimeout(done,2500);
+[].forEach.call(document.querySelectorAll('.tbki a[href^="#"]'),function(a){a.addEventListener('click',done)});
+})();

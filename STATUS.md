@@ -97,3 +97,4 @@
 - Utrecht, Leusden, Soest, Nijkerk versterken; VvE-pagina overwegen.
 - Google Ads negatieve zoekwoorden uit onderzoek.
 - Van Rolf: teamfoto's, projecten met plaats + maand, vermeldingen andere sites, nieuw telefoonnummer, akkoord Bedrijfsprofiel, social links.
+- 13 dec: keuzehulp thuisbatterij kreeg een openingstekst zoals de meterkast-check (kop woord voor woord, toren stapelt zich op, pagina 2,5 s vast; overgeslagen bij #anker of ?merk=). Builder: tools/tbk_intro.py, draai na tb_keuzehulp_page.py.

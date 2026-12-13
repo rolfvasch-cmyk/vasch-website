@@ -24,7 +24,7 @@ HTML=('<section class="x-sec sgc" id="samenstellen" data-sgc><div class="c">'
  + seg('model',[('classic','SigenStor'),('neo','SigenStor Neo <small>nieuw</small>')],'Model')
  + seg('hh',[('klein','1–2 personen'),('gezin','Gezin'),('ev','Gezin + auto'),('all','All-electric')],'Huishouden')
  + seg('mod',[('L','8 kWh'),('S','5 kWh')],'Soort module')
- +'<div class="sgc-f"><p class="sgc-l">Aantal modules <small>(1 tot 10, elk blok is 1 module)</small></p><div class="sgc-cnt"><button type="button" data-d="-1" aria-label="Module minder">−</button><output data-o="n">2 modules</output><button type="button" data-d="1" aria-label="Module erbij">+</button></div></div>'
+ +'<div class="sgc-f"><p class="sgc-l">Aantal modules <small>(1 tot 6 op één omvormer, elk blok is 1 module)</small></p><div class="sgc-cnt"><button type="button" data-d="-1" aria-label="Module minder">−</button><output data-o="n">2 modules</output><button type="button" data-d="1" aria-label="Module erbij">+</button></div></div>'
  + seg('fase',[('3','3-fase'),('1','1-fase')],'Aansluiting')
  +'<div class="sgc-f"><p class="sgc-l">Extra</p><div class="sgc-x">'
  '<label data-gwl><input type="checkbox" data-x="gw"><span><b>Noodstroom</b><small data-o="gwt">Sigen Gateway: stroom bij een storing</small></span></label>'
@@ -48,7 +48,7 @@ HTML=('<section class="x-sec sgc" id="samenstellen" data-sgc><div class="c">'
  '<div class="sgc-cmp"><h3>Verschil tussen SigenStor en SigenStor Neo</h3><div class="sgc-cmp-t" role="table">'
  '<div role="row" class="h"><span role="columnheader"></span><span role="columnheader">SigenStor</span><span role="columnheader">SigenStor Neo <small>nieuw</small></span></div>'
  '<div role="row"><span role="rowheader">Modules</span><span role="cell">5 of 8 kWh (8,06 kWh per groot blok)</span><span role="cell">6 of 7,5 kWh (6,02 en 7,52 kWh)</span></div>'
- '<div role="row"><span role="rowheader">Per toren</span><span role="cell">Tot 6 modules, ruim 48 kWh</span><span role="cell">Tot 6 modules op de vloer, tot 3 aan de wand</span></div>'
+ '<div role="row"><span role="rowheader">Per omvormer</span><span role="cell">1 tot 6 modules, tot ruim 48 kWh</span><span role="cell">Tot 6 modules op de vloer, tot 3 aan de wand</span></div>'
  '<div role="row"><span role="rowheader">Noodstroom</span><span role="cell">Met losse Sigen Gateway</span><span role="cell">Back-upmodule zit erin, geen losse Gateway nodig</span></div>'
  '<div role="row"><span role="rowheader">Auto laden</span><span role="cell">Optioneel DC-laadmodule in de toren</span><span role="cell">Via de Sigen-laadpaal; slimme poort voor warmtepomp of andere omvormer</span></div>'
  '<div role="row"><span role="rowheader">Vermogen</span><span role="cell">1-fase en 3-fase</span><span role="cell">1-fase 2,5 tot 12 kW, 3-fase 3 tot 15 kW</span></div>'
@@ -64,24 +64,24 @@ nl=function(x,d){return x.toFixed(d==null?1:d).replace('.',',')},lastKwh=0,raf=0
 // Neo-beelden gebruiken zodra ze er zijn, anders de SigenStor-foto
 (function(){var i=new Image();i.onload=function(){ok.neo=1;render()};i.src=tw.dataset.neo+'top.webp'})();
 function src(p){var m=S.model==='neo'&&ok.neo?'neo':'classic';return tw.dataset[m]+p+'.webp'}
-function build(){var md=MD[S.model],n=S.n,T=Math.ceil(n/4),base=Math.floor(n/T),extra=n%T,per=S.mod==='L'?md.Ll:md.Sl,idx=0,h='',fresh=prevM!==S.model+S.mod;
-for(var t=0;t<T;t++){var c=base+(t<extra?1:0),ev=S.ev&&md.ev&&t===0;h+='<div class="sgc-tw'+((t>=prevT&&prevT)||fresh?' in':'')+'" style="--d:'+t*90+'ms"><img src="'+src('top')+'" alt="" width="400" height="199" draggable="false">';
+function build(){var md=MD[S.model],n=S.n,c1=Math.min(4,n),c2=n-c1,T=c2?2:1,per=S.mod==='L'?md.Ll:md.Sl,idx=0,h='',fresh=prevM!==S.model+S.mod;
+for(var t=0;t<T;t++){var c=t?c2:c1,ev=S.ev&&md.ev&&t===0;h+='<div class="sgc-tw'+(t?' t2':'')+((t>=prevT&&prevT)||fresh?' in':'')+'" style="--d:'+t*90+'ms">'+(t?'<img class="cap" src="'+src('cap')+'" alt="" width="400" height="44" draggable="false">':'<img src="'+src('top')+'" alt="" width="400" height="199" draggable="false">');
 if(ev)h+='<div class="sgc-m ev"><img src="'+src('mod')+'" alt="" width="400" height="155" draggable="false"><i></i><b>DC-lader</b></div>';
 for(var i=0;i<c;i++){var last=i===c-1;idx++;h+='<div class="sgc-m'+(last?' bot':'')+(idx>prevN&&prevN&&!fresh?' in':'')+'"><img src="'+src(last?'bot':'mod')+'" alt="" width="400" height="'+(last?222:155)+'" draggable="false"><b>'+per+'</b></div>'}
 h+='</div>'}
 tw.innerHTML=h;prevN=n;prevT=T;prevM=S.model+S.mod;fit()}
-function fit(){var T=prevT,mx=Math.ceil(S.n/T),ex=stage.classList.contains('exp')?1:0,av=stage.clientHeight-44-40,units=199+222+155*(mx-1+(S.ev&&MD[S.model].ev?1:0))+ex*14*(mx+1)*400/220,aw=tw.clientWidth-18*(T-1),
+function fit(){var T=prevT,mx=Math.min(4,S.n),ex=stage.classList.contains('exp')?1:0,av=stage.clientHeight-44-40,units=199+222+155*(mx-1+(S.ev&&MD[S.model].ev?1:0))+ex*14*(mx+1)*400/220,aw=tw.clientWidth-18*(T-1),
 wd=Math.floor(Math.min(innerWidth<900?190:250,av*400/units,aw/T));tw.style.setProperty('--w',wd+'px');
-q('.sgc-tn').textContent=MD[S.model].n+' · '+(T>1?T+' torens · ':'')+S.n+(S.n>1?' modules':' module')}
+q('.sgc-tn').textContent=MD[S.model].n+' · 1 omvormer · '+S.n+(S.n>1?' modules':' module')+(T>1?' in 2 torens':'')}
 function count(to){cancelAnimationFrame(raf);var from=lastKwh,t0=performance.now();lastKwh=to;
 (function step(t){var k=Math.min(1,(t-t0)/500);o('kwh').textContent=nl(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)raf=requestAnimationFrame(step)})(t0)}
 function render(){var md=MD[S.model],per=S.mod==='L'?md.L:md.S,tot=per*S.n,use=tot*.97,p=P[S.hh],z=Math.min(1,use/p[0]),wi=Math.min(1,use/p[1]),evOn=S.ev&&md.ev;
 w.classList.toggle('gw',!!S.gw&&S.model==='classic');w.classList.toggle('neo',S.model==='neo');build();count(tot);
 w.querySelectorAll('[data-k=mod] button').forEach(function(b){b.textContent=b.dataset.v==='L'?md.Ll:md.Sl});
 o('gwt').textContent=md.gwt;q('[data-evl]').classList.toggle('off',!md.ev);q('[data-x=ev]').disabled=!md.ev;o('evt').textContent=md.ev?'Laadt de auto direct met zonnestroom':'Bij de Neo laadt u via de Sigen-laadpaal';
-o('n').textContent=S.n+(S.n>1?' modules':' module');w.querySelector('[data-d="-1"]').disabled=S.n<=1;w.querySelector('[data-d="1"]').disabled=S.n>=10;
+o('n').textContent=S.n+(S.n>1?' modules':' module');w.querySelector('[data-d="-1"]').disabled=S.n<=1;w.querySelector('[data-d="1"]').disabled=S.n>=6;
 o('tot').textContent=nl(tot)+' kWh';o('use').textContent='ca. '+nl(use)+' kWh bruikbaar';
-o('cfg').textContent=md.n+': '+S.n+' × '+(S.mod==='L'?md.Ll:md.Sl)+(S.n>4?' in '+Math.ceil(S.n/4)+' torens':'')+' · '+S.fase+'-fase'+(S.gw?' · noodstroom':'')+(evOn?' · DC-lader':'');
+o('cfg').textContent=md.n+': '+S.n+' × '+(S.mod==='L'?md.Ll:md.Sl)+(S.n>4?' in 2 torens':'')+' · '+S.fase+'-fase'+(S.gw?' · noodstroom':'')+(evOn?' · DC-lader':'');
 o('bz').style.width=z*100+'%';o('bw').style.width=wi*100+'%';o('pz').textContent=Math.round(z*100)+'%';o('pw').textContent=Math.round(wi*100)+'%';
 var t=z>=1&&wi>=1?'Ook in de winter draait uw huis \'s avonds en \'s nachts volledig op de batterij.':z>=1?'In de zomer draait uw huis \'s avonds en \'s nachts helemaal op de batterij. In de winter dekt hij een deel; met een dynamisch contract laadt hij slim op goedkope uren bij.':'Deze batterij dekt een deel van uw avond en nacht. Een module extra geeft meer dekking.';
 if(S.n>1&&z>=1&&wi>=1&&use-per*.97>=p[1])t+=' Dit is ruim voor uw huishouden; een module minder kan ook.';
@@ -92,7 +92,7 @@ o('cta').href=o('cta').href.split('&uitslag=')[0]+'&uitslag='+encodeURIComponent
 function syncUI(){w.querySelectorAll('.sgc-seg').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===String(S[g.dataset.k]))})});
 w.querySelectorAll('[data-x]').forEach(function(c){c.checked=!!S[c.dataset.x]})}
 w.querySelectorAll('.sgc-seg').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[g.dataset.k]=b.dataset.v;syncUI();render()})});
-w.querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){S.n=Math.max(1,Math.min(10,S.n+ +b.dataset.d));render()})});
+w.querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){S.n=Math.max(1,Math.min(6,S.n+ +b.dataset.d));render()})});
 w.querySelectorAll('[data-x]').forEach(function(c){c.addEventListener('change',function(){S[c.dataset.x]=c.checked?1:0;render()})});
 // uit elkaar
 var eb=q('.sgc-exp');eb.addEventListener('click',function(){var on=!stage.classList.contains('exp');stage.classList.toggle('exp',on);eb.setAttribute('aria-pressed',on);eb.textContent=on?'In elkaar':'Uit elkaar';fit()});
@@ -114,7 +114,7 @@ qs.forEach(function(l,i){l.addEventListener('click',function(e){var b=e.target.c
 l.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});if(qs[i+1]){qs[i+1].classList.remove('wait')}else{advies()}})});
 function advies(){var p=P[A.hh],pv=+A.pv,md=MD[S.model],need=pv?Math.min(p[0]*1.25,pv*360*.7*.9/230+1):p[0]*1.25;need=Math.max(need,p[0]);
 S.hh=A.hh;S.gw=+A.gw;S.ev=md.ev&&A.hh==='ev'&&pv>=14?1:0;S.fase=A.hh==='all'||A.hh==='ev'?'3':S.fase;
-if(need<=md.S*.97){S.mod='S';S.n=1}else{S.mod='L';S.n=Math.max(1,Math.min(10,Math.ceil(need/(md.L*.97))))}
+if(need<=md.S*.97){S.mod='S';S.n=1}else{S.mod='L';S.n=Math.max(1,Math.min(6,Math.ceil(need/(md.L*.97))))}
 setTimeout(function(){mode('zelf');syncUI();render();q('.sgc-out').classList.add('pop');setTimeout(function(){q('.sgc-out').classList.remove('pop')},900);
 if(innerWidth<900)stage.scrollIntoView({behavior:'smooth',block:'start'})},250)}
 addEventListener('resize',function(){fit()});
@@ -126,7 +126,7 @@ CSS2=r'''.sgc-seg small{font-size:11px;font-weight:800;text-transform:uppercase;
 .sgc-3d .sgc-towers{transform:translateZ(0)}
 .sgc-m b{transition:opacity .3s}.sgc-m{transition:margin .5s cubic-bezier(.3,.8,.2,1)}
 .sgc-stage.exp .sgc-m{margin-top:14px}.sgc-stage.exp .sgc-m b{box-shadow:0 4px 12px rgba(0,0,0,.12)}
-.sgc-tw.in{animation-delay:var(--d,0ms)}
+.sgc-tw.in{animation-delay:var(--d,0ms)}.sgc-tw.t2{margin-left:-4px}.sgc-stage.exp .sgc-tw.t2 .sgc-m:first-of-type{margin-top:14px}
 .sgc-tools{position:absolute;left:14px;top:14px;z-index:4;display:flex;align-items:center;gap:10px}
 .sgc-exp{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:13.5px;color:var(--ink);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.06)}.sgc-exp[aria-pressed=true]{background:#0b3d2c;border-color:#0b3d2c;color:#fff}
 .sgc-drag{font-size:12.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}.sgc-drag::before{content:"↔";font-size:15px;color:var(--leaf)}

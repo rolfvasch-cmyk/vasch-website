@@ -7,24 +7,24 @@ nl=function(x,d){return x.toFixed(d==null?1:d).replace('.',',')},lastKwh=0,raf=0
 // Neo-beelden gebruiken zodra ze er zijn, anders de SigenStor-foto
 (function(){var i=new Image();i.onload=function(){ok.neo=1;render()};i.src=tw.dataset.neo+'top.webp'})();
 function src(p){var m=S.model==='neo'&&ok.neo?'neo':'classic';return tw.dataset[m]+p+'.webp'}
-function build(){var md=MD[S.model],n=S.n,T=Math.ceil(n/4),base=Math.floor(n/T),extra=n%T,per=S.mod==='L'?md.Ll:md.Sl,idx=0,h='',fresh=prevM!==S.model+S.mod;
-for(var t=0;t<T;t++){var c=base+(t<extra?1:0),ev=S.ev&&md.ev&&t===0;h+='<div class="sgc-tw'+((t>=prevT&&prevT)||fresh?' in':'')+'" style="--d:'+t*90+'ms"><img src="'+src('top')+'" alt="" width="400" height="199" draggable="false">';
+function build(){var md=MD[S.model],n=S.n,c1=Math.min(4,n),c2=n-c1,T=c2?2:1,per=S.mod==='L'?md.Ll:md.Sl,idx=0,h='',fresh=prevM!==S.model+S.mod;
+for(var t=0;t<T;t++){var c=t?c2:c1,ev=S.ev&&md.ev&&t===0;h+='<div class="sgc-tw'+(t?' t2':'')+((t>=prevT&&prevT)||fresh?' in':'')+'" style="--d:'+t*90+'ms">'+(t?'<img class="cap" src="'+src('cap')+'" alt="" width="400" height="44" draggable="false">':'<img src="'+src('top')+'" alt="" width="400" height="199" draggable="false">');
 if(ev)h+='<div class="sgc-m ev"><img src="'+src('mod')+'" alt="" width="400" height="155" draggable="false"><i></i><b>DC-lader</b></div>';
 for(var i=0;i<c;i++){var last=i===c-1;idx++;h+='<div class="sgc-m'+(last?' bot':'')+(idx>prevN&&prevN&&!fresh?' in':'')+'"><img src="'+src(last?'bot':'mod')+'" alt="" width="400" height="'+(last?222:155)+'" draggable="false"><b>'+per+'</b></div>'}
 h+='</div>'}
 tw.innerHTML=h;prevN=n;prevT=T;prevM=S.model+S.mod;fit()}
-function fit(){var T=prevT,mx=Math.ceil(S.n/T),ex=stage.classList.contains('exp')?1:0,av=stage.clientHeight-44-40,units=199+222+155*(mx-1+(S.ev&&MD[S.model].ev?1:0))+ex*14*(mx+1)*400/220,aw=tw.clientWidth-18*(T-1),
+function fit(){var T=prevT,mx=Math.min(4,S.n),ex=stage.classList.contains('exp')?1:0,av=stage.clientHeight-44-40,units=199+222+155*(mx-1+(S.ev&&MD[S.model].ev?1:0))+ex*14*(mx+1)*400/220,aw=tw.clientWidth-18*(T-1),
 wd=Math.floor(Math.min(innerWidth<900?190:250,av*400/units,aw/T));tw.style.setProperty('--w',wd+'px');
-q('.sgc-tn').textContent=MD[S.model].n+' · '+(T>1?T+' torens · ':'')+S.n+(S.n>1?' modules':' module')}
+q('.sgc-tn').textContent=MD[S.model].n+' · 1 omvormer · '+S.n+(S.n>1?' modules':' module')+(T>1?' in 2 torens':'')}
 function count(to){cancelAnimationFrame(raf);var from=lastKwh,t0=performance.now();lastKwh=to;
 (function step(t){var k=Math.min(1,(t-t0)/500);o('kwh').textContent=nl(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)raf=requestAnimationFrame(step)})(t0)}
 function render(){var md=MD[S.model],per=S.mod==='L'?md.L:md.S,tot=per*S.n,use=tot*.97,p=P[S.hh],z=Math.min(1,use/p[0]),wi=Math.min(1,use/p[1]),evOn=S.ev&&md.ev;
 w.classList.toggle('gw',!!S.gw&&S.model==='classic');w.classList.toggle('neo',S.model==='neo');build();count(tot);
 w.querySelectorAll('[data-k=mod] button').forEach(function(b){b.textContent=b.dataset.v==='L'?md.Ll:md.Sl});
 o('gwt').textContent=md.gwt;q('[data-evl]').classList.toggle('off',!md.ev);q('[data-x=ev]').disabled=!md.ev;o('evt').textContent=md.ev?'Laadt de auto direct met zonnestroom':'Bij de Neo laadt u via de Sigen-laadpaal';
-o('n').textContent=S.n+(S.n>1?' modules':' module');w.querySelector('[data-d="-1"]').disabled=S.n<=1;w.querySelector('[data-d="1"]').disabled=S.n>=10;
+o('n').textContent=S.n+(S.n>1?' modules':' module');w.querySelector('[data-d="-1"]').disabled=S.n<=1;w.querySelector('[data-d="1"]').disabled=S.n>=6;
 o('tot').textContent=nl(tot)+' kWh';o('use').textContent='ca. '+nl(use)+' kWh bruikbaar';
-o('cfg').textContent=md.n+': '+S.n+' × '+(S.mod==='L'?md.Ll:md.Sl)+(S.n>4?' in '+Math.ceil(S.n/4)+' torens':'')+' · '+S.fase+'-fase'+(S.gw?' · noodstroom':'')+(evOn?' · DC-lader':'');
+o('cfg').textContent=md.n+': '+S.n+' × '+(S.mod==='L'?md.Ll:md.Sl)+(S.n>4?' in 2 torens':'')+' · '+S.fase+'-fase'+(S.gw?' · noodstroom':'')+(evOn?' · DC-lader':'');
 o('bz').style.width=z*100+'%';o('bw').style.width=wi*100+'%';o('pz').textContent=Math.round(z*100)+'%';o('pw').textContent=Math.round(wi*100)+'%';
 var t=z>=1&&wi>=1?'Ook in de winter draait uw huis \'s avonds en \'s nachts volledig op de batterij.':z>=1?'In de zomer draait uw huis \'s avonds en \'s nachts helemaal op de batterij. In de winter dekt hij een deel; met een dynamisch contract laadt hij slim op goedkope uren bij.':'Deze batterij dekt een deel van uw avond en nacht. Een module extra geeft meer dekking.';
 if(S.n>1&&z>=1&&wi>=1&&use-per*.97>=p[1])t+=' Dit is ruim voor uw huishouden; een module minder kan ook.';
@@ -35,7 +35,7 @@ o('cta').href=o('cta').href.split('&uitslag=')[0]+'&uitslag='+encodeURIComponent
 function syncUI(){w.querySelectorAll('.sgc-seg').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===String(S[g.dataset.k]))})});
 w.querySelectorAll('[data-x]').forEach(function(c){c.checked=!!S[c.dataset.x]})}
 w.querySelectorAll('.sgc-seg').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[g.dataset.k]=b.dataset.v;syncUI();render()})});
-w.querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){S.n=Math.max(1,Math.min(10,S.n+ +b.dataset.d));render()})});
+w.querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){S.n=Math.max(1,Math.min(6,S.n+ +b.dataset.d));render()})});
 w.querySelectorAll('[data-x]').forEach(function(c){c.addEventListener('change',function(){S[c.dataset.x]=c.checked?1:0;render()})});
 // uit elkaar
 var eb=q('.sgc-exp');eb.addEventListener('click',function(){var on=!stage.classList.contains('exp');stage.classList.toggle('exp',on);eb.setAttribute('aria-pressed',on);eb.textContent=on?'In elkaar':'Uit elkaar';fit()});
@@ -57,7 +57,7 @@ qs.forEach(function(l,i){l.addEventListener('click',function(e){var b=e.target.c
 l.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});if(qs[i+1]){qs[i+1].classList.remove('wait')}else{advies()}})});
 function advies(){var p=P[A.hh],pv=+A.pv,md=MD[S.model],need=pv?Math.min(p[0]*1.25,pv*360*.7*.9/230+1):p[0]*1.25;need=Math.max(need,p[0]);
 S.hh=A.hh;S.gw=+A.gw;S.ev=md.ev&&A.hh==='ev'&&pv>=14?1:0;S.fase=A.hh==='all'||A.hh==='ev'?'3':S.fase;
-if(need<=md.S*.97){S.mod='S';S.n=1}else{S.mod='L';S.n=Math.max(1,Math.min(10,Math.ceil(need/(md.L*.97))))}
+if(need<=md.S*.97){S.mod='S';S.n=1}else{S.mod='L';S.n=Math.max(1,Math.min(6,Math.ceil(need/(md.L*.97))))}
 setTimeout(function(){mode('zelf');syncUI();render();q('.sgc-out').classList.add('pop');setTimeout(function(){q('.sgc-out').classList.remove('pop')},900);
 if(innerWidth<900)stage.scrollIntoView({behavior:'smooth',block:'start'})},250)}
 addEventListener('resize',function(){fit()});

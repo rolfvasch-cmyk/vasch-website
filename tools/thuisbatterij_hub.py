@@ -67,6 +67,10 @@ CSS = r'''/* ===== Thuisbatterij hub (tbx) ===== */
 .tbh-tools a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:700;font-size:14.5px;color:var(--ink);text-decoration:none;min-height:48px;transition:border-color .2s,transform .2s}
 .tbh-tools a:hover{border-color:#0b3d2c;transform:translateY(-2px)}
 .tbh-tools span{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#0b3d2c}.tbh-tools svg{width:18px;height:18px;fill:none;stroke:#f2b200;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tbx-2{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;align-items:start}.tbx-h{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--leaf);margin:0 0 14px}
+.tbx-faq .tbx-acc{max-width:none}
+.tbx-read{margin-top:40px}.tbx-read b,.tbx-faq .x-near b{display:block;font-weight:800;margin-bottom:10px}.tbx-faq .x-near{margin-top:22px}
+@media (max-width:900px){.tbx-2{grid-template-columns:1fr}}
 /* ===== /tbx ===== */'''
 
 def accordion(article):
@@ -82,6 +86,39 @@ def accordion(article):
         else:
             items.append(f'<details id="{hid}"><summary><h3>{title}</h3></summary><div class="tbx-b">{body}</div></details>')
     return (f'<div class="tbx-acc">{"".join(items)}</div>' + (f'<div class="tbx-links">{"".join(links)}</div>' if links else ''))
+
+def _sec(s, pred):
+    """Geeft (start, eind) van de eerste <section> waarvoor pred(blok) waar is."""
+    for m in re.finditer(r'<section[^>]*>', s):
+        j = s.find('</section>', m.end()) + len('</section>')
+        if pred(s[m.start():j]):
+            return m.start(), j
+    return None
+
+def compact(s):
+    if 'data-tbx-compact' in s:
+        return s
+    cut = lambda s, pred: (lambda r: s[:r[0]] + s[r[1]:].lstrip('\n') if r else s)(_sec(s, pred))
+    # weg: 'Waarom nu', 'Zo werken wij'
+    s = cut(s, lambda b: 'Waarom nu een thuisbatterij?' in b)
+    s = cut(s, lambda b: '<h2>Zo werken wij</h2>' in b)
+    # FAQ en 'Ook interessant' uitlezen en weghalen
+    r = _sec(s, lambda b: 'veelgestelde vragen</h2>' in b.lower() and 'x-faq' in b)
+    faq = re.search(r'<div class="x-faq">.*</details></div>', s[r[0]:r[1]], re.S).group(0); s = s[:r[0]] + s[r[1]:].lstrip('\n')
+    r = _sec(s, lambda b: 'Ook interessant</h2>' in b)
+    near = re.search(r'<div class="x-near".*?</div></div>', s[r[0]:r[1]], re.S).group(0); s = s[:r[0]] + s[r[1]:].lstrip('\n')
+    # uitleg-sectie ombouwen: uitklapblokken links, FAQ rechts, leeslinks als chips
+    r = _sec(s, lambda b: 'tbx-sec' in b[:60])
+    b = s[r[0]:r[1]]
+    acc = re.search(r'<div class="tbx-acc">.*?</div>(?=<div class="tbx-links">)', b, re.S).group(0)
+    acc = re.sub(r'<details id="merken-waarmee-wij-werken">.*?</details>', '', acc, flags=re.S)
+    links = re.findall(r'<a class="x-row" href="([^"]+)"><b>(.*?)</b>', b)
+    chips = ''.join(f'<a href="{h}">{re.sub(r":.*$", "", t)}</a>' for h, t in links)
+    near = near.replace('style="margin-top:28px"', '')
+    new = (f'<section class="x-sec tbx-sec tbx-faq" data-tbx-compact><div class="c"><div class="tbt-head"><p class="eyebrow">Meer weten</p><h2>Uitleg en veelgestelde vragen</h2></div>'
+           f'<div class="tbx-2"><div><h3 class="tbx-h">Uitleg</h3>{acc}</div><div><h3 class="tbx-h">Veelgestelde vragen</h3>{faq}</div></div>'
+           f'<div class="tbx-read"><b>Lees verder</b><div class="x-chips">{chips}</div></div>{near}</div></section>')
+    return s[:r[0]] + new + s[r[1]:]
 
 def put():
     p = 'content/thuisbatterij.html'; s = open(p).read()
@@ -105,6 +142,7 @@ def put():
         new = (f'<section class="x-sec tbx-sec"><div class="c"><div class="tbt-head"><p class="eyebrow">Uitleg</p><h2>Alles wat u wilt weten over een thuisbatterij</h2>'
                f'<p class="x-lead">Kort en eerlijk uitgelegd. Klik een onderwerp open.</p></div>{accordion(art)}</div>')
         s = s[:i] + new + s[j:]
+    s = compact(s)
     open(p, 'w').write(s)
     c = 'assets/style.css'; t = open(c).read()
     t = re.sub(r'\n?/\* ===== Thuisbatterij hub \(tbx\) ===== \*/.*?/\* ===== /tbx ===== \*/', '', t, flags=re.S)

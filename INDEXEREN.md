@@ -5,12 +5,25 @@ Search Console (eigenschap https://vasch.nl/), ~11 aanvragen per dag, het quotum
 Stand GSC 7 dec: 163 geïndexeerd, 63 niet (52 "Gecrawld, momenteel niet geïndexeerd").
 
 ## Wachtrij (volgorde = prioriteit)
-### Dag 5 (14 dec)
+### Dag 5 (14 dec) - alleen als ronde 4/5 live staat, anders eerst de kennisbank van dag 6
 - thuisbatterij-terugverdientijd-berekenen
 - salderen-stopt-berekenen
 - thuisbatterij-dynamisch-contract-berekenen
 - thuisbatterij (hub, vernieuwd)
 - sitemap
+- kookgroep-aanleggen
+- warmtepomp-aansluiten
+- zonnepanelen-aansluiten
+- aardlekschakelaar-vervangen
+- groepen-berekenen
+- ampere-berekenen
+
+### Dag 5b (extra dag)
+- aardpen-slaan
+- meterkast-verplaatsen
+- tuinverlichting-aanleggen
+- elektrische-vloerverwarming-aanleggen
+- diensten
 - kennisbank-dyness-thuisbatterij
 - kennisbank-solis-thuisbatterij
 - kennisbank-pylontech-thuisbatterij

@@ -4,14 +4,14 @@ C=os.path.join(os.path.dirname(__file__),'..','vasch-site','content');A=os.path.
 DATUM='13 december 2026';ISO='2026-12-13'
 FOTO=os.path.exists(os.path.join(A,'img','rolf.webp'))
 AV=('<img src="{{T}}/img/rolf.webp" alt="Rolf van Asch" width="40" height="40" loading="lazy">' if FOTO else '<span aria-hidden="true">RvA</span>')
-BY=(f'<p class="dp-by" data-dpby><span class="dp-by-a">{AV}</span><span>Gecontroleerd door <a href="{{{{U}}}}/over-ons/">Rolf van Asch</a>, eigenaar Van Asch Elektrotechniek'
+BY=(f'<p class="dp-by" data-dpby><span class="dp-by-a"><span aria-hidden="true">E</span></span><span>Geschreven door <b>Ed</b>'
     f'<br><small>Bijgewerkt <time datetime="{ISO}">{DATUM}</time> · NEN 1010 en VCA</small></span></p>')
 FC={'groepenkast-vervangen':'groepenkast','groepenkast-uitbreiden':'groepenkast','3-fase-aansluiting':'groepenkast','aardlekschakelaar-vervangen':'groepenkast',
     'meterkast-verplaatsen':'groepenkast','kookgroep-aanleggen':'keuken','inductiekookplaat-aansluiten':'keuken','aardpen-slaan':'groepenkast'}
 def fcheck(d):
     return ('<section class="x-sec dp-fc" data-dpfc><div class="c"><div class="dp-fc-in">'
      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="4"/></svg>'
-     '<div><h2>Gratis meterkastcheck via foto</h2><p>Maak een foto van uw groepenkast en stuur die mee. Wij kijken gratis mee en zeggen eerlijk wat er nodig is. Is uw kast nog in orde, dan hoort u dat ook.</p></div>'
+     '<div><h2>Twijfelt u? Stuur ons een foto</h2><p>Een foto van uw groepenkast zegt ons vaak al genoeg. Wij beoordelen hem kosteloos en vertellen eerlijk of er iets moet gebeuren, en wat niet.</p></div>'
      f'<div class="dp-fc-b"><a class="btn btn-cta" href="{{{{U}}}}/offerte/?dienst={d}&amp;bron=fotocheck">Foto uploaden</a>'
      '<a class="btn btn-line" href="https://wa.me/31639246625?text=Hallo%2C%20hierbij%20een%20foto%20van%20mijn%20groepenkast.">Via WhatsApp</a></div>'
      '</div></div></section>')
@@ -23,7 +23,8 @@ for f in glob.glob(os.path.join(C,'*.html')):
     if '/diensten/">Diensten</a>' in s and '<section class="x-hero"' in s:
         s=re.sub(r'<p class="dp-by" data-dpby>.*?</p>','',s,flags=re.S)
         s=re.sub(r'(<div class="x-act">.*?</div>)',lambda x:x[1]+BY,s,count=1,flags=re.S);nb+=1
-    if k in FC and 'data-dpfc' not in s:
+    if k in FC:
+        s=re.sub(r'<section class="x-sec dp-fc" data-dpfc>.*?</section>','',s,flags=re.S)
         i=s.find('<section class="rv-mini">')
         if i<0:i=s.find('<section class="x-cta">')
         s=s[:i]+fcheck(FC[k])+s[i:];nf+=1
@@ -36,7 +37,7 @@ for f in glob.glob(os.path.join(C,'*.html')):
 json.dump(m,open(M,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 css=os.path.join(A,'style.css');t=open(css,encoding='utf-8').read()
 if '/* dptrust */' not in t:
-    open(css,'a',encoding='utf-8').write('\n/* dptrust */.dp-by{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-size:13.5px;line-height:1.4;color:var(--ink)}.dp-by a{color:inherit;font-weight:700}.dp-by small{color:#5b6660;font-size:12.5px}'
+    open(css,'a',encoding='utf-8').write('\n/* dptrust */.dp-by{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-size:13.5px;line-height:1.4;color:var(--ink)}.dp-by b{font-weight:700}.dp-by small{color:#5b6660;font-size:12.5px}'
     '.dp-by-a{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#0b3d2c;color:#f2b200;font-weight:800;font-size:12px}.dp-by-a img{width:100%;height:100%;object-fit:cover}'
     '.dp-fc{padding-top:0}.dp-fc-in{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:22px 24px;border-radius:16px;background:#fff7d6;border:1px solid #f2d36b}'
     '.dp-fc-in>svg{width:44px;height:44px;fill:none;stroke:#0b3d2c;stroke-width:1.8;stroke-linejoin:round}.dp-fc h2{font-size:20px;margin:0 0 4px}.dp-fc p{margin:0}.dp-fc-b{display:flex;gap:8px;flex-wrap:wrap}'

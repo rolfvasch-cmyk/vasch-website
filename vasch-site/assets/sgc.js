@@ -66,3 +66,6 @@ if('IntersectionObserver'in window)new IntersectionObserver(function(es){vis=es[
 addEventListener('resize',function(){fit()});
 syncUI();render();syncUI();
 })();
+
+/* tb2 */(function(){var d=document.querySelector('[data-tb2-days]');if(d){var n=Math.ceil((new Date(2027,0,1)-new Date())/864e5);if(n>0)d.textContent=n;else{d.parentNode.querySelector('small').textContent='Salderen is';d.textContent='gestopt';d.parentNode.querySelector('span').textContent=''}}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-merk]');if(!a)return;var b=document.querySelector('[data-k=model] [data-v="'+a.dataset.merk+'"]');if(b)b.click()})})();

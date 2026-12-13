@@ -255,7 +255,7 @@ for k,anchor in [('thuisbatterij','<section class="x-sec tbx-sizes"'),('kennisba
 json.dump(m,open(M,'w',encoding='utf-8'),ensure_ascii=False,indent=1);print('sgc ok')
 # menu: 'Batterij samenstellen' boven de rekentools
 H=os.path.join(C,'_header.html');h=open(H,encoding='utf-8').read()
-if 'thuisbatterij/#samenstellen' not in h:
+if 'thuisbatterij/#samenstellen' not in h and 'thuisbatterij-keuzehulp' not in h:
     a='<li><a href="{{U}}/thuisbatterij-terugverdientijd-berekenen/">Rekentool: terugverdientijd</a></li>'
     b='<a href="{{U}}/thuisbatterij-terugverdientijd-berekenen/">Rekentool: terugverdientijd</a>'
     assert a in h and b in h

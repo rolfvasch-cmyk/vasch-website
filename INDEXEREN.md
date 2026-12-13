@@ -6,7 +6,8 @@ Stand GSC 7 dec: 163 geïndexeerd, 63 niet (52 "Gecrawld, momenteel niet geïnde
 
 ## Wachtrij (volgorde = prioriteit)
 _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's worden met 301 doorgestuurd en hoeven niet meer aangevraagd._
-### Dag 5 (14 dec) - alleen als ronde 4/5 live staat, anders eerst de kennisbank van dag 6
+### Dag 5 (14 dec) - ronde 4-6 staat live (13 dec)
+- thuisbatterij-keuzehulp (nieuw)
 - thuisbatterij-terugverdientijd-berekenen
 - salderen-stopt-berekenen
 - thuisbatterij-dynamisch-contract-berekenen

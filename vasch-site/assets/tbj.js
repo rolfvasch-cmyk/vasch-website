@@ -3,7 +3,7 @@
 var s1=document.querySelector('[data-tbj1]');
 function pick(k,scroll){var b=document.querySelector('[data-k=model] [data-v="'+k+'"]');if(b&&!b.classList.contains('on'))b.click();
 if(s1){s1.querySelectorAll('.tbj-b').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.merk===k)});s1.querySelectorAll('.tbj-p').forEach(function(p){p.hidden=p.dataset.p!==k})}}
-if(s1){s1.querySelectorAll('.tbj-b').forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.merk)})});pick('classic')}
+var merkUrl=(new URLSearchParams(location.search)).get('merk');if(s1){s1.querySelectorAll('.tbj-b').forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.merk)})});pick(/^(classic|neo|kstar|dyness)$/.test(merkUrl||'')?merkUrl:'classic')}
 document.addEventListener('vasgc',function(){var c=window.vaSgc;if(c&&s1){s1.querySelectorAll('.tbj-b').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.merk===c.key)});s1.querySelectorAll('.tbj-p').forEach(function(p){p.hidden=p.dataset.p!==c.key})}});
 // stap 3: dag-simulatie
 var w=document.querySelector('[data-tbj3]');if(!w)return;

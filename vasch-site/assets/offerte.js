@@ -142,6 +142,6 @@
     var dz=f.querySelector('input[name=dz_wat][value=batterij]');if(dz){dz.checked=true;try{dz.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}
       var fs=q.get('fase');if(fs){var p=dz;while(p&&!p.querySelector('input[name=fase]'))p=p.parentElement;var fr=p&&p.querySelector('input[name=fase][value="'+fs+'"]');if(fr){fr.checked=true;try{fr.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}}}}
     var ta=f.querySelector('textarea[name=omschrijving]');if(ta&&!ta.value)ta.value='Mijn samengestelde thuisbatterij: '+cfg;
-    var box=document.createElement('div');box.className='of-cfg';box.innerHTML='<span class="of-cfg-i" aria-hidden="true"></span><div><b>Uw samengestelde thuisbatterij</b><p></p><a href="'+(window.VB||'')+'/thuisbatterij/#samenstellen">Aanpassen</a></div>';
+    var box=document.createElement('div');box.className='of-cfg';box.innerHTML='<span class="of-cfg-i" aria-hidden="true"></span><div><b>Uw samengestelde thuisbatterij</b><p></p><a href="'+(window.VB||'')+'/thuisbatterij-keuzehulp/#samenstellen">Aanpassen</a></div>';
     box.querySelector('p').textContent=cfg;f.parentNode.insertBefore(box,f)})();
 })();

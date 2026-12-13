@@ -56,7 +56,7 @@ def sitemap(m):
             continue
         if slug.startswith('kennisbank-'):
             g = 'Kennisbank'
-        elif re.search(r'(berekenen|check)$', slug):
+        elif re.search(r'(berekenen|check|keuzehulp)$', slug):
             g = 'Rekentools en keuzehulpen'
         elif slug.startswith('thuisbatterij') or 'salderen' in slug:
             g = 'Thuisbatterij en energie'

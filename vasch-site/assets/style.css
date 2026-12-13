@@ -3250,3 +3250,76 @@ html.ux .mrk-s{scroll-snap-type:x mandatory}
 @media (max-width:1100px){.tbc-g{grid-template-columns:1fr}.tbc-anim{display:none}}
 @media (max-width:700px){.tbc{grid-template-columns:1fr}.tbc-f,.tbc-r{padding:20px}.tbc-big b{font-size:54px}}
 /* ===== /tbc ===== */
+/* ===== Rekentools thuisbatterij (tbt) ===== */
+.tbt-sec{background:linear-gradient(180deg,#fff 0%,var(--mint) 100%)}
+.tbt-head{max-width:720px;margin-bottom:34px}.tbt-head h2{margin:.1em 0 .35em}
+.tbt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tbt-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:24px 22px 22px;background:#fff;border:1px solid var(--line);border-radius:20px;color:var(--ink);text-decoration:none;box-shadow:0 10px 30px rgba(8,36,30,.06);transition:transform .2s,box-shadow .2s,border-color .2s;overflow:hidden}
+.tbt-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(8,36,30,.12);border-color:#0b3d2c}
+.tbt-card:after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(242,178,0,.18),transparent 70%)}
+.tbt-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#0b3d2c;margin-bottom:6px}
+.tbt-ic svg{width:28px;height:28px;fill:none;stroke:#f2b200;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tbt-card b{font-size:19px;font-weight:800;line-height:1.25;font-family:var(--f-head)}
+.tbt-card small{font-size:14.5px;line-height:1.45;color:var(--muted);flex:1}
+.tbt-go{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:15px;color:#0b3d2c;margin-top:6px}.tbt-go .ic{width:16px;height:16px;transition:transform .2s}.tbt-card:hover .tbt-go .ic{transform:translateX(4px)}
+.tbt-chart{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 6px 2px;margin:-6px 0 18px}
+.tbt-chart svg{display:block;width:100%;height:auto}
+.tbt-chart text{fill:#9fc3b4;font-size:15px;font-family:var(--f-body)}
+.tbt-chart .ax0{stroke:rgba(255,255,255,.35);stroke-dasharray:4 5}
+.tbt-chart .ln{fill:none;stroke:#f2b200;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.tbt-chart .ap{fill:rgba(61,214,140,.22)}.tbt-chart .an{fill:rgba(255,138,101,.16)}
+.tbt-chart .pt{fill:#3dd68c;stroke:#0b2c22;stroke-width:3}.tbt-chart .pl{fill:#fff;font-weight:800;font-size:15px}
+.tbt-bars{display:grid;gap:10px;margin-bottom:20px}
+.tbt-bars div{display:grid;grid-template-columns:132px 1fr 70px;align-items:center;gap:10px;font-size:13.5px;color:#cfe0d8}
+.tbt-bars i{height:14px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.tbt-bars em{display:block;height:100%;border-radius:99px;background:#9fc3b4;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.tbt-bars em.b{background:#ff8a65}.tbt-bars em.c{background:linear-gradient(90deg,#3dd68c,#f2b200)}
+.tbt-bars b{text-align:right;color:#fff;white-space:nowrap}
+.tbt-daysec .tbt-chart{background:#0b2c22;border:0;border-radius:20px;padding:18px 14px 8px;margin:0}
+.tbt-day rect{fill:#2f5f50}.tbt-day rect.lo{fill:#3dd68c}.tbt-day rect.hi{fill:#f2b200}
+.tbt-leg{display:flex;gap:18px;justify-content:center;padding:8px 0 4px;font-size:13.5px;color:#cfe0d8}
+.tbt-leg span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tbt-leg .l1:before{background:#3dd68c}.tbt-leg .l2:before{background:#f2b200}
+@media (max-width:1100px){.tbt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tbt-grid{grid-template-columns:1fr}.tbt-card{padding:20px}.tbt-bars div{grid-template-columns:104px 1fr 62px}}
+.tbc-hero--wide .tbc-g{grid-template-columns:1fr;gap:28px}.tbc-hero--wide .tbc-i{max-width:860px}
+.tbc-hero--wide .tbc{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.tbc-hero--wide .tbc-f,.tbc-hero--wide .tbc-r{padding:30px}
+.tbt-live{display:none}
+@media (max-width:900px){.tbc-hero--wide .tbc{grid-template-columns:1fr;overflow:clip}.tbt-live{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:76px;z-index:5;margin:-4px -6px 18px;padding:12px 16px;border-radius:14px;background:#0b2c22;color:#fff;box-shadow:0 10px 24px rgba(8,36,30,.25);font-size:13px}.tbt-live span{color:#9fc3b4;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px}.tbt-live b{color:#f2b200;font-size:17px;white-space:nowrap}}
+@media (max-width:700px){.tbc-hero--wide .tbc-f,.tbc-hero--wide .tbc-r{padding:20px}}
+/* ===== /tbt ===== */
+/* ===== Thuisbatterij hub (tbx) ===== */
+.tbx-stats{background:#0b2c22;color:#fff;padding:34px 0}
+.tbx-sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.tbx-st{padding:6px 24px;border-left:1px solid rgba(255,255,255,.14)}.tbx-st:first-child{border-left:0;padding-left:0}
+.tbx-st b{display:block;font-family:var(--f-head);font-size:clamp(26px,2.6vw,36px);font-weight:800;color:#f2b200;line-height:1.1}
+.tbx-st span{display:block;font-weight:800;margin:4px 0 6px}.tbx-st small{display:block;color:#9fc3b4;font-size:14px;line-height:1.45}
+.tbx-szg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tbx-sz{display:flex;gap:18px;align-items:flex-start;padding:22px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.tbx-sz:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(8,36,30,.1);border-color:#0b3d2c}
+.tbx-bat{position:relative;flex:none;width:40px;height:78px;border:3px solid #0b3d2c;border-radius:9px;padding:3px;display:flex;align-items:flex-end;margin-top:6px}
+.tbx-bat:before{content:"";position:absolute;top:-8px;left:11px;width:12px;height:5px;border-radius:2px;background:#0b3d2c}
+.tbx-bat i{display:block;width:100%;border-radius:4px;background:linear-gradient(180deg,#7cf5b8,#1fa36a);transform-origin:bottom;animation:tbxFill 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes tbxFill{from{transform:scaleY(0)}}
+@media (prefers-reduced-motion:reduce){.tbx-bat i{animation:none}}
+.tbx-szt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tbx-szt b{font-family:var(--f-head);font-size:26px;font-weight:800;line-height:1}.tbx-szt em{font-style:normal;font-weight:700;margin-top:4px}
+.tbx-szt small{color:var(--muted);font-size:14px;line-height:1.45}.tbx-szt strong{font-size:18px;font-weight:800;color:#0b3d2c;margin-top:8px}.tbx-szt .tbx-p{font-size:12.5px;margin-top:-2px}
+.tbx-more{margin-top:26px}
+.tbx-acc{max-width:880px}
+.tbx-acc details{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:10px;overflow:hidden}
+.tbx-acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 22px}
+.tbx-acc summary::-webkit-details-marker{display:none}
+.tbx-acc summary h3{margin:0;font-size:19px;line-height:1.3}
+.tbx-acc summary:after{content:"+";flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--mint);font-size:22px;font-weight:700;color:#0b3d2c;transition:transform .2s}
+.tbx-acc details[open] summary:after{transform:rotate(45deg)}
+.tbx-acc .tbx-b{padding:0 22px 18px}.tbx-acc .tbx-b>*:first-child{margin-top:0}
+.tbx-links{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}.tbx-links h3{font-size:20px;margin:0 0 12px}
+@media (max-width:1100px){.tbx-sg,.tbx-szg{grid-template-columns:repeat(2,minmax(0,1fr))}.tbx-st{border-left:0;padding:10px 0}.tbx-sg{gap:18px 24px}}
+@media (max-width:700px){.tbx-szg,.tbx-links{grid-template-columns:1fr}.tbx-stats{padding:26px 0}}
+.tbh-tools{margin-top:18px}.tbh-tools p{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--leaf);margin:0 0 10px}
+.tbh-tools>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tbh-tools a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:700;font-size:14.5px;color:var(--ink);text-decoration:none;min-height:48px;transition:border-color .2s,transform .2s}
+.tbh-tools a:hover{border-color:#0b3d2c;transform:translateY(-2px)}
+.tbh-tools span{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#0b3d2c}.tbh-tools svg{width:18px;height:18px;fill:none;stroke:#f2b200;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* ===== /tbx ===== */

@@ -6,7 +6,7 @@ spec = importlib.util.spec_from_file_location('anim', '/home/claude/vasch-websit
 anim = importlib.util.module_from_spec(spec); spec.loader.exec_module(anim)
 
 # Prijzen incl. installatie en btw per formaat. Leeg (None) = nog niet bekend -> "vaste prijs op aanvraag".
-PRIJZEN = {"5": None, "10": None, "15": None, "20": None}
+PRIJZEN = {"5": 4500, "10": 6500, "15": 8000, "20": 9500}  # gemiddelde marktprijs incl. installatie en btw (keuze Rolf 13 dec)
 
 ARR = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 TEL = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
@@ -39,7 +39,7 @@ def page():
 <div class="tbc-big"><b id="tbc-kwh">10</b><span>kWh<br>thuisbatterij</span></div>
 <p class="tbc-k">Eigen zonnestroom zelf gebruiken</p>
 <div class="tbc-bars"><div><span>Zonder batterij</span><i><em id="tbc-b0" style="width:30%"></em></i><b id="tbc-p0">30%</b></div><div><span>Met batterij</span><i><em id="tbc-b1" class="on" style="width:65%"></em></i><b id="tbc-p1">65%</b></div></div>
-<div class="tbc-sum"><div><p class="tbc-k">Besparing per jaar</p><b id="tbc-eur">€ 300 – € 400</b><small>indicatie vanaf 2027</small></div><div><p class="tbc-k">Prijsindicatie</p><b id="tbc-prijs">Op aanvraag</b><small id="tbc-tvt">vaste prijs vooraf, incl. installatie</small></div></div>
+<div class="tbc-sum"><div><p class="tbc-k">Besparing per jaar</p><b id="tbc-eur">€ 300 – € 400</b><small>indicatie vanaf 2027</small></div><div><p class="tbc-k">Gemiddelde prijs</p><b id="tbc-prijs">ca. € 6.500</b><small id="tbc-tvt">gemiddelde marktprijs incl. installatie</small></div></div>
 <p class="tbc-adv" id="tbc-adv"></p>
 <a class="btn btn-cta tbc-cta" id="tbc-cta" href="{{{{U}}}}/offerte/?dienst=duurzaam&amp;bron=thuisbatterij-berekenen">Vraag een vaste prijs aan {ARR}</a>
 <a class="tbc-call" href="tel:+31853039293">{TEL} Of bel 085 303 92 93</a>
@@ -52,6 +52,7 @@ def page():
 <li>Stroom kost gemiddeld ongeveer € 0,27 per kWh inclusief belastingen.</li>
 <li>Voor teruggeleverde stroom krijgt u vanaf 2027 tot 2030 minimaal de helft van het kale leveringstarief, min eventuele terugleverkosten.</li>
 <li>Met een dynamisch contract rekenen wij daarnaast met laden bij lage en ontladen bij hoge stroomprijzen.</li>
+<li>Prijzen zijn gemiddelde marktprijzen inclusief installatie en btw: 5 kWh ca. € 4.500, 10 kWh ca. € 6.500, 15 kWh ca. € 8.000, 20 kWh ca. € 9.500. Van ons krijgt u een vaste prijs vooraf.</li>
 </ul><p class="tbc-small">Lees meer over <a href="{{{{U}}}}/kennisbank-thuisbatterij-hoeveel-kwh/">welk formaat u nodig heeft</a>, de <a href="{{{{U}}}}/kennisbank-thuisbatterij-terugverdientijd/">terugverdientijd</a> en <a href="{{{{U}}}}/kennisbank-terugleverkosten-2027/">terugleverkosten in 2027</a>.</p></div></div></section>
 <section class="x-sec x-sec--stone"><div class="c x-split"><div><h2>Veelgestelde vragen over thuisbatterij berekenen</h2><p class="x-lead">Twijfelt u over het formaat? Wij rekenen het graag met u na.</p><a class="btn btn-dark" href="{{{{U}}}}/thuisbatterij/">Alles over thuisbatterijen</a></div><div class="x-faq">{faq}</div></div></section>
 <section class="x-cta"><div class="c"><h2>Wilt u weten wat het bij u oplevert?</h2><div class="x-cta-b"><a class="btn btn-cta" href="{{{{U}}}}/offerte/?dienst=duurzaam&amp;bron=thuisbatterij-berekenen">Vraag een vaste prijs aan</a><a class="x-cta-tel" href="tel:+31853039293">{TEL} 085 303 92 93</a></div></div></section>
@@ -65,8 +66,8 @@ function calc(){var n=+$('tbc-pv').value,V=+$('tbc-v').value,dyn=val('c')==='dyn
 var O=n*360,direct=Math.min(O*.3,V*.35),sur=Math.max(0,O-direct),night=V*.55,need=0;
 if(O>0)need=Math.min(sur/200,night/365*1.1);if(dyn)need=Math.max(need,night/365*.9);
 var S=[5,10,15,20],size=0;if(need>0){size=20;for(var i=0;i<S.length;i++){if(S[i]>=need*.85){size=S[i];break}}}
-var use=size*.9,st=Math.min(use*230,sur*.9,night),cyc=0,lo=0,hi=0;
-if(size){lo=st*.2;hi=st*.25;if(dyn){cyc=Math.max(0,Math.min(use*(O>0?120:280),night-st));lo+=cyc*.06;hi+=cyc*.12}}
+var use=size*.9,cap=Math.min(use,Math.max(0,V-direct)/365),days=cap>0?Math.min(230,sur*.9/cap):0,st=cap*days,cyc=0,lo=0,hi=0;
+if(size){lo=st*.2;hi=st*.25;if(dyn){cyc=Math.min(use,V*.65/365)*Math.max(0,330-days);lo+=cyc*.08;hi+=cyc*.14}}
 $('tbc-pvo').textContent=n;$('tbc-pvh').textContent=n?'Ongeveer '+nl(O)+' kWh zonnestroom per jaar':'Geen zonnepanelen';
 $('tbc-vo').textContent=nl(V)+' kWh';
 var p0=O?Math.round(direct/O*100):0,p1=O?Math.min(95,Math.round((direct+st/.9)/O*100)):0;
@@ -74,7 +75,7 @@ $('tbc-b0').style.width=p0+'%';$('tbc-b1').style.width=p1+'%';$('tbc-p0').textCo
 $('tbc-kwh').textContent=size||'–';
 $('tbc-eur').textContent=size?'€ '+nl(r10(lo))+' – € '+nl(r10(hi)):'Weinig';
 var pr=size&&P[String(size)];
-if(pr){$('tbc-prijs').textContent='vanaf € '+nl(pr);var a=Math.round(pr/hi),b=Math.round(pr/lo);$('tbc-tvt').textContent=hi>0?'incl. installatie · terugverdiend in ca. '+a+(b>a?'–'+b:'')+' jaar':'incl. installatie en btw'}
+if(pr){$('tbc-prijs').textContent='ca. € '+nl(pr);var a=Math.round(pr/hi),b=Math.round(pr/lo);$('tbc-tvt').textContent='gemiddelde marktprijs incl. installatie'+(hi>0?' · terugverdiend in ca. '+a+(b>a?'–'+b:'')+' jaar':'')}
 else{$('tbc-prijs').textContent='Op aanvraag';$('tbc-tvt').textContent='vaste prijs vooraf, incl. installatie'}
 var t;if(!size)t='Zonder zonnepanelen en zonder dynamisch contract levert een thuisbatterij weinig op. Overweeg eerst zonnepanelen of een dynamisch contract, of bel ons voor advies.';
 else{t='Een batterij van ongeveer '+size+' kWh past bij uw situatie.';

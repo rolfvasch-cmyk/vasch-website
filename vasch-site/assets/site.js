@@ -301,3 +301,4 @@ function tick(){var m=getComputedStyle(L).transform,v=.8;if(m&&m!=='none'){var a
 if(rm||!('IntersectionObserver' in window)){s.classList.add('go');if(!rm){on=true;tick()}return}
 new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){s.classList.add('go');if(!on){on=true;tick()}}else{s.classList.remove('go');on=false;cancelAnimationFrame(raf)}})},{threshold:.25}).observe(s)})})();
 /* /tba */
+/* tbx */(function(){function o(){var h=location.hash.slice(1);if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}addEventListener('hashchange',o);o()})();/* /tbx */

@@ -24,16 +24,16 @@ HTML=('<section class="x-sec sgc" id="samenstellen" data-sgc><div class="c">'
  '<div class="sgc-res"><p class="sgc-big"><b data-o="kwh">15,0</b><span>kWh</span></p><div><p class="sgc-use" data-o="use">14,6 kWh bruikbaar</p><p class="sgc-cfg" data-o="cfg"></p></div></div>'
  '</div></div>'
  '<div class="sgc-ui">'
- # kaart 1
- '<div class="sgc-card">'+seg('model',[('classic','Sigenergy SigenStor'),('neo','Sigenergy SigenStor Neo <small>nieuw</small>'),('kstar','KSTAR BlueSpark'),('dyness','Solis + Dyness')],'Merk')
- +seg('pers',[('1','1 persoon'),('2','2'),('3','3'),('4','4'),('5','5 of meer')],'Hoeveel personen bent u?')
- +seg('xtra',[('ev','Elektrische auto'),('wpx','Warmtepomp')],'Heeft u ook',True)+'</div>'
- # kaart 2
+ # kaart 2 (eerst: modules, dan ziet u direct de toren veranderen)
  '<div class="sgc-card"><div class="sgc-row"><div><p class="sgc-l">Modules</p><p class="sgc-sub" data-o="modsub"></p></div>'
  '<div class="sgc-cnt"><button type="button" data-d="-1" aria-label="Module minder">−</button><output data-o="n">2 modules</output><button type="button" data-d="1" aria-label="Module erbij">+</button></div></div>'
  +'<div class="sgc-seg" data-k="mod"></div>'
  +'<div class="sgc-row sgc-row--t"><p class="sgc-l">Aansluiting en vermogen</p>'+seg('fase',[('1','1-fase'),('3','3-fase')])+'</div>'
  '<div class="sgc-seg" data-k="kw"></div></div>'
+ # kaart 1
+ '<div class="sgc-card">'+seg('model',[('classic','Sigenergy SigenStor'),('neo','Sigenergy SigenStor Neo <small>nieuw</small>'),('kstar','KSTAR BlueSpark'),('dyness','Solis + Dyness')],'Merk')
+ +seg('pers',[('1','1 persoon'),('2','2'),('3','3'),('4','4'),('5','5 of meer')],'Hoeveel personen bent u?')
+ +seg('xtra',[('ev','Elektrische auto'),('wpx','Warmtepomp')],'Heeft u ook',True)+'</div>'
  # kaart 3
  '<div class="sgc-card"><p class="sgc-l">Avond en nacht gedekt <small>(17.00 tot 07.00 uur)</small></p>'
  '<div class="sgc-bar"><span>Zomer</span><i><em data-o="bz"></em></i><b data-o="pz">100%</b></div>'

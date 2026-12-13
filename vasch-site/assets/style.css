@@ -3583,3 +3583,5 @@ body.tb2 .sgc-stage{border:0;border-radius:26px}
 @media(max-width:900px){.tbj-g,.tbs-g,.tbo{grid-template-columns:minmax(0,1fr)}.tbj-bs{grid-template-columns:1fr 1fr}.tbj-b:hover{transform:none}}
 @media(max-width:520px){.tbs-n small{font-size:10px}.tbs-inv{width:48px;height:48px}.tbs-sum b{font-size:18px}.tbj-p{padding:20px}}
 @media(prefers-reduced-motion:reduce){.tbj *,.tbs *{animation:none!important}}
+
+/* zoom90 */@media(min-width:1024px){html{zoom:.9}}

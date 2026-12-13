@@ -92,7 +92,7 @@ PAGES['thuisbatterij-terugverdientijd-berekenen'] = dict(
   'Terugverdientijd thuisbatterij berekenen',
   'Na hoeveel jaar verdient een thuisbatterij zichzelf terug? Vul uw situatie in en zie het direct, jaar voor jaar, nu salderen stopt.',
   ['Met gemiddelde marktprijzen', 'Jaar voor jaar uitgerekend', 'Gratis en vrijblijvend'],
-  SIZE() + rng('t-pr', 'Aanschafprijs incl. installatie', 2000, 15000, 100, 6500, '€ 6.500', 'Gemiddelde marktprijs voor dit formaat. Pas het aan als u een offerte heeft.')
+  SIZE() + rng('t-pr', 'Aanschafprijs incl. installatie', 2000, 15000, 100, 6500, '€ 6.500', 'Indicatieprijs voor dit formaat. Heeft u een offerte? Vul dan die prijs in.')
   + rng('t-pv', 'Aantal zonnepanelen', 0, 40, 1, 16, '16') + rng('t-v', 'Stroomverbruik per jaar', 1500, 10000, 100, 4500, '4.500 kWh')
   + chips('c', 'Energiecontract', [('vast', 'Vast of variabel', 0), ('dyn', 'Dynamisch', 1)], 'De meeste batterijbezitters kiezen een dynamisch contract.') + NET
   + chips('g', 'Stijging stroomprijs per jaar', [('0', '0%', 0), ('0.02', '2%', 1), ('0.04', '4%', 0)]),
@@ -102,7 +102,7 @@ PAGES['thuisbatterij-terugverdientijd-berekenen'] = dict(
   '<p class="tbc-adv" id="t-adv"></p>',
   HOW_BASE + ['Wij rekenen met een levensduur van 15 jaar en elk jaar 1,5 procent minder capaciteit.',
               'Met een dynamisch contract tellen wij daar slim laden bij: ongeveer 12 cent per kWh verschil tussen goedkope en dure uren.',
-              'Gemiddelde prijzen inclusief installatie en btw: 5 kWh ca. € 4.500, 10 kWh ca. € 6.500, 15 kWh ca. € 8.000, 20 kWh ca. € 9.500.'],
+              'Indicatieprijzen inclusief installatie en btw: 5 kWh ca. € 4.500, 10 kWh ca. € 6.500, 15 kWh ca. € 8.000, 20 kWh ca. € 9.500. De exacte prijs staat in onze vrijblijvende offerte.'],
   F1))
 
 # ---------- 2. salderen ----------
@@ -161,7 +161,7 @@ PAGES['thuisbatterij-dynamisch-contract-berekenen'] = dict(
    'Op dagen dat de zon de batterij vult, rekenen wij met uw eigen zonnestroom. Op de andere dagen, tot ongeveer 330 laaddagen per jaar, met slim laden. De batterij levert per dag niet meer dan u \'s ochtends en \'s avonds gebruikt.',
    'Door laden en ontladen gaat ongeveer 10 procent verloren; dat zit in de berekening.',
    'De batterij levert alleen aan uw eigen huis. Extra handel op de onbalansmarkt rekenen wij niet mee.'] + HOW_BASE[0:1]
-  + ['Terugverdientijd met gemiddelde marktprijzen inclusief installatie en btw: 5 kWh ca. € 4.500, 10 kWh ca. € 6.500, 15 kWh ca. € 8.000, 20 kWh ca. € 9.500.'],
+  + ['Terugverdientijd met indicatieprijzen inclusief installatie en btw: 5 kWh ca. € 4.500, 10 kWh ca. € 6.500, 15 kWh ca. € 8.000, 20 kWh ca. € 9.500. De exacte prijs staat in onze vrijblijvende offerte.'],
   F3, extra=f'<section class="x-sec tbt-daysec"><div class="c x-split"><div><h2>Zo verdient de batterij aan prijsverschillen</h2><p class="x-lead">Een dynamisch contract volgt de stroomprijs per uur. De batterij laadt in de dalen en ontlaadt op de pieken.</p></div><div>{CURVE}</div></div></section>'))
 
 # ---------- JS ----------
@@ -189,7 +189,7 @@ o+='<text x="'+(L-8)+'" y="'+(Y(mx)+4)+'" text-anchor="end">'+eur(r10(mx))+'</te
 var ap=d+'L'+X(15)+' '+z+'L'+X(0)+' '+z+'Z';o+='<clipPath id="t-cp1"><rect x="0" y="0" width="'+W+'" height="'+z+'"/></clipPath><clipPath id="t-cp2"><rect x="0" y="'+z+'" width="'+W+'" height="'+(H-z)+'"/></clipPath><path d="'+ap+'" class="ar ap" clip-path="url(#t-cp1)"/><path d="'+ap+'" class="ar an" clip-path="url(#t-cp2)"/><path d="'+d+'" class="ln"/>';
 if(pay!==null){var px=X(pay);o+='<circle cx="'+px+'" cy="'+z+'" r="7" class="pt"/><text x="'+px+'" y="'+(z-14)+'" text-anchor="middle" class="pl">'+pay.toFixed(1).replace('.',',')+' jaar</text>'}
 $('t-ch').innerHTML=o;
-$('t-adv').textContent=n?('Met '+n+' panelen slaat een batterij van '+s+' kWh ongeveer '+nl(m.st)+' kWh zonnestroom per jaar op'+(dyn?' en laadt hij daarnaast in goedkope uren.':'.')+' De gemiddelde marktprijs is een indicatie; van ons krijgt u een vaste prijs vooraf.'):'Zonder zonnepanelen verdient een batterij alleen met een dynamisch contract iets op. Kies hierboven \'Dynamisch\'.';
+$('t-adv').textContent=n?('Met '+n+' panelen slaat een batterij van '+s+' kWh ongeveer '+nl(m.st)+' kWh zonnestroom per jaar op'+(dyn?' en laadt hij daarnaast in goedkope uren.':'.')+' De prijs is een indicatie; de exacte prijs krijgt u in onze offerte.'):'Zonder zonnepanelen verdient een batterij alleen met een dynamisch contract iets op. Kies hierboven \'Dynamisch\'.';
 cta('Terugverdientijd: '+s+' kWh, prijs €'+pr+', '+n+' panelen, '+V+' kWh, '+(dyn?'dynamisch':'vast')+', ca. '+(pay===null?'15+':pay.toFixed(1))+' jaar')}
 function sald(){var n=+$('s-pv').value,V=+$('s-v').value,dp=+$('s-d').value/100,net=+v('net'),s=+v('s'),p=.25;
 var O=n*360,direct=Math.min(O*dp,V),T=O-direct,I=V-direct;

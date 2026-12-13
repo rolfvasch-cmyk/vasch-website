@@ -9,7 +9,7 @@ U = '{{U}}'; ARR = tt.ARR
 STATS = [
  ('1 jan 2027', 'Salderen stopt', 'Teruggeleverde stroom levert dan netto nog maar 0 tot 4 cent per kWh op.'),
  ('60–80%', 'zonnestroom zelf gebruiken', 'Met een batterij, tegen ongeveer 30% zonder.'),
- ('ca. € 6.500', 'voor 10 kWh', 'Gemiddelde marktprijs incl. installatie en btw.'),
+ ('ca. € 6.500', 'indicatie 10 kWh', 'Exacte prijs via een vrijblijvende offerte.'),
  ('Achteraf', 'betalen', 'U betaalt pas na oplevering, als alles werkt.'),
 ]
 SIZES = [
@@ -28,7 +28,7 @@ def sizes():
     for k, who, pv, d, lv in SIZES:
         cards += (f'<a class="tbx-sz" href="{U}/thuisbatterij-berekenen/"><span class="tbx-bat" aria-hidden="true"><i style="height:{lv}%"></i></span>'
                   f'<span class="tbx-szt"><b>{k} kWh</b><em>{who}</em><small>{pv} · {d}</small><strong>ca. € {tt.PRIJS[k]:,}'.replace(',', '.') +
-                  f'</strong><small class="tbx-p">gemiddeld incl. installatie</small></span></a>')
+                  f'</strong><small class="tbx-p">indicatie incl. installatie</small></span></a>')
     return (f'<section class="x-sec tbx-sizes" data-tbx><div class="c"><div class="tbt-head"><p class="eyebrow">Formaten</p><h2>Welke thuisbatterij past bij u?</h2>'
             f'<p class="x-lead">De juiste grootte hangt af van uw zonnepanelen en hoeveel stroom u \'s avonds gebruikt. Gemiddelde marktprijzen; van ons krijgt u een vaste prijs vooraf.</p></div>'
             f'<div class="tbx-szg">{cards}</div><p class="tbx-more"><a class="btn btn-dark" href="{U}/thuisbatterij-berekenen/">Bereken welke batterij past {ARR}</a></p></div></section>')
@@ -138,7 +138,7 @@ def put():
         a0 = b.find('<article class="lf-a">') + len('<article class="lf-a">'); a1 = b.rfind('</article>')
         art = b[a0:a1]
         art = art.replace("Daarom noemen wij geen bedrag op de website, maar krijgt u van ons een vaste prijs vooraf, zonder verrassingen achteraf.",
-                          f"Gemiddeld kost een thuisbatterij inclusief installatie en btw ongeveer € 4.500 voor 5 kWh tot € 9.500 voor 20 kWh. Van ons krijgt u een vaste prijs vooraf, zonder verrassingen achteraf. Reken met de <a href=\"{U}/thuisbatterij-terugverdientijd-berekenen/\">terugverdientijd-rekentool</a> uit wat het bij u oplevert.")
+                          f"Als indicatie: gemiddeld kost een thuisbatterij inclusief installatie en btw ongeveer € 4.500 voor 5 kWh tot € 9.500 voor 20 kWh. Uw exacte prijs hangt af van merk, meterkast en plaatsing. Die krijgt u vooraf als vaste prijs in onze vrijblijvende offerte, zonder verrassingen achteraf. Reken met de <a href=\"{U}/thuisbatterij-terugverdientijd-berekenen/\">terugverdientijd-rekentool</a> uit wat het bij u oplevert.")
         new = (f'<section class="x-sec tbx-sec"><div class="c"><div class="tbt-head"><p class="eyebrow">Uitleg</p><h2>Alles wat u wilt weten over een thuisbatterij</h2>'
                f'<p class="x-lead">Kort en eerlijk uitgelegd. Klik een onderwerp open.</p></div>{accordion(art)}</div>')
         s = s[:i] + new + s[j:]

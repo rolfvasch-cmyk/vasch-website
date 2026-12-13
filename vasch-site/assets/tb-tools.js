@@ -22,7 +22,7 @@ o+='<text x="'+(L-8)+'" y="'+(Y(mx)+4)+'" text-anchor="end">'+eur(r10(mx))+'</te
 var ap=d+'L'+X(15)+' '+z+'L'+X(0)+' '+z+'Z';o+='<clipPath id="t-cp1"><rect x="0" y="0" width="'+W+'" height="'+z+'"/></clipPath><clipPath id="t-cp2"><rect x="0" y="'+z+'" width="'+W+'" height="'+(H-z)+'"/></clipPath><path d="'+ap+'" class="ar ap" clip-path="url(#t-cp1)"/><path d="'+ap+'" class="ar an" clip-path="url(#t-cp2)"/><path d="'+d+'" class="ln"/>';
 if(pay!==null){var px=X(pay);o+='<circle cx="'+px+'" cy="'+z+'" r="7" class="pt"/><text x="'+px+'" y="'+(z-14)+'" text-anchor="middle" class="pl">'+pay.toFixed(1).replace('.',',')+' jaar</text>'}
 $('t-ch').innerHTML=o;
-$('t-adv').textContent=n?('Met '+n+' panelen slaat een batterij van '+s+' kWh ongeveer '+nl(m.st)+' kWh zonnestroom per jaar op'+(dyn?' en laadt hij daarnaast in goedkope uren.':'.')+' De gemiddelde marktprijs is een indicatie; van ons krijgt u een vaste prijs vooraf.'):'Zonder zonnepanelen verdient een batterij alleen met een dynamisch contract iets op. Kies hierboven \'Dynamisch\'.';
+$('t-adv').textContent=n?('Met '+n+' panelen slaat een batterij van '+s+' kWh ongeveer '+nl(m.st)+' kWh zonnestroom per jaar op'+(dyn?' en laadt hij daarnaast in goedkope uren.':'.')+' De prijs is een indicatie; de exacte prijs krijgt u in onze offerte.'):'Zonder zonnepanelen verdient een batterij alleen met een dynamisch contract iets op. Kies hierboven \'Dynamisch\'.';
 cta('Terugverdientijd: '+s+' kWh, prijs €'+pr+', '+n+' panelen, '+V+' kWh, '+(dyn?'dynamisch':'vast')+', ca. '+(pay===null?'15+':pay.toFixed(1))+' jaar')}
 function sald(){var n=+$('s-pv').value,V=+$('s-v').value,dp=+$('s-d').value/100,net=+v('net'),s=+v('s'),p=.25;
 var O=n*360,direct=Math.min(O*dp,V),T=O-direct,I=V-direct;

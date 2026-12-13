@@ -15,7 +15,7 @@ $('tbc-b0').style.width=p0+'%';$('tbc-b1').style.width=p1+'%';$('tbc-p0').textCo
 $('tbc-kwh').textContent=size||'–';
 $('tbc-eur').textContent=size?'€ '+nl(r10(lo))+' – € '+nl(r10(hi)):'Weinig';
 var pr=size&&P[String(size)];
-if(pr){$('tbc-prijs').textContent='ca. € '+nl(pr);var a=Math.round(pr/hi),b=Math.round(pr/lo);$('tbc-tvt').textContent='gemiddelde marktprijs incl. installatie'+(hi>0?' · terugverdiend in ca. '+a+(b>a?'–'+b:'')+' jaar':'')}
+if(pr){$('tbc-prijs').textContent='ca. € '+nl(pr);var a=Math.round(pr/hi),b=Math.round(pr/lo);$('tbc-tvt').textContent='indicatie · exacte prijs via offerte'+(hi>0?' · terugverdiend in ca. '+a+(b>a?'–'+b:'')+' jaar':'')}
 else{$('tbc-prijs').textContent='Op aanvraag';$('tbc-tvt').textContent='vaste prijs vooraf, incl. installatie'}
 var t;if(!size)t='Zonder zonnepanelen en zonder dynamisch contract levert een thuisbatterij weinig op. Overweeg eerst zonnepanelen of een dynamisch contract, of bel ons voor advies.';
 else{t='Een batterij van ongeveer '+size+' kWh past bij uw situatie.';

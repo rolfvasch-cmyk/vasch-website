@@ -305,3 +305,5 @@ new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){
 /* vms */(function(){var S='.tbt-card,.tbx-sz,.tbx-st,.tbh-tools a';var E=document.querySelectorAll(S);if(!E.length||!('IntersectionObserver' in window))return;document.documentElement.classList.add('js-rv');
 var g={};E.forEach(function(e){var p=e.parentNode;g[p]=(g[p]||0);e.classList.add('rv');e.style.setProperty('--i',[].indexOf.call(p.children,e))});
 var io=new IntersectionObserver(function(x){x.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});E.forEach(function(e){io.observe(e)})})();/* /vms */
+/* tbv */(function(){var e=document.querySelectorAll('[data-tbv-days]');if(!e.length)return;var d=Math.max(0,Math.ceil((new Date(2027,0,1)-new Date())/864e5));
+e.forEach(function(x){x.textContent=d;var a=x.closest('.tbv-ring');if(a)a.style.setProperty('--p',Math.min(1,d/365))})})();

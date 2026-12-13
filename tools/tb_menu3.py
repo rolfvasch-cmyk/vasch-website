@@ -27,6 +27,6 @@ CSS = '''/* tbmenu */.dd2--tb{width:620px}.dd2--tb ul{columns:1}.dd2-cols{displa
 .h2-mh{display:block;margin:12px 0 2px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6b7b75}.h2-mh:first-child{margin-top:2px}
 '''
 t = open(CS, encoding='utf-8').read()
-t = re.sub(r'\n/\* tbmenu \*/.*?(?=\n/\* [a-z0-9]+ \*/|\Z)', '', t, flags=re.S)
+t = re.sub(r'\n/\* tbmenu \*/.*?(?=\n/\* [a-z0-9]+ \*/|\n/\* =====|\Z)', '', t, flags=re.S)
 open(CS, 'w', encoding='utf-8').write(t.rstrip('\n') + '\n' + CSS)
 print('ok')

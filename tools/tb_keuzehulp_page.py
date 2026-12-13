@@ -82,5 +82,5 @@ CSS=r'''
 @media(max-width:900px){.tbk-t{grid-template-columns:minmax(0,1fr)}.tbk-img{width:150px}}
 '''
 cs=os.path.join(A,'style.css');t=open(cs,encoding='utf-8').read()
-t=re.sub(r'\n/\* tbk \*/.*?(?=\n/\* [a-z0-9]+ \*/|\Z)','',t,flags=re.S);open(cs,'w',encoding='utf-8').write(t.rstrip('\n')+'\n'+CSS)
+t=re.sub(r'\n/\* tbk \*/.*?(?=\n/\* [a-z0-9]+ \*/|\n/\* =====|\Z)','',t,flags=re.S);open(cs,'w',encoding='utf-8').write(t.rstrip('\n')+'\n'+CSS)
 print('keuzehulp-pagina ok' if all(blocks) else 'keuzehulp-pagina: blokken stonden al op de eigen pagina (hub alleen bijgewerkt)')

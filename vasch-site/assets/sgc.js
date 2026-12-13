@@ -6,8 +6,8 @@ kstar:{n:'KSTAR BlueSpark',sn:'KSTAR',mods:[['L',5.12,'5,1 kWh','BlueSpark-accu,
 dyness:{n:'Solis + Dyness',sn:'Solis + Dyness',mods:[['L',3.84,'3,8 kWh','Dyness Tower Pro-module, 3,84 kWh per module']],u:.95,min:2,max:6,per:6,ev:0,img:'dyness',h:{top:152,mod:139,bot:273,cap:0},kw:{'1':['3,6','5','6'],'3':['5','8','10']},gwt:'Back-up-poort van de Solis-omvormer',inv:1}},
 S={model:'classic',pers:'4',xtra:{},mod:'L',fase:'3',kw:'10',n:2,gw:0,dc:0,ap:{kook:1,oven:1,vaat:1}},
 q=function(s){return w.querySelector(s)},o=function(k){return w.querySelector('[data-o='+k+']')},tw=q('.sgc-towers'),stage=q('.sgc-stage'),prevN=0,prevT=0,prevM='',
-nl=function(x,d){return x.toFixed(d==null?1:d).replace('.',',')},lastKwh=0,raf=0,ok={classic:1,neo:0,kstar:1,dyness:1};
-(function(){var i=new Image();i.onload=function(){ok.neo=1;render()};i.src=tw.dataset.neo+'top.webp'})();
+nl=function(x,d){return x.toFixed(d==null?1:d).replace('.',',')},lastKwh=0,raf=0,ok={classic:1,neo:1,kstar:1,dyness:1};
+(function(){var i=new Image();i.onerror=function(){ok.neo=0;prevM='';render()};i.src=tw.dataset.neo+'top.webp'})();
 function md(){return MD[S.model]}function mo(){var m=md();for(var i=0;i<m.mods.length;i++)if(m.mods[i][0]===S.mod)return m.mods[i];S.mod=m.mods[0][0];return m.mods[0]}
 function src(p){var m=md().img;if(m==='neo'&&!ok.neo)m='classic';return tw.dataset[m]+p+'.webp'}
 function need(){var p=+S.pers,zb=[0,3,4.2,5.2,6,6.8][Math.min(5,p)],z=zb+(S.xtra.ev?2:0)+(S.xtra.wpx?.5:0),wi=zb*1.3+(S.xtra.ev?2.5:0)+(S.xtra.wpx?6:0);return [z,wi]}

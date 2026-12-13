@@ -269,6 +269,6 @@ main>section{transition:opacity .7s}
 '''
 t = open(CS, encoding='utf-8').read()
 for tag in ('tbki', 'tbw'):
-    t = re.sub(r'\n/\* ' + tag + r' \*/.*?(?=\n/\* [a-z0-9]+ \*/|\Z)', '', t, flags=re.S)
+    t = re.sub(r'\n/\* ' + tag + r' \*/.*?(?=\n/\* [a-z0-9]+ \*/|\n/\* =====|\Z)', '', t, flags=re.S)
 open(CS, 'w', encoding='utf-8').write(t.rstrip('\n') + '\n' + CSS)
 print('ok')

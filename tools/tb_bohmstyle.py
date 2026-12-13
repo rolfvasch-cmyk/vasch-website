@@ -72,7 +72,7 @@ body.tb2 .sgc-stage{border:0;border-radius:26px}
 @media(prefers-reduced-motion:reduce){.tb2-hero *{animation:none!important;opacity:1!important}}
 '''
 css=os.path.join(A,'style.css');t=open(css,encoding='utf-8').read()
-t=re.sub(r'\n/\* tb2 \*/.*?(?=\n/\* [a-z0-9]+ \*/|\Z)','',t,flags=re.S);open(css,'w',encoding='utf-8').write(t.rstrip('\n')+'\n'+CSS)
+t=re.sub(r'\n/\* tb2 \*/.*?(?=\n/\* [a-z0-9]+ \*/|\n/\* =====|\Z)','',t,flags=re.S);open(css,'w',encoding='utf-8').write(t.rstrip('\n')+'\n'+CSS)
 
 JS=r'''
 /* tb2 */(function(){var d=document.querySelector('[data-tb2-days]');if(d){var n=Math.ceil((new Date(2027,0,1)-new Date())/864e5);if(n>0)d.textContent=n;else{d.parentNode.querySelector('small').textContent='Salderen is';d.textContent='gestopt';d.parentNode.querySelector('span').textContent=''}}

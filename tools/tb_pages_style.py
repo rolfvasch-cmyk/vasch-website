@@ -70,6 +70,6 @@ CSS = r'''/* tbd */.tbd .x-hero,.tbd .lo-hero{background:radial-gradient(60% 70%
 @media(prefers-reduced-motion:reduce){.tbv *{animation:none!important;transition:none!important}}
 '''
 cs = os.path.join(R, 'assets', 'style.css'); t = open(cs, encoding='utf-8').read()
-t = re.sub(r'\n/\* tbd \*/.*?(?=\n/\* [a-z0-9]+ \*/|\Z)', '', t, flags=re.S)
+t = re.sub(r'\n/\* tbd \*/.*?(?=\n/\* [a-z0-9]+ \*/|\n/\* =====|\Z)', '', t, flags=re.S)
 open(cs, 'w', encoding='utf-8').write(t.rstrip('\n') + '\n' + CSS)
 print('ok')

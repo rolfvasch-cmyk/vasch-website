@@ -6,10 +6,9 @@ U = '{{U}}'
 ARR = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
 # ---------- 1. spotlightkaart ----------
-CARD = (f'<a class="hs hs--b" href="{U}/thuisbatterij-terugverdientijd-berekenen/" data-hsb><span class="hs-tag"><span class="hsb-dot"></span><span data-salderen>Salderen stopt 1-1-2027</span></span>'
-        '<span class="hsb-bat" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M13 3 6 14h5l-1 7 7-11h-5z"/></svg></span>'
-        '<b>Thuisbatterij</b><span class="hs-d">Bereken in 1 minuut wat een batterij u oplevert.</span>'
-        f'<span class="hs-go">Naar de rekentools {ARR}</span></a>')
+CARD = (f'<a class="hs hs--q" href="{U}/thuisbatterij-keuzehulp/" data-hsb><span class="hs-tag">Keuzehulp, 1 minuut</span>'
+        '<b>Thuisbatterij-check</b><span class="hs-d">Welke thuisbatterij past bij uw huis?</span>'
+        f'<span class="hs-go">Start de check {ARR}</span></a>')
 
 CSS = r'''/* ===== Motion + sitemap (vms) ===== */
 .hh-spot{grid-template-columns:1.25fr 1fr 1fr 1fr}
@@ -86,7 +85,7 @@ def sitemap(m):
 def put():
     # homepage spotlight
     p = 'content/index.html'; s = open(p).read()
-    s = re.sub(r'<a class="hs hs--b"[^>]*data-hsb>.*?</a>\s?', '', s, flags=re.S)
+    s = re.sub(r'<a class="hs hs--[bq]"[^>]*data-hsb>.*?</a>\s?', '', s, flags=re.S)
     i = s.find('<div class="c hh-spot">'); j = s.find('</div>', s.rfind('</a>', i, s.find('</section>', i)))
     k = s.rfind('</a>', i, s.find('</section>', i)) + 4
     s = s[:k] + ' ' + CARD + s[k:]
@@ -105,11 +104,7 @@ def put():
                     "ld": "", "bodycls": "page-ds2", "focus": "sitemap"}
     open('content/sitemap.html', 'w').write(sitemap(m))
     open(mp, 'w').write(json.dumps(m, ensure_ascii=False, indent=1))
-    f = 'content/_footer.html'; ft = open(f).read()
-    if '/sitemap/' not in ft:
-        ft = ft.replace('<a href="{{U}}/privacyverklaring/">Privacyverklaring</a>', '<a href="{{U}}/privacyverklaring/">Privacyverklaring</a><a href="{{U}}/sitemap/">Sitemap</a>', 1)
-        assert '/sitemap/' in ft
-        open(f, 'w').write(ft)
+    # footerlink naar /sitemap/ weggehaald op verzoek van Rolf (13 dec); XML-sitemap doet het werk voor Google
     print('vms ok', s.count('data-hsb'), len(m))
 
 if __name__ == '__main__':

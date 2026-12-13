@@ -158,5 +158,5 @@ CSS=r'''
 @media(prefers-reduced-motion:reduce){.tbj *,.tbs *{animation:none!important}}
 '''
 css=os.path.join(A,'style.css');t=open(css,encoding='utf-8').read()
-t=re.sub(r'\n/\* tbj \*/.*?(?=\n/\* [a-z0-9]+ \*/|\Z)','',t,flags=re.S);open(css,'w',encoding='utf-8').write(t.rstrip('\n')+'\n'+CSS)
+t=re.sub(r'\n/\* tbj \*/.*?(?=\n/\* [a-z0-9]+ \*/|\n/\* =====|\Z)','',t,flags=re.S);open(css,'w',encoding='utf-8').write(t.rstrip('\n')+'\n'+CSS)
 print('tbj ok')

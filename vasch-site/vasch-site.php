@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261213.1839
+ * Version: 2.20261213.1849
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '6565075c');
+define('VASCH_VER', '39729337');
 
 /* www.vasch.nl -> vasch.nl (301), zodat Google één versie van de site ziet */
 add_action('init', function () {
@@ -546,7 +546,7 @@ function vasch_llms_txt() {
     $o = "# Van Asch Elektrotechniek\n\n> Gecertificeerd elektrotechnisch installatiebedrijf en elektricien uit Amersfoort (Van Asch Elektrotechniek B.V.). Werkt voor particulieren, bedrijven, VvE's en aannemers in Amersfoort en Midden-Nederland: groepenkast vervangen en uitbreiden, elektra aanleggen, krachtstroom en kookgroepen, keuken voorbereiden (sloop, elektra, water, stucwerk, schilderwerk), thuisbatterijen, verlichting, beveiliging, NEN 3140-inspecties en beheer en onderhoud. Storingsdienst 24/7.\n\n";
     $o .= "- Adres: Bitterkruid 23, 3824 ND Amersfoort\n- Telefoon: 085 303 92 93 (ook voor storingen, dag en nacht)\n- E-mail: info@vasch.nl\n- KvK: 78403855\n- Werkt volgens NEN 1010 en NEN 3140, VCA-gecertificeerd\n- Vaste prijs vooraf; offerte aanvragen via " . vasch_url('offerte') . "\n- Reactie meestal binnen 1 werkdag\n- Laadpalen via zusterbedrijf Laadpuntsnel: https://laadpuntsnel.nl/\n\n";
     $g = ['Belangrijkste pagina\'s' => [], 'Diensten' => [], 'Werkgebied' => [], 'Kennisbank' => []];
-    $top = ['', 'elektricien-amersfoort', 'diensten', 'werkwijze', 'over-ons', 'projecten', 'contact', 'offerte', 'keuken-check'];
+    $top = ['', 'diensten', 'werkwijze', 'over-ons', 'projecten', 'contact', 'offerte', 'keuken-check'];
     foreach ($m as $slug => $p) {
         if (in_array($slug, ['bedankt'], true) || !empty($p['noindex'])) continue;
         $line = '- [' . ($slug === '' ? 'Home' : $t($p['title'])) . '](' . vasch_url($slug) . ')' . (!empty($p['desc']) ? ': ' . $d($p['desc']) : '');

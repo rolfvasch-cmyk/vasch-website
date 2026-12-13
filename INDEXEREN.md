@@ -6,6 +6,7 @@ Stand GSC 7 dec: 163 geïndexeerd, 63 niet (52 "Gecrawld, momenteel niet geïnde
 
 ## Wachtrij (volgorde = prioriteit)
 _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's worden met 301 doorgestuurd en hoeven niet meer aangevraagd._
+### Dag 5 (14 dec) EERST: homepage (/ , nieuwe titel 'Elektricien Amersfoort', wijkenkaart) en groepenkast-vervangen
 ### Dag 5 (14 dec) - ronde 4-6 staat live (13 dec). 13 dec 18:35: quotum nog vol (keuzehulp geprobeerd); sitemap.xml opnieuw ingediend en gelezen: 212 URL's ontdekt.
 - thuisbatterij-keuzehulp (nieuw)
 - thuisbatterij-terugverdientijd-berekenen

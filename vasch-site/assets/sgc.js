@@ -67,7 +67,7 @@ if(S.xtra.ev||S.xtra.wpx||dem>6)S.fase='3';var L=m.kw[S.fase].map(function(x){re
 syncUI();render();syncUI();var c=q('.sgc-out');c.classList.add('pop');setTimeout(function(){c.classList.remove('pop')},900);if(innerWidth<900)stage.scrollIntoView({behavior:'smooth',block:'start'})});
 var eb=q('.sgc-exp');eb.addEventListener('click',function(){var on=!stage.classList.contains('exp');stage.classList.toggle('exp',on);eb.setAttribute('aria-pressed',on);eb.textContent=on?'In elkaar':'Uit elkaar';fit()});
 addEventListener('resize',function(){fit()});
-syncUI();render();syncUI();
+window.vaSgcSet=function(c,auto){for(var k in c)S[k]=c[k];if(S.xtra.wpx)S.ap.wp=1;if(S.xtra.ev)S.ap.lp=1;var m=md();if(auto){var p=need(),tgt=Math.max(p[0],p[1]*.8),best=null;m.mods.forEach(function(x){var n=Math.max(m.min,Math.min(m.max,Math.ceil(tgt/(x[1]*m.u))));var over=n*x[1]*m.u-tgt;if(!best||over<best.o)best={k:x[0],n:n,o:over}});S.mod=best.k;S.n=best.n;var dem=0;w.querySelectorAll('[data-k=ap] button').forEach(function(b){if(S.ap[b.dataset.v])dem+=(b.dataset.v==='lp'&&S.fase==='1')?3.7:+b.dataset.kw});var L=m.kw[S.fase].map(function(x){return parseFloat(x.replace(',','.'))}),pick=L.filter(function(x){return x>=Math.min(dem,L[L.length-1])})[0]||L[L.length-1];S.kw=m.kw[S.fase][L.indexOf(pick)]}else mo();syncUI();render();syncUI();return window.vaSgc};window.vaSgcMd=MD;syncUI();render();syncUI();
 })();
 
 /* tb2 */(function(){var d=document.querySelector('[data-tb2-days]');if(d){var n=Math.ceil((new Date(2027,0,1)-new Date())/864e5);if(n>0)d.textContent=n;else{d.parentNode.querySelector('small').textContent='Salderen is';d.textContent='gestopt';d.parentNode.querySelector('span').textContent=''}}

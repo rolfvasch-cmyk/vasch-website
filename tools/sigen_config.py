@@ -12,7 +12,7 @@ def seg(name,opts,label=None,multi=False):
 TOEST=[('kook','Kookplaat',3.7),('oven','Oven',2.4),('vaat','Vaatwasser',1.8),('was','Wasmachine',2.0),('droog','Droger',2.5),('wp','Warmtepomp',2.5),('lp','Laadpaal',11.0)]
 
 HTML=('<section class="x-sec sgc" id="samenstellen" data-sgc><div class="c">'
- '<div class="sgc-head"><p class="eyebrow">Samensteller</p><h2>Stel uw thuisbatterij samen</h2>'
+ '<div class="sgc-head"><p class="eyebrow">Stap 2 van 4 · Stel uw batterij samen</p><h2>Stel uw thuisbatterij samen</h2>'
  '<p class="x-lead">Kies het merk, hoeveel personen u bent, stapel modules en zie direct hoeveel van uw avond en nacht de batterij dekt en wat hij tegelijk kan leveren.</p></div>'
  '<div class="sgc-g">'
  '<div class="sgc-left"><div class="sgc-stage"><div class="sgc-wall"></div>'
@@ -107,7 +107,8 @@ var sc=Math.max(kw*1.25,dem,1);o('pwb').style.width=Math.min(100,dem/sc*100)+'%'
 o('pwt').innerHTML=dem?'U vraagt <b>'+nl(dem)+' kW</b>. De batterij levert tot <b>'+S.kw+' kW</b>, '+(dem<=kw?'dus dit draait allemaal op de batterij.':'dus het deel boven '+S.kw+' kW komt van het net. Kies een hoger vermogen of zet minder tegelijk aan.'):'Klik aan wat er tegelijk aanstaat.';
 o('sum').textContent=nl(tot)+' kWh '+m.n+(S.gw?' met noodstroom':'')+(dcOn?' en DC-lader':'')+'.';
 var u=m.n+', '+S.n+'x'+M[2]+' ('+nl(tot)+' kWh), '+S.kw+' kW '+S.fase+'-fase, '+(S.gw?'met':'zonder')+' noodstroom, '+(dcOn?'met':'zonder')+' DC-lader, '+who+(S.xtra.ev?', elektrische auto':'')+(S.xtra.wpx?', warmtepomp':'');
-o('cta').href=o('cta').href.split('&uitslag=')[0]+'&uitslag='+encodeURIComponent('Samensteller thuisbatterij: '+u)}
+o('cta').href=o('cta').href.split('&uitslag=')[0].replace(/&fase=\w/,'')+'&fase='+S.fase+'&uitslag='+encodeURIComponent('Samensteller thuisbatterij: '+u);
+window.vaSgc={key:S.model,name:m.n,img:tw.dataset[m.img==='neo'&&!ok.neo?'classic':m.img],n:S.n,per:M[2],tot:tot,use:use,kw:kw,kwt:S.kw,fase:S.fase,pers:+S.pers,who:who,ev:!!S.xtra.ev,wp:!!S.xtra.wpx,gw:!!S.gw,dc:!!dcOn,cta:o('cta').href,u:u};try{document.dispatchEvent(new CustomEvent('vasgc'))}catch(_){}}
 function syncUI(){w.querySelectorAll('.sgc-seg[data-k]').forEach(function(g){var k=g.dataset.k,v=S[k];g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',typeof v==='object'?!!v[b.dataset.v]:b.dataset.v===String(v))})});
 w.querySelectorAll('[data-x]').forEach(function(c){c.checked=!!S[c.dataset.x]})}
 w.addEventListener('click',function(e){var b=e.target.closest('.sgc-seg[data-k] button');if(!b)return;var k=b.parentNode.dataset.k;

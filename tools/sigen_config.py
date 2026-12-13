@@ -19,7 +19,7 @@ HTML=('<section class="x-sec sgc" id="samenstellen" data-sgc><div class="c">'
  '<div class="sgc-gw" aria-hidden="true"><i></i><b></b><em>Gateway</em></div>'
  '<div class="sgc-inv" aria-hidden="true"><i></i><span>SOLIS</span><em>Solis-omvormer</em></div>'
  '<div class="sgc-3d"><div class="sgc-towers" aria-hidden="true" data-classic="{{T}}/img/sigen/" data-neo="{{T}}/img/sigen-neo/" data-kstar="{{T}}/img/kstar/" data-dyness="{{T}}/img/dyness/"></div></div>'
- '<div class="sgc-tools"><button type="button" class="sgc-exp" aria-pressed="false">Uit elkaar</button></div>'
+ '<div class="sgc-tools"><button type="button" class="sgc-exp" aria-pressed="false">Uit elkaar</button><span class="sgc-chip sgc-chip--gw">+ Sigen Gateway voor noodstroom</span><span class="sgc-chip sgc-chip--inv">+ Solis-omvormer aan de muur</span></div>'
  '<div class="sgc-floor"></div>'
  '<div class="sgc-res"><p class="sgc-big"><b data-o="kwh">15,0</b><span>kWh</span></p><div><p class="sgc-use" data-o="use">14,6 kWh bruikbaar</p><p class="sgc-cfg" data-o="cfg"></p></div></div>'
  '</div></div>'
@@ -179,6 +179,16 @@ CSS2=r'''.sgc-inv{position:absolute;left:4%;top:30%;width:66px;height:96px;borde
 .sgc.neo .sgc-cmp-t span:nth-child(3),.sgc:not(.neo) .sgc-cmp-t span:nth-child(2){background:#edf7f3}.sgc-cmp-t .h span{background:#0b3d2c!important}
 @media(max-width:900px){.sgc-left{position:relative;top:0}.sgc-stage{height:480px}.sgc-floor{height:130px}.sgc-wall{inset:0 0 130px}.sgc-towers{bottom:132px!important}.sgc-cfg{font-size:12px}}
 @media(max-width:700px){.sgc-cnt output{min-width:96px}.sgc-row>div:first-child{flex:1 1 100%}.sgc-row .sgc-cnt{margin-left:0}.sgc-cmp-t>div{grid-template-columns:1fr 1fr}.sgc-cmp-t [role=rowheader]{grid-column:1/-1;padding-bottom:4px}.sgc-cmp-t .h span:first-child{display:none}.sgc-tools{left:10px;top:10px}.sgc-drag{display:none}.sgc-res{padding:14px 16px}.sgc-use{font-size:15px}}
+.sgc-wall{inset:0!important;background:radial-gradient(90% 70% at 50% 42%,#ffffff 0,#f3f5f4 55%,#e7ebe9 100%)!important}
+.sgc-floor{height:150px!important;background:linear-gradient(180deg,rgba(20,40,32,.06) 0,rgba(20,40,32,0) 26px),linear-gradient(180deg,#eef1f0,#e6eae8)!important}
+.sgc-tw{position:relative;filter:drop-shadow(0 10px 14px rgba(20,40,32,.10))!important;-webkit-box-reflect:below 2px linear-gradient(transparent 78%,rgba(255,255,255,.16))}
+.sgc-tw::before{content:"";position:absolute;left:4%;right:4%;bottom:-10px;height:20px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),rgba(0,0,0,0));filter:blur(3px);z-index:-1}
+.sgc-m b{opacity:0;transform:translateY(-50%) scale(.9);transition:opacity .3s,transform .3s;background:rgba(255,255,255,.85)!important;border:0!important;box-shadow:0 2px 8px rgba(0,0,0,.08);color:#0b3d2c}
+.sgc-stage.exp .sgc-m b{opacity:1;transform:translateY(-50%)}.sgc-m.ev b{opacity:1}
+.sgc.neo .sgc-tw::after{width:1%!important;box-shadow:0 0 6px 1px rgba(69,216,255,.55),0 0 16px 3px rgba(69,216,255,.18)!important;animation-duration:4.5s!important}
+.sgc-gw,.sgc-inv{display:none!important}.sgc.gw .sgc-towers,.sgc.inv .sgc-towers{left:6%!important}
+.sgc-chip{display:none;padding:7px 12px;border-radius:999px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.06);font-size:12.5px;font-weight:700;color:#0b3d2c}.sgc.gw .sgc-chip--gw,.sgc.inv .sgc-chip--inv{display:inline-block;animation:tbjIn .4s ease}
+.sgc-tools{flex-wrap:wrap;right:14px}
 '''
 
 CSS=r'''

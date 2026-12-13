@@ -19,7 +19,7 @@ HTML=('<section class="x-sec sgc" id="samenstellen" data-sgc><div class="c">'
  '<div class="sgc-gw" aria-hidden="true"><i></i><b></b><em>Gateway</em></div>'
  '<div class="sgc-inv" aria-hidden="true"><i></i><span>SOLIS</span><em>Solis-omvormer</em></div>'
  '<div class="sgc-3d"><div class="sgc-towers" aria-hidden="true" data-classic="{{T}}/img/sigen/" data-neo="{{T}}/img/sigen-neo/" data-kstar="{{T}}/img/kstar/" data-dyness="{{T}}/img/dyness/"></div></div>'
- '<div class="sgc-tools"><button type="button" class="sgc-exp" aria-pressed="false">Uit elkaar</button><span class="sgc-drag">Sleep om te draaien</span></div>'
+ '<div class="sgc-tools"><button type="button" class="sgc-exp" aria-pressed="false">Uit elkaar</button></div>'
  '<div class="sgc-floor"></div>'
  '<div class="sgc-res"><p class="sgc-big"><b data-o="kwh">15,0</b><span>kWh</span></p><div><p class="sgc-use" data-o="use">14,6 kWh bruikbaar</p><p class="sgc-cfg" data-o="cfg"></p></div></div>'
  '</div></div>'
@@ -122,13 +122,6 @@ var dem=0;w.querySelectorAll('[data-k=ap] button').forEach(function(b){if(S.ap[b
 if(S.xtra.ev||S.xtra.wpx||dem>6)S.fase='3';var L=m.kw[S.fase].map(function(x){return parseFloat(x.replace(',','.'))}),pick=L.filter(function(x){return x>=Math.min(dem,L[L.length-1])})[0]||L[L.length-1];S.kw=m.kw[S.fase][L.indexOf(pick)];
 syncUI();render();syncUI();var c=q('.sgc-out');c.classList.add('pop');setTimeout(function(){c.classList.remove('pop')},900);if(innerWidth<900)stage.scrollIntoView({behavior:'smooth',block:'start'})});
 var eb=q('.sgc-exp');eb.addEventListener('click',function(){var on=!stage.classList.contains('exp');stage.classList.toggle('exp',on);eb.setAttribute('aria-pressed',on);eb.textContent=on?'In elkaar':'Uit elkaar';fit()});
-var rot=q('.sgc-3d'),ry=-14,rx=3,drag=0,sx=0,base=0,idle=1,vis=1,t0=performance.now(),red=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function apply(){rot.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)'}
-stage.addEventListener('pointerdown',function(e){if(e.target.closest('button'))return;drag=1;idle=0;sx=e.clientX;base=ry;stage.classList.add('grab');try{stage.setPointerCapture(e.pointerId)}catch(_){}});
-stage.addEventListener('pointermove',function(e){if(!drag)return;ry=Math.max(-38,Math.min(38,base+(e.clientX-sx)*.35));apply()});
-['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){stage.addEventListener(ev,function(){if(drag){drag=0;stage.classList.remove('grab');setTimeout(function(){idle=1;t0=performance.now()-((Math.asin(Math.max(-1,Math.min(1,ry/16)))/(2*Math.PI))*9000)},2500)}})});
-if('IntersectionObserver'in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting},{threshold:.1}).observe(stage);
-(function loop(t){if(idle&&!red&&vis){ry=16*Math.sin((t-t0)/9000*2*Math.PI);apply()}requestAnimationFrame(loop)})(t0);apply();
 addEventListener('resize',function(){fit()});
 syncUI();render();syncUI();
 })();
@@ -141,7 +134,7 @@ CSS2=r'''.sgc-inv{position:absolute;left:4%;top:30%;width:66px;height:96px;borde
 .sgc:not(.sig) .sgc-cmp{display:none}.sgc-seg[hidden]{display:none}
 .sgc-seg small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#ffb800;margin-left:4px}.sgc-seg .on small{color:#ffd98a}
 .sgc-left{position:sticky;top:96px}
-.sgc-stage{position:relative;top:auto;perspective:1400px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;height:620px}.sgc-stage.grab{cursor:grabbing}
+.sgc-stage{position:relative;top:auto;height:620px}
 .sgc-3d{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;will-change:transform}
 .sgc-towers{bottom:118px!important}.sgc-floor{bottom:0;height:150px}.sgc-wall{inset:0 0 150px}
 .sgc-res{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px 22px 20px;background:linear-gradient(180deg,rgba(242,245,244,0),rgba(242,245,244,.96) 40%)}

@@ -5,6 +5,7 @@ Search Console (eigenschap https://vasch.nl/), ~11 aanvragen per dag, het quotum
 Stand GSC 7 dec: 163 geïndexeerd, 63 niet (52 "Gecrawld, momenteel niet geïndexeerd").
 
 ## Wachtrij (volgorde = prioriteit)
+_13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's worden met 301 doorgestuurd en hoeven niet meer aangevraagd._
 ### Dag 5 (14 dec) - alleen als ronde 4/5 live staat, anders eerst de kennisbank van dag 6
 - thuisbatterij-terugverdientijd-berekenen
 - salderen-stopt-berekenen
@@ -24,16 +25,8 @@ Stand GSC 7 dec: 163 geïndexeerd, 63 niet (52 "Gecrawld, momenteel niet geïnde
 - tuinverlichting-aanleggen
 - elektrische-vloerverwarming-aanleggen
 - diensten
-- kennisbank-dyness-thuisbatterij
-- kennisbank-solis-thuisbatterij
-- kennisbank-pylontech-thuisbatterij
-- kennisbank-thuisbatterij-zonder-zonnepanelen
-- kennisbank-thuisbatterij-waar-plaatsen
-- kennisbank-thuisbatterij-aanmelden
 
 ### Dag 6 (15 dec)
-- kennisbank-thuisbatterij-voor-en-nadelen
-- kennisbank-thuisbatterij-zelf-installeren
 - kennisbank-meterkast-vol
 - kennisbank-hoofdzekering-doorgeslagen
 - kennisbank-stopcontact-doet-het-niet

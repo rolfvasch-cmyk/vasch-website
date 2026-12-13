@@ -3318,7 +3318,7 @@ html.ux .mrk-s{scroll-snap-type:x mandatory}
 @media (max-width:1100px){.tbx-sg,.tbx-szg{grid-template-columns:repeat(2,minmax(0,1fr))}.tbx-st{border-left:0;padding:10px 0}.tbx-sg{gap:18px 24px}}
 @media (max-width:700px){.tbx-szg,.tbx-links{grid-template-columns:1fr}.tbx-stats{padding:26px 0}}
 .tbh-tools{margin-top:18px}.tbh-tools p{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--leaf);margin:0 0 10px}
-.tbh-tools>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tbh-tools>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tbh-tools a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:700;font-size:14.5px;color:var(--ink);text-decoration:none;min-height:48px;transition:border-color .2s,transform .2s}
 .tbh-tools a:hover{border-color:#0b3d2c;transform:translateY(-2px)}
 .tbh-tools span{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#0b3d2c}.tbh-tools svg{width:18px;height:18px;fill:none;stroke:#f2b200;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -3327,6 +3327,17 @@ html.ux .mrk-s{scroll-snap-type:x mandatory}
 .tbx-read{margin-top:40px}.tbx-read b,.tbx-faq .x-near b{display:block;font-weight:800;margin-bottom:10px}.tbx-faq .x-near{margin-top:22px}
 @media (max-width:900px){.tbx-2{grid-template-columns:1fr}}
 /* ===== /tbx ===== */
+/* ===== dienstpagina kort (dp) ===== */
+.tbx-rel{margin-top:44px;align-items:start}.tbx-rel .x-near b{display:block;font-weight:800;margin-bottom:10px}
+@media (min-width:1281px){.h2-nav>.h2-it:first-child .dd2{width:600px}.h2-nav>.h2-it:first-child .dd2 ul{columns:2;column-gap:10px}.h2-nav>.h2-it:first-child .dd2 li{break-inside:avoid}}
+/* ===== /dp ===== */
+/* ===== Elektra-rekentools (elt) ===== */
+.tbc-hero--solo .tbc-g{grid-template-columns:1fr}.tbc-hero--solo .tbc-i{max-width:820px}
+.tbc-num{width:100%;font:inherit;font-size:18px;font-weight:700;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px}
+.tbc-f2{font-size:13.5px;color:#9fc3b4;font-family:ui-monospace,Menlo,monospace}
+.tbt-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1100px){.tbt-grid--3{grid-template-columns:1fr 1fr}}@media (max-width:560px){.tbt-grid--3{grid-template-columns:1fr}}
+/* ===== /elt ===== */
 /* ===== Motion + sitemap (vms) ===== */
 .hh-spot{grid-template-columns:1.25fr 1fr 1fr 1fr}
 .hs--b{background:linear-gradient(140deg,#f2b200 0%,#ffd24d 100%);color:#0b2c22}
@@ -3355,14 +3366,5 @@ html.js-rv .tbx-sz.in .tbx-bat i{transform:scaleY(1)}
 @media (max-width:900px){.smp-g{grid-template-columns:1fr 1fr}.smp-g .smp-w ul{columns:2}}
 @media (max-width:600px){.smp-g{grid-template-columns:1fr}.smp-g .smp-w ul{columns:1}}
 /* ===== /vms ===== */
-/* ===== dienstpagina kort (dp) ===== */
-.tbx-rel{margin-top:44px;align-items:start}.tbx-rel .x-near b{display:block;font-weight:800;margin-bottom:10px}
-@media (min-width:1281px){.h2-nav>.h2-it:first-child .dd2{width:600px}.h2-nav>.h2-it:first-child .dd2 ul{columns:2;column-gap:10px}.h2-nav>.h2-it:first-child .dd2 li{break-inside:avoid}}
-/* ===== /dp ===== */
-/* ===== Elektra-rekentools (elt) ===== */
-.tbc-hero--solo .tbc-g{grid-template-columns:1fr}.tbc-hero--solo .tbc-i{max-width:820px}
-.tbc-num{width:100%;font:inherit;font-size:18px;font-weight:700;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px}
-.tbc-f2{font-size:13.5px;color:#9fc3b4;font-family:ui-monospace,Menlo,monospace}
-.tbt-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:1100px){.tbt-grid--3{grid-template-columns:1fr 1fr}}@media (max-width:560px){.tbt-grid--3{grid-template-columns:1fr}}
-/* ===== /elt ===== */
+
+/* tbh3 */@media(max-width:600px){.tbh-tools>div{grid-template-columns:1fr}}

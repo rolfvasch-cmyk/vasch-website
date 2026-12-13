@@ -63,7 +63,7 @@ CSS = r'''/* ===== Thuisbatterij hub (tbx) ===== */
 @media (max-width:1100px){.tbx-sg,.tbx-szg{grid-template-columns:repeat(2,minmax(0,1fr))}.tbx-st{border-left:0;padding:10px 0}.tbx-sg{gap:18px 24px}}
 @media (max-width:700px){.tbx-szg,.tbx-links{grid-template-columns:1fr}.tbx-stats{padding:26px 0}}
 .tbh-tools{margin-top:18px}.tbh-tools p{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--leaf);margin:0 0 10px}
-.tbh-tools>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tbh-tools>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tbh-tools a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:700;font-size:14.5px;color:var(--ink);text-decoration:none;min-height:48px;transition:border-color .2s,transform .2s}
 .tbh-tools a:hover{border-color:#0b3d2c;transform:translateY(-2px)}
 .tbh-tools span{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#0b3d2c}.tbh-tools svg{width:18px;height:18px;fill:none;stroke:#f2b200;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

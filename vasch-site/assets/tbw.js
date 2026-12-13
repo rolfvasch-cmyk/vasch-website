@@ -41,11 +41,11 @@ qs.forEach(function(q,i){var k=q.dataset.key,multi=q.hasAttribute('data-multi'),
  if(nx)nx.addEventListener('click',function(){i+1<qs.length?show(i+1):result()})});
 back.addEventListener('click',function(){if(!res.hidden){show(qs.length-1);return}if(cur>0)show(cur-1);else intro()});
 function intro(){full(false);root.dataset.state='intro';card.hidden=true}
-function start(){full(true);card.hidden=false;sgcSet();draw();show(0)}
+function start(){full(true);card.hidden=false;sgcSet();draw();show(0);if(window.gtag)gtag('event','check_start',{check_name:'thuisbatterij'})}
 root.querySelector('.tbw-start').addEventListener('click',start);
 root.querySelector('.tbw-stop').addEventListener('click',intro);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('full'))intro()});
-function result(){var c=sgcSet();draw();if(!c)return;root.dataset.state='res';qs.forEach(function(q){q.hidden=true});res.hidden=false;card.scrollTop=0;
+function result(){var c=sgcSet();draw();if(!c)return;if(window.gtag)gtag('event','check_result',{check_name:'thuisbatterij',advies:c.name+' '+c.tot+' kWh'});root.dataset.state='res';qs.forEach(function(q){q.hidden=true});res.hidden=false;card.scrollTop=0;
  segs.forEach(function(s){s.className='done'});cnt.textContent='Advies';chap.textContent='Uw advies';
  var ev=A.xtra.indexOf('ev')>-1,wp=A.xtra.indexOf('wp')>-1,mods=c.n+(c.n===1?' module':' modules')+' van '+c.per;
  root.querySelector('.tbw-rh').textContent=c.name+', '+nl(c.tot)+' kWh';

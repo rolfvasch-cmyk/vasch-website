@@ -25,11 +25,11 @@ CSS = r'''/* ===== Motion + sitemap (vms) ===== */
 @media (max-width:1100px){.hh-spot{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.hh-spot{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.hsb-bat i,.hsb-bat svg,.hsb-dot{animation:none}.hsb-bat i{transform:scaleY(.8)}}
-html.js-rv .rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
-html.js-rv .rv.in{opacity:1;transform:none}
+html.js-rv .vrv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+html.js-rv .vrv.in{opacity:1;transform:none}
 html.js-rv .tbx-sz .tbx-bat i{animation:none;transform:scaleY(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .3s}
 html.js-rv .tbx-sz.in .tbx-bat i{transform:scaleY(1)}
-@media (prefers-reduced-motion:reduce){html.js-rv .rv{opacity:1;transform:none;transition:none}html.js-rv .tbx-sz .tbx-bat i{transform:none}}
+@media (prefers-reduced-motion:reduce){html.js-rv .vrv{opacity:1;transform:none;transition:none}html.js-rv .tbx-sz .tbx-bat i{transform:none}}
 .smp-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px}
 .smp-g h2{font-size:20px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--y)}
 .smp-g ul{list-style:none;margin:0;padding:0;columns:1}.smp-g li{margin:0 0 7px;break-inside:avoid}
@@ -40,7 +40,7 @@ html.js-rv .tbx-sz.in .tbx-bat i{transform:scaleY(1)}
 /* ===== /vms ===== */'''
 
 JS = r'''/* vms */(function(){var S='.tbt-card,.tbx-sz,.tbx-st,.tbh-tools a';var E=document.querySelectorAll(S);if(!E.length||!('IntersectionObserver' in window))return;document.documentElement.classList.add('js-rv');
-var g={};E.forEach(function(e){var p=e.parentNode;g[p]=(g[p]||0);e.classList.add('rv');e.style.setProperty('--i',[].indexOf.call(p.children,e))});
+var g={};E.forEach(function(e){var p=e.parentNode;g[p]=(g[p]||0);e.classList.add('vrv');e.style.setProperty('--i',[].indexOf.call(p.children,e))});
 var io=new IntersectionObserver(function(x){x.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});E.forEach(function(e){io.observe(e)})})();/* /vms */'''
 
 # ---------- 3. HTML-sitemap ----------

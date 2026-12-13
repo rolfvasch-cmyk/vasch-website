@@ -33,5 +33,11 @@
 "kennisbank-enphase-thuisbatterij": "thuisbatterij",
 "kennisbank-pylontech-thuisbatterij": "thuisbatterij",
 "kennisbank-solis-thuisbatterij": "thuisbatterij",
-"elektricien-amersfoort": ""
+"elektricien-amersfoort": "",
+"kennisbank-storing-buiten-kantoortijd": "storingen",
+"kennisbank-stroomstoring-netbeheerder": "kennisbank-stroomstoring-wat-te-doen",
+"kennisbank-buitenverlichting": "tuinverlichting-aanleggen",
+"kennisbank-vermogen-berekenen": "ampere-berekenen",
+"kennisbank-hoeveel-groepen-woning": "groepen-berekenen",
+"kennisbank-elektra-oud-huis": "kennisbank-elektra-renovatie-bewoond"
 }

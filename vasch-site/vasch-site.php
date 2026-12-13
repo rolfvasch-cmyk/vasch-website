@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261213.2300
+ * Version: 2.20261213.2310
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', 'ce9ebfbe');
+define('VASCH_VER', '7a9f70e5');
 
 /* www.vasch.nl -> vasch.nl (301), zodat Google één versie van de site ziet */
 add_action('init', function () {
@@ -869,7 +869,7 @@ function vasch_aanvraag(WP_REST_Request $r) {
     if (is_array($dienst)) $dienst = implode(', ', $dienst);
     $dienst = sanitize_text_field(wp_unslash($dienst));
 
-    $labels = ['naam' => 'Naam', 'email' => 'E-mail', 'telefoon' => 'Telefoon', 'bedrijf' => 'Bedrijf', 'postcode' => 'Postcode', 'huisnummer' => 'Huisnummer', 'toevoeging' => 'Toevoeging', 'straat' => 'Straat', 'plaats' => 'Plaats', 'woonplaats' => 'Woonplaats', 'dienst' => 'Dienst', 'omschrijving' => 'Omschrijving', 'bericht' => 'Bericht', 'opmerking' => 'Opmerking', 'wanneer' => 'Wanneer', 'gevonden' => 'Gevonden via', 'bron' => 'Bron', 'uitslag' => 'Uitslag check', 'meterkast_check' => 'Meterkast-check', 'leverdatum' => 'Leverdatum keuken', 'onderwerp' => 'Onderwerp', 'bouwjaar' => 'Bouwjaar', 'fase' => 'Aansluiting'];
+    $labels = ['herkomst' => 'Herkomst', 'naam' => 'Naam', 'email' => 'E-mail', 'telefoon' => 'Telefoon', 'bedrijf' => 'Bedrijf', 'postcode' => 'Postcode', 'huisnummer' => 'Huisnummer', 'toevoeging' => 'Toevoeging', 'straat' => 'Straat', 'plaats' => 'Plaats', 'woonplaats' => 'Woonplaats', 'dienst' => 'Dienst', 'omschrijving' => 'Omschrijving', 'bericht' => 'Bericht', 'opmerking' => 'Opmerking', 'wanneer' => 'Wanneer', 'gevonden' => 'Gevonden via', 'bron' => 'Bron', 'uitslag' => 'Uitslag check', 'meterkast_check' => 'Meterkast-check', 'leverdatum' => 'Leverdatum keuken', 'onderwerp' => 'Onderwerp', 'bouwjaar' => 'Bouwjaar', 'fase' => 'Aansluiting'];
     $skip = ['website', 'formulier', 'akkoord', '_wpnonce', 'overzicht'];
     // velden verzamelen als [label, waarde]
     $pairs = [];
@@ -880,7 +880,7 @@ function vasch_aanvraag(WP_REST_Request $r) {
             $pairs[] = [(string) $ovr[0], (string) $ovr[1]];
         }
         if (!empty($ov[0][1])) $dienst = sanitize_text_field($ov[0][1]);
-        foreach (['bron', 'uitslag'] as $k) {
+        foreach (['bron', 'uitslag', 'herkomst'] as $k) {
             $v = trim(wp_unslash((string) ($p[$k] ?? '')));
             if ($v !== '') $pairs[] = [$labels[$k] ?? $k, $v];
         }
@@ -931,6 +931,7 @@ function vasch_aanvraag(WP_REST_Request $r) {
     $nr = vasch_next_nr();
     $subject = $nr . ' [' . $form . '] ' . $naam . ($dienst ? ' – ' . $dienst : '') . ($plaats ? ' – ' . $plaats : '');
     $post_id = wp_insert_post(['post_type' => 'vasch_aanvraag', 'post_status' => 'private', 'post_title' => $subject, 'post_content' => '<table>' . $rows . '</table>']);
+    if ($post_id && !is_wp_error($post_id) && !empty($p['herkomst'])) update_post_meta($post_id, '_vasch_herkomst', sanitize_text_field(wp_unslash((string) $p['herkomst'])));
     if ($post_id) { update_post_meta($post_id, '_vasch_nr', $nr); update_post_meta($post_id, '_vasch_email', $email); update_post_meta($post_id, '_vasch_naam', $naam); update_post_meta($post_id, '_vasch_dienst', $dienst); update_post_meta($post_id, '_vasch_status', 'nieuw'); }
     $edit = $post_id ? admin_url('post.php?post=' . (int) $post_id . '&action=edit') : admin_url('edit.php?post_type=vasch_aanvraag');
 
@@ -980,10 +981,11 @@ function vasch_werkdagen_later($ts, $n) {
 /* kolom en snelle knoppen in WordPress > Aanvragen */
 add_filter('manage_vasch_aanvraag_posts_columns', function ($c) {
     $n = [];
-    foreach ($c as $k => $v) { $n[$k] = $v; if ($k === 'title') $n['vasch_status'] = 'Status'; }
+    foreach ($c as $k => $v) { $n[$k] = $v; if ($k === 'title') { $n['vasch_status'] = 'Status'; $n['vasch_herkomst'] = 'Herkomst'; } }
     return $n;
 });
 add_action('manage_vasch_aanvraag_posts_custom_column', function ($col, $id) {
+    if ($col === 'vasch_herkomst') { $h = get_post_meta($id, '_vasch_herkomst', true); echo $h ? esc_html(preg_replace('~^Binnengekomen via ~', '', $h)) : '<span style="color:#8c8f94">onbekend</span>'; return; }
     if ($col !== 'vasch_status') return;
     $st = get_post_meta($id, '_vasch_status', true) ?: 'nieuw';
     $kleur = ['nieuw' => '#f2b200', 'offerte' => '#2271b1', 'akkoord' => '#1d6b55', 'afgewezen' => '#8c8f94', 'opgeleverd' => '#0e2a21'][$st] ?? '#8c8f94';

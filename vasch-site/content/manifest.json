@@ -1542,5 +1542,12 @@
    "tb-tools.js"
   ],
   "focus": "thuisbatterij dynamisch contract"
+ },
+ "sitemap": {
+  "title": "Sitemap | Alle pagina's | Van Asch Elektrotechniek",
+  "desc": "Overzicht van alle pagina's van Van Asch Elektrotechniek: diensten, thuisbatterijen, rekentools, werkgebied Amersfoort en omgeving en de kennisbank.",
+  "ld": "",
+  "bodycls": "page-ds2",
+  "focus": "sitemap"
  }
 }

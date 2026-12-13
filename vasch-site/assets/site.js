@@ -302,3 +302,6 @@ if(rm||!('IntersectionObserver' in window)){s.classList.add('go');if(!rm){on=tru
 new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){s.classList.add('go');if(!on){on=true;tick()}}else{s.classList.remove('go');on=false;cancelAnimationFrame(raf)}})},{threshold:.25}).observe(s)})})();
 /* /tba */
 /* tbx */(function(){function o(){var h=location.hash.slice(1);if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}addEventListener('hashchange',o);o()})();/* /tbx */
+/* vms */(function(){var S='.tbt-card,.tbx-sz,.tbx-st,.tbh-tools a';var E=document.querySelectorAll(S);if(!E.length||!('IntersectionObserver' in window))return;document.documentElement.classList.add('js-rv');
+var g={};E.forEach(function(e){var p=e.parentNode;g[p]=(g[p]||0);e.classList.add('rv');e.style.setProperty('--i',[].indexOf.call(p.children,e))});
+var io=new IntersectionObserver(function(x){x.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});E.forEach(function(e){io.observe(e)})})();/* /vms */

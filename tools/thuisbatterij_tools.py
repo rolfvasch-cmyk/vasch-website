@@ -2,6 +2,8 @@
 gedeelde JS/CSS, manifest, en een toolstrook. Idempotent. Draai na thuisbatterij_calc.py."""
 import os, re, json
 os.chdir('/home/claude/vasch-website/vasch-site')
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location('anim', '/home/claude/vasch-website/tools/thuisbatterij_anim.py'); anim = _iu.module_from_spec(_sp); _sp.loader.exec_module(anim)
 
 # Gemiddelde marktprijzen incl. installatie en btw (december 2026; bronnen: Techpunt, Stroomvoorspeller,
 # Thuisbatterij Nederland, Samenstromen). Bewust middenwaarden.
@@ -54,6 +56,7 @@ def faq_html(F):
 def page(slug, crumb, eyebrow, h1, lead, ticks, form, result, how, F, extra=''):
     t = ''.join(f'<li>{x}</li>' for x in ticks)
     return f'''<section class="x-hero tbc-hero tbc-hero--wide"><div class="c tbc-g"> <div class="tbc-i"><nav class="crumb" aria-label="Kruimelpad"><a href="{U}/">Home</a> / <a href="{U}/thuisbatterij/">Thuisbatterij</a> / <span>{crumb}</span></nav> <p class="eyebrow">{eyebrow}</p> <h1>{h1}</h1> <p class="x-lead">{lead}</p> <ul class="x-ticks">{t}</ul> <p class="tbc-note"><b data-salderen>Salderen stopt 1 januari 2027</b></p></div>
+<div class="x-img--tba tbc-anim2">{anim.block()}</div>
 <div class="tbc tbc--tool" data-tbt="{slug}" data-prijs='{json.dumps(PRIJS)}'>
 <form class="tbc-f" onsubmit="return false"><div class="tbt-live" aria-hidden="true"></div>{form}</form>
 <div class="tbc-r" aria-live="polite">{result}
@@ -247,10 +250,10 @@ CSS = r'''/* ===== Rekentools thuisbatterij (tbt) ===== */
 .tbt-leg .l1:before{background:#3dd68c}.tbt-leg .l2:before{background:#f2b200}
 @media (max-width:1100px){.tbt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.tbt-grid{grid-template-columns:1fr}.tbt-card{padding:20px}.tbt-bars div{grid-template-columns:104px 1fr 62px}}
-.tbc-hero--wide .tbc-g{grid-template-columns:1fr;gap:28px}.tbc-hero--wide .tbc-i{max-width:860px}
+.tbc-hero--wide .tbc-g{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px 48px;align-items:center}.tbc-hero--wide .tbc-i{max-width:640px}.tbc-hero--wide .tbc{grid-column:1/-1;margin-top:12px}.tbc-anim2{max-width:560px;justify-self:end;width:100%}
 .tbc-hero--wide .tbc{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.tbc-hero--wide .tbc-f,.tbc-hero--wide .tbc-r{padding:30px}
 .tbt-live{display:none}
-@media (max-width:900px){.tbc-hero--wide .tbc{grid-template-columns:1fr;overflow:clip}.tbt-live{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:76px;z-index:5;margin:-4px -6px 18px;padding:12px 16px;border-radius:14px;background:#0b2c22;color:#fff;box-shadow:0 10px 24px rgba(8,36,30,.25);font-size:13px}.tbt-live span{color:#9fc3b4;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px}.tbt-live b{color:#f2b200;font-size:17px;white-space:nowrap}}
+@media (max-width:900px){.tbc-hero--wide .tbc-g{grid-template-columns:1fr}.tbc-anim2{order:3;justify-self:stretch;max-width:none}.tbc-hero--wide .tbc{grid-template-columns:1fr;overflow:clip}.tbt-live{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:76px;z-index:5;margin:-4px -6px 18px;padding:12px 16px;border-radius:14px;background:#0b2c22;color:#fff;box-shadow:0 10px 24px rgba(8,36,30,.25);font-size:13px}.tbt-live span{color:#9fc3b4;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px}.tbt-live b{color:#f2b200;font-size:17px;white-space:nowrap}}
 @media (max-width:700px){.tbc-hero--wide .tbc-f,.tbc-hero--wide .tbc-r{padding:20px}}
 /* ===== /tbt ===== */'''
 

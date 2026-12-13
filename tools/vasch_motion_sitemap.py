@@ -51,7 +51,7 @@ def label(slug, m):
 def sitemap(m):
     groups = {k: [] for k in ['Diensten', 'Thuisbatterij en energie', 'Rekentools en keuzehulpen', 'Keukens', 'Zakelijk', 'Over Van Asch', 'Werkgebied', 'Kennisbank']}
     for slug in m:
-        if slug.startswith('_') or slug in ('sitemap', 'bedankt') or re.match(r'^(privacy|cookie|algemene)', slug):
+        if slug.startswith('_') or slug in ('sitemap', 'bedankt', 'home-concept') or re.match(r'^(privacy|cookie|algemene)', slug):
             continue
         if slug.startswith('kennisbank-'):
             g = 'Kennisbank'

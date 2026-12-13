@@ -15,18 +15,16 @@ HTML=('<section class="x-sec sgc" id="samenstellen" data-sgc><div class="c">'
  # podium
  '<div class="sgc-stage" aria-hidden="true"><div class="sgc-wall"></div>'
  '<div class="sgc-gw"><i></i><b></b></div>'
- '<div class="sgc-tower"><img class="sgc-top" src="{{T}}/img/sigen/top.webp" alt="" width="400" height="199">'
- '<div class="sgc-ev"><img src="{{T}}/img/sigen/mod.webp" alt="" width="400" height="155"><span></span></div><div class="sgc-mods"></div>'
- '<img class="sgc-bot" src="{{T}}/img/sigen/bot.webp" alt="" width="400" height="222"></div>'
+'<div class="sgc-towers" data-top="{{T}}/img/sigen/top.webp" data-mod="{{T}}/img/sigen/mod.webp" data-bot="{{T}}/img/sigen/bot.webp"></div>'
  '<div class="sgc-badge"><b data-o="kwh">16,1</b><span>kWh</span></div>'
- '<div class="sgc-floor"></div></div>'
+ '<div class="sgc-floor"></div><p class="sgc-tn"></p></div>'
  # bediening
  '<div class="sgc-ui">'
  '<div class="sgc-mode"><button type="button" class="on" data-mode="zelf">Zelf samenstellen</button><button type="button" data-mode="hulp">Help mij kiezen</button></div>'
  '<div class="sgc-pane" data-pane="zelf">'
  + seg('hh',[('klein','1–2 personen'),('gezin','Gezin'),('ev','Gezin + auto'),('all','All-electric')],'Huishouden')
  + seg('mod',[('8','Modules van 8 kWh'),('5','Modules van 5 kWh')],'Soort module')
- +'<div class="sgc-f"><p class="sgc-l">Aantal modules <small>(1 tot 6)</small></p><div class="sgc-cnt"><button type="button" data-d="-1" aria-label="Module minder">−</button><output data-o="n">2 modules</output><button type="button" data-d="1" aria-label="Module erbij">+</button></div></div>'
+ +'<div class="sgc-f"><p class="sgc-l">Aantal modules <small>(1 tot 10, elk blok is 1 module)</small></p><div class="sgc-cnt"><button type="button" data-d="-1" aria-label="Module minder">−</button><output data-o="n">2 modules</output><button type="button" data-d="1" aria-label="Module erbij">+</button></div></div>'
  + seg('fase',[('3','3-fase'),('1','1-fase')],'Aansluiting')
  +'<div class="sgc-f"><p class="sgc-l">Extra</p><div class="sgc-x">'
  '<label><input type="checkbox" data-x="gw"><span><b>Noodstroom</b><small>Sigen Gateway: stroom bij een storing</small></span></label>'
@@ -54,14 +52,18 @@ CSS=r'''
 .sgc-stage{position:sticky;top:96px;height:560px;border-radius:22px;overflow:hidden;background:#eef1f0;border:1px solid var(--line)}
 .sgc-wall{position:absolute;inset:0 0 70px;background:radial-gradient(120% 90% at 50% 20%,#fbfcfc 0,#e9eeec 70%)}
 .sgc-floor{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,#d9dfdc,#cfd6d3)}
-.sgc-tower{position:absolute;left:50%;bottom:44px;width:var(--w,220px);transform:translateX(-50%);z-index:2;filter:drop-shadow(0 22px 24px rgba(20,40,32,.22));transition:width .45s cubic-bezier(.3,.8,.2,1)}
-.sgc-tower img{display:block;width:100%;height:auto}.sgc-top{position:relative;z-index:3}
-.sgc-mods>div{position:relative}.sgc-mods>div.in{animation:sgcIn .6s cubic-bezier(.2,1.3,.4,1) both}.sgc-mods>div.out{animation:sgcOut .35s ease forwards}
-@keyframes sgcIn{0%{opacity:0;transform:translateY(-70px)}100%{opacity:1;transform:none}}@keyframes sgcOut{to{opacity:0;transform:translateY(-40px)}}
-.sgc-ev{position:relative;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s cubic-bezier(.3,.8,.2,1),opacity .4s}.sgc.ev .sgc-ev{max-height:200px;opacity:1}
-.sgc-ev span{position:absolute;right:14%;top:50%;width:14%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:#1d2522;box-shadow:inset 0 0 0 4px #4b5652,0 0 0 3px #fff}
-.sgc-ev span::after{content:"";position:absolute;inset:32%;border-radius:50%;background:#ffb800;animation:sgcLed 1.6s ease-in-out infinite}@keyframes sgcLed{50%{opacity:.35}}
-.sgc-gw{position:absolute;left:12%;top:34%;width:62px;height:84px;border-radius:9px;z-index:1;background:linear-gradient(90deg,#e6e9e8,#fff 50%,#eceeed);box-shadow:0 10px 18px rgba(20,40,32,.12),inset 0 0 0 1px rgba(0,0,0,.06);opacity:0;transform:translateX(-24px);transition:opacity .4s,transform .5s cubic-bezier(.3,.8,.2,1)}
+.sgc-towers{position:absolute;left:6%;right:6%;bottom:44px;display:flex;justify-content:center;align-items:flex-end;gap:18px;z-index:2}.sgc.gw .sgc-towers{left:calc(4% + 80px)}
+.sgc-tw{width:var(--w,220px);flex:none;filter:drop-shadow(0 22px 24px rgba(20,40,32,.22));transition:width .45s cubic-bezier(.3,.8,.2,1)}.sgc-tw.in{animation:sgcTw .6s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes sgcTw{0%{opacity:0;transform:translateX(30px)}100%{opacity:1;transform:none}}
+.sgc-tw img{display:block;width:100%;height:auto}.sgc-tw>img{position:relative;z-index:3}
+.sgc-m{position:relative}.sgc-m.in{animation:sgcIn .6s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes sgcIn{0%{opacity:0;transform:translateY(-70px)}100%{opacity:1;transform:none}}
+.sgc-m b{position:absolute;right:9%;top:50%;transform:translateY(-50%);font-size:clamp(8px,calc(var(--w,220px)*.05),13px);font-weight:800;color:#0b3d2c;background:rgba(237,247,243,.92);border:1px solid #cfe6dc;border-radius:999px;padding:.25em .7em;white-space:nowrap}
+.sgc-m.bot b{top:38%}.sgc-m.ev b{background:#fff7d6;border-color:#f2d36b}
+.sgc-m.ev i{position:absolute;left:30%;top:50%;width:13%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:#1d2522;box-shadow:inset 0 0 0 4px #4b5652,0 0 0 2px #fff}
+.sgc-m.ev i::after{content:"";position:absolute;inset:32%;border-radius:50%;background:#ffb800;animation:sgcLed 1.6s ease-in-out infinite}@keyframes sgcLed{50%{opacity:.35}}
+.sgc-tn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.sgc-gw{position:absolute;left:4%;top:34%;width:62px;height:84px;border-radius:9px;z-index:1;background:linear-gradient(90deg,#e6e9e8,#fff 50%,#eceeed);box-shadow:0 10px 18px rgba(20,40,32,.12),inset 0 0 0 1px rgba(0,0,0,.06);opacity:0;transform:translateX(-24px);transition:opacity .4s,transform .5s cubic-bezier(.3,.8,.2,1)}
 .sgc-gw i{position:absolute;left:10px;right:10px;top:12px;height:20px;border-radius:5px;background:#1d2522}
 .sgc-gw b{position:absolute;left:50%;top:44px;width:18px;height:26px;margin-left:-9px;background:#ffb800;clip-path:polygon(60% 0,0 58%,42% 58%,30% 100%,100% 38%,56% 38%);animation:sgcBolt 1.4s ease-in-out infinite}
 @keyframes sgcBolt{50%{opacity:.3}}
@@ -92,19 +94,24 @@ CSS=r'''
 
 JS=r'''(function(){var w=document.querySelector('[data-sgc]');if(!w)return;
 var P={klein:[3.5,4.5],gezin:[6,8],ev:[8,11],all:[9,16]},S={hh:'gezin',mod:'8',fase:'3',n:2,gw:0,ev:0},
-q=function(s){return w.querySelector(s)},o=function(k){return w.querySelector('[data-o='+k+']')},mods=q('.sgc-mods'),modSrc=q('.sgc-ev img').getAttribute('src'),
+q=function(s){return w.querySelector(s)},o=function(k){return w.querySelector('[data-o='+k+']')},tw=q('.sgc-towers'),prevN=0,prevT=0,
 nl=function(x,d){return x.toFixed(d==null?1:d).replace('.',',')},lastKwh=0,raf=0;
-function build(){var have=[].slice.call(mods.querySelectorAll(':scope>div:not(.out)')),k=S.n-1;
-while(have.length<k){var m=document.createElement('div');m.className='in';m.innerHTML='<img src="'+modSrc+'" alt="" width="400" height="155">';mods.insertBefore(m,mods.firstChild);have.unshift(m)}
-while(have.length>k){var r=have.shift();r.classList.add('out');(function(r){setTimeout(function(){r.remove()},360)})(r)}
-var st=q('.sgc-stage'),av=st.clientHeight-44-30,units=199+222+155*(k+(S.ev?1:0)),wd=Math.min(innerWidth<900?190:260,Math.floor(av*400/units));q('.sgc-tower').style.setProperty('--w',wd+'px')}
+function build(){var n=S.n,T=Math.ceil(n/4),base=Math.floor(n/T),extra=n%T,per=S.mod==='8'?'8 kWh':'5 kWh',idx=0,h='';
+for(var t=0;t<T;t++){var c=base+(t<extra?1:0),ev=S.ev&&t===0;h+='<div class="sgc-tw'+(t>=prevT&&prevT?' in':'')+'"><img src="'+tw.dataset.top+'" alt="" width="400" height="199">';
+if(ev)h+='<div class="sgc-m ev"><img src="'+tw.dataset.mod+'" alt="" width="400" height="155"><i></i><b>DC-lader</b></div>';
+for(var i=0;i<c;i++){var last=i===c-1;idx++;h+='<div class="sgc-m'+(last?' bot':'')+(idx>prevN&&prevN?' in':'')+'"><img src="'+(last?tw.dataset.bot:tw.dataset.mod)+'" alt="" width="400" height="'+(last?222:155)+'"><b>'+per+'</b></div>'}
+h+='</div>'}
+tw.innerHTML=h;prevN=n;prevT=T;
+var st=q('.sgc-stage'),av=st.clientHeight-44-34,mx=base+(extra?1:0),units=199+222+155*(mx-1+(S.ev?1:0)),aw=tw.clientWidth-18*(T-1),
+wd=Math.floor(Math.min(innerWidth<900?190:260,av*400/units,aw/T));tw.style.setProperty('--w',wd+'px');
+var tn=q('.sgc-tn');tn.textContent=T>1?T+' torens · '+n+' modules':n+(n>1?' modules':' module')}
 function count(to){cancelAnimationFrame(raf);var from=lastKwh,t0=performance.now();lastKwh=to;
 (function step(t){var k=Math.min(1,(t-t0)/500);o('kwh').textContent=nl(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)raf=requestAnimationFrame(step)})(t0)}
 function render(){var per=S.mod==='8'?8.06:5,tot=per*S.n,use=tot*.968,p=P[S.hh],z=Math.min(1,use/p[0]),wi=Math.min(1,use/p[1]);
 w.classList.toggle('gw',!!S.gw);w.classList.toggle('ev',!!S.ev);build();count(tot);
-o('n').textContent=S.n+(S.n>1?' modules':' module');w.querySelector('[data-d="-1"]').disabled=S.n<=1;w.querySelector('[data-d="1"]').disabled=S.n>=6;
+o('n').textContent=S.n+(S.n>1?' modules':' module');w.querySelector('[data-d="-1"]').disabled=S.n<=1;w.querySelector('[data-d="1"]').disabled=S.n>=10;
 o('tot').textContent=nl(tot)+' kWh';o('use').textContent='ca. '+nl(use)+' kWh bruikbaar';
-o('cfg').textContent=S.n+' × '+S.mod+' kWh · '+S.fase+'-fase'+(S.gw?' · noodstroom':'')+(S.ev?' · DC-lader':'');
+o('cfg').textContent=S.n+' × '+S.mod+' kWh'+(S.n>4?' in '+Math.ceil(S.n/4)+' torens':'')+' · '+S.fase+'-fase'+(S.gw?' · noodstroom':'')+(S.ev?' · DC-lader':'');
 o('bz').style.width=z*100+'%';o('bw').style.width=wi*100+'%';o('pz').textContent=Math.round(z*100)+'%';o('pw').textContent=Math.round(wi*100)+'%';
 var t=z>=1&&wi>=1?'Ook in de winter draait uw huis \'s avonds en \'s nachts volledig op de batterij.':z>=1?'In de zomer draait uw huis \'s avonds en \'s nachts helemaal op de batterij. In de winter dekt hij een deel; met een dynamisch contract laadt hij slim op goedkope uren bij.':'Deze batterij dekt een deel van uw avond en nacht. Een module extra geeft meer dekking.';
 if(S.n>1&&z>=1&&wi>=1&&use-per*.968>=p[1])t+=' Dit is ruim voor uw huishouden; een module minder kan ook.';
@@ -115,7 +122,7 @@ o('cta').href=o('cta').href.split('&uitslag=')[0]+'&uitslag='+encodeURIComponent
 function syncUI(){w.querySelectorAll('.sgc-seg').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===String(S[g.dataset.k]))})});
 w.querySelectorAll('[data-x]').forEach(function(c){c.checked=!!S[c.dataset.x]})}
 w.querySelectorAll('.sgc-seg').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[g.dataset.k]=b.dataset.v;syncUI();render()})});
-w.querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){S.n=Math.max(1,Math.min(6,S.n+ +b.dataset.d));render()})});
+w.querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){S.n=Math.max(1,Math.min(10,S.n+ +b.dataset.d));render()})});
 w.querySelectorAll('[data-x]').forEach(function(c){c.addEventListener('change',function(){S[c.dataset.x]=c.checked?1:0;render()})});
 // keuzehulp
 var A={},qs=[].slice.call(w.querySelectorAll('.sgc-q li'));
@@ -126,7 +133,7 @@ qs.forEach(function(l,i){l.addEventListener('click',function(e){var b=e.target.c
 l.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});if(qs[i+1]){qs[i+1].classList.remove('wait')}else{advies()}})});
 function advies(){var p=P[A.hh],pv=+A.pv,need=pv?Math.min(p[0]*1.25,pv*360*.7*.9/230+1):p[0]*1.25;need=Math.max(need,p[0]);
 S.hh=A.hh;S.gw=+A.gw;S.ev=A.hh==='ev'&&pv>=14?1:0;S.fase=A.hh==='all'||A.hh==='ev'?'3':S.fase;
-if(need<=4.9){S.mod='5';S.n=1}else{S.mod='8';S.n=Math.max(1,Math.min(6,Math.ceil(need/7.8)))}
+if(need<=4.9){S.mod='5';S.n=1}else{S.mod='8';S.n=Math.max(1,Math.min(10,Math.ceil(need/7.8)))}
 setTimeout(function(){mode('zelf');syncUI();render();w.querySelector('.sgc-out').classList.add('pop');setTimeout(function(){w.querySelector('.sgc-out').classList.remove('pop')},900);
 if(innerWidth<900)w.querySelector('.sgc-stage').scrollIntoView({behavior:'smooth',block:'start'})},250)}
 syncUI();render();

@@ -1,7 +1,7 @@
 (function(){var w=document.querySelector('[data-sgc]');if(!w)return;
 var MD={
 classic:{n:'Sigenergy SigenStor',sn:'SigenStor',mods:[['L',8.06,'8 kWh','SigenStor-module, 8,06 kWh per module'],['S',5.38,'5 kWh','SigenStor-module, 5,38 kWh per module']],u:.97,min:1,max:6,per:4,ev:1,img:'classic',h:{top:199,mod:155,bot:222,cap:44},kw:{'1':['3,6','5','6'],'3':['6','8','10','12']},gwt:'Sigen Gateway: stroom bij een storing',gwShow:1},
-neo:{n:'Sigenergy SigenStor Neo',sn:'SigenStor Neo',mods:[['L',7.52,'7,5 kWh','Neo-module, 7,52 kWh per module'],['S',6.02,'6 kWh','Neo-module, 6,02 kWh per module']],u:.97,min:1,max:6,per:4,ev:0,img:'neo',h:{top:199,mod:155,bot:222,cap:44},kw:{'1':['3,6','5','6','8'],'3':['6','8','10','12','15']},gwt:'Back-upmodule zit in de Neo: geen los kastje nodig'},
+neo:{n:'Sigenergy SigenStor Neo',sn:'SigenStor Neo',mods:[['L',7.52,'7,5 kWh','Neo-module, 7,52 kWh per module'],['S',6.02,'6 kWh','Neo-module, 6,02 kWh per module']],u:.97,min:1,max:6,per:4,ev:0,img:'neo',h:{top:177,mod:149,bot:177,cap:14},kw:{'1':['3,6','5','6','8'],'3':['6','8','10','12','15']},gwt:'Back-upmodule zit in de Neo: geen los kastje nodig'},
 kstar:{n:'KSTAR BlueSpark',sn:'KSTAR',mods:[['L',5.12,'5,1 kWh','BlueSpark-accu, 5,12 kWh per module (4,6 kWh bruikbaar)']],u:.898,min:1,max:8,per:4,ev:0,img:'kstar',h:{top:281,mod:228,bot:243,cap:58},kw:{'1':['3,68','5','6'],'3':['6','8','10','12']},gwt:'Back-up-uitgang van de KSTAR-omvormer'},
 dyness:{n:'Solis + Dyness',sn:'Solis + Dyness',mods:[['L',3.84,'3,8 kWh','Dyness Tower Pro-module, 3,84 kWh per module']],u:.95,min:2,max:6,per:6,ev:0,img:'dyness',h:{top:152,mod:139,bot:273,cap:0},kw:{'1':['3,6','5','6'],'3':['5','8','10']},gwt:'Back-up-poort van de Solis-omvormer',inv:1}},
 S={model:'classic',pers:'4',xtra:{},mod:'L',fase:'3',kw:'10',n:2,gw:0,dc:0,ap:{kook:1,oven:1,vaat:1}},
@@ -11,14 +11,23 @@ nl=function(x,d){return x.toFixed(d==null?1:d).replace('.',',')},lastKwh=0,raf=0
 function md(){return MD[S.model]}function mo(){var m=md();for(var i=0;i<m.mods.length;i++)if(m.mods[i][0]===S.mod)return m.mods[i];S.mod=m.mods[0][0];return m.mods[0]}
 function src(p){var m=md().img;if(m==='neo'&&!ok.neo)m='classic';return tw.dataset[m]+p+'.webp'}
 function need(){var p=+S.pers,zb=[0,3,4.2,5.2,6,6.8][Math.min(5,p)],z=zb+(S.xtra.ev?2:0)+(S.xtra.wpx?.5:0),wi=zb*1.3+(S.xtra.ev?2.5:0)+(S.xtra.wpx?6:0);return [z,wi]}
-function im(p,c){var h=md().h[p];return '<img'+(c?' class="'+c+'"':'')+' src="'+src(p)+'" alt="" width="400" height="'+h+'" draggable="false">'}
-function build(){var m=md(),n=S.n,c1=Math.min(m.per,n),c2=n-c1,T=c2?2:1,per=mo()[2],idx=0,h='',fresh=prevM!==S.model+S.mod;
-for(var t=0;t<T;t++){var c=t?c2:c1,ev=S.dc&&m.ev&&t===0;h+='<div class="sgc-tw'+(t?' t2':'')+((t>=prevT&&prevT)||fresh?' in':'')+'" style="--d:'+t*90+'ms">'+(t?(m.h.cap?im('cap','cap'):''):im('top'));
-if(ev)h+='<div class="sgc-m ev">'+im('mod')+'<i></i><b>DC-lader</b></div>';
-for(var i=0;i<c;i++){var last=i===c-1;idx++;h+='<div class="sgc-m'+(last?' bot':'')+(idx>prevN&&prevN&&!fresh?' in':'')+'">'+im(last?'bot':'mod')+'<b>'+per+'</b></div>'}
-h+='</div>'}
-tw.innerHTML=h;prevN=n;prevT=T;prevM=S.model+S.mod;fit()}
-function fit(){var m=md(),T=prevT,mx=Math.min(m.per,S.n),ex=stage.classList.contains('exp')?1:0,av=stage.clientHeight-118-46,units=m.h.top+m.h.bot+m.h.mod*(mx-1+(S.dc&&m.ev?1:0))+ex*14*(mx+1)*400/220,aw=tw.clientWidth-18*(T-1),
+function piece(p,cls,label){var d=document.createElement('div');d.className='sgc-p '+(cls||'');d.style.setProperty('--r',(md().h[p]/400).toFixed(4));d.innerHTML='<img src="'+src(p)+'" alt="" draggable="false">'+(label?'<b>'+label+'</b>':'');return d}
+function tower(c,t){var m=md(),per=mo()[2],el=document.createElement('div');el.className='sgc-tw'+(t?' t2':'');
+el.appendChild(t?(m.h.cap?piece('cap','cap'):document.createElement('span')):piece('top','top'));
+if(!t&&S.dc&&m.ev){var e=piece('mod','sgc-m ev','DC-lader');e.insertAdjacentHTML('beforeend','<i></i>');el.appendChild(e)}
+for(var i=0;i<c;i++)el.appendChild(piece(i===c-1?'bot':'mod','sgc-m'+(i===c-1?' bot':''),per));return el}
+function grow(d){d.classList.add('g');requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove('g')})})}
+function shrink(d){d.classList.add('g','x');setTimeout(function(){d.remove()},480)}
+function build(){var m=md(),n=S.n,c1=Math.min(m.per,n),c2=n-c1,key=S.model+S.mod+(S.dc&&m.ev?1:0),T=c2?2:1;
+if(key!==prevM){tw.innerHTML='';[c1,c2].forEach(function(c,t){if(c){var e=tower(c,t);e.classList.add('in');e.style.setProperty('--d',t*90+'ms');tw.appendChild(e)}});prevM=key}
+else{var tws=[].slice.call(tw.querySelectorAll(':scope>.sgc-tw:not(.x)'));[c1,c2].forEach(function(c,t){var el=tws[t];
+ if(c&&!el){var e=tower(c,t);e.classList.add('in');tw.appendChild(e);return}
+ if(!c&&el){el.classList.add('x','out');setTimeout(function(){el.remove()},400);return}
+ if(!el)return;var mods=[].slice.call(el.querySelectorAll(':scope>.sgc-m:not(.ev):not(.x)')),k=mods.length,per=mo()[2];
+ while(k<c){var p=piece('mod','sgc-m',per),first=mods[0];el.insertBefore(p,first);mods.unshift(p);grow(p);k++}
+ while(k>c){var r=mods.shift();if(r.classList.contains('bot'))break;shrink(r);k--}})}
+prevN=n;prevT=T;fit()}
+function fit(){var m=md(),T=prevT,mx=Math.min(m.per,S.n),ex=stage.classList.contains('exp')?1:0,av=stage.clientHeight-(parseFloat(getComputedStyle(tw).bottom)||118)-46,units=m.h.top+m.h.bot+m.h.mod*(mx-1+(S.dc&&m.ev?1:0))+ex*14*(mx+1)*400/220,aw=tw.clientWidth-18*(T-1),
 wd=Math.floor(Math.min(innerWidth<900?180:240,av*400/units,aw/T));tw.style.setProperty('--w',wd+'px')}
 function count(to){cancelAnimationFrame(raf);var from=lastKwh,t0=performance.now();lastKwh=to;
 (function step(t){var k=Math.min(1,(t-t0)/500);o('kwh').textContent=nl(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)raf=requestAnimationFrame(step)})(t0)}

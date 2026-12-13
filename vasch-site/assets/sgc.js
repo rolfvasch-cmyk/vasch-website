@@ -1,11 +1,11 @@
 (function(){var w=document.querySelector('[data-sgc]');if(!w)return;
 var P={klein:[3.5,4.5],gezin:[6,8],ev:[8,11],all:[9,16]},S={hh:'gezin',mod:'8',fase:'3',n:2,gw:0,ev:0},
-q=function(s){return w.querySelector(s)},o=function(k){return w.querySelector('[data-o='+k+']')},mods=q('.sgc-mods'),
+q=function(s){return w.querySelector(s)},o=function(k){return w.querySelector('[data-o='+k+']')},mods=q('.sgc-mods'),modSrc=q('.sgc-ev img').getAttribute('src'),
 nl=function(x,d){return x.toFixed(d==null?1:d).replace('.',',')},lastKwh=0,raf=0;
-function build(){var have=[].slice.call(mods.querySelectorAll('.sgc-mod:not(.out)')),h=S.mod==='8'?64:46;
-while(have.length<S.n){var m=document.createElement('div');m.className='sgc-mod in';m.innerHTML='<i></i>';m.style.setProperty('--h',h+'px');m.querySelector('i').style.animationDelay=(-have.length*1.3)+'s';mods.insertBefore(m,mods.firstChild);have.unshift(m)}
-while(have.length>S.n){var r=have.shift();r.classList.add('out');(function(r){setTimeout(function(){r.remove()},360)})(r)}
-var st=q('.sgc-stage'),sc=innerWidth<900?.82:1,av=(st.clientHeight-52-36)/sc-117-(S.ev?63:0)-14;h=Math.max(30,Math.min(h,Math.floor(av/S.n)-5));have.forEach(function(m){m.style.setProperty('--h',h+'px')})}
+function build(){var have=[].slice.call(mods.querySelectorAll(':scope>div:not(.out)')),k=S.n-1;
+while(have.length<k){var m=document.createElement('div');m.className='in';m.innerHTML='<img src="'+modSrc+'" alt="" width="400" height="155">';mods.insertBefore(m,mods.firstChild);have.unshift(m)}
+while(have.length>k){var r=have.shift();r.classList.add('out');(function(r){setTimeout(function(){r.remove()},360)})(r)}
+var st=q('.sgc-stage'),av=st.clientHeight-44-30,units=199+222+155*(k+(S.ev?1:0)),wd=Math.min(innerWidth<900?190:260,Math.floor(av*400/units));q('.sgc-tower').style.setProperty('--w',wd+'px')}
 function count(to){cancelAnimationFrame(raf);var from=lastKwh,t0=performance.now();lastKwh=to;
 (function step(t){var k=Math.min(1,(t-t0)/500);o('kwh').textContent=nl(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)raf=requestAnimationFrame(step)})(t0)}
 function render(){var per=S.mod==='8'?8.06:5,tot=per*S.n,use=tot*.968,p=P[S.hh],z=Math.min(1,use/p[0]),wi=Math.min(1,use/p[1]);

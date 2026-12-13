@@ -60,7 +60,7 @@ wiz = ('<section class="tbw" id="keuzehulp" data-tbw data-state="intro">'
  '<div class="c tbw-in"><div class="tbw-intro">'
  '<nav class="crumb" aria-label="Kruimelpad"><a href="{{U}}/">Home</a> / <a href="{{U}}/thuisbatterij/">Thuisbatterij</a> / <span>Keuzehulp</span></nav>'
  '<h1 class="tbw-eye">Keuzehulp thuisbatterij</h1>'
- f'<p class="tbw-big">{w("Welke thuisbatterij", 0)} <span class="tbw-dim">{w("past bij uw huis?", 2)}</span></p>'
+ f'<p class="tbw-big">{w("Welke thuisbatterij", 0)} <span class="tbw-dim">{w("past het beste bij u?", 2)}</span></p>'
  '<p class="tbw-lead">Beantwoord 6 korte vragen. U ziet direct welke batterij past, hoeveel kWh u nodig heeft en wat hij in uw huis doet. Daarna vraagt u met één klik een offerte aan.</p>'
  f'<button type="button" class="btn btn-cta tbw-start">Start de keuzehulp {ARW}</button>'
  f'<ul class="tbw-meta"><li>{I["soon"]}1 minuut</li><li>{I["stack"]}4 merken</li><li>{I["ok"]}Offerte met uw keuzes</li></ul>'
@@ -90,7 +90,7 @@ open(KP, 'w', encoding='utf-8').write(s)
 
 m = json.load(open(MF, encoding='utf-8'))
 e = m['thuisbatterij-keuzehulp']
-e['bodycls'] = 'page-ds2 tb2 tbk tbk-pre'
+e['bodycls'] = 'page-ds2 tb2 tbk'
 e['scripts'] = ['sgc.js', 'tbj.js', 'tbw.js']
 e['desc'] = 'Welke thuisbatterij past bij u? Beantwoord 6 korte vragen en zie direct het merk, het aantal kWh en wat de batterij in uw huis doet. Offerte met één klik.'
 json.dump(m, open(MF, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -185,7 +185,7 @@ var U=new URLSearchParams(location.search),merk=U.get('merk');
 if(window.vaSgcSet){window.vaSgcSet({model:/^(classic|neo|kstar|dyness)$/.test(merk||'')?merk:'neo',pers:'3'},true);draw()}
 if(merk||location.hash||RM){B.classList.remove('tbk-pre');return}
 if(U.has('start')){B.classList.remove('tbk-pre');start();return}
-var on=true;if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);H.classList.add('kh-lock');
+B.classList.remove('tbk-pre');return;var on=true;if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);H.classList.add('kh-lock');
 function block(e){if(on)e.preventDefault()}
 addEventListener('wheel',block,{passive:false});addEventListener('touchmove',block,{passive:false});
 addEventListener('keydown',function(e){if(on&&[32,33,34,35,36,38,40].indexOf(e.keyCode)>-1)e.preventDefault()});

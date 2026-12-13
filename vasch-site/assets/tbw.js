@@ -70,7 +70,7 @@ var U=new URLSearchParams(location.search),merk=U.get('merk');
 if(window.vaSgcSet){window.vaSgcSet({model:/^(classic|neo|kstar|dyness)$/.test(merk||'')?merk:'neo',pers:'3'},true);draw()}
 if(merk||location.hash||RM){B.classList.remove('tbk-pre');return}
 if(U.has('start')){B.classList.remove('tbk-pre');start();return}
-var on=true;if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);H.classList.add('kh-lock');
+B.classList.remove('tbk-pre');return;var on=true;if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);H.classList.add('kh-lock');
 function block(e){if(on)e.preventDefault()}
 addEventListener('wheel',block,{passive:false});addEventListener('touchmove',block,{passive:false});
 addEventListener('keydown',function(e){if(on&&[32,33,34,35,36,38,40].indexOf(e.keyCode)>-1)e.preventDefault()});

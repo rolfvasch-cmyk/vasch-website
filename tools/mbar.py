@@ -3,7 +3,7 @@ import os, re
 R = os.path.join(os.path.dirname(__file__), '..', 'vasch-site')
 F = os.path.join(R, 'content', '_footer.html'); CS = os.path.join(R, 'assets', 'style.css')
 h = open(F, encoding='utf-8').read()
-TEL = re.search(r'<div class="stick"><a class="btn btn-line" href="tel:\+31853039293">(<svg.*?</svg>)', h, re.S).group(1)
+TEL = re.search(r'<div class="stick[^"]*"><a class="btn btn-line" href="tel:\+31853039293">(<svg.*?</svg>)', h, re.S).group(1)
 WA = re.search(r'<a class="wa"[^>]*>(<svg.*?</svg>)', h, re.S).group(1)
 NEW = ('<div class="stick stick3"><a class="btn btn-line" href="tel:+31853039293">' + TEL + ' Bellen</a>'
        '<a class="btn btn-line st-wa" href="https://wa.me/31639246625?text=Hallo%20Van%20Asch%2C%20ik%20heb%20een%20vraag%20over%20" target="_blank" rel="noopener">' + WA + ' WhatsApp</a>'

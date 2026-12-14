@@ -51,12 +51,12 @@ H = (f'<section class="hc-hero hc-hero--bp"><div class="c hc-hero-in hc-bp-g"><d
  '</div><ul class="hc-trust c"><li><b>NEN 1010</b> en <b>NEN 3140</b></li><li><b>VCA</b>-gecertificeerd</li><li><b>24/7</b> storingsdienst</li><li><b>Vaste prijs</b> vooraf</li></ul></section>\n'
  f'<section class="hc-quick"><div class="c hc-qg">{qk}</div></section>\n'
  f'<section class="hc-sec hc-stat"><div class="c"><p class="hc-big">Van Asch Elektrotechniek is het elektrotechnisch installatiebedrijf uit Amersfoort voor woningen, bedrijven, VvE\'s en de bouw. <span>Van één groepenkast tot de complete installatie van een pand.</span></p>'
- '<ul class="hc-sg"><li><b>24/7</b><span>Storingsdienst, dag en nacht bereikbaar</span></li><li><b>1</b><span>Aanspreekpunt van opname tot oplevering</span></li><li><b>3</b><span>Keurmerken: NEN 1010, NEN 3140 en VCA</span></li><li><b>4,9</b><span>Google-score uit 77 reviews*</span></li></ul>'
+ '<ul class="hc-sg"><li><b>24/7</b><span>Storingsdienst, dag en nacht bereikbaar</span></li><li><b>1 werkdag</b><span>Meestal binnen 1 werkdag reactie op uw aanvraag</span></li><li><b>3</b><span>Keurmerken: NEN 1010, NEN 3140 en VCA</span></li><li><b>4,9</b><span>Google-score uit 77 reviews*</span></li></ul>'
  '<p class="hc-fn">* Reviews van onze installaties via zusterbedrijf Laadpuntsnel.</p></div></section>\n'
  f'<section class="hc-sec"><div class="c"><div class="hc-head"><div><p class="hc-k">Onze disciplines</p><h2>Alle elektrotechniek onder één dak</h2></div><a class="hc-link" href="{U}/diensten/">Alle diensten {ARW}</a></div><div class="hc-dg">{dis}</div></div></section>\n'
  f'<section class="hc-sec hc-sec--g"><div class="c hc-about"><div class="hc-about-img"><img src="{T}/img/team-bus.webp" alt="Monteurs van Van Asch Elektrotechniek in de bedrijfsbus" loading="lazy"></div>'
- '<div><p class="hc-k">Over Van Asch</p><h2>Eigen monteurs. Eigen bussen. Eén aanspreekpunt.</h2>'
- '<p>Vanuit Amersfoort werken wij in heel Midden-Nederland voor particulieren, bedrijven, VvE\'s en aannemers. Voor grotere projecten zijn wij landelijk actief. U heeft één aanspreekpunt, van de opname tot de oplevering.</p>'
+ '<div><p class="hc-k">Over Van Asch</p><h2>Eigen monteurs. Eigen bussen. Vaste prijs vooraf.</h2>'
+ '<p>Vanuit Amersfoort werken wij in heel Midden-Nederland voor particulieren, bedrijven, VvE\'s en aannemers. Voor grotere projecten zijn wij landelijk actief.</p>'
  f'<ul class="hc-ul"><li>{OK}Gecertificeerd: NEN 1010, NEN 3140 en VCA</li><li>{OK}Vaste prijs vooraf, geen verrassingen achteraf</li><li>{OK}Nette oplevering met nieuw groepenschema</li><li>{OK}Storingsdienst 24/7 op 085 303 92 93</li></ul>'
  f'<div class="hc-act"><a class="hc-btn hc-btn--d" href="{U}/over-ons/">Over ons {ARW}</a><a class="hc-btn hc-btn--o" href="{U}/werkwijze/">Onze werkwijze</a></div></div></div></section>\n'
  f'<section class="hc-sec hc-sec--d"><div class="c"><div class="hc-head"><div><p class="hc-k">Voor wie wij werken</p><h2>Van woonhuis tot bedrijfspand</h2></div></div><div class="hc-wg">{who}</div></div></section>\n'
@@ -161,7 +161,7 @@ CSS = r'''/* hc */.page-hc main{background:#fff}
 .hc-big{margin:0 0 72px;max-width:1080px;font-size:clamp(26px,2.9vw,42px);line-height:1.25;letter-spacing:-.02em;font-weight:700;color:#0b2c22}.hc-big span{color:#8a9893}
 .hc-sg{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #dfe6e3}
 .hc-sg li{padding:30px 28px 0 0;border-right:1px solid #dfe6e3;margin-right:28px}.hc-sg li:last-child{border-right:0;margin-right:0}
-.hc-sg b{display:block;font-size:clamp(48px,5vw,76px);line-height:1;letter-spacing:-.05em;color:#0b2c22}.hc-sg span{display:block;margin-top:12px;color:#56655f;max-width:220px;line-height:1.5}
+.hc-sg b{display:block;white-space:nowrap;font-size:clamp(40px,4.4vw,68px);line-height:1;letter-spacing:-.05em;color:#0b2c22}.hc-sg span{display:block;margin-top:12px;color:#56655f;max-width:220px;line-height:1.5}
 .hc-fn{margin:22px 0 0;font-size:13px;color:#8a9893}
 .page-hc .rv{background:#f4f6f5}
 @media(max-width:1000px){.hc-sg{grid-template-columns:repeat(2,1fr);row-gap:30px}.hc-sg li:nth-child(2){border-right:0;margin-right:0}}

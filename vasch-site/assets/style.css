@@ -3843,3 +3843,6 @@ html.js-rv .tbx-sz.in .tbx-bat i{transform:scaleY(1)}
 @keyframes hcbWin{to{fill:rgba(255,213,74,.5);stroke:rgba(255,213,74,.75)}}
 @media(max-width:640px){.hcb-lb,.hcb-t{display:none}.hcb-s{stroke-width:2.4}.hcb-k{stroke-width:2.6}}
 @media(prefers-reduced-motion:reduce){.hcb *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}.hcb-p{display:none}}
+/* hdslim */.hd.h2 .h2-c{height:70px}.h2 .logo img{height:36px}
+.h2-mob{top:70px}
+@media (max-width:640px){.hd.h2 .h2-c{height:58px;gap:12px}.h2 .logo img{height:28px}.h2-mob{top:58px}.h2-tel{padding:7px;border-radius:10px}.h2-tel .ic{width:18px;height:18px}.h2-burger{padding:7px 11px;border-radius:10px;gap:8px;font-size:14.5px}.kv-sub,.ks-stage{top:58px}}

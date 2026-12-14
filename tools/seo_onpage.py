@@ -64,7 +64,7 @@ H = {
  'thuisbatterij': [('>Merken waarmee wij werken</h2>', '>Thuisbatterij installeren: merken waarmee wij werken</h2>')],
  'keuken-elektra-aanleggen': [('>Wat wij aanleggen in uw keuken</h2>', '>Welke elektra wij in uw keuken aanleggen</h2>')],
  'kennisbank-thuisbatterij-subsidie': [('>Is er een landelijke subsidie?</h2>', '>Is er een landelijke subsidie voor een thuisbatterij?</h2>')],
- 'kennisbank-thuisbatterij-hoeveel-kwh': [('>Zo kiest u het juiste formaat</h2>', '>Hoeveel kWh moet uw thuisbatterij zijn?</h2>')],
+ 'kennisbank-thuisbatterij-hoeveel-kwh': [('>Zo kiest u het juiste formaat</h2>', '>Hoeveel kWh moet uw thuisbatterij zijn?</h2>'), ('<h1>Thuisbatterij 5, 10, 20 of 40 kWh: welke heeft u nodig?', '<h1>Thuisbatterij 5, 10, 20 of 40 kWh: hoeveel kWh heeft u nodig?')],
  'thuisbatterij-terugverdientijd-berekenen': [('>Zo rekenen wij</h2>', '>Zo berekenen wij de terugverdientijd van uw thuisbatterij</h2>')],
  'salderen-stopt-berekenen': [('>Zo rekenen wij</h2>', '>Zo rekenen wij: wat kost het dat salderen stopt in 2027?</h2>')],
  'thuisbatterij-dynamisch-contract-berekenen': [('>Thuisbatterij zonder zonnepanelen</h2>', '>Thuisbatterij met dynamisch contract, ook zonder zonnepanelen</h2>')],
@@ -79,6 +79,13 @@ for s, reps in H.items():
         if new in h: continue
         if old not in h: print('LET OP niet gevonden', s, old[:50]); continue
         h = h.replace(old, new, 1)
+    wr(s, h)
+
+# 2b. lege alt-teksten bij de getekende batterijtorens
+for s in ('thuisbatterij', 'thuisbatterij-keuzehulp'):
+    h = rd(s)
+    h = re.sub(r'(<img src="[^"]*/(top|mod|bot)\.webp") alt=""', lambda mm: mm.group(1) + ' alt="' + {'top': 'Thuisbatterij omvormer', 'mod': 'Thuisbatterij module', 'bot': 'Thuisbatterij voet'}[mm.group(2)] + '"', h)
+    h = h.replace('<img alt="" data-s=', '<img alt="Thuisbatterij" data-s=')
     wr(s, h)
 
 # 3. alt-tekst met zoekwoord op de eerste foto van elke pagina (als die het zoekwoord nog niet heeft)

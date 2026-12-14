@@ -13,20 +13,20 @@ LIB = '/usr/share/fonts/truetype/liberation/'
 pdfmetrics.registerFont(TTFont('R', LIB + 'LiberationSans-Regular.ttf'))
 pdfmetrics.registerFont(TTFont('B', LIB + 'LiberationSans-Bold.ttf'))
 GROEN, GEEL, INKT, GRIJS, LIJN, ROOD, OK = HexColor('#0f2a22'), HexColor('#f2b705'), HexColor('#16231e'), HexColor('#5d6b66'), HexColor('#dfe7e3'), HexColor('#b3261e'), HexColor('#1b6b4f')
-voor = {x['s']: x for x in json.load(open(os.path.join(B, 'seo_voor_14dec.json'), encoding='utf-8'))}
-na = {x['s']: x for x in json.load(open(os.path.join(B, 'seo_na_14dec.json'), encoding='utf-8'))}
+voor = {x['s']: x for x in json.load(open(os.path.join(B, 'seo_strikt_voor.json'), encoding='utf-8'))}
+na = {x['s']: x for x in json.load(open(os.path.join(B, 'seo_strikt_na.json'), encoding='utf-8'))}
 LAB = {'kTitle': 'Zoekwoord in de paginatitel', 'kDesc': 'Zoekwoord in de omschrijving', 'kH1': 'Zoekwoord in de hoofdkop (H1)',
        'kFirst': 'Zoekwoord in de eerste 100 woorden', 'kH2': 'Zoekwoord in een tussenkop (H2)', 'kAlt': 'Zoekwoord in een alt-tekst',
        'tLen': 'Titel 30 tot 60 tekens', 'dLen': 'Omschrijving 70 tot 155 tekens', 'oneH1': 'Eén hoofdkop (H1)', 'w300': 'Minstens 300 woorden',
        'allAlt': "Alle foto's met alt-tekst", 'canon': 'Canonical-link', 'index': 'Google mag de pagina tonen', 'ld': 'Gestructureerde gegevens', 'og': 'Deelvoorbeeld social media'}
-PAGES = ['', 'groepenkast-vervangen', 'groepenkast-vervangen-amersfoort', 'storingen', 'bedrijfsinstallaties', 'keuken-voorbereiden',
-         'inductiekookplaat-aansluiten', 'thuisbatterij', 'thuisbatterij-terugverdientijd-berekenen', 'meterkast-check', 'elektricien-zeist', 'nieuwbouw-renovatie']
+PAGES = ['', 'groepenkast-vervangen', 'groepenkast-vervangen-amersfoort', 'storingen', 'thuisbatterij', 'thuisbatterij-amersfoort', 'elektricien-soest', 'elektricien-veenendaal',
+         '3-fase-aansluiting', 'keuken-elektra-aanleggen', 'kennisbank-tussenmeter', 'kennisbank-aardlek-testknop']
 UTIL = {'bedankt', 'privacyverklaring', 'algemene-voorwaarden', 'sitemap', 'contact', 'offerte'}
 W, H = A4; M = 40
-OUT = os.path.join(B, '..', 'docs', 'SEO-rapport vasch.nl 14 december 2026.pdf')
-c = canvas.Canvas(OUT, pagesize=A4); c.setTitle('SEO-rapport vasch.nl 14 december 2026'); c.setAuthor('Van Asch Elektrotechniek')
+OUT = os.path.join(B, '..', 'docs', 'SEO-rapport vasch.nl 15 december 2026.pdf')
+c = canvas.Canvas(OUT, pagesize=A4); c.setTitle('SEO-rapport vasch.nl 15 december 2026'); c.setAuthor('Van Asch Elektrotechniek')
 
-def kop(c, links, rechts='14 december 2026'):
+def kop(c, links, rechts='15 december 2026'):
     c.setFillColor(GROEN); c.rect(0, H - 34, W, 34, fill=1, stroke=0)
     c.setFillColor(white); c.setFont('B', 10); c.drawString(M, H - 22, links)
     c.setFont('R', 9); c.drawRightString(W - M, H - 22, rechts)
@@ -46,7 +46,7 @@ gv, gn = round(sum(arr_v) / len(arr_v)), round(sum(arr_n) / len(arr_n))
 p100v = sum(1 for s in na if s not in UTIL and voor[s]['score'] == 100); p100n = sum(1 for s in na if s not in UTIL and na[s]['score'] == 100)
 kop(c, 'SEO-rapport · vasch.nl')
 c.setFillColor(INKT); c.setFont('B', 22); c.drawString(M, H - 80, 'On-page SEO vasch.nl')
-y = para(c, f'Alle {len(arr_n)} vindbare pagina\'s van vasch.nl gemeten op dezelfde 15 checks als het rapport van laadpuntsnel.nl, vóór en na de on-page ronde van 14 december (avond). Service-pagina\'s zoals bedankt, privacy en algemene voorwaarden tellen niet mee.', M, H - 102, W - 2 * M, size=10)
+y = para(c, f'Alle {len(arr_n)} vindbare pagina\'s van vasch.nl gemeten op dezelfde 15 checks als het rapport van laadpuntsnel.nl, met strikte zoekwoordcontrole: het zoekwoord moet letterlijk als woordgroep voorkomen. Eerst zoekwoordonderzoek, daarna per pagina één hoofdzoekwoord en de aanpassingen. Gemeten vóór en na, de na-meting op de live site.', M, H - 102, W - 2 * M, size=10)
 y -= 10
 for i, (lab, a, b) in enumerate([('Gemiddelde score', str(gv), str(gn)), ("Pagina's met 100/100", str(p100v), str(p100n))]):
     x = M + i * 255
@@ -67,10 +67,41 @@ for k in LAB:
     c.setFont('B', 9); c.drawRightString(W - M, y, str(fn.get(k, 0)))
 y -= 26
 c.setFillColor(INKT); c.setFont('B', 12); c.drawString(M, y, 'Goed om te weten'); y -= 16
-for t in ['Zoekwoord-checks werken zoals Yoast: kleine woorden als "in", "de" en "voor" tellen niet mee. "Elektricien in Zeist" telt dus als "elektricien Zeist", net als bij Google.',
-          f'"Zoekwoord in een alt-tekst" blijft op {fn.get("kAlt", 0)} pagina\'s open. Dat zijn vooral kennisbankartikelen zonder foto. Dat lost u op door eigen foto\'s bij die artikelen te plaatsen.',
+for t in ['Onderzoek: 1.000 zoekopdrachten uit Search Console (3 maanden), Google-suggesties voor 62 zoektermen (zoals nieuwe meterkast, storing meterkast, installatie thuisbatterij) en het zoekwoordenonderzoek van november. Elke pagina kreeg één hoofdzoekwoord, zodat pagina\'s niet met elkaar concurreren.',
+          '113 pagina\'s zonder foto kregen een eigen werkfoto met een alt-tekst met het zoekwoord. Plaatspagina\'s heten nu "Elektricien Soest" in plaats van "Elektricien in Soest", zoals mensen zoeken.',
           'Een score van 100 betekent dat de pagina technisch en inhoudelijk goed staat. Hoe hoog u in Google komt, hangt daarnaast vooral af van links van andere websites, reviews en de leeftijd van de site.']:
     c.setFillColor(GEEL); c.circle(M + 4, y + 3, 2.5, fill=1, stroke=0); y = para(c, t, M + 14, y, W - 2 * M - 14, size=9) - 6
+c.showPage()
+kop(c, 'SEO-rapport · vasch.nl · zoekwoordonderzoek')
+c.setFillColor(INKT); c.setFont('B', 16); c.drawString(M, H - 70, 'Waar mensen op zoeken en welke pagina dat krijgt')
+RS = [('nieuwe meterkast / meterkast vervangen / groepenkast vervangen', 'kosten, plaatsen, 3 fasen, inclusief montage', '/groepenkast-vervangen/'),
+      ('meterkast vervangen Amersfoort', 'lokaal', '/groepenkast-vervangen-amersfoort/'),
+      ('wat kost een groepenkast vervangen', 'kosten, inclusief montage', '/kennisbank-groepenkast-vervangen-kosten/'),
+      ('storing meterkast / storingsdienst elektra', 'wie bellen, spoed, oplossen', '/storingen/'),
+      ('spoed elektricien Amersfoort', 'lokaal, 24/7', '/spoed-elektricien-amersfoort/'),
+      ('thuisbatterij installeren / installatie thuisbatterij', 'kosten, laten installeren, installateur', '/thuisbatterij/'),
+      ('thuisbatterij Amersfoort', 'installateur', '/thuisbatterij-amersfoort/'),
+      ('welke thuisbatterij heb ik nodig', 'keuzehulp', '/thuisbatterij-keuzehulp/'),
+      ('hoeveel kWh / thuisbatterij 10 kWh', 'kWh berekenen, prijs', '/kennisbank-thuisbatterij-hoeveel-kwh/'),
+      ('thuisbatterij terugverdientijd berekenen', '2027, calculator', '/thuisbatterij-terugverdientijd-berekenen/'),
+      ('thuisbatterij dynamisch contract', 'terugverdientijd, laden', '/thuisbatterij-dynamisch-contract-berekenen/'),
+      ('salderen stopt (2027) / salderen stopt wat nu', 'berekenen en uitleg', '/salderen-stopt-berekenen/ + kennisbank'),
+      ('krachtstroom aansluiten / 3 fase aansluiting', 'aanvragen, kosten, meterkast', '/3-fase-aansluiting/'),
+      ('groepenkast uitbreiden / extra groep', 'kosten, inductie, laadpaal', '/groepenkast-uitbreiden/'),
+      ('meterkast verplaatsen', 'kosten, Stedin, Liander', '/meterkast-verplaatsen/'),
+      ('meterkast check', 'laten checken, controleren', '/meterkast-check/'),
+      ('tussenmeter plaatsen', 'stroom, elektra', '/kennisbank-tussenmeter/'),
+      ('keuken voorbereiden / elektra keuken aanleggen', 'voor plaatsing, kosten', '/keuken-voorbereiden/ + /keuken-elektra-aanleggen/'),
+      ('leidingwerk keuken verleggen', 'leidingen keuken verleggen, kosten', '/leidingwerk-keuken-verleggen/'),
+      ('inductiekookplaat aansluiten / kookgroep', '2 fase, perilex, meterkast', '/inductiekookplaat-aansluiten/'),
+      ('elektricien + plaats (Soest, Leusden, Zeist ...)', '20 plaatsen', '/elektricien-[plaats]/'),
+      ('elektricien voor bedrijven / NEN 3140', 'keuring, inspectie, onderhoud', '/bedrijfsinstallaties/ + /nen-3140-inspectie/')]
+y = H - 92; c.setFont('B', 8.5); c.setFillColor(GRIJS); c.drawString(M, y, 'Zoekterm (Google)'); c.drawString(M + 230, y, 'Wat mensen erachter typen'); c.drawString(M + 380, y, 'Pagina'); y -= 4
+for a, b, p_ in RS:
+    y -= 15; c.setStrokeColor(LIJN); c.line(M, y - 4, W - M, y - 4)
+    c.setFont('B', 8.3); c.setFillColor(INKT); c.drawString(M, y, a[:52]); c.setFont('R', 8.3); c.setFillColor(GRIJS); c.drawString(M + 230, y, b[:34]); c.setFillColor(OK); c.drawString(M + 375, y, p_[:38])
+y -= 26
+y = para(c, 'Bronnen: Google Search Console (vasch.nl, 3 maanden), Google-zoeksuggesties (opgehaald 14 december 2026) en het SEO-zoekwoordenonderzoek Van Asch (november 2026). Volledige lijst per pagina staat achterin.', M, y, W - 2 * M, size=8.5, col=GRIJS)
 c.showPage()
 
 # --- per pagina (2 per A4)

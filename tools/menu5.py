@@ -35,8 +35,9 @@ TILES = [('woning', 'Woning', 'Meterkast, groepen en elektra in en om huis.', 'd
           [('bedrijfsinstallaties', 'Elektrotechnische installaties'), ('nen-3140-inspectie', 'NEN 3140-inspectie'), ('beheer-onderhoud', 'Beheer en onderhoud')]),
          ('keukens', 'Keukens', 'Van slopen tot een werkende keuken.', 'keuken-voorbereiden', 'Alles over keukens',
           [('keuken-voorbereiden', 'Keuken voorbereiden'), ('keuken-elektra-aanleggen', 'Elektra keuken aanleggen'), ('keukenzaken', 'Voor keukenzaken')])]
+ALT = {'woning': 'Nieuwe groepenkast in een woning', 'bedrijven': 'Meterruimte in een bedrijfspand', 'keukens': 'Nieuwe keuken met aangesloten apparatuur'}
 def tile(k, ti, sub, hub, hubtxt, L):
-    return (f'<div class="mt"><a class="mt-img" href="{U}/{hub}/" tabindex="-1" aria-hidden="true"><img src="{T}/img/menu/{k}.webp" alt="" width="480" height="288" loading="lazy" decoding="async"></a>'
+    return (f'<div class="mt"><a class="mt-img" href="{U}/{hub}/" tabindex="-1" aria-hidden="true"><img src="{T}/img/menu/{k}.webp" alt="{ALT[k]}" width="480" height="288" loading="lazy" decoding="async"></a>'
             f'<a class="mt-t" href="{U}/{hub}/">{ti}</a><p class="mt-s">{sub}</p><ul>' + ''.join(f'<li><a href="{U}/{s}/">{n}</a></li>' for s, n in L) +
             f'</ul><a class="mt-all" href="{U}/{hub}/">{hubtxt} {ARR}</a></div>')
 STOR = (f'<div class="mt mt--st"><span class="mt-ic">{BOLT}</span><a class="mt-t" href="{U}/storingen/">Storing?</a><p class="mt-s">Dag en nacht bereikbaar, ook in het weekend.</p>'
@@ -54,7 +55,7 @@ NAV = ('<nav class="h2-nav" aria-label="Hoofdmenu">\n'
 RIGHT = (f'<div class="h2-r"><a class="h2-st2" href="{U}/storingen/"><span class="h2-st-dot" aria-hidden="true"></span>Storing 24/7</a>{TEL}'
          f'<a class="btn btn-cta h2-of" href="{U}/offerte/">Offerte aanvragen</a>\n{BURGER}</div>\n')
 mob_d = ('<details><summary>Diensten ' + CHEV + '</summary><div class="h2-mt">' + ''.join(
-         f'<a class="h2-mtg" href="{U}/{hub}/"><img src="{T}/img/menu/{k}.webp" alt="" width="480" height="288" loading="lazy"><span><b>{ti}</b><small>{sub}</small></span></a>' +
+         f'<a class="h2-mtg" href="{U}/{hub}/"><img src="{T}/img/menu/{k}.webp" alt="{ALT[k]}" width="480" height="288" loading="lazy"><span><b>{ti}</b><small>{sub}</small></span></a>' +
          ''.join(f'<a class="h2-mtl" href="{U}/{s}/">{n}</a>' for s, n in L) for k, ti, sub, hub, hubtxt, L in TILES) +
          f'<a class="h2-mft" href="{U}/diensten/">Alle diensten bekijken</a></div></details>')
 mob_o = '<details><summary>Over ons ' + CHEV + '</summary><div>' + ''.join(f'<a href="{U}/{s}/">{n}</a>' for s, n in OVER) + '</div></details>'

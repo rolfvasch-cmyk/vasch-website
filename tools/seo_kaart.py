@@ -27,7 +27,7 @@ for s, f in F.items(): m[s]['focus'] = f
 T = {
  'storingen': 'Storing meterkast oplossen | 24/7 elektricien | Van Asch',
  '3-fase-aansluiting': 'Krachtstroom aansluiten en 3-fase aansluiting | Van Asch',
- 'thuisbatterij-amersfoort': 'Thuisbatterij Amersfoort | Installateur | Van Asch',
+ 'thuisbatterij-amersfoort': 'Thuisbatterij Amersfoort en omgeving | Installateur',
  'keuken-voorbereiden-amersfoort': 'Keuken voorbereiden Amersfoort | Keukeninstallateur',
  'elektra-aanleggen-amersfoort': 'Elektra aanleggen Amersfoort | Vaste prijs | Van Asch',
  'elektricien-bedrijven-amersfoort': 'Elektricien voor bedrijven Amersfoort | Van Asch',

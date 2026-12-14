@@ -11,6 +11,13 @@ _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's wor
 - beheer-onderhoud
 - nieuwbouw-renovatie
 - offerte
+- bedrijfsinstallaties (14 dec avond: nieuwe H1)
+- keuken-voorbereiden (nieuwe H1)
+- inductiekookplaat-aansluiten (titel)
+- stopcontacten (H1)
+- salderen-stopt-berekenen (titel/H2)
+- thuisbatterij-terugverdientijd-berekenen (titel)
+- kennisbank-thuisbatterij-hoeveel-kwh (H1)
 
 ### Daarna (oude dag 5)
 - thuisbatterij-terugverdientijd-berekenen

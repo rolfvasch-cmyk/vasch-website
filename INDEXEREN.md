@@ -6,13 +6,16 @@ Stand GSC 7 dec: 163 geïndexeerd, 63 niet (52 "Gecrawld, momenteel niet geïnde
 
 ## Wachtrij (volgorde = prioriteit)
 _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's worden met 301 doorgestuurd en hoeven niet meer aangevraagd._
-### Dag 5 (14 dec) EERST in deze volgorde: / (homepage), groepenkast-vervangen, groepenkast-vervangen-amersfoort, thuisbatterij-keuzehulp, thuisbatterij, meterkast-check, kennisbank-tussenmeter, elektricien-hoevelaken (nieuw), kennisbank-thuisbatterij-hoeveel-kwh, werkgebied; daarna de lijst hieronder
-### Dag 5 (14 dec) - ronde 4-6 staat live (13 dec). 13 dec 18:35: quotum nog vol (keuzehulp geprobeerd); sitemap.xml opnieuw ingediend en gelezen: 212 URL's ontdekt.
-- thuisbatterij-keuzehulp (nieuw)
+### Dag 6 (15 dec) EERST: pagina's die 14 dec inhoudelijk veranderden
+- elektrotechnische-installaties (14 dec: quotum overschreden bij deze)
+- beheer-onderhoud
+- nieuwbouw-renovatie
+- offerte
+
+### Daarna (oude dag 5)
 - thuisbatterij-terugverdientijd-berekenen
 - salderen-stopt-berekenen
 - thuisbatterij-dynamisch-contract-berekenen
-- thuisbatterij (hub, vernieuwd)
 - sitemap
 - kookgroep-aanleggen
 - warmtepomp-aansluiten
@@ -28,7 +31,7 @@ _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's wor
 - elektrische-vloerverwarming-aanleggen
 - diensten
 
-### Dag 6 (15 dec)
+### Volgende
 - kennisbank-meterkast-vol
 - kennisbank-hoofdzekering-doorgeslagen
 - kennisbank-stopcontact-doet-het-niet
@@ -69,7 +72,6 @@ _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's wor
 - kennisbank-elektra-renovatie-bewoond
 - kennisbank-elektra-nieuwbouw-meerwerk
 - kennisbank-elektra-verzekering-schade
-- kennisbank-stroomstoring-netbeheerder
 - kennisbank-vve-elektra-verantwoordelijk
 - kennisbank-elektrische-schok
 - kennisbank-groep-valt-steeds-uit
@@ -87,6 +89,7 @@ _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's wor
 - daarna: GSC-rapport Pagina's opnieuw bekijken en de nieuwe lijst "Gecrawld, niet geïndexeerd" aanvullen
 
 ## Gedaan
+- 14 dec (dag 5, 11 aanvragen tot quotum): / (nieuwe homepage), groepenkast-vervangen, groepenkast-vervangen-amersfoort, storingen, thuisbatterij-keuzehulp, thuisbatterij, meterkast-check, kennisbank-tussenmeter, elektricien-hoevelaken (was nog niet geïndexeerd), kennisbank-thuisbatterij-hoeveel-kwh, werkgebied. Alle andere waren al geïndexeerd.
 - 6 dec (dag 1): home, elektricien-amersfoort, thuisbatterij, thuisbatterij-amersfoort, groepenkast-vervangen-amersfoort, spoed-elektricien-amersfoort, elektra-aanleggen-amersfoort, krachtstroom-amersfoort, keuken-voorbereiden-amersfoort, elektricien-bedrijven-amersfoort, elektricien-leusden
 - 7 dec (dag 2): groepenkast-vervangen, bedrijfsinstallaties, nieuwbouw-renovatie, storingen, 3-fase-aansluiting, elektricien-veenendaal, elektricien-barneveld, kennisbank-groepenkast-vervangen-kosten, kennisbank, elektricien-hilversum, elektricien-zeist
 - 8 dec (dag 3): thuisbatterij-berekenen, kennisbank-thuisbatterij-subsidie, kennisbank-thuisbatterij-terugverdientijd, kennisbank-terugleverkosten-2027, thuisbatterij-utrecht, kennisbank-subsidie-thuisbatterij-amersfoort-utrecht, kennisbank-thuisbatterij-noodstroom

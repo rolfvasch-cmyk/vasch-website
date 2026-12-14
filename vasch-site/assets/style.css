@@ -3887,3 +3887,4 @@ html.js-rv .tbx-sz.in .tbx-bat i{transform:scaleY(1)}
 .h2-mob .h2-chk{margin:14px 0 4px}
 body.page-hc .hd.h2:not(.hdw) .h2-st2{color:#fff;border-color:rgba(255,255,255,.35)}body.page-hc .hd.h2:not(.hdw) .h2-st2 .h2-st-dot{background:#ff6b5e}
 @media (max-width:1180px){.h2-st2{display:none}.mt-g{gap:12px}}
+/* seofig */.seo-fig{margin:22px 0 26px}.seo-fig img{width:100%;height:auto;max-height:360px;object-fit:cover;border-radius:12px;display:block}.seo-fig figcaption{font-size:13px;color:#5d6b66;margin-top:8px}.seo-figw{margin-top:24px;margin-bottom:0}.seo-figw .seo-fig img{max-height:300px}

@@ -1,0 +1,4005 @@
+[
+{
+"s": "3-fase-aansluiting",
+"kw": "krachtstroom aanleggen",
+"score": 93,
+"fail": [
+"kH1"
+],
+"t": "Krachtstroom aanleggen en 3-fase aansluiting | Van Asch",
+"d": "Krachtstroom aanleggen? Van 1-fase naar 3-fase voor inductie, warmtepomp of werkplaats. Wij regelen groepenkast en netbeheerder. Vaste prijs.",
+"h1": "Krachtstroom en 3-fase aansluiting aanleggen",
+"h2": [
+"Waarom krachtstroom aanleggen?",
+"Wanneer is 3-fase verstandig?",
+"Uit ons eigen werk",
+"Wat is een 3-fase aansluiting?",
+"Wanneer is 3-fase verstandig?",
+"Hoe regelt u een 3-fase aansluiting?"
+],
+"w": 819,
+"tl": 55,
+"dl": 141
+},
+{
+"s": "algemene-voorwaarden",
+"kw": "algemene voorwaarden",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Algemene voorwaarden | Van Asch Elektrotechniek",
+"d": "Algemene voorwaarden van Van Asch Elektrotechniek voor offertes, opdrachten en werkzaamheden, particulier en zakelijk. Lees per artikel of download de pdf.",
+"h1": "Algemene voorwaarden",
+"h2": [
+"Wat staat er in onze algemene voorwaarden?",
+"Vragen over onze voorwaarden?"
+],
+"w": 7176,
+"tl": 47,
+"dl": 155
+},
+{
+"s": "bedankt",
+"kw": "bedankt aanvraag",
+"score": 47,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt",
+"canon",
+"index"
+],
+"t": "Bedankt voor uw aanvraag | Van Asch Elektrotechniek",
+"d": "Bedankt voor uw aanvraag bij Van Asch Elektrotechniek. U hoort meestal binnen 1 werkdag van ons.",
+"h1": "Bedankt voor uw aanvraag !",
+"h2": [
+"Dit heeft u ingevuld",
+"Heeft u alles meegestuurd?",
+"Zo gaat het nu verder",
+"Lees alvast verder",
+"Zo ziet ons werk eruit"
+],
+"w": 445,
+"tl": 51,
+"dl": 96
+},
+{
+"s": "bedrijfsinstallaties",
+"kw": "elektricien voor bedrijven",
+"score": 100,
+"fail": [],
+"t": "Elektricien voor bedrijven en bedrijfspanden | Van Asch",
+"d": "Elektricien voor bedrijven: elektrotechnische installaties voor kantoor, bedrijfspand of winkel. Aanleg, onderhoud, NEN 3140-inspectie en storingen 24/7.",
+"h1": "Elektricien voor bedrijven: elektrotechnische installaties en utiliteit",
+"h2": [
+"Wat wij als elektricien voor bedrijven doen",
+"Uit ons eigen werk",
+"Elektrotechnisch installatiebedrijf voor uw bedrijfspand",
+"Elektrotechnische installaties die wij aanleggen en onderhouden",
+"Utiliteitsbouw en renovatie van bedrijfspanden",
+"Werken terwijl uw bedrijf doordraait"
+],
+"w": 795,
+"tl": 55,
+"dl": 153
+},
+{
+"s": "beheer-onderhoud",
+"kw": "elektrotechnisch onderhoud",
+"score": 100,
+"fail": [],
+"t": "Elektrotechnisch onderhoud voor VvE en bedrijven | Van Asch",
+"d": "Elektrotechnisch onderhoud en technisch beheer voor VvE's, vastgoedbeheerders en bedrijven: meterruimtes, verlichting, inspectie en storingen 24/7.",
+"h1": "Elektrotechnisch onderhoud voor VvE, vastgoed en bedrijven",
+"h2": [
+"Wat u van ons krijgt",
+"Uit ons eigen werk",
+"Elektricien en elektrotechniek voor VvE's",
+"Wat wij voor VvE's doen",
+"Elektrotechnisch onderhoud voor vastgoedbeheerders",
+"Technisch beheer en onderhoud voor bedrijven"
+],
+"w": 648,
+"tl": 59,
+"dl": 147
+},
+{
+"s": "beveiliging",
+"kw": "alarmsysteem",
+"score": 93,
+"fail": [
+"dLen"
+],
+"t": "Alarmsysteem en camerabeveiliging laten plaatsen | Van Asch",
+"d": "Camera&#x27;s, alarmsysteem of intercom voor woning of bedrijf? Wij adviseren, installeren en sluiten alles netjes aan. Van Asch Elektrotechniek uit Amersfoort.",
+"h1": "Alarmsysteem en camerabeveiliging laten installeren",
+"h2": [
+"Waar wij u mee helpen",
+"Advies of een offerte?",
+"Zo werken wij",
+"Veelgestelde vragen over een alarmsysteem",
+"Ook interessant",
+"Beveiliging nodig?"
+],
+"w": 335,
+"tl": 59,
+"dl": 160
+},
+{
+"s": "contact",
+"kw": "contact",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Contact | Van Asch Elektrotechniek Amersfoort",
+"d": "Neem contact op met Van Asch Elektrotechniek, Bitterkruid 23 in Amersfoort. Bel 085 303 92 93, mail info@vasch.nl of app ons. Bij storing 24/7 bereikbaar.",
+"h1": "Contact met Van Asch Elektrotechniek",
+"h2": [
+"Bel direct, 24/7",
+"Elektricien in Amersfoort, actief in heel Midden-Nederland",
+"Stuur ons een bericht",
+"Veelgestelde vragen over contact"
+],
+"w": 452,
+"tl": 45,
+"dl": 154
+},
+{
+"s": "diensten",
+"kw": "diensten",
+"score": 87,
+"fail": [
+"kAlt",
+"w300"
+],
+"t": "Diensten elektricien voor woning en bedrijf | Van Asch",
+"d": "Groepenkast vervangen, inductie aansluiten, keuken voorbereiden, verlichting, beveiliging en bedrijfsinstallaties: alle diensten van Van Asch, Amersfoort.",
+"h1": "Alle diensten",
+"h2": [
+"Woning",
+"Keuken",
+"Bedrijf en bouw",
+"Keuzehulpen bij onze diensten",
+"Weet u niet precies wat u nodig heeft?"
+],
+"w": 290,
+"tl": 54,
+"dl": 154
+},
+{
+"s": "elektricien-baarn",
+"kw": "Elektricien Baarn",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektricien Baarn | 24/7 storingsdienst | Van Asch",
+"d": "Elektricien in Baarn? Van Asch komt snel langs in Lage Vuursche en Eembrugge voor groepenkast, keuken en elektra. Storing? 24/7: 085 303 92 93.",
+"h1": "Elektricien in Baarn",
+"h2": [
+"Wat wij doen in Baarn",
+"Elektricien in uw wijk",
+"Woningen in Baarn",
+"Elektra in Baarn: wat wij het vaakst doen",
+"Uw elektricien voor Baarn",
+"Thuisbatterij installateur voor Baarn"
+],
+"w": 694,
+"tl": 50,
+"dl": 143
+},
+{
+"s": "elektricien-barneveld",
+"kw": "Elektricien Barneveld",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektricien Barneveld | 24/7 storingsdienst | Van Asch",
+"d": "Elektricien in Barneveld? Van Asch komt snel langs in Voorthuizen en Kootwijkerbroek voor groepenkast, keuken en elektra. Storing? 24/7: 085 303 92 93.",
+"h1": "Elektricien in Barneveld",
+"h2": [
+"Wat wij doen in Barneveld",
+"Elektricien in uw wijk",
+"Woningen in Barneveld",
+"Elektra in Barneveld: wat wij het vaakst doen",
+"Uw elektricien voor Barneveld",
+"Thuisbatterij installateur voor Barneveld"
+],
+"w": 687,
+"tl": 54,
+"dl": 151
+},
+{
+"s": "elektricien-bunnik",
+"kw": "Elektricien Bunnik",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektricien Bunnik | 24/7 storingsdienst | Van Asch",
+"d": "Elektricien in Bunnik? Van Asch komt snel langs in Odijk en Werkhoven voor groepenkast, keuken en elektra. Storing? 24/7: 085 303 92 93.",
+"h1": "Elektricien in Bunnik",
+"h2": [
+"Wat wij doen in Bunnik",
+"Elektricien in uw wijk",
+"Woningen in Bunnik",
+"Elektra in Bunnik: wat wij het vaakst doen",
+"Uw elektricien voor Bunnik",
+"Thuisbatterij installateur voor Bunnik"
+],
+"w": 660,
+"tl": 51,
+"dl": 136
+},
+{
+"s": "elektricien-bunschoten-spakenburg",
+"kw": "Elektricien Bunschoten-Spakenburg",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektricien Bunschoten-Spakenburg | Van Asch Elektrotechniek",
+"d": "Elektricien in Bunschoten-Spakenburg? Van Asch komt snel langs in Bunschoten voor groepenkast, keuken en elektra. Storing? 24/7: 085 303 92 93.",
+"h1": "Elektricien in Bunschoten-Spakenburg",
+"h2": [
+"Wat wij doen in Bunschoten-Spakenburg",
+"Elektricien in uw wijk",
+"Woningen in Bunschoten-Spakenburg",
+"Elektra in Bunschoten-Spakenburg: wat wij het vaakst doen",
+"Uw elektricien voor Bunschoten-Spakenburg",
+"Thuisbatterij installateur voor Bunschoten-Spakenburg"
+],
+"w": 657,
+"tl": 60,
+"dl": 143
+},
+{
+"s": "elektricien-de-bilt",
+"kw": "Elektricien De Bilt",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektricien De Bilt | 24/7 storingsdienst | Van Asch",
+"d": "Elektricien in De Bilt? Van Asch komt snel langs in Bilthoven, Maartensdijk en Groenekan voor groepenkast, keuken en elektra. Storing? 24/7: 085 303 92 93.",
+"h1": "Elektricien in De Bilt",
+"h2": [
+"Wat wij doen in De Bilt",
+"Elektricien in uw wijk",
+"Woningen in De Bilt",
+"Elektra in De Bilt: wat wij het vaakst doen",
+"Uw elektricien voor De Bilt",
+"Thuisbatterij installateur voor De Bilt"
+],
+"w": 676,
+"tl": 52,
+"dl": 155
+},
+{
+"s": "elektricien-eemnes",
+"kw": "Elektricien Eemnes",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektricien Eemnes | 24/7 storingsdienst | Van Asch",
+"d": "Elektricien in Eemnes? Van Asch komt snel langs in Noordbuurt en Zuidbuurt voor groepenkast, keuken en elektra. Storing? 24/7: 085 303 92 93.",
+"h1": "Elektricien in Eemnes",
+"h2": [
+"Wat wij doen in Eemnes",
+"Elektricien in uw wijk",
+"Woningen in Eemnes",
+"Elektra in Eemnes: wat wij het vaakst doen",
+"Uw elektricien voor Eemnes",
+"Thuisbatterij installateur voor Eemnes"
+],
+"w": 627,
+"tl": 51,
+"dl": 141
+},
+{
+"s": "elektricien-hilversum",
+"kw": "Elektricien Hilversum",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektricien Hilversum | 24/7 storingsdienst | Van Asch",
+"d": "Elektricien in Hilversum nodig? Van Asch voor groepenkast, keuken, verbouwing en bedrijfspanden. Vaste prijs vooraf. Storing? 24/7: 085 303 92 93.",
+"h1": "Elektricien in Hilversum",
+"h2": [
+"Wat wij doen in Hilversum",
+"Elektricien in uw wijk",
+"Elektra in oudere woningen in Hilversum",
+"Elektra in Hilversum: wat wij het vaakst doen",
+"Uw elektricien voor Hilversum",
+"Thuisbatterij installateur voor Hilversum"
+],
+"w": 724,
+"tl": 54,
+"dl": 146
+},
+{
+"s": "elektricien-hoogland",
+"kw": "Elektricien Hoogland",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektricien Hoogland | 24/7 storingsdienst | Van Asch",
+"d": "Elektricien in Hoogland? Van Asch komt snel langs in Hoogland-West en Hooglanderveen voor groepenkast, keuken en elektra. Storing? 24/7: 085 303 92 93.",
+"h1": "Elektricien in Hoogland",
+"h2": [
+"Wat wij doen in Hoogland",
+"Elektricien in uw wijk",
+"Woningen in Hoogland",
+"Elektra in Hoogland: wat wij het vaakst doen",
+"Uw elektricien voor Hoogland",
+"Thuisbatterij installateur voor Hoogland"
+],
+"w": 696,
+"tl": 53,
+"dl": 151
+},
+{
+"s": "elektricien-houten",
+"kw": "Elektricien Houten",
+"score": 60,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt",
+"dLen"
+],
+"t": "Elektricien Houten | 24/7 storingsdienst | Van Asch",
+"d": "Elektricien in Houten? Van Asch komt snel langs in &#x27;t Goy, Tull en &#x27;t Waal en Schalkwijk voor groepenkast, keuken en elektra. Storing? 24/7: 085 303 92 93.",
+"h1": "Elektricien in Houten",
+"h2": [
+"Wat wij doen in Houten",
+"Elektricien in uw wijk",
+"Woningen in Houten",
+"Elektra in Houten: wat wij het vaakst doen",
+"Uw elektricien voor Houten",
+"Thuisbatterij installateur voor Houten"
+],
+"w": 672,
+"tl": 51,
+"dl": 165
+},
+{
+"s": "elektricien-leusden",
+"kw": "Elektricien Leusden",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektricien Leusden | 24/7 storingsdienst | Van Asch",
+"d": "Elektricien in Leusden? Van Asch komt snel langs in Leusden-Centrum en Leusden-Zuid voor groepenkast, keuken en elektra. Storing? 24/7: 085 303 92 93.",
+"h1": "Elektricien in Leusden",
+"h2": [
+"Wat wij doen in Leusden",
+"Elektricien in uw wijk",
+"Woningen in Leusden",
+"Elektra in Leusden: wat wij het vaakst doen",
+"Uw elektricien voor Leusden",
+"Thuisbatterij installateur voor Leusden"
+],
+"w": 752,
+"tl": 52,
+"dl": 150
+},
+{
+"s": "elektricien-nieuwegein",
+"kw": "Elektricien Nieuwegein",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektricien Nieuwegein | 24/7 storingsdienst | Van Asch",
+"d": "Elektricien in Nieuwegein? Van Asch komt snel langs in Jutphaas, Zuilenstein en Batau voor groepenkast, keuken en elektra. Storing? 24/7: 085 303 92 93.",
+"h1": "Elektricien in Nieuwegein",
+"h2": [
+"Wat wij doen in Nieuwegein",
+"Elektricien in uw wijk",
+"Woningen in Nieuwegein",
+"Elektra in Nieuwegein: wat wij het vaakst doen",
+"Uw elektricien voor Nieuwegein",
+"Thuisbatterij installateur voor Nieuwegein"
+],
+"w": 680,
+"tl": 55,
+"dl": 152
+},
+{
+"s": "elektricien-nijkerk",
+"kw": "Elektricien Nijkerk",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektricien Nijkerk | 24/7 storingsdienst | Van Asch",
+"d": "Elektricien in Nijkerk? Van Asch komt snel langs in Hoevelaken en Nijkerkerveen voor groepenkast, keuken en elektra. Storing? 24/7: 085 303 92 93.",
+"h1": "Elektricien in Nijkerk",
+"h2": [
+"Wat wij doen in Nijkerk",
+"Elektricien in uw wijk",
+"Woningen in Nijkerk",
+"Elektra in Nijkerk: wat wij het vaakst doen",
+"Uw elektricien voor Nijkerk",
+"Thuisbatterij installateur voor Nijkerk"
+],
+"w": 686,
+"tl": 52,
+"dl": 146
+},
+{
+"s": "elektricien-scherpenzeel",
+"kw": "Elektricien Scherpenzeel",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektricien Scherpenzeel | 24/7 storingsdienst | Van Asch",
+"d": "Elektricien in Scherpenzeel nodig? Van Asch uit Amersfoort voor groepenkast, keuken voorbereiden en 24/7 storingen. Vaste prijs vooraf. Bel 085 303 92 93.",
+"h1": "Elektricien in Scherpenzeel",
+"h2": [
+"Wat wij doen in Scherpenzeel",
+"Woningen in Scherpenzeel",
+"Elektra in Scherpenzeel: wat wij het vaakst doen",
+"Uw elektricien voor Scherpenzeel",
+"Thuisbatterij installateur voor Scherpenzeel",
+"Vragen over elektra in Scherpenzeel"
+],
+"w": 557,
+"tl": 57,
+"dl": 154
+},
+{
+"s": "elektricien-soest",
+"kw": "Elektricien Soest",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektricien Soest | 24/7 storingsdienst | Van Asch",
+"d": "Elektricien in Soest? Van Asch komt snel langs in Soest-Zuid, Soesterberg en Soestduinen voor groepenkast, keuken en elektra. Storing? 24/7: 085 303 92 93.",
+"h1": "Elektricien in Soest",
+"h2": [
+"Wat wij doen in Soest",
+"Elektricien in uw wijk",
+"Woningen in Soest",
+"Elektra in Soest: wat wij het vaakst doen",
+"Uw elektricien voor Soest",
+"Thuisbatterij installateur voor Soest"
+],
+"w": 708,
+"tl": 50,
+"dl": 155
+},
+{
+"s": "elektricien-utrecht",
+"kw": "Elektricien Utrecht",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektricien Utrecht | 24/7 storingsdienst | Van Asch",
+"d": "Elektricien in Utrecht? Van Asch komt snel langs in Binnenstad, Oost en Noordoost voor groepenkast, keuken en elektra. Storing? 24/7: 085 303 92 93.",
+"h1": "Elektricien in Utrecht",
+"h2": [
+"Wat wij doen in Utrecht",
+"Elektricien in uw wijk",
+"Woningen in Utrecht",
+"Elektra in Utrecht: wat wij het vaakst doen",
+"Uw elektricien voor Utrecht",
+"Thuisbatterij installateur voor Utrecht"
+],
+"w": 679,
+"tl": 52,
+"dl": 148
+},
+{
+"s": "elektricien-utrechtse-heuvelrug",
+"kw": "Elektricien Utrechtse Heuvelrug",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektricien Utrechtse Heuvelrug | Van Asch Elektrotechniek",
+"d": "Elektricien in Utrechtse Heuvelrug? Van Asch komt snel langs in Driebergen en Doorn voor groepenkast, keuken en elektra. Storing? 24/7: 085 303 92 93.",
+"h1": "Elektricien in Utrechtse Heuvelrug",
+"h2": [
+"Wat wij doen in Utrechtse Heuvelrug",
+"Elektricien in uw wijk",
+"Woningen in Utrechtse Heuvelrug",
+"Elektra in Utrechtse Heuvelrug: wat wij het vaakst doen",
+"Uw elektricien voor Utrechtse Heuvelrug",
+"Thuisbatterij installateur voor Utrechtse Heuvelrug"
+],
+"w": 643,
+"tl": 58,
+"dl": 150
+},
+{
+"s": "elektricien-veenendaal",
+"kw": "Elektricien Veenendaal",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektricien Veenendaal | 24/7 storingsdienst | Van Asch",
+"d": "Elektricien in Veenendaal? Van Asch komt snel langs in Centrum, Noordoost en Zuidoost voor groepenkast, keuken en elektra. Storing? 24/7: 085 303 92 93.",
+"h1": "Elektricien in Veenendaal",
+"h2": [
+"Wat wij doen in Veenendaal",
+"Elektricien in uw wijk",
+"Woningen in Veenendaal",
+"Elektra in Veenendaal: wat wij het vaakst doen",
+"Uw elektricien voor Veenendaal",
+"Thuisbatterij installateur voor Veenendaal"
+],
+"w": 666,
+"tl": 55,
+"dl": 152
+},
+{
+"s": "elektricien-woudenberg",
+"kw": "Elektricien Woudenberg",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektricien Woudenberg | 24/7 storingsdienst | Van Asch",
+"d": "Elektricien in Woudenberg nodig? Van Asch uit Amersfoort voor groepenkast, keuken voorbereiden en 24/7 storingen. Vaste prijs vooraf. Bel 085 303 92 93.",
+"h1": "Elektricien in Woudenberg",
+"h2": [
+"Wat wij doen in Woudenberg",
+"Elektricien in uw wijk",
+"Woningen in Woudenberg",
+"Elektra in Woudenberg: wat wij het vaakst doen",
+"Uw elektricien voor Woudenberg",
+"Thuisbatterij installateur voor Woudenberg"
+],
+"w": 617,
+"tl": 55,
+"dl": 152
+},
+{
+"s": "elektricien-zeist",
+"kw": "Elektricien Zeist",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektricien Zeist | 24/7 storingsdienst | Van Asch",
+"d": "Elektricien in Zeist? Van Asch komt snel langs in Austerlitz, Den Dolder en Bosch en Duin voor groepenkast, keuken en elektra. Storingen 24/7.",
+"h1": "Elektricien in Zeist",
+"h2": [
+"Wat wij doen in Zeist",
+"Elektricien in uw wijk",
+"Woningen in Zeist",
+"Elektra in Zeist: wat wij het vaakst doen",
+"Uw elektricien voor Zeist",
+"Thuisbatterij installateur voor Zeist"
+],
+"w": 630,
+"tl": 50,
+"dl": 142
+},
+{
+"s": "elektrotechnische-installaties",
+"kw": "elektra aanleggen",
+"score": 100,
+"fail": [],
+"t": "Elektra aanleggen of vervangen in uw woning | Van Asch",
+"d": "Elektra aanleggen of vervangen bij een verbouwing, uitbouw of oude bedrading? Volgens NEN 1010, met nieuw groepenschema en een vaste prijs vooraf.",
+"h1": "Elektra aanleggen of vervangen bij verbouwing en renovatie",
+"h2": [
+"Wanneer schakelt u ons in?",
+"Uit ons eigen werk",
+"Elektra regelen bij een verbouwing",
+"Herbedraden van een oudere woning",
+"Stopcontacten, verlichting en netwerk",
+"Samenwerken met uw aannemer"
+],
+"w": 705,
+"tl": 54,
+"dl": 146
+},
+{
+"s": "groepenkast-uitbreiden",
+"kw": "groepenkast uitbreiden",
+"score": 100,
+"fail": [],
+"t": "Groepenkast uitbreiden of extra groep | Van Asch",
+"d": "Groepenkast uitbreiden? Wij plaatsen een extra groep voor inductie, oven, warmtepomp of laadpaal, of adviseren eerlijk als vervangen slimmer is.",
+"h1": "Groepenkast uitbreiden of extra groep aanleggen",
+"h2": [
+"Wanneer heeft u een extra groep nodig?",
+"Uit ons eigen werk",
+"Wanneer is een extra groep nodig?",
+"Uitbreiden of vervangen?",
+"Hoe gaat het aanleggen van een extra groep?",
+"Wat bepaalt de prijs?"
+],
+"w": 880,
+"tl": 48,
+"dl": 144
+},
+{
+"s": "groepenkast-vervangen",
+"kw": "groepenkast vervangen",
+"score": 100,
+"fail": [],
+"t": "Meterkast of groepenkast vervangen | Vaste prijs | Van Asch",
+"d": "Meterkast of groepenkast vervangen? Nieuwe kast volgens NEN 1010, meestal in één dag klaar en met groepenschema. Vaste prijs vooraf. Bel 085 303 92 93.",
+"h1": "Meterkast of groepenkast vervangen",
+"h2": [
+"Voor en na",
+"Wanneer is vervangen verstandig?",
+"Uit ons eigen werk",
+"Wat is het verschil tussen meterkast en groepenkast?",
+"Wanneer moet u de groepenkast vervangen?",
+"Waarom een aardlekautomaat per groep?"
+],
+"w": 1414,
+"tl": 59,
+"dl": 151
+},
+{
+"s": "",
+"kw": "elektricien Amersfoort",
+"score": 80,
+"fail": [
+"kH1",
+"kFirst",
+"kH2"
+],
+"t": "Elektricien Amersfoort | Installatiebedrijf | Van Asch",
+"d": "Elektricien Amersfoort en installatiebedrijf voor Midden-Nederland. Groepenkast, keuken, bedrijfspand of storing: vaste prijs vooraf, 24/7 bereikbaar.",
+"h1": "Elektricien in Amersfoort Elektrotechniek voor woning, bedrijf en bouw.",
+"h2": [
+"Alle elektrotechniek onder één dak",
+"Eigen monteurs. Eigen bussen. Vaste prijs vooraf.",
+"Van woonhuis tot bedrijfspand",
+"Uit ons eigen werk",
+"Zo werken wij",
+"Wat klanten zeggen"
+],
+"w": 952,
+"tl": 54,
+"dl": 150
+},
+{
+"s": "inductiekookplaat-aansluiten",
+"kw": "inductiekookplaat aansluiten",
+"score": 93,
+"fail": [
+"kH2"
+],
+"t": "Inductiekookplaat aansluiten | Kookgroep | Van Asch",
+"d": "Inductiekookplaat aansluiten? Wij leggen de kookgroep en perilex aan, 2- of 3-fase, en sluiten uw kookplaat veilig aan. Vaste prijs vooraf.",
+"h1": "Inductiekookplaat aansluiten: kookgroep en perilex",
+"h2": [
+"Van gas naar inductie",
+"Wat heeft u nodig voor inductie?",
+"Uit ons eigen werk",
+"Wat is er nodig voor het aansluiten van een inductiekookplaat?",
+"Wat is een perilex-aansluiting?",
+"Kan inductie op een 1-fase aansluiting?"
+],
+"w": 1099,
+"tl": 51,
+"dl": 139
+},
+{
+"s": "kennisbank-1-fase-of-3-fase",
+"kw": "1-fase of 3-fase",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "1-fase of 3-fase aansluiting? Zo ziet u het | Van Asch",
+"d": "Zo ziet u op uw meter of in de groepenkast of u een 1-fase of 3-fase aansluiting heeft, wanneer overstappen verstandig is en wat de elektricien dan doet.",
+"h1": "Heb ik een 1-fase of 3-fase aansluiting? Zo ziet u het",
+"h2": [
+"Kijk op de meter",
+"Kijk naar de hoofdkabel en groepenkast",
+"Wat is het verschil?",
+"Wanneer is 3-fase verstandig?",
+"Wanneer is het niet nodig?",
+"In Amersfoort en omgeving"
+],
+"w": 692,
+"tl": 54,
+"dl": 153
+},
+{
+"s": "kennisbank-aansluiting-verzwaren",
+"kw": "aansluiting verzwaren",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Aansluiting verzwaren: wanneer en hoe werkt het? | Van Asch",
+"d": "Aansluiting verzwaren voor inductie, warmtepomp of laadpaal? Zo werkt het, dit doet de netbeheerder en dit regelen wij in uw meterkast.",
+"h1": "Aansluiting verzwaren: wanneer en hoe werkt het?",
+"h2": [
+"Wanneer is het nodig?",
+"Welke aansluitingen zijn er?",
+"Hoe gaat het?",
+"Doorlooptijd en vaste kosten",
+"Eerst slim verdelen",
+"In Amersfoort en omgeving"
+],
+"w": 683,
+"tl": 59,
+"dl": 135
+},
+{
+"s": "kennisbank-aardlek-slaat-af-bij-regen",
+"kw": "aardlek slaat af bij regen",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Aardlek slaat af bij regen: waar zit het lek? | Van Asch",
+"d": "Aardlek slaat af bij regen of na een natte nacht? Lees waar het vocht meestal binnenkomt en hoe u de oorzaak buiten vindt.",
+"h1": "Aardlek slaat af bij regen: waar zit het lek?",
+"h2": [
+"Waarom juist bij regen?",
+"De gebruikelijke verdachten",
+"Zo vindt u het",
+"Tijdelijk oplossen",
+"De oplossing",
+"Aardlek slaat af bij regen: veelgestelde vragen"
+],
+"w": 676,
+"tl": 56,
+"dl": 122
+},
+{
+"s": "kennisbank-aardlek-slaat-af",
+"kw": "aardlekschakelaar slaat af",
+"score": 87,
+"fail": [
+"kDesc",
+"kAlt"
+],
+"t": "Aardlekschakelaar slaat af: oorzaken en oplossing",
+"d": "Slaat uw aardlekschakelaar steeds af? Lees de meest voorkomende oorzaken, hoe u stap voor stap de boosdoener vindt en wanneer u een elektricien belt.",
+"h1": "Aardlekschakelaar slaat af: oorzaken en wat u zelf kunt doen",
+"h2": [
+"Wat doet een aardlekschakelaar?",
+"De meest voorkomende oorzaken",
+"Stap voor stap de oorzaak vinden",
+"Wanneer belt u een elektricien?",
+"Voorkomen: aardlekautomaten per groep",
+"Aardlekschakelaar slaat af: veelgestelde vragen"
+],
+"w": 560,
+"tl": 49,
+"dl": 149
+},
+{
+"s": "kennisbank-aardlek-testknop",
+"kw": "testknop aardlekschakelaar",
+"score": 67,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kAlt"
+],
+"t": "De testknop van uw aardlekschakelaar | Van Asch",
+"d": "Uw aardlekschakelaar heeft een testknop met een T. Lees waarom u die af en toe moet indrukken, hoe vaak, en wat het betekent als er niets gebeurt.",
+"h1": "De testknop van uw aardlekschakelaar: waarom en hoe vaak?",
+"h2": [
+"Waarom testen?",
+"Zo test u",
+"Hoe vaak?",
+"Er gebeurt niets",
+"Hij gaat niet meer aan",
+"Testknop aardlekschakelaar: veelgestelde vragen"
+],
+"w": 581,
+"tl": 47,
+"dl": 146
+},
+{
+"s": "kennisbank-aardlekautomaat-of-aardlekschakelaar",
+"kw": "aardlekautomaat of aardlekschakelaar",
+"score": 87,
+"fail": [
+"kDesc",
+"kAlt"
+],
+"t": "Aardlekautomaat of aardlekschakelaar | Van Asch",
+"d": "Aardlekschakelaar of aardlekautomaat: wat is het verschil en waarom heeft een nieuwe groepenkast er één per groep? Helder uitgelegd door onze elektricien.",
+"h1": "Aardlekautomaat of aardlekschakelaar: wat is het verschil?",
+"h2": [
+"Installatieautomaat",
+"Aardlekschakelaar",
+"Aardlekautomaat",
+"Wat zit er bij u?",
+"Wat zegt de norm?",
+"Test de aardlekbeveiliging"
+],
+"w": 682,
+"tl": 47,
+"dl": 154
+},
+{
+"s": "kennisbank-afzuigkap-aansluiten",
+"kw": "afzuigkap aansluiten",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Afzuigkap aansluiten, ook op ventilatie | Van Asch",
+"d": "Afzuigkap aansluiten met afvoer naar buiten, recirculatie of een kookplaat met afzuiging? Lees wat er elektrisch en bouwkundig nodig is.",
+"h1": "Afzuigkap aansluiten: afvoer naar buiten of recirculatie?",
+"h2": [
+"Afvoer naar buiten",
+"Recirculatie",
+"Kookplaat met afzuiging",
+"Elektra",
+"Boven het kookeiland",
+"Mechanische ventilatie"
+],
+"w": 559,
+"tl": 50,
+"dl": 136
+},
+{
+"s": "kennisbank-airco-aansluiten",
+"kw": "airco aansluiten",
+"score": 73,
+"fail": [
+"kTitle",
+"kH1",
+"kFirst",
+"kAlt"
+],
+"t": "Airco laten aansluiten: eigen groep en buitenunit | Van Asch",
+"d": "Airco aansluiten of een split-unit laten plaatsen? Lees wat er elektrisch nodig is: een eigen groep, voeding naar de buitenunit en een werkschakelaar.",
+"h1": "Airco laten aansluiten: eigen groep en buitenunit",
+"h2": [
+"Een eigen groep",
+"De buitenunit",
+"Past het in uw groepenkast?",
+"Wie doet wat?",
+"Mobiele airco",
+"Slim gebruiken met zonnepanelen"
+],
+"w": 599,
+"tl": 60,
+"dl": 150
+},
+{
+"s": "kennisbank-alarmsysteem-kiezen",
+"kw": "alarmsysteem kiezen",
+"score": 87,
+"fail": [
+"kDesc",
+"kAlt"
+],
+"t": "Een alarmsysteem kiezen voor woning of bedrijf | Van Asch",
+"d": "Draadloos of bedraad alarmsysteem, met of zonder doormelding? Lees waar u op let bij het kiezen van een alarmsysteem voor woning of bedrijf.",
+"h1": "Een alarmsysteem kiezen voor woning of bedrijf",
+"h2": [
+"Bedraad of draadloos",
+"Uit welke onderdelen bestaat het?",
+"Doormelding",
+"Verzekering",
+"Combineren met camera's en intercom",
+"Wat wij doen"
+],
+"w": 542,
+"tl": 57,
+"dl": 140
+},
+{
+"s": "kennisbank-asbest-in-meterkast",
+"kw": "asbest in de meterkast",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Asbest in de meterkast: waar let u op? | Van Asch",
+"d": "Asbest in de meterkast? In oudere woningen zit soms een asbesthoudende plaat achter de groepenkast. Lees hoe u dat herkent en wat de regels zijn.",
+"h1": "Asbest in de meterkast: waar let u op?",
+"h2": [
+"Hoe herkent u het?",
+"Is het gevaarlijk?",
+"Wat betekent het bij vervangen?",
+"Van wie is de plaat?",
+"Wat doet u beter niet",
+"Zo pakken wij het aan"
+],
+"w": 642,
+"tl": 49,
+"dl": 145
+},
+{
+"s": "kennisbank-bedrijfspand-elektra-huren",
+"kw": "bedrijfspand huren of kopen",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Een bedrijfspand huren of kopen: let op de elektra",
+"d": "Een bedrijfspand huren of kopen? Lees waar u op let bij de elektra: aansluitwaarde, groepen, krachtstroom en inspectierapporten.",
+"h1": "Een bedrijfspand huren of kopen: let op de elektra",
+"h2": [
+"Checklist",
+"De aansluiting",
+"Inspectie en rapporten",
+"Aanpassen",
+"Tussenmeters",
+"Advies voordat u tekent"
+],
+"w": 550,
+"tl": 50,
+"dl": 128
+},
+{
+"s": "kennisbank-bewegingsmelder",
+"kw": "bewegingsmelder",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Bewegingsmelder voor verlichting: binnen en buiten",
+"d": "Een bewegingsmelder laat het licht vanzelf aangaan in de gang, de trapkast of bij de voordeur. Lees welke soorten er zijn en waar u op let bij plaatsen.",
+"h1": "Bewegingsmelder voor verlichting: binnen en buiten",
+"h2": [
+"Waar is een bewegingsmelder handig?",
+"Welke soorten zijn er?",
+"Goed afstellen",
+"Bewegingsmelder en led",
+"Aanleggen",
+"Bewegingsmelder: veelgestelde vragen"
+],
+"w": 618,
+"tl": 50,
+"dl": 152
+},
+{
+"s": "kennisbank-brandlucht-stopcontact-of-meterkast",
+"kw": "brandlucht",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Brandlucht bij stopcontact of meterkast: wat nu? | Van Asch",
+"d": "Ruikt u een brandlucht bij een stopcontact, schakelaar of de meterkast? Lees wat u direct moet doen, wat de oorzaak kan zijn en waarom snel handelen telt.",
+"h1": "Brandlucht bij stopcontact of meterkast: wat nu?",
+"h2": [
+"Doe dit direct",
+"Mogelijke oorzaken",
+"Waar komt de lucht vandaan?",
+"Waarom niet afwachten?",
+"Zo lossen wij het op",
+"Voorkomen"
+],
+"w": 675,
+"tl": 59,
+"dl": 154
+},
+{
+"s": "kennisbank-buitenstopcontact",
+"kw": "buitenstopcontact",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Een buitenstopcontact plaatsen: waar let u op? | Van Asch",
+"d": "Buitenstopcontact voor tuin, hogedrukreiniger of kerstverlichting? Welke uitvoering u nodig heeft en waarom een aardlek erbij hoort. Wij plaatsen hem.",
+"h1": "Een buitenstopcontact plaatsen: waar let u op?",
+"h2": [
+"De juiste uitvoering",
+"Plaats",
+"Beveiliging",
+"Schakelbaar",
+"Voor de elektrische auto?",
+"Meer in de tuin"
+],
+"w": 532,
+"tl": 57,
+"dl": 150
+},
+{
+"s": "kennisbank-camera-ophangen-regels",
+"kw": "beveiligingscamera ophangen",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Een beveiligingscamera ophangen: wat mag wel en niet?",
+"d": "Een beveiligingscamera ophangen aan huis of bedrijfspand? Lees wat u mag filmen, waarom de openbare weg en de buren lastig zijn en waar u op let.",
+"h1": "Een beveiligingscamera ophangen: wat mag wel en niet?",
+"h2": [
+"Thuis",
+"Bij een bedrijf",
+"Camera's en personeel",
+"Plaatsing",
+"Beelden opslaan",
+"Combineren met alarm en intercom"
+],
+"w": 549,
+"tl": 53,
+"dl": 145
+},
+{
+"s": "kennisbank-draaistoppen-vervangen",
+"kw": "draaistoppen",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Draaistoppen of smeltzekeringen: tijd om te vervangen?",
+"d": "Nog draaistoppen of smeltzekeringen in de meterkast? Lees waarom die verouderd zijn, welke risico&#x27;s er zijn en wat een nieuwe groepenkast oplevert.",
+"h1": "Draaistoppen of smeltzekeringen: tijd om te vervangen?",
+"h2": [
+"Hoe herkent u ze?",
+"Wat zijn de nadelen?",
+"Verzekering en verkoop",
+"Wat levert vervangen op?",
+"Hoe gaat het in zijn werk?",
+"Vragen over draaistoppen"
+],
+"w": 645,
+"tl": 54,
+"dl": 152
+},
+{
+"s": "kennisbank-elektra-aanbouw",
+"kw": "elektra in een aanbouw",
+"score": 87,
+"fail": [
+"kDesc",
+"kAlt"
+],
+"t": "Elektra in een aanbouw of uitbouw: waar denkt u aan?",
+"d": "Een aanbouw of uitbouw laten maken? Zo plant u de elektra: lichtpunten, stopcontacten, vloerverwarming, groepen en wanneer de elektricien komt.",
+"h1": "Elektra in een aanbouw of uitbouw: waar denkt u aan?",
+"h2": [
+"Wat moet u plannen?",
+"Wanneer komt de elektricien?",
+"Verlichting",
+"Een keuken in de aanbouw",
+"Groepenkast",
+"Elektra in een aanbouw: veelgestelde vragen"
+],
+"w": 559,
+"tl": 52,
+"dl": 143
+},
+{
+"s": "kennisbank-elektra-badkamer-verbouwen",
+"kw": "badkamer verbouwen",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Badkamer verbouwen: de elektra op een rij | Van Asch",
+"d": "Badkamer verbouwen? Lees welke elektra u moet plannen: verlichting, stopcontacten, ventilator, vloerverwarming, handdoekradiator en de zones.",
+"h1": "Badkamer verbouwen: de elektra op een rij",
+"h2": [
+"Wat moet u plannen?",
+"De zones",
+"Verlichting",
+"Vloerverwarming en handdoekradiator",
+"Timing",
+"Past het in de groepenkast?"
+],
+"w": 608,
+"tl": 52,
+"dl": 141
+},
+{
+"s": "kennisbank-elektra-garage-oprit",
+"kw": "elektra in de garage",
+"score": 87,
+"fail": [
+"kDesc",
+"kAlt"
+],
+"t": "Elektra in de garage: licht, stopcontacten en meer",
+"d": "Een garage als werkplaats, bergruimte of laadplek? Lees welke elektra u nodig heeft: verlichting, stopcontacten, een eigen groep en eventueel krachtstroom.",
+"h1": "Elektra in de garage: licht, stopcontacten en meer",
+"h2": [
+"De basis",
+"Werkplaats of hobbyruimte",
+"Vriezer, wasmachine en droger",
+"Een laadpaal",
+"Een vochtige ruimte",
+"Verlichting op de oprit"
+],
+"w": 557,
+"tl": 50,
+"dl": 155
+},
+{
+"s": "kennisbank-elektra-keuring-woning-kopen",
+"kw": "elektrakeuring",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Elektrakeuring bij het kopen van een huis | Van Asch",
+"d": "Een woning kopen? Een bouwkundige keuring kijkt maar beperkt naar de elektra. Lees wat een elektrakeuring laat zien en waarom dat u verrassingen bespaart.",
+"h1": "Elektrakeuring bij het kopen van een huis",
+"h2": [
+"Wat wordt gecontroleerd?",
+"Het verschil met een bouwkundige keuring",
+"Vooral bij oudere woningen",
+"Wat heeft u eraan?",
+"Na de aankoop",
+"Wat staat er in het verslag?"
+],
+"w": 693,
+"tl": 52,
+"dl": 154
+},
+{
+"s": "kennisbank-elektra-nieuwbouw-meerwerk",
+"kw": "nieuwbouwwoning meerwerk",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Nieuwbouwwoning: elektra via meerwerk of later? | Van Asch",
+"d": "Koopt u een nieuwbouwwoning? Lees welke elektra u beter via meerwerk regelt en wat u na de oplevering nog kunt laten aanpassen.",
+"h1": "Nieuwbouwwoning: elektra aanpassen via meerwerk of later?",
+"h2": [
+"Via meerwerk",
+"Na de oplevering",
+"Wat regelt u liefst vooraf?",
+"Vergelijk",
+"De keuken",
+"Duurzaam"
+],
+"w": 569,
+"tl": 58,
+"dl": 127
+},
+{
+"s": "kennisbank-elektra-renovatie-bewoond",
+"kw": "elektra vernieuwen",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Elektra vernieuwen in een bewoond huis | Van Asch",
+"d": "Elektra vernieuwen terwijl u er woont? Lees hoe dat in fases gaat, hoe lang u zonder stroom zit en hoe stof en rommel worden beperkt.",
+"h1": "Elektra vernieuwen in een bewoond huis",
+"h2": [
+"Eerst meten en plannen",
+"In fases",
+"Stof en rommel",
+"Wat u kunt doen",
+"Afronding",
+"Combineren met een verbouwing"
+],
+"w": 558,
+"tl": 49,
+"dl": 133
+},
+{
+"s": "kennisbank-elektra-verzekering-schade",
+"kw": "schade door elektra",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Schade door elektra en uw verzekering | Van Asch",
+"d": "Schade door elektra, zoals brand- of waterschade? Lees wat uw verzekeraar kan vragen, waarom een rapport helpt en hoe u schade voorkomt.",
+"h1": "Schade door elektra en uw verzekering",
+"h2": [
+"Eerst veiligheid",
+"Wat kan de verzekeraar vragen?",
+"Vastleggen",
+"Rapport van de installateur",
+"Herstel",
+"Voorkomen"
+],
+"w": 525,
+"tl": 48,
+"dl": 136
+},
+{
+"s": "kennisbank-elektra-zolder",
+"kw": "zolder verbouwen",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Zolder verbouwen tot slaapkamer of werkplek: de elektra",
+"d": "Zolder verbouwen tot slaapkamer, werkplek of hobbyruimte? Lees welke elektra er nodig is: groepen, stopcontacten, verlichting en verwarming.",
+"h1": "Zolder verbouwen tot slaapkamer of werkplek: de elektra",
+"h2": [
+"De basis",
+"Een werkplek",
+"Comfort: koelen en verwarmen",
+"Met de isolatie mee",
+"Vanaf de meterkast naar boven",
+"Dakkapel of dakraam"
+],
+"w": 535,
+"tl": 55,
+"dl": 140
+},
+{
+"s": "kennisbank-elektrische-boiler",
+"kw": "elektrische boiler aansluiten",
+"score": 73,
+"fail": [
+"kTitle",
+"kH1",
+"kFirst",
+"kAlt"
+],
+"t": "Elektrische boiler of close-in boiler aansluiten | Van Asch",
+"d": "Elektrische boiler aansluiten, of een close-in boiler onder het aanrecht? Lees wat er nodig is en waarom een eigen groep vaak verstandig is.",
+"h1": "Elektrische boiler of close-in boiler aansluiten",
+"h2": [
+"Close-in boiler",
+"Grotere boiler",
+"Kokendwaterkraan",
+"Water en veiligheid",
+"Combineren met zonnepanelen",
+"Groep slaat af bij de boiler?"
+],
+"w": 564,
+"tl": 59,
+"dl": 140
+},
+{
+"s": "kennisbank-elektrische-schok",
+"kw": "schok van stopcontact",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Schok van stopcontact of apparaat: wat nu? | Van Asch",
+"d": "Schok van een stopcontact of apparaat gehad? Dit doet u direct, zo vindt u de oorzaak en daarom laat u het altijd nakijken. Storing? 24/7 bereikbaar.",
+"h1": "Een schok gehad van een apparaat of stopcontact: wat nu?",
+"h2": [
+"Eerst uw gezondheid",
+"Maak de situatie veilig",
+"Mogelijke oorzaken",
+"Ligt het aan het apparaat of aan de installatie?",
+"Zo lossen wij het op",
+"Vragen over een schok van een stopcontact"
+],
+"w": 739,
+"tl": 53,
+"dl": 149
+},
+{
+"s": "kennisbank-geen-aarding",
+"kw": "geen aarding",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Geen aarding in huis | Van Asch",
+"d": "Geen aarding of stopcontacten zonder randaarde? Zo herkent u het, daarom is het gevaarlijk en zo lost de elektricien het op.",
+"h1": "Geen aarding in huis: hoe weet u het en wat doet u eraan?",
+"h2": [
+"Wat is aarding?",
+"Hoe herkent u het?",
+"Waarom is aarding belangrijk?",
+"Waar komt de aarde vandaan?",
+"De oplossing",
+"Wat u beter niet doet"
+],
+"w": 802,
+"tl": 31,
+"dl": 124
+},
+{
+"s": "kennisbank-groep-bijplaatsen",
+"kw": "extra groep bijplaatsen",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Een extra groep bijplaatsen: wanneer is dat nodig?",
+"d": "Een extra groep bijplaatsen voor een nieuw apparaat of omdat een groep steeds uitvalt? Lees wanneer het nodig is en hoe lang het duurt.",
+"h1": "Een extra groep bijplaatsen: wanneer is dat nodig?",
+"h2": [
+"Wanneer is een extra groep nodig?",
+"Hoe gaat het?",
+"Waar loopt de leiding?",
+"Geen ruimte in de kast?",
+"Groepenschema bijwerken",
+"Waarom een aardlekautomaat?"
+],
+"w": 662,
+"tl": 50,
+"dl": 135
+},
+{
+"s": "kennisbank-groep-valt-steeds-uit",
+"kw": "groep valt steeds uit",
+"score": 87,
+"fail": [
+"kDesc",
+"kAlt"
+],
+"t": "Groep valt steeds uit: overbelasting of kortsluiting?",
+"d": "Valt een groep in uw meterkast steeds uit? Lees het verschil tussen overbelasting en kortsluiting, wat u zelf kunt checken en wanneer u ons belt.",
+"h1": "Groep valt steeds uit: overbelasting of kortsluiting?",
+"h2": [
+"Groep of aardlek?",
+"Overbelasting",
+"Kortsluiting",
+"Wat kunt u zelf checken?",
+"Wanneer een extra groep?",
+"Uitval voorkomen"
+],
+"w": 714,
+"tl": 53,
+"dl": 145
+},
+{
+"s": "kennisbank-groepenkast-merk",
+"kw": "merk groepenkast",
+"score": 87,
+"fail": [
+"kH2",
+"kAlt"
+],
+"t": "Welk merk groepenkast is goed? | Van Asch",
+"d": "Welk merk groepenkast kiest u: Hager, ABB, Schneider of Eaton? Lees waar u op let: aardlekautomaten, ruimte voor uitbreiding en kwaliteit.",
+"h1": "Welk merk groepenkast is goed?",
+"h2": [
+"Bekende merken",
+"Waar let u op?",
+"Ruimte voor later",
+"Merken combineren",
+"Levensduur",
+"Advies op maat"
+],
+"w": 533,
+"tl": 41,
+"dl": 138
+},
+{
+"s": "kennisbank-groepenkast-vervangen-kosten",
+"kw": "wat kost een groepenkast vervangen",
+"score": 87,
+"fail": [
+"kH2",
+"kAlt"
+],
+"t": "Wat kost een groepenkast vervangen? Dit bepaalt de prijs",
+"d": "Wat kost een groepenkast vervangen? Dit bepaalt de prijs: aantal groepen, 1- of 3-fase en de bedrading. Daarna een vaste prijs, na foto's of opname.",
+"h1": "Wat kost een groepenkast vervangen? Dit bepaalt de prijs",
+"h2": [
+"De belangrijkste factoren",
+"Wat er bij het vervangen gebeurt",
+"Wat zit er in een goede offerte?",
+"Vervangen of uitbreiden?",
+"Kosten van de netbeheerder",
+"Zo krijgt u snel een vaste prijs"
+],
+"w": 903,
+"tl": 56,
+"dl": 148
+},
+{
+"s": "kennisbank-groepenkast-warmtepomp",
+"kw": "groepenkast warmtepomp",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Groepenkast en warmtepomp: wat heeft u nodig? | Van Asch",
+"d": "Een warmtepomp laten plaatsen? Lees wat dat betekent voor uw groepenkast: een eigen groep, eventueel 3-fase en genoeg ruimte. Zo voorkomt u verrassingen.",
+"h1": "Groepenkast en warmtepomp: wat heeft u nodig?",
+"h2": [
+"Hybride of volledig elektrisch",
+"Een eigen groep",
+"1-fase of 3-fase?",
+"Ruimte in de groepenkast",
+"Goed afstemmen met de installateur",
+"In Amersfoort en omgeving"
+],
+"w": 683,
+"tl": 56,
+"dl": 153
+},
+{
+"s": "kennisbank-groepenkast-zelf-vervangen",
+"kw": "groepenkast zelf vervangen",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Mag ik mijn groepenkast zelf vervangen? | Van Asch",
+"d": "Groepenkast zelf vervangen mag niet zomaar: lees wat de NEN 1010 vraagt en wat de risico's zijn. Liever zeker? Wij doen het met vaste prijs vooraf.",
+"h1": "Mag ik mijn groepenkast zelf vervangen?",
+"h2": [
+"Waarom niet zelf?",
+"Wat zegt de wet?",
+"Verzekering en verkoop",
+"Wat wij doen bij het vervangen",
+"Wat wel zelf kan",
+"Groepenkast zelf vervangen: veelgestelde vragen"
+],
+"w": 648,
+"tl": 50,
+"dl": 147
+},
+{
+"s": "kennisbank-groepenschema",
+"kw": "groepenschema",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Groepenschema: wat is het en waarom? | Van Asch",
+"d": "Een groepenschema laat zien welke groep bij welke ruimte of welk apparaat hoort. Waarom het handig is bij storingen en bij oplevering hoort.",
+"h1": "Een groepenschema: wat is het en waarom heeft u er één nodig?",
+"h2": [
+"Wat staat erop?",
+"Waarom is het handig?",
+"Zelf een schema maken",
+"Geen schema of klopt het niet meer?",
+"Bijhouden na een verbouwing",
+"Groepenschema: veelgestelde vragen"
+],
+"w": 587,
+"tl": 47,
+"dl": 140
+},
+{
+"s": "kennisbank-hoeveel-groepen-keuken",
+"kw": "groepen keuken",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Hoeveel groepen heeft een keuken nodig? | Van Asch",
+"d": "Een moderne keuken vraagt al snel vijf of meer groepen: kookgroep, oven, vaatwasser, kokendwaterkraan en stopcontacten. Zo rekent u het uit.",
+"h1": "Hoeveel groepen heeft een keuken nodig?",
+"h2": [
+"Welke apparaten een eigen groep krijgen",
+"Waarom een eigen groep?",
+"Rekenvoorbeeld",
+"Past het in uw groepenkast?",
+"1-fase of 3-fase?",
+"Meenemen in de keukenvoorbereiding"
+],
+"w": 637,
+"tl": 50,
+"dl": 140
+},
+{
+"s": "kennisbank-hoofdschakelaar-meterkast",
+"kw": "hoofdschakelaar meterkast",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "De hoofdschakelaar in de meterkast | Van Asch",
+"d": "Waar zit de hoofdschakelaar in uw meterkast, wat doet hij en wanneer zet u hem uit? Handig om te weten bij lekkage, brandlucht of klussen in huis.",
+"h1": "De hoofdschakelaar in de meterkast: waar zit hij en wanneer gebruikt u hem?",
+"h2": [
+"Waar zit hij?",
+"Wanneer gebruikt u hem?",
+"Wat blijft onder spanning?",
+"Na het uitzetten",
+"Geen hoofdschakelaar?",
+"Vragen over de hoofdschakelaar in de meterkast"
+],
+"w": 682,
+"tl": 45,
+"dl": 146
+},
+{
+"s": "kennisbank-hoofdzekering-doorgeslagen",
+"kw": "hoofdzekering doorgeslagen",
+"score": 87,
+"fail": [
+"kDesc",
+"kAlt"
+],
+"t": "Hoofdzekering doorgeslagen: wat nu? | Van Asch",
+"d": "Het hele huis zonder stroom en alles in de groepenkast staat aan? Dan kan de hoofdzekering zijn doorgeslagen. Lees hoe dat komt en wie u moet bellen.",
+"h1": "Hoofdzekering doorgeslagen: wat nu?",
+"h2": [
+"Hoe herkent u het?",
+"Eerst checken: storing in de wijk?",
+"Wat is de oorzaak?",
+"Wie belt u?",
+"Hoe voorkomt u het?",
+"Hoofdzekering of hoofdschakelaar?"
+],
+"w": 708,
+"tl": 46,
+"dl": 149
+},
+{
+"s": "kennisbank-huurwoning-elektra",
+"kw": "huurwoning elektra",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Huurwoning: wie is verantwoordelijk voor de elektra?",
+"d": "Een storing of gebrek aan de elektra in uw huurwoning? Lees wat de verhuurder moet regelen, wat de huurder zelf doet en hoe u een gebrek meldt.",
+"h1": "Huurwoning: wie is verantwoordelijk voor de elektra?",
+"h2": [
+"Wat regelt de verhuurder?",
+"Wat regelt de huurder?",
+"Een gebrek melden",
+"Bij gevaar",
+"Zelf iets aanpassen",
+"Voor verhuurders"
+],
+"w": 611,
+"tl": 52,
+"dl": 143
+},
+{
+"s": "kennisbank-inbouwspots-plaatsen",
+"kw": "inbouwspots plaatsen",
+"score": 87,
+"fail": [
+"kDesc",
+"kAlt"
+],
+"t": "Inbouwspots plaatsen: waar let u op? | Van Asch",
+"d": "Inbouwspots laten plaatsen? Lees over de juiste afstand, lichtkleur, dimbaarheid, isolatie en wat er kan bij een beton- of verlaagd plafond.",
+"h1": "Inbouwspots plaatsen: waar let u op?",
+"h2": [
+"Afstand en aantal",
+"Lichtkleur",
+"Plafond",
+"Dimmen",
+"Groepen en schakelaars",
+"Badkamer en keuken"
+],
+"w": 541,
+"tl": 47,
+"dl": 140
+},
+{
+"s": "kennisbank-infraroodpanelen",
+"kw": "infraroodpanelen aansluiten",
+"score": 67,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kAlt"
+],
+"t": "Infraroodpanelen en elektrische verwarming aansluiten",
+"d": "Infraroodpanelen of elektrische radiatoren aansluiten? Wat dat vraagt van uw groepen en aansluiting, en waar u op let bij het aansluiten.",
+"h1": "Infraroodpanelen en elektrische verwarming aansluiten",
+"h2": [
+"Hoe werkt infrarood?",
+"Vermogen",
+"Aansluiten",
+"Groepen",
+"Infrarood in de badkamer",
+"Met zonnepanelen"
+],
+"w": 559,
+"tl": 53,
+"dl": 137
+},
+{
+"s": "kennisbank-kabelkleuren",
+"kw": "kleuren elektriciteitsdraden",
+"score": 67,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kAlt"
+],
+"t": "Kleuren van elektriciteitsdraden: wat betekenen ze?",
+"d": "Bruin, blauw, geel-groen, zwart of grijs: wat betekenen de kleuren van elektriciteitsdraden in huis, en welke kleuren ziet u in oudere installaties?",
+"h1": "Kleuren van elektriciteitsdraden: wat betekenen ze?",
+"h2": [
+"De huidige kleuren",
+"Oudere installaties",
+"De schakeldraad",
+"Bij 3-fase",
+"Veilig werken",
+"Een lamp ophangen"
+],
+"w": 580,
+"tl": 51,
+"dl": 148
+},
+{
+"s": "kennisbank-keuken-groepen-1-fase",
+"kw": "inductie op 1-fase",
+"score": 73,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kAlt"
+],
+"t": "Keuken met inductie op een 1-fase aansluiting: kan dat?",
+"d": "Inductie koken met oven, vaatwasser en kokendwaterkraan op een 1-fase aansluiting? Lees wat er kan, waar de grens ligt en wanneer 3-fase slimmer is.",
+"h1": "Keuken met inductie op een 1-fase aansluiting: kan dat?",
+"h2": [
+"Inductie op 1-fase",
+"Waar ligt de grens?",
+"Welke aansluiting heeft u?",
+"Het vermogen begrenzen",
+"Wanneer 3-fase?",
+"Groepen goed verdelen"
+],
+"w": 533,
+"tl": 55,
+"dl": 148
+},
+{
+"s": "kennisbank-keuken-planning-weken",
+"kw": "voorbereiden van een keuken",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Hoe lang duurt het voorbereiden van een keuken? | Van Asch",
+"d": "Hoe lang duurt het voorbereiden van een keuken, van sloop tot schilderwerk? Een eerlijke planning in weken, inclusief droogtijd.",
+"h1": "Hoe lang duurt het voorbereiden van een keuken?",
+"h2": [
+"Een globale planning",
+"Droogtijd",
+"Terugrekenen vanaf de leverdatum",
+"Voorbeeld",
+"Tijdelijk zonder keuken",
+"Checklist"
+],
+"w": 563,
+"tl": 58,
+"dl": 128
+},
+{
+"s": "kennisbank-keuken-slopen",
+"kw": "oude keuken slopen",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Oude keuken slopen en afvoeren: waar let u op? | Van Asch",
+"d": "Gaat u de oude keuken slopen? Lees hoe u stroom, water en gas veilig afsluit, wat er met tegels en leidingen gebeurt en hoe u schade aan de muur beperkt.",
+"h1": "Oude keuken slopen: waar let u op?",
+"h2": [
+"Veilig afsluiten",
+"Wat gaat eruit?",
+"Tegels en wanden",
+"Verrassingen",
+"Afvoer van het afval",
+"Daarna"
+],
+"w": 499,
+"tl": 57,
+"dl": 153
+},
+{
+"s": "kennisbank-keuken-stopcontact-eiland",
+"kw": "stopcontact kookeiland",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Een stopcontact op het kookeiland: kan dat? | Van Asch",
+"d": "Een stopcontact op of in het kookeiland? Lees welke oplossingen er zijn, zoals een inbouwstopcontact of uitschuiftoren, en hoe de leiding er komt.",
+"h1": "Een stopcontact op het kookeiland: kan dat?",
+"h2": [
+"De mogelijkheden",
+"Hoe komt de stroom er?",
+"Kookplaat op het eiland",
+"Veiligheid",
+"Op welke groep?",
+"Vragen over een stopcontact op het kookeiland"
+],
+"w": 526,
+"tl": 54,
+"dl": 146
+},
+{
+"s": "kennisbank-keuken-stucwerk-schilderen",
+"kw": "stucwerk en schilderwerk keuken",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Stucwerk en schilderwerk vóór de keuken komt | Van Asch",
+"d": "Waarom komt stucwerk en schilderwerk vóór de keuken? Lees over de volgorde, droogtijd en welke verf geschikt is voor een keuken.",
+"h1": "Stucwerk en schilderwerk vóór de keuken komt",
+"h2": [
+"Waarom vóór de montage?",
+"De volgorde",
+"Droogtijd",
+"Welke verf?",
+"Achter de kasten",
+"Alles door één partij"
+],
+"w": 564,
+"tl": 55,
+"dl": 128
+},
+{
+"s": "kennisbank-keuken-voorbereiden-checklist",
+"kw": "keuken voorbereiden checklist",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Keuken voorbereiden: planning en checklist | Van Asch",
+"d": "Keuken voorbereiden met deze checklist en planning: wat moet er vóór de montage gebeuren? Sloop, elektra, water, stucwerk en schilderwerk.",
+"h1": "Keuken voorbereiden: planning en checklist",
+"h2": [
+"De checklist",
+"De planning",
+"De groepenkast",
+"Eén partij of losse vakmensen?",
+"Op de dag van de montage",
+"Meer lezen"
+],
+"w": 537,
+"tl": 53,
+"dl": 138
+},
+{
+"s": "kennisbank-keuken-water-afvoer-verleggen",
+"kw": "water en afvoer verleggen",
+"score": 87,
+"fail": [
+"kDesc",
+"kAlt"
+],
+"t": "Water en afvoer verleggen voor een nieuwe keuken | Van Asch",
+"d": "Komt de spoelbak op een andere plek? Lees wat er nodig is om water en afvoer te verleggen en waarom afschot bij de afvoer belangrijk is.",
+"h1": "Water en afvoer verleggen voor een nieuwe keuken",
+"h2": [
+"Water",
+"Afvoer",
+"Spoelbak in het kookeiland",
+"Volgens het leidingschema",
+"In één ronde",
+"Water en afvoer verleggen: veelgestelde vragen"
+],
+"w": 533,
+"tl": 59,
+"dl": 136
+},
+{
+"s": "kennisbank-keuken-zelf-plaatsen-elektra",
+"kw": "keuken zelf plaatsen",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Keuken zelf plaatsen? Laat de elektra wel doen | Van Asch",
+"d": "Keuken zelf plaatsen, bijvoorbeeld een IKEA-keuken? Lees welk voorwerk u beter door een elektricien laat doen en hoe u de planning afstemt.",
+"h1": "Keuken zelf plaatsen? Laat de elektra wel doen",
+"h2": [
+"Wat u zelf kunt doen",
+"Wat u beter laat doen",
+"Waarom?",
+"De goede volgorde",
+"Het leidingschema",
+"Alleen de elektra of alles"
+],
+"w": 525,
+"tl": 57,
+"dl": 139
+},
+{
+"s": "kennisbank-koelkast-vriezer-groep",
+"kw": "koelkast eigen groep",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Koelkast en vriezer: eigen groep of niet? | Van Asch",
+"d": "Moet een koelkast of vriezer op een eigen groep? Kort antwoord, de reden erachter en wanneer u beter een groep laat bijplaatsen.",
+"h1": "Koelkast en vriezer: eigen groep of niet?",
+"h2": [
+"Weinig vermogen",
+"Pas op voor storingen",
+"Aardlekautomaat per groep",
+"Vriezer in de garage of schuur",
+"Inbouwkoelkast",
+"Een alarm voor de vriezer"
+],
+"w": 564,
+"tl": 52,
+"dl": 128
+},
+{
+"s": "kennisbank-kokendwaterkraan-aansluiten",
+"kw": "kokendwaterkraan aansluiten",
+"score": 87,
+"fail": [
+"kDesc",
+"kAlt"
+],
+"t": "Kokendwaterkraan aansluiten: wat is er nodig? | Van Asch",
+"d": "Een kokendwaterkraan zoals een Quooker aansluiten? Lees wat er nodig is aan stroom, water en ruimte in het onderkastje, en waarom een eigen groep slim is.",
+"h1": "Kokendwaterkraan aansluiten: wat is er nodig?",
+"h2": [
+"Stroom",
+"Water",
+"Ruimte en afvoer",
+"Combineren met bruisend of gekoeld water",
+"Meenemen in het voorwerk",
+"In een bestaande keuken"
+],
+"w": 530,
+"tl": 56,
+"dl": 154
+},
+{
+"s": "kennisbank-kortsluiting-herkennen",
+"kw": "kortsluiting",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Kortsluiting herkennen en wat u dan doet | Van Asch",
+"d": "Een knal, een flits en de groep valt direct uit? Dan is het waarschijnlijk kortsluiting. Lees hoe u het herkent en wat u veilig zelf kunt doen.",
+"h1": "Kortsluiting herkennen en wat u dan doet",
+"h2": [
+"Wat is kortsluiting?",
+"Hoe herkent u het?",
+"Veelvoorkomende oorzaken",
+"Wat kunt u zelf doen?",
+"Wanneer bellen?",
+"Zo vinden wij de fout"
+],
+"w": 688,
+"tl": 51,
+"dl": 143
+},
+{
+"s": "kennisbank-krachtstroom-perilex",
+"kw": "krachtstroom perilex",
+"score": 67,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kH2",
+"kAlt"
+],
+"t": "Krachtstroom en perilex: wat is het verschil? | Van Asch",
+"d": "Krachtstroom, 400 volt, perilex en 3-fase: wat betekenen deze termen en wat heeft u nodig voor een inductiekookplaat, werkplaats of warmtepomp?",
+"h1": "Krachtstroom en perilex: wat is het verschil?",
+"h2": [
+"Krachtstroom",
+"Perilex",
+"En die rode stekker?",
+"Wat heeft u nodig?",
+"Veilig aansluiten",
+"Twee of drie groepen?"
+],
+"w": 685,
+"tl": 56,
+"dl": 143
+},
+{
+"s": "kennisbank-krachtstroom-werkplaats",
+"kw": "krachtstroom werkplaats",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Krachtstroom in de werkplaats of garage | Van Asch",
+"d": "Krachtstroom nodig voor een compressor, lasapparaat of zware machine? Lees hoe 3-fase met CEE-stopcontacten in een werkplaats wordt aangelegd.",
+"h1": "Krachtstroom in de werkplaats of garage",
+"h2": [
+"Wat is krachtstroom?",
+"CEE-stopcontacten",
+"Eigen groepen",
+"Een verdeelkast in de werkplaats",
+"De aansluiting",
+"Veiligheid in de werkplaats"
+],
+"w": 548,
+"tl": 50,
+"dl": 142
+},
+{
+"s": "kennisbank-laadpaal-thuis-voorbereiden",
+"kw": "laadpaal thuis",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Laadpaal thuis: wat moet er in de meterkast gebeuren?",
+"d": "Een laadpaal thuis? Lees wat er in de groepenkast nodig is: een eigen groep, het juiste aardlektype, 1-fase of 3-fase en laadstroombegrenzing.",
+"h1": "Laadpaal thuis: wat moet er in de meterkast gebeuren?",
+"h2": [
+"Een eigen groep",
+"1-fase of 3-fase?",
+"Slim laden",
+"De kabel naar de laadpaal",
+"Via Laadpuntsnel",
+"Laden op zonnestroom"
+],
+"w": 687,
+"tl": 53,
+"dl": 142
+},
+{
+"s": "kennisbank-lampen-flikkeren",
+"kw": "lampen flikkeren",
+"score": 87,
+"fail": [
+"kDesc",
+"kAlt"
+],
+"t": "Lampen flikkeren of knipperen | Van Asch",
+"d": "Flikkeren uw lampen, of alleen als er een apparaat aanslaat? Lees de oorzaken, van een verkeerde dimmer tot een losse verbinding, en wat u eraan kunt doen.",
+"h1": "Lampen flikkeren of knipperen: de meest voorkomende oorzaken",
+"h2": [
+"Flikkert één lamp?",
+"Ledlamp op een dimmer",
+"Licht gloeit na of knippert als het uit staat",
+"Flikkert alles als er een apparaat aanslaat?",
+"Flikkert het in het hele huis?",
+"Zo lossen wij het op"
+],
+"w": 683,
+"tl": 40,
+"dl": 155
+},
+{
+"s": "kennisbank-led-dimmer-kiezen",
+"kw": "dimmer voor led",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Een dimmer voor led: welke kiest u? | Van Asch",
+"d": "Welke dimmer voor led kiest u? Lees waarom ledlampen flikkeren of zoemen op een oude dimmer en hoe u problemen met dimmen voorkomt.",
+"h1": "Een dimmer voor led: welke kiest u?",
+"h2": [
+"Waarom gaat het mis?",
+"Waar let u op?",
+"Fase-aansnijding of fase-afsnijding",
+"Rekenvoorbeeld",
+"Slim dimmen",
+"Meteen een goed verlichtingsplan"
+],
+"w": 525,
+"tl": 46,
+"dl": 131
+},
+{
+"s": "kennisbank-leidingschema-lezen",
+"kw": "leidingschema keuken",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Een leidingschema van de keuken lezen: zo werkt het",
+"d": "Een leidingschema van de keuken lezen: wat betekenen de symbolen en maten, en hoe controleert u of alles klopt voordat het voorwerk begint?",
+"h1": "Een leidingschema van de keuken lezen: zo werkt het",
+"h2": [
+"Wat staat erop?",
+"Symbolen",
+"Maten controleren",
+"IKEA en andere planners",
+"Klopt het niet?",
+"Daarna"
+],
+"w": 546,
+"tl": 51,
+"dl": 139
+},
+{
+"s": "kennisbank-meterkast-eisen",
+"kw": "eisen meterkast",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Aan welke eisen moet een meterkast voldoen? | Van Asch",
+"d": "Aan welke eisen moet een meterkast voldoen? Hoe groot moet hij zijn, wat mag er wel en niet in staan en waar let u op bij een verbouwing?",
+"h1": "Aan welke eisen moet een meterkast voldoen?",
+"h2": [
+"Welke regels gelden er?",
+"Bereikbaar en vrij",
+"Wat hoort er niet in",
+"Droog en veilig",
+"Bij een verbouwing",
+"In Amersfoort en omgeving"
+],
+"w": 696,
+"tl": 54,
+"dl": 137
+},
+{
+"s": "kennisbank-meterkast-opruimen-verplaatsen",
+"kw": "meterkast verplaatsen",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Meterkast verplaatsen bij een verbouwing | Van Asch",
+"d": "Meterkast verplaatsen bij een verbouwing of aanbouw? Lees wie wat doet, hoe lang het duurt en waarom u het vroeg moet plannen. Wij helpen van A tot Z.",
+"h1": "Meterkast verplaatsen bij een verbouwing",
+"h2": [
+"Wie doet wat?",
+"Plan het vroeg",
+"De nieuwe meterkast",
+"Alternatief: een tweede verdeelkast",
+"Meterkast opruimen",
+"Meterkast verplaatsen: veelgestelde vragen"
+],
+"w": 552,
+"tl": 51,
+"dl": 150
+},
+{
+"s": "kennisbank-meterkast-vol",
+"kw": "meterkast vol",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Meterkast vol: wat zijn de mogelijkheden? | Van Asch",
+"d": "Meterkast vol en geen plek voor een extra groep? Lees welke opties er zijn: een uitbreidingskast, een grotere groepenkast of een complete vervanging.",
+"h1": "Meterkast vol: wat zijn de mogelijkheden?",
+"h2": [
+"Optie 1: een uitbreidingskast",
+"Optie 2: een grotere kast",
+"Optie 3: de meterkast zelf is te klein",
+"Let ook op de aansluiting",
+"Hoeveel groepen heeft u nodig?",
+"Zo gaan wij te werk"
+],
+"w": 633,
+"tl": 52,
+"dl": 149
+},
+{
+"s": "kennisbank-nen-3140-verplicht",
+"kw": "NEN 3140-inspectie verplicht",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Is een NEN 3140-inspectie verplicht voor mijn bedrijf?",
+"d": "Is een NEN 3140-inspectie verplicht voor uw bedrijf? Lees wat de Arbowet vraagt, hoe vaak inspectie gebruikelijk is en wat het oplevert.",
+"h1": "Is een NEN 3140-inspectie verplicht voor mijn bedrijf?",
+"h2": [
+"Wat zegt de wet?",
+"Wat wordt er gekeurd?",
+"Hoe vaak?",
+"Wat levert het op?",
+"De verzekeraar",
+"Herstel"
+],
+"w": 541,
+"tl": 54,
+"dl": 136
+},
+{
+"s": "kennisbank-netbeheerder-midden-nederland",
+"kw": "netbeheerder Midden-Nederland",
+"score": 67,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kAlt"
+],
+"t": "Wie is mijn netbeheerder in Midden-Nederland? | Van Asch",
+"d": "Wie is uw netbeheerder in Midden-Nederland: Stedin, Liander of Enexis? Zo zoekt u het op voor Amersfoort, Utrecht of Nijkerk en hiervoor belt u hen.",
+"h1": "Wie is mijn netbeheerder in Midden-Nederland?",
+"h2": [
+"Waarvoor belt u de netbeheerder?",
+"Welke netbeheerder heeft u?",
+"En de installateur?",
+"Verzwaren aanvragen",
+"Netcongestie",
+"Bij een storing"
+],
+"w": 541,
+"tl": 56,
+"dl": 148
+},
+{
+"s": "kennisbank-netwerkkabel-aanleggen",
+"kw": "netwerkkabel aanleggen",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Netwerkkabel aanleggen in huis: beter dan wifi? | Van Asch",
+"d": "Netwerkkabel aanleggen in huis voor thuiswerken, streamen of gamen? Lees wanneer een UTP-kabel beter is dan wifi en hoe hij netjes wordt weggewerkt.",
+"h1": "Netwerkkabel aanleggen in huis: beter dan wifi?",
+"h2": [
+"Wanneer een kabel?",
+"Waarom een kabel beter is",
+"Welke kabel?",
+"Vanaf de meterkast",
+"Netjes aanleggen",
+"Combineren met de zolder of werkplek"
+],
+"w": 541,
+"tl": 58,
+"dl": 148
+},
+{
+"s": "kennisbank-noodverlichting",
+"kw": "noodverlichting",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Noodverlichting: wanneer verplicht en hoe onderhouden?",
+"d": "Moet uw bedrijfspand of complex noodverlichting hebben? Lees wanneer het verplicht is, welke soorten er zijn en waarom periodieke controle belangrijk is.",
+"h1": "Noodverlichting: wanneer verplicht en hoe onderhouden?",
+"h2": [
+"Wanneer verplicht?",
+"Soorten",
+"Onderhoud",
+"Armaturen met zelftest",
+"Noodverlichting bij een VvE",
+"Wat wij doen"
+],
+"w": 559,
+"tl": 54,
+"dl": 153
+},
+{
+"s": "kennisbank-oven-eigen-groep",
+"kw": "oven eigen groep",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Heeft een oven een eigen groep nodig? | Van Asch",
+"d": "Moet een oven, combimagnetron of stoomoven op een eigen groep? Lees waarom dat verstandig is, wat er gebeurt als het niet zo is en hoe het wordt opgelost.",
+"h1": "Heeft een oven een eigen groep nodig?",
+"h2": [
+"Waarom een eigen groep?",
+"Combimagnetron en stoomoven",
+"Twee ovens boven elkaar",
+"Het stopcontact",
+"Ruimte in de groepenkast?",
+"Groep valt uit bij het voorverwarmen?"
+],
+"w": 559,
+"tl": 48,
+"dl": 154
+},
+{
+"s": "kennisbank-overspanningsbeveiliging",
+"kw": "overspanningsbeveiliging",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Overspanningsbeveiliging in de groepenkast: wat is het?",
+"d": "Wat doet een overspanningsbeveiliging, wanneer is die zinvol en wanneer vraagt de NEN 1010 erom? Bescherming tegen pieken door bliksem en schakelen.",
+"h1": "Overspanningsbeveiliging in de groepenkast: wat is het?",
+"h2": [
+"Waar komen pieken vandaan?",
+"Welke apparaten zijn gevoelig?",
+"Hoe werkt het?",
+"Wanneer is het nodig?",
+"Stekkerdoos of groepenkast?",
+"Achteraf toevoegen"
+],
+"w": 613,
+"tl": 55,
+"dl": 148
+},
+{
+"s": "kennisbank-rookmelders-verplicht",
+"kw": "rookmelders verplicht",
+"score": 87,
+"fail": [
+"kDesc",
+"kAlt"
+],
+"t": "Rookmelders verplicht: regels en koppelen | Van Asch",
+"d": "Rookmelders zijn verplicht in elke woning. Lees waar ze moeten hangen, welke soort u kiest en wanneer gekoppelde melders handig zijn.",
+"h1": "Rookmelders verplicht: wat zijn de regels?",
+"h2": [
+"Waar moeten ze hangen?",
+"Extra aanbevolen",
+"Welke soorten zijn er?",
+"Waar hangt u ze liever niet?",
+"Koolmonoxidemelder",
+"Aanleggen op het lichtnet"
+],
+"w": 588,
+"tl": 52,
+"dl": 133
+},
+{
+"s": "kennisbank-salderen-stopt-thuisbatterij",
+"kw": "salderen stopt",
+"score": 87,
+"fail": [
+"kH2",
+"kAlt"
+],
+"t": "Thuisbatterij na 2027: slim nu salderen stopt? | Van Asch",
+"d": "Salderen stopt per 1 januari 2027. Wat betekent dat voor uw zonnepanelen, wanneer loont een thuisbatterij en wat moet er in de meterkast?",
+"h1": "Thuisbatterij na 2027: slim nu salderen stopt?",
+"h2": [
+"Wat verandert er?",
+"Wat betekent het voor uw zonnepanelen?",
+"Wat kunt u doen?",
+"Wanneer loont een thuisbatterij?",
+"Wat komt erbij kijken in de meterkast?",
+"Vragen over salderen dat stopt"
+],
+"w": 689,
+"tl": 57,
+"dl": 137
+},
+{
+"s": "kennisbank-schakelmateriaal-vervangen",
+"kw": "schakelaars en stopcontacten vervangen",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Schakelaars en stopcontacten vervangen voor een nieuwe look",
+"d": "Verouderde of vergeelde schakelaars en stopcontacten vervangen door zwart, wit of rvs? Lees wat er kan, welke series er zijn en waar u op let.",
+"h1": "Schakelaars en stopcontacten vervangen voor een nieuwe look",
+"h2": [
+"Keuze",
+"Waar let u op?",
+"Meteen controleren",
+"Wanneer vervangen?",
+"Opbouw of inbouw?",
+"Hoe lang duurt het?"
+],
+"w": 554,
+"tl": 59,
+"dl": 142
+},
+{
+"s": "kennisbank-scios-scope-8-10",
+"kw": "Scios Scope 8 en Scope 10",
+"score": 87,
+"fail": [
+"kDesc",
+"kAlt"
+],
+"t": "Scios Scope 8 en Scope 10: wat is het verschil? | Van Asch",
+"d": "Verzekeraar vraagt om een Scios Scope 8 of Scope 10 inspectie? Lees wat het verschil is, wat er gecontroleerd wordt en wat u met de uitkomst doet.",
+"h1": "Scios Scope 8 en Scope 10: wat is het verschil?",
+"h2": [
+"Wat is Scios?",
+"Scope 10",
+"Scope 8",
+"Scope 12",
+"Na de inspectie",
+"Voorbereiden"
+],
+"w": 549,
+"tl": 58,
+"dl": 146
+},
+{
+"s": "kennisbank-slimme-meter",
+"kw": "slimme meter",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "De slimme meter: wat ziet u erop en wat kunt u ermee?",
+"d": "Wat laat uw slimme meter zien, hoe leest u hem af en hoe gebruikt u de P1-poort voor inzicht of een thuisbatterij? Simpel uitgelegd door uw elektricien.",
+"h1": "De slimme meter: wat ziet u erop en wat kunt u ermee?",
+"h2": [
+"Wat staat erop?",
+"Meterstanden begrijpen",
+"De P1-poort",
+"1-fase of 3-fase aflezen",
+"Sluipverbruik ontdekken",
+"Van wie is de meter?"
+],
+"w": 546,
+"tl": 53,
+"dl": 152
+},
+{
+"s": "kennisbank-slimme-schakelaars",
+"kw": "slimme schakelaars",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Slimme schakelaars en verlichting: waar begint u? | Van Asch",
+"d": "Licht bedienen met een app, spraak of schema? Lees welke soorten slimme schakelaars en lampen er zijn, wat er nodig is in de inbouwdoos en waar u op let.",
+"h1": "Slimme schakelaars en verlichting: waar begint u?",
+"h2": [
+"Slimme lampen of slimme schakelaars",
+"Wat is er nodig?",
+"Welk systeem?",
+"Wat kunt u ermee?",
+"Slim dimmen",
+"Nagloeien van ledlampen"
+],
+"w": 589,
+"tl": 60,
+"dl": 153
+},
+{
+"s": "kennisbank-sluipverbruik",
+"kw": "sluipverbruik",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Sluipverbruik: wat verbruikt stroom als u niets doet?",
+"d": "Uw meter loopt ook als u niets aan heeft staan? Lees wat sluipverbruik is, welke apparaten de grootste boosdoeners zijn en hoe u het eenvoudig meet.",
+"h1": "Sluipverbruik: wat verbruikt stroom als u niets doet?",
+"h2": [
+"De bekende boosdoeners",
+"Meten",
+"Besparen",
+"Slim schakelen",
+"Waarom het nu belangrijker is",
+"Sluipverbruik: veelgestelde vragen"
+],
+"w": 538,
+"tl": 53,
+"dl": 148
+},
+{
+"s": "kennisbank-stopcontact-badkamer",
+"kw": "stopcontact badkamer",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Stopcontact in de badkamer: wat mag waar? | Van Asch",
+"d": "Mag er een stopcontact in de badkamer, en waar? Lees over de zones uit de NEN 1010, spatwaterdichte uitvoeringen en stopcontacten voor de föhn.",
+"h1": "Stopcontact in de badkamer: wat mag waar?",
+"h2": [
+"De zones",
+"Stopcontacten",
+"Wasmachine en droger in de badkamer",
+"Verlichting en ventilatie",
+"Vloerverwarming en handdoekradiator",
+"Bij verbouwen"
+],
+"w": 629,
+"tl": 52,
+"dl": 143
+},
+{
+"s": "kennisbank-stopcontact-doet-het-niet",
+"kw": "stopcontact doet het niet",
+"score": 87,
+"fail": [
+"kDesc",
+"kAlt"
+],
+"t": "Stopcontact doet het niet: zo zoekt u de oorzaak | Van Asch",
+"d": "Doet één stopcontact of een hele reeks het niet meer? Zo controleert u stap voor stap de groep, de aardlek en het apparaat, en weet u wanneer u ons belt.",
+"h1": "Stopcontact doet het niet: zo zoekt u de oorzaak",
+"h2": [
+"Eerst het apparaat uitsluiten",
+"Kijk in de meterkast",
+"Is het een geschakeld stopcontact?",
+"Doet een hele reeks het niet?",
+"Wanneer direct bellen",
+"Zo lossen wij het op"
+],
+"w": 674,
+"tl": 59,
+"dl": 153
+},
+{
+"s": "kennisbank-stopcontact-verplaatsen",
+"kw": "stopcontact verplaatsen",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Een stopcontact verplaatsen of bijplaatsen | Van Asch",
+"d": "Stopcontact verplaatsen of bijplaatsen? Zo gaat het in zijn werk, wanneer een extra groep nodig is en hoe de muur daarna netjes wordt afgewerkt.",
+"h1": "Een stopcontact verplaatsen of bijplaatsen: hoe gaat dat?",
+"h2": [
+"Verplaatsen",
+"Bijplaatsen",
+"Waar zijn vaak te weinig stopcontacten?",
+"Afwerking",
+"Meteen goed",
+"Stopcontact verplaatsen: veelgestelde vragen"
+],
+"w": 510,
+"tl": 53,
+"dl": 144
+},
+{
+"s": "kennisbank-stopcontacten-keuken-hoogte",
+"kw": "stopcontacten in de keuken",
+"score": 87,
+"fail": [
+"kDesc",
+"kAlt"
+],
+"t": "Stopcontacten in de keuken: hoeveel en op welke hoogte?",
+"d": "Hoeveel stopcontacten heeft u nodig boven het aanrecht en op welke hoogte? Praktische tips zodat u in de keuken nooit te weinig stopcontacten heeft.",
+"h1": "Stopcontacten in de keuken: hoeveel en op welke hoogte?",
+"h2": [
+"Hoeveel?",
+"Op welke hoogte?",
+"Niet vergeten",
+"Groepen",
+"Usb en slimme opties",
+"Afstand tot de spoelbak"
+],
+"w": 598,
+"tl": 55,
+"dl": 148
+},
+{
+"s": "kennisbank-storing-bedrijf-stilstand",
+"kw": "stroomstoring bedrijf",
+"score": 67,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kAlt"
+],
+"t": "Stroomstoring in uw bedrijf: zo beperkt u stilstand",
+"d": "Een stroomstoring kost een bedrijf geld. Lees hoe u stilstand beperkt met een goede installatie, een groepenschema, onderhoud en een vast aanspreekpunt.",
+"h1": "Stroomstoring in uw bedrijf: zo beperkt u stilstand",
+"h2": [
+"Voorkomen",
+"Kritieke systemen",
+"Bij een storing",
+"Vaste afspraken",
+"Verzekering",
+"Stroomstoring bedrijf: veelgestelde vragen"
+],
+"w": 537,
+"tl": 51,
+"dl": 152
+},
+{
+"s": "kennisbank-stroomstoring-wat-te-doen",
+"kw": "stroomstoring in huis",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Stroomstoring in huis: wat kunt u zelf doen? | Van Asch",
+"d": "Stroomstoring in huis of in een deel van het huis? Zo checkt u of het aan uw installatie of aan het net ligt, en wanneer u een elektricien belt.",
+"h1": "Stroomstoring in huis: wat kunt u zelf doen?",
+"h2": [
+"Ligt het aan het net of aan uw huis?",
+"Kijk in de groepenkast",
+"Alles staat aan, maar toch geen stroom?",
+"Doet een deel van het huis het niet?",
+"Wanneer belt u ons?",
+"Na de storing"
+],
+"w": 670,
+"tl": 55,
+"dl": 144
+},
+{
+"s": "kennisbank-thermografie-elektra",
+"kw": "thermografie verdeelkast",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Thermografie in de verdeelkast: warmte zichtbaar maken",
+"d": "Met een warmtebeeldcamera worden te warme verbindingen in een verdeelkast zichtbaar voordat het misgaat. Zo werkt thermografie en dan is het zinvol.",
+"h1": "Thermografie in de verdeelkast: warmte zichtbaar maken",
+"h2": [
+"Hoe werkt het?",
+"Wat vindt u ermee?",
+"Wanneer zinvol?",
+"En dan?",
+"Combineren met NEN 3140",
+"Ook voor thuis?"
+],
+"w": 525,
+"tl": 54,
+"dl": 148
+},
+{
+"s": "kennisbank-tuinhuis-stroom",
+"kw": "stroom naar tuinhuis",
+"score": 67,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kAlt"
+],
+"t": "Stroom naar het tuinhuis of de schuur | Van Asch",
+"d": "Stroom nodig in het tuinhuis, de schuur of overkapping? Lees hoe een grondkabel wordt aangelegd, welke beveiliging nodig is en wat erin komt.",
+"h1": "Stroom naar het tuinhuis of de schuur",
+"h2": [
+"De grondkabel",
+"De juiste kabeldikte",
+"In het tuinhuis",
+"Beveiliging",
+"Een tussenmeter",
+"Mee met de tuinaanleg"
+],
+"w": 502,
+"tl": 48,
+"dl": 141
+},
+{
+"s": "kennisbank-tussenmeter",
+"kw": "tussenmeter",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Tussenmeter plaatsen voor stroom: wanneer handig? | Van Asch",
+"d": "Stroomverbruik apart meten voor laadpaal, appartement of bedrijfsruimte? Lees wanneer een tussenmeter handig is en hoe wij hem plaatsen.",
+"h1": "Een tussenmeter plaatsen: wanneer is dat handig?",
+"h2": [
+"Wanneer handig?",
+"Hoe gaat het?",
+"Geijkt of niet?",
+"Laadpaal van de zaak",
+"Bijgebouw of schuur",
+"VvE en bedrijf"
+],
+"w": 529,
+"tl": 60,
+"dl": 136
+},
+{
+"s": "kennisbank-usb-stopcontact",
+"kw": "stopcontact met usb",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Stopcontact met usb: handig of niet? | Van Asch",
+"d": "Een stopcontact met usb voor de telefoon, naast het bed of in de keuken? Lees de voor- en nadelen van usb-A en usb-C en waar u op let bij het kiezen.",
+"h1": "Stopcontact met usb: handig of niet?",
+"h2": [
+"Voordelen",
+"Usb-A of usb-C?",
+"Laadvermogen",
+"Passend bij uw schakelmateriaal",
+"Plaatsen",
+"Waar is het handig?"
+],
+"w": 574,
+"tl": 47,
+"dl": 149
+},
+{
+"s": "kennisbank-vaatwasser-aansluiten",
+"kw": "vaatwasser aansluiten",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Vaatwasser aansluiten: stroom, water en afvoer | Van Asch",
+"d": "Vaatwasser aansluiten: wat is er nodig? Lees over de eigen groep, de waterkraan, de afvoer en de plek van het stopcontact in de keuken.",
+"h1": "Vaatwasser aansluiten: stroom, water en afvoer",
+"h2": [
+"Stroom",
+"Water",
+"Afvoer",
+"Hoogte en plek",
+"Lekbeveiliging",
+"Meenemen in het voorwerk"
+],
+"w": 540,
+"tl": 57,
+"dl": 135
+},
+{
+"s": "kennisbank-van-gas-naar-inductie-stappen",
+"kw": "van gas naar inductie",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Van gas naar inductie koken: de stappen op een rij",
+"d": "Overstappen van gas naar inductie? Lees welke stappen nodig zijn: kookgroep, groepenkast, gasleiding afdoppen en pannen. Met een praktische volgorde.",
+"h1": "Van gas naar inductie koken: de stappen op een rij",
+"h2": [
+"De stappen",
+"Stap 1: uw aansluiting en groepenkast",
+"Stap 2: de kookgroep",
+"Stap 3: de gasleiding",
+"Combineren met een nieuwe keuken",
+"De juiste volgorde"
+],
+"w": 658,
+"tl": 50,
+"dl": 149
+},
+{
+"s": "kennisbank-verlengsnoer-en-stekkerdoos",
+"kw": "verlengsnoeren en stekkerdozen",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Verlengsnoeren en stekkerdozen veilig gebruiken | Van Asch",
+"d": "Stekkerdozen aan elkaar of een opgerolde haspel? Lees hoe u verlengsnoeren en stekkerdozen veilig gebruikt en wanneer een extra stopcontact beter is.",
+"h1": "Verlengsnoeren en stekkerdozen veilig gebruiken",
+"h2": [
+"Doe dit niet",
+"Zo gebruikt u ze wel veilig",
+"Waarom het misgaat",
+"Signalen dat het mis is",
+"Liever een extra stopcontact",
+"Verlengsnoeren en stekkerdozen: veelgestelde vragen"
+],
+"w": 562,
+"tl": 58,
+"dl": 149
+},
+{
+"s": "kennisbank-verlichting-keuken",
+"kw": "verlichting in de keuken",
+"score": 87,
+"fail": [
+"kDesc",
+"kAlt"
+],
+"t": "Verlichting in de keuken | Van Asch",
+"d": "Hoe plant u de verlichting in een nieuwe keuken? Lees over werklicht boven het blad, ledstrips onder de kastjes, hanglampen boven het eiland en dimmen.",
+"h1": "Verlichting in de keuken: spots, ledstrips en boven het eiland",
+"h2": [
+"Werklicht",
+"Boven het kookeiland",
+"Sfeer en bediening",
+"Ledstrips en drivers",
+"Dimmen",
+"Meenemen in het voorwerk"
+],
+"w": 543,
+"tl": 35,
+"dl": 151
+},
+{
+"s": "kennisbank-video-intercom",
+"kw": "video-intercom",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Video-intercom of slimme deurbel: wat past bij u? | Van Asch",
+"d": "Een slimme deurbel of een volledige video-intercom? Lees de verschillen, wat er elektrisch nodig is en wat handig is voor woning of appartementencomplex.",
+"h1": "Video-intercom of slimme deurbel: wat past bij u?",
+"h2": [
+"Slimme deurbel",
+"Video-intercom",
+"Wat past bij u?",
+"Wat is er nodig?",
+"De beltransformator",
+"Privacy"
+],
+"w": 540,
+"tl": 60,
+"dl": 153
+},
+{
+"s": "kennisbank-vve-elektra-verantwoordelijk",
+"kw": "VvE en elektra",
+"score": 87,
+"fail": [
+"kDesc",
+"kAlt"
+],
+"t": "VvE en elektra: wie is waarvoor verantwoordelijk? | Van Asch",
+"d": "Wie is verantwoordelijk voor de elektra in een appartementencomplex: de VvE of de bewoner? Lees wat gemeenschappelijk is en wat bij een appartement hoort.",
+"h1": "VvE en elektra: wie is waarvoor verantwoordelijk?",
+"h2": [
+"Meestal van de VvE",
+"Meestal van de eigenaar",
+"Kijk in de splitsingsakte",
+"Onderhoud en keuring",
+"Laadpalen en zonnepanelen",
+"Vaste afspraken"
+],
+"w": 539,
+"tl": 60,
+"dl": 154
+},
+{
+"s": "kennisbank-wasmachine-droger-eigen-groep",
+"kw": "wasmachine en droger eigen groep",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Wasmachine en droger: elk een eigen groep? | Van Asch",
+"d": "Moeten wasmachine en droger elk een eigen groep? Lees waarom dat verstandig is, wat er gebeurt op één groep en hoe het wordt opgelost.",
+"h1": "Wasmachine en droger: elk een eigen groep?",
+"h2": [
+"Waarom een eigen groep?",
+"Hoe herkent u het probleem?",
+"Warmtepompdroger",
+"De oplossing",
+"Wasplek op zolder of in de badkamer",
+"Water en afvoer"
+],
+"w": 549,
+"tl": 53,
+"dl": 134
+},
+{
+"s": "kennisbank-water-en-elektra",
+"kw": "waterlekkage bij elektra",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Waterlekkage bij elektra: wat moet u doen? | Van Asch",
+"d": "Waterlekkage bij elektra, zoals een stopcontact, lamp of de meterkast? Lees wat u direct doet om veilig te blijven en waarom u daarna laat meten.",
+"h1": "Waterlekkage bij elektra: wat moet u doen?",
+"h2": [
+"Direct doen",
+"Veelvoorkomende situaties",
+"Waarom een elektricien?",
+"Water in de meterkast",
+"Na de schade",
+"Voorkomen"
+],
+"w": 584,
+"tl": 53,
+"dl": 145
+},
+{
+"s": "kennisbank-zonnepanelen-groepenkast",
+"kw": "zonnepanelen en groepenkast",
+"score": 73,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kAlt"
+],
+"t": "Zonnepanelen en de groepenkast: wat is er nodig? | Van Asch",
+"d": "Zonnepanelen laten plaatsen? Lees waarom de omvormer een eigen groep krijgt, wat er in de groepenkast verandert en waar u op let bij een oudere kast.",
+"h1": "Zonnepanelen en de groepenkast: wat is er nodig?",
+"h2": [
+"Een eigen groep voor de omvormer",
+"Stringomvormer of micro-omvormers",
+"Een oudere groepenkast",
+"Aanmelden bij de netbeheerder",
+"Denk aan later",
+"Veelgemaakte fouten"
+],
+"w": 706,
+"tl": 59,
+"dl": 149
+},
+{
+"s": "kennisbank",
+"kw": "kennisbank elektra",
+"score": 87,
+"fail": [
+"kH2",
+"kAlt"
+],
+"t": "Kennisbank elektra: antwoorden van uw elektricien",
+"d": "De kennisbank elektra van Van Asch: uitleg over aardlekschakelaars, groepenkasten, 1-fase of 3-fase, keukengroepen en storingen, door onze elektriciens.",
+"h1": "Kennisbank elektra",
+"h2": [
+"Hulp nodig van een elektricien?"
+],
+"w": 3126,
+"tl": 49,
+"dl": 152
+},
+{
+"s": "keuken-check",
+"kw": "hoeveel groepen",
+"score": 93,
+"fail": [
+"kH2"
+],
+"t": "Keuken-check: hoeveel groepen heeft uw keuken nodig?",
+"d": "Kies uw keukenapparaten en zie direct hoeveel groepen u nodig heeft en of uw meterkast het aankan. Gratis en in één minuut, met advies van de elektricien.",
+"h1": "Hoeveel groepen heeft uw nieuwe keuken nodig?",
+"h2": [
+"Heeft u de keuken al gekocht?",
+"Wanneer wordt de keuken geleverd?",
+"Heeft u de keukentekening al?",
+"Wat moet er gebeuren?",
+"Welke apparaten komen er in uw nieuwe keuken?",
+"Hoe kookt u nu?"
+],
+"w": 641,
+"tl": 52,
+"dl": 154
+},
+{
+"s": "keuken-voorbereiden",
+"kw": "keuken voorbereiden",
+"score": 100,
+"fail": [],
+"t": "Keuken voorbereiden voor plaatsing | Van Asch",
+"d": "Keuken voorbereiden voor uw nieuwe keuken? Wij maken de ruimte klaar: sloop, elektra, water, afvoer, stucwerk en schilderwerk volgens uw leidingschema.",
+"h1": "Keuken voorbereiden: u kiest de keuken, wij maken de ruimte klaar.",
+"h2": [
+"Vijf vakmensen, één afspraak",
+"Alles wat achter uw keuken zit",
+"Werken op de millimeter",
+"Van sloop tot schakelmateriaal",
+"Wij plannen terug vanaf uw leverdatum",
+"Van sloop tot montage, uit ons eigen werk"
+],
+"w": 1222,
+"tl": 45,
+"dl": 151
+},
+{
+"s": "keukenzaken",
+"kw": "keukenzaken",
+"score": 100,
+"fail": [],
+"t": "Keukenvoorbereiding voor keukenzaken | Van Asch",
+"d": "Voor keukenzaken en keukenmonteurs: wij doen het voorwerk bij uw klanten. Sloop, elektra, water, stucwerk en schilderwerk volgens uw leidingschema.",
+"h1": "Voor keukenzaken en keukenmonteurs",
+"h2": [
+"Wat wij voor keukenzaken doen",
+"Zo werken wij samen",
+"Meer over keukens",
+"Samenwerken met Van Asch?"
+],
+"w": 395,
+"tl": 47,
+"dl": 147
+},
+{
+"s": "kookeiland-aansluiten",
+"kw": "kookeiland aansluiten",
+"score": 100,
+"fail": [],
+"t": "Kookeiland aansluiten: stroom, water, afvoer | Van Asch",
+"d": "Kookeiland aansluiten, ook met een Quooker in het eiland? Wij leggen stroom, water en afvoer via vloer of plafond aan, precies volgens uw leidingschema.",
+"h1": "Kookeiland aansluiten: stroom, water en afvoer",
+"h2": [
+"Kookeiland aansluiten: zo doen wij dat",
+"In vier stappen",
+"Meer over keukens",
+"Kookeiland laten aansluiten?"
+],
+"w": 552,
+"tl": 55,
+"dl": 152
+},
+{
+"s": "meterkast-check",
+"kw": "meterkast-check",
+"score": 93,
+"fail": [
+"kH2"
+],
+"t": "Meterkast-check: is uw meterkast nog veilig? | Van Asch",
+"d": "Doe de gratis meterkast-check: beantwoord een paar vragen en zie direct of uw groepenkast nog veilig is of beter vervangen kan worden. Klaar in één minuut.",
+"h1": "Meterkast-check: is uw meterkast nog in goede staat?",
+"h2": [
+"",
+"Gratis offerte aanvragen",
+"Wat zit er in uw meterkast?",
+"Wanneer is uw meterkast aan vervanging toe?",
+"Van check tot nieuwe groepenkast",
+"Over uw meterkast"
+],
+"w": 1144,
+"tl": 55,
+"dl": 155
+},
+{
+"s": "nen-3140-inspectie",
+"kw": "NEN 3140-inspectie",
+"score": 93,
+"fail": [
+"dLen"
+],
+"t": "NEN 3140-inspectie voor bedrijven | Van Asch",
+"d": "NEN 3140-inspectie van uw bedrijfsinstallatie, met helder rapport en direct herstel van gebreken. Voor bedrijven, verhuurders en VvE&#x27;s in Midden-Nederland.",
+"h1": "NEN 3140-inspectie voor uw bedrijf",
+"h2": [
+"Voor wie is een NEN 3140-inspectie?",
+"Wat is een NEN 3140-inspectie?",
+"Is een inspectie verplicht?",
+"Hoe gaat de inspectie?",
+"Advies of een offerte?",
+"Zo werken wij"
+],
+"w": 511,
+"tl": 44,
+"dl": 160
+},
+{
+"s": "nieuwbouw-renovatie",
+"kw": "elektricien voor aannemers",
+"score": 93,
+"fail": [
+"kH2"
+],
+"t": "Elektricien voor aannemers: nieuwbouw en renovatie",
+"d": "Elektricien voor aannemers en bouwbedrijven: complete elektra bij nieuwbouw en renovatie, volgens tekening, planning en NEN 1010. Eén vast aanspreekpunt.",
+"h1": "Elektricien voor aannemers en particulieren: nieuwbouw en renovatie",
+"h2": [
+"Wat wij voor u regelen",
+"Uit ons eigen werk",
+"Elektricien en elektrotechnisch partner voor aannemers",
+"Van tekening tot oplevering",
+"Elektrotechnische installaties in nieuwbouw",
+"Elektrotechnische renovatie en transformatie"
+],
+"w": 714,
+"tl": 50,
+"dl": 153
+},
+{
+"s": "offerte",
+"kw": "offerte",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Offerte aanvragen bij uw elektricien | Van Asch",
+"d": "Vraag vrijblijvend een offerte aan voor groepenkast, keuken, inductie, renovatie of bedrijfspand. Stuur een foto mee, dan reageren wij snel.",
+"h1": "Offerte aanvragen",
+"h2": [
+"Storing of spoed?",
+"Liever gebeld worden?",
+"Wat gebeurt er na uw aanvraag?",
+"Wat vinden klanten?",
+"Vragen over uw offerte"
+],
+"w": 964,
+"tl": 47,
+"dl": 140
+},
+{
+"s": "over-ons",
+"kw": "Van Asch Elektrotechniek",
+"score": 100,
+"fail": [],
+"t": "Over ons | Van Asch Elektrotechniek uit Amersfoort",
+"d": "Van Asch Elektrotechniek uit Amersfoort: elektricien voor woning en bedrijf in Midden-Nederland. Gecertificeerd voor NEN 1010, NEN 3140 en VCA.",
+"h1": "Over Van Asch Elektrotechniek",
+"h2": [
+"Wie is Van Asch Elektrotechniek?",
+"Voor wie wij werken",
+"Wat wij doen",
+"Zo werken wij",
+"Waarom klanten voor ons kiezen",
+"Wat klanten zeggen"
+],
+"w": 762,
+"tl": 50,
+"dl": 143
+},
+{
+"s": "privacyverklaring",
+"kw": "privacyverklaring",
+"score": 87,
+"fail": [
+"kH2",
+"kAlt"
+],
+"t": "Privacyverklaring | Van Asch Elektrotechniek",
+"d": "Privacyverklaring van Van Asch Elektrotechniek: welke gegevens wij verwerken, waarom, hoe lang wij ze bewaren en welke rechten u heeft.",
+"h1": "Privacyverklaring",
+"h2": [
+"Wie wij zijn",
+"Welke gegevens wij verwerken",
+"Waarom wij die gegevens gebruiken",
+"Hoe lang wij gegevens bewaren",
+"Met wie wij gegevens delen",
+"Cookies"
+],
+"w": 681,
+"tl": 44,
+"dl": 135
+},
+{
+"s": "projecten",
+"kw": "projecten",
+"score": 93,
+"fail": [
+"kH2"
+],
+"t": "Projecten: groepenkasten, keukens en elektra | Van Asch",
+"d": "Bekijk onze projecten met foto&#x27;s: nieuwe groepenkasten, keukenvoorbereiding, verlichting, thuisbatterijen en bedrijfsinstallaties in Amersfoort e.o.",
+"h1": "Projecten van Van Asch Elektrotechniek",
+"h2": [
+"Keuken met kookeiland en railspots",
+"Tv-wand met verlichte nissen",
+"Wandlampen in de hal",
+"Twee kasten, 20 groepen",
+"Woning gestript, nieuwe leidingen",
+"Keukenwand voorbereid"
+],
+"w": 800,
+"tl": 55,
+"dl": 153
+},
+{
+"s": "stopcontacten",
+"kw": "stopcontact",
+"score": 100,
+"fail": [],
+"t": "Stopcontact bijplaatsen of verplaatsen | Van Asch",
+"d": "Extra stopcontact, verplaatsen of een eigen groep voor een apparaat? Wij plaatsen het netjes en veilig, ook in badkamer en buiten. Vaste prijs vooraf.",
+"h1": "Stopcontact of schakelaar bijplaatsen en verplaatsen",
+"h2": [
+"Veel gevraagd",
+"Uit ons eigen werk",
+"Advies of een offerte?",
+"Zo werken wij",
+"Stopcontact laten plaatsen: veelgestelde vragen",
+"Ook interessant"
+],
+"w": 385,
+"tl": 49,
+"dl": 150
+},
+{
+"s": "storingen",
+"kw": "elektricien storing",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektrische storing oplossen | 24/7 elektricien | Van Asch",
+"d": "Elektrische storing oplossen? Stroom uitgevallen, aardlek die blijft afslaan of brandlucht: onze elektricien is 24/7 bereikbaar in Amersfoort en omgeving.",
+"h1": "Elektrische storing oplossen: 24/7 elektricien",
+"h2": [
+"Eerst zelf kijken in de meterkast",
+"Storingen die wij verhelpen",
+"Zo werkt de storingsdienst",
+"Calamiteiten, dag en nacht",
+"Storingen voorkomen in uw bedrijfspand",
+"Vanuit Amersfoort, in heel Midden-Nederland"
+],
+"w": 943,
+"tl": 58,
+"dl": 154
+},
+{
+"s": "thuisbatterij",
+"kw": "thuisbatterij installeren",
+"score": 93,
+"fail": [
+"kDesc"
+],
+"t": "Thuisbatterij installeren: kosten en installateur | Van Asch",
+"d": "Thuisbatterij laten installeren? Eerlijk advies, eigen groep in de meterkast, onder meer Sigenergy en Bliq. U betaalt pas na installatie.",
+"h1": "Thuisbatterij installeren en aansluiten",
+"h2": [
+"Welke thuisbatterij past bij u?",
+"Twijfelt u welke? Weet het in 1 minuut.",
+"Thuisbatterij installeren: merken waarmee wij werken",
+"Zonnepanelen, noodstroom en uw meterkast",
+"Van advies tot een werkende batterij",
+"Uit ons eigen werk"
+],
+"w": 2148,
+"tl": 60,
+"dl": 137
+},
+{
+"s": "verlichting",
+"kw": "verlichting aanleggen",
+"score": 80,
+"fail": [
+"kH1",
+"kFirst",
+"kH2"
+],
+"t": "Verlichting aanleggen: spots, dimmers en tuin | Van Asch",
+"d": "Verlichting aanleggen: inbouwspots, dimmers, ledstrips of tuinverlichting. Netjes weggewerkt en veilig aangesloten door uw elektricien uit Amersfoort.",
+"h1": "Verlichting laten aanleggen, binnen en buiten",
+"h2": [
+"Licht dat u zelf regelt",
+"Welke verlichting wij voor u aanleggen",
+"Uit ons eigen werk",
+"Trapverlichting die meeloopt",
+"Advies of een offerte?",
+"Zo werken wij"
+],
+"w": 473,
+"tl": 56,
+"dl": 150
+},
+{
+"s": "werkgebied",
+"kw": "Midden-Nederland",
+"score": 100,
+"fail": [],
+"t": "Elektricien Midden-Nederland | Werkgebied | Van Asch",
+"d": "Van Asch werkt vanuit Amersfoort in heel Midden-Nederland: van Nijkerk en Bunschoten tot Utrecht, Zeist, Houten en Veenendaal. Bekijk uw plaats.",
+"h1": "Elektricien in Midden-Nederland",
+"h2": [
+"Dichtbij en snel ter plaatse in Midden-Nederland",
+"Regio Amersfoort",
+"Utrecht en de Heuvelrug",
+"Gelderse Vallei",
+"Projecten in de regio",
+"Meer weten?"
+],
+"w": 430,
+"tl": 52,
+"dl": 144
+},
+{
+"s": "werkwijze",
+"kw": "werkwijze",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Werkwijze: van vraag tot oplevering | Van Asch",
+"d": "Onze werkwijze: een snelle reactie, een vrijblijvende offerte met vaste prijs, eigen monteurs en oplevering met groepenschema. Zo werkt Van Asch.",
+"h1": "Onze werkwijze: van eerste vraag tot oplevering",
+"h2": [
+"In vijf stappen",
+"Waar wij voor staan",
+"Ook na de oplevering",
+"Wat klanten zeggen",
+"Vragen over onze werkwijze",
+"Meer weten?"
+],
+"w": 647,
+"tl": 46,
+"dl": 145
+},
+{
+"s": "groepenkast-vervangen-amersfoort",
+"kw": "meterkast vervangen Amersfoort",
+"score": 73,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2"
+],
+"t": "Meterkast vervangen Amersfoort | Groepenkast | Van Asch",
+"d": "Meterkast vervangen in Amersfoort? Van Asch plaatst een nieuwe groepenkast volgens NEN 1010, meestal in één dag. Vaste prijs vooraf, in elke wijk.",
+"h1": "Meterkast vervangen in Amersfoort",
+"h2": [
+"Waarom vervangen?",
+"Uit ons eigen werk",
+"Meterkast of groepenkast: wat vervangen wij?",
+"Wanneer is vervangen verstandig in Amersfoort?",
+"Wat krijgt u bij een nieuwe groepenkast?",
+"Wat kost een meterkast vervangen?"
+],
+"w": 690,
+"tl": 55,
+"dl": 146
+},
+{
+"s": "elektra-aanleggen-amersfoort",
+"kw": "elektra aanleggen Amersfoort",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektra aanleggen in Amersfoort | Vaste prijs | Van Asch",
+"d": "Elektra aanleggen in Amersfoort bij verbouwing, aanbouw of renovatie? Van Asch legt groepen, bedrading, stopcontacten en verlichting aan volgens NEN 1010.",
+"h1": "Elektra aanleggen in Amersfoort",
+"h2": [
+"Wanneer schakelt u ons in?",
+"Uit ons eigen werk",
+"Elektra bij een verbouwing in Amersfoort",
+"Oude bedrading vervangen",
+"Aanbouw, uitbouw en zolder",
+"Wat wij aanleggen"
+],
+"w": 620,
+"tl": 56,
+"dl": 154
+},
+{
+"s": "krachtstroom-amersfoort",
+"kw": "krachtstroom aanleggen Amersfoort",
+"score": 73,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2"
+],
+"t": "Krachtstroom aanleggen Amersfoort | 3-fase | Van Asch",
+"d": "Krachtstroom aanleggen in Amersfoort voor inductie, warmtepomp, laadpaal of werkplaats? Van Asch maakt uw groepenkast 3-fase klaar. Vaste prijs vooraf.",
+"h1": "Krachtstroom aanleggen in Amersfoort",
+"h2": [
+"Wanneer krachtstroom?",
+"Uit ons eigen werk",
+"Wat is krachtstroom?",
+"Krachtstroom in Amersfoortse woningen",
+"Zo regelt u het verzwaren bij Stedin",
+"Krachtstroom voor bedrijven en werkplaatsen"
+],
+"w": 590,
+"tl": 53,
+"dl": 151
+},
+{
+"s": "elektricien-bedrijven-amersfoort",
+"kw": "elektricien voor bedrijven Amersfoort",
+"score": 67,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2"
+],
+"t": "Elektricien voor bedrijven in Amersfoort | Van Asch",
+"d": "Elektricien voor bedrijven in Amersfoort: aanleg, onderhoud, NEN 3140-inspectie en storingen 24/7 voor kantoren, bedrijfsunits, winkels en VvE's.",
+"h1": "Elektricien voor bedrijven in Amersfoort",
+"h2": [
+"Wat wij voor bedrijven doen",
+"Uit ons eigen werk",
+"Elektrotechnisch installatiebedrijf voor Amersfoortse ondernemers",
+"Aanleg bij nieuwbouw, verbouw en huurwissel",
+"Onderhoud en NEN 3140-inspectie",
+"Storing? Wij zijn er snel"
+],
+"w": 583,
+"tl": 51,
+"dl": 145
+},
+{
+"s": "spoed-elektricien-amersfoort",
+"kw": "spoed elektricien Amersfoort",
+"score": 73,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2"
+],
+"t": "Spoed elektricien Amersfoort | 24/7 storing | Van Asch",
+"d": "Spoed elektricien in Amersfoort nodig? Stroom uitgevallen, aardlek die blijft afslaan of brandlucht? Onze storingsdienst is dag en nacht bereikbaar.",
+"h1": "Spoed elektricien in Amersfoort, 24/7",
+"h2": [
+"Wanneer belt u direct?",
+"Uit ons eigen werk",
+"Eerst zelf kijken in de meterkast",
+"Zo werkt onze storingsdienst in Amersfoort",
+"Storingen die wij verhelpen",
+"In heel Amersfoort snel ter plaatse"
+],
+"w": 691,
+"tl": 54,
+"dl": 148
+},
+{
+"s": "keuken-voorbereiden-amersfoort",
+"kw": "keuken voorbereiden Amersfoort",
+"score": 67,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2"
+],
+"t": "Keukeninstallateur Amersfoort | Keuken voorbereiden",
+"d": "Keuken voorbereiden in Amersfoort: wij slopen, leggen elektra en leidingwerk aan en verzorgen stuc- en schilderwerk. Klaar voor montage, vaste prijs.",
+"h1": "Keuken voorbereiden in Amersfoort",
+"h2": [
+"Wat wij voor u regelen",
+"Uit ons eigen werk",
+"Eén partij voor al het voorwerk",
+"Volgens het leidingschema van uw keukenzaak",
+"Elektra voor de nieuwe keuken",
+"Planning vanaf de leverdatum"
+],
+"w": 782,
+"tl": 51,
+"dl": 149
+},
+{
+"s": "thuisbatterij-amersfoort",
+"kw": "thuisbatterij Amersfoort",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Thuisbatterij installateur Amersfoort | Van Asch",
+"d": "Thuisbatterij in Amersfoort laten installeren? Lokale installateur, eerlijk advies over formaat en subsidie. U betaalt pas na installatie.",
+"h1": "Thuisbatterij in Amersfoort",
+"h2": [
+"Waarom nu?",
+"Uit ons eigen werk",
+"Merken waarmee wij werken",
+"Veel zonnepanelen in Amersfoort, dus veel teruglevering",
+"Past uw meterkast bij een thuisbatterij?",
+"Welke batterij en hoe groot?"
+],
+"w": 1019,
+"tl": 48,
+"dl": 138
+},
+{
+"s": "keuken-elektra-aanleggen",
+"kw": "elektra keuken aanleggen",
+"score": 80,
+"fail": [
+"kDesc",
+"kH1",
+"kH2"
+],
+"t": "Elektra keuken aanleggen | Groepen en perilex | Van Asch",
+"d": "Elektra voor uw keuken aanleggen? Kookgroep met perilex, eigen groepen voor oven en vaatwasser en stopcontacten volgens de tekening. Vaste prijs.",
+"h1": "Elektra voor uw keuken aanleggen",
+"h2": [
+"Welke elektra wij in uw keuken aanleggen",
+"Hoeveel groepen heeft een keuken nodig?",
+"Kookgroep en perilex: 2-fase of 3-fase?",
+"Stopcontacten en verlichting op de juiste hoogte",
+"Werken volgens het leidingschema",
+"Past het in uw meterkast?"
+],
+"w": 1177,
+"tl": 56,
+"dl": 145
+},
+{
+"s": "leidingwerk-keuken-verleggen",
+"kw": "leidingwerk keuken verleggen",
+"score": 80,
+"fail": [
+"kDesc",
+"kH1",
+"kH2"
+],
+"t": "Leidingwerk keuken verleggen of aanpassen | Van Asch",
+"d": "Water, afvoer en elektra in de keuken verleggen voor een nieuwe indeling of kookeiland? Wij passen het leidingwerk aan volgens de tekening. Vaste prijs.",
+"h1": "Leidingwerk in de keuken verleggen",
+"h2": [
+"Wanneer moet het leidingwerk mee?",
+"Wat verleggen wij?",
+"Afvoer: hoogte en afschot",
+"Leidingen in de vloer, wand of plafond",
+"Werken volgens de technische tekening",
+"Wat bepaalt de kosten?"
+],
+"w": 946,
+"tl": 52,
+"dl": 152
+},
+{
+"s": "kennisbank-thuisbatterij-subsidie",
+"kw": "subsidie thuisbatterij",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Subsidie thuisbatterij 2026-2027: wat is er wel en niet?",
+"d": "Is er subsidie voor een thuisbatterij? Wat er landelijk en regionaal is, hoe het zit met de btw en de dubbele energiebelasting.",
+"h1": "Subsidie voor een thuisbatterij: wat is er wel en niet?",
+"h2": [
+"Is er een landelijke subsidie voor een thuisbatterij?",
+"Regionale regelingen",
+"Kunt u de btw terugvragen?",
+"Hoe zit het met de dubbele energiebelasting?",
+"Wat helpt wel om de kosten laag te houden?",
+"Veelgestelde vragen"
+],
+"w": 842,
+"tl": 56,
+"dl": 127
+},
+{
+"s": "kennisbank-thuisbatterij-hoeveel-kwh",
+"kw": "hoeveel kWh thuisbatterij",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Thuisbatterij 5 tot 40 kWh: hoeveel kWh nodig? | Van Asch",
+"d": "Hoeveel kWh moet uw thuisbatterij zijn? Het verschil tussen capaciteit en vermogen, 1-fase of 3-fase en hoe u het juiste formaat kiest.",
+"h1": "Thuisbatterij 5, 10, 20 of 40 kWh: hoeveel kWh heeft u nodig?",
+"h2": [
+"Thuisbatterij 5, 10, 20 of 40 kWh",
+"Capaciteit en vermogen",
+"Hoeveel kWh moet uw thuisbatterij zijn?",
+"1-fase of 3-fase?",
+"Liever later uitbreiden",
+"Advies op maat"
+],
+"w": 800,
+"tl": 57,
+"dl": 135
+},
+{
+"s": "kennisbank-sigenergy-thuisbatterij",
+"kw": "sigenergy thuisbatterij",
+"score": 93,
+"fail": [
+"kAlt"
+],
+"t": "Sigenergy thuisbatterij: installateur en prijs | Van Asch",
+"d": "Sigenergy thuisbatterij (SigenStor): omvormer, batterij en energiebeheer in één modulair systeem. Werking, uitbreiden, noodstroom en installatie.",
+"h1": "Sigenergy thuisbatterij: wat is de SigenStor?",
+"h2": [
+"Sigenergy laten installeren",
+"Zo zit een Sigenergy-thuisbatterij in elkaar",
+"Wat is de SigenStor?",
+"Modulair uit te breiden",
+"Techniek in het kort",
+"Voor wie past Sigenergy?"
+],
+"w": 1048,
+"tl": 57,
+"dl": 145
+},
+{
+"s": "thuisbatterij-terugverdientijd-berekenen",
+"kw": "terugverdientijd thuisbatterij berekenen",
+"score": 87,
+"fail": [
+"kH2",
+"kAlt"
+],
+"t": "Terugverdientijd thuisbatterij berekenen | Van Asch",
+"d": "Terugverdientijd thuisbatterij berekenen: zie gratis na hoeveel jaar een batterij zich terugverdient, met uw panelen, verbruik en contract.",
+"h1": "Terugverdientijd thuisbatterij berekenen",
+"h2": [
+"Zo berekenen wij de terugverdientijd van uw thuisbatterij",
+"Meer rekentools",
+"Veelgestelde vragen",
+"Wilt u weten wat het bij u oplevert?"
+],
+"w": 645,
+"tl": 51,
+"dl": 139
+},
+{
+"s": "salderen-stopt-berekenen",
+"kw": "salderen stopt 2027",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Salderen stopt 2027: bereken wat het u kost | Van Asch",
+"d": "Salderen stopt op 1 januari 2027. Bereken wat dat u kost en hoeveel u daarvan terugwint met een thuisbatterij. Gratis rekentool.",
+"h1": "Salderen stopt in 2027: bereken wat het u kost",
+"h2": [
+"Zo rekenen wij: wat kost het dat salderen stopt in 2027?",
+"Meer rekentools",
+"Veelgestelde vragen",
+"Wilt u weten wat het bij u oplevert?"
+],
+"w": 494,
+"tl": 54,
+"dl": 128
+},
+{
+"s": "thuisbatterij-dynamisch-contract-berekenen",
+"kw": "thuisbatterij dynamisch contract",
+"score": 67,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kH2",
+"kAlt"
+],
+"t": "Thuisbatterij met dynamisch contract | Van Asch",
+"d": "Thuisbatterij met dynamisch contract: bereken wat laden bij lage en gebruiken bij hoge stroomprijzen oplevert, met of zonder zonnepanelen.",
+"h1": "Thuisbatterij met dynamisch contract: bereken de besparing",
+"h2": [
+"Thuisbatterij met dynamisch contract, ook zonder zonnepanelen",
+"Thuisbatterij zonder zonnepanelen",
+"Zo verdient de batterij aan prijsverschillen",
+"Zo rekenen wij",
+"Meer rekentools",
+"Veelgestelde vragen"
+],
+"w": 715,
+"tl": 47,
+"dl": 138
+},
+{
+"s": "sitemap",
+"kw": "sitemap",
+"score": 73,
+"fail": [
+"kDesc",
+"kH2",
+"kAlt",
+"ld"
+],
+"t": "Sitemap | Alle pagina's | Van Asch Elektrotechniek",
+"d": "Overzicht van alle pagina's van Van Asch Elektrotechniek: diensten, thuisbatterijen, rekentools, werkgebied Amersfoort en omgeving en de kennisbank.",
+"h1": "Sitemap",
+"h2": [
+"Diensten",
+"Thuisbatterij en energie",
+"Rekentools en keuzehulpen",
+"Keukens",
+"Zakelijk",
+"Over Van Asch"
+],
+"w": 971,
+"tl": 50,
+"dl": 148
+},
+{
+"s": "kookgroep-aanleggen",
+"kw": "kookgroep aanleggen",
+"score": 100,
+"fail": [],
+"t": "Kookgroep aanleggen of perilex aansluiten | Van Asch",
+"d": "Kookgroep aanleggen voor een inductiekookplaat: perilex of vaste aansluiting op 2 fasen, met de juiste kabel en beveiliging. Vaste prijs vooraf.",
+"h1": "Kookgroep aanleggen of perilex aansluiten",
+"h2": [
+"Wanneer heeft u een kookgroep nodig?",
+"Zo werken wij",
+"Uitleg en veelgestelde vragen",
+"Twijfelt u? Stuur ons een foto",
+"Kookgroep aanleggen nodig?"
+],
+"w": 579,
+"tl": 52,
+"dl": 144
+},
+{
+"s": "aardpen-slaan",
+"kw": "aardpen slaan",
+"score": 93,
+"fail": [
+"kDesc"
+],
+"t": "Aardpen slaan en aarding aanleggen | Van Asch",
+"d": "Geen of slechte aarding? Wij slaan een aardpen, meten de aardverspreidingsweerstand en sluiten de aarding goed aan op uw meterkast.",
+"h1": "Aardpen slaan en aarding aanleggen",
+"h2": [
+"Wanneer is een aardpen nodig?",
+"Zo werken wij",
+"Uitleg en veelgestelde vragen",
+"Twijfelt u? Stuur ons een foto",
+"Aardpen slaan nodig?"
+],
+"w": 536,
+"tl": 45,
+"dl": 131
+},
+{
+"s": "aardlekschakelaar-vervangen",
+"kw": "aardlekschakelaar vervangen",
+"score": 93,
+"fail": [
+"kDesc"
+],
+"t": "Aardlekschakelaar vervangen | Elektricien | Van Asch",
+"d": "Aardlekschakelaar kapot, slaat steeds af of reageert niet op de testknop? Wij vervangen hem of plaatsen aardlekautomaten per groep. Vaste prijs vooraf.",
+"h1": "Aardlekschakelaar vervangen",
+"h2": [
+"Wanneer vervangen?",
+"Zo werken wij",
+"Uitleg en veelgestelde vragen",
+"Twijfelt u? Stuur ons een foto",
+"Aardlekschakelaar vervangen nodig?"
+],
+"w": 537,
+"tl": 52,
+"dl": 151
+},
+{
+"s": "meterkast-verplaatsen",
+"kw": "meterkast verplaatsen",
+"score": 100,
+"fail": [],
+"t": "Meterkast verplaatsen bij verbouwing | Van Asch",
+"d": "Meterkast verplaatsen bij een verbouwing? Wij regelen de groepenkast en alle leidingen en stemmen af met de netbeheerder voor de aansluiting en meter.",
+"h1": "Meterkast verplaatsen",
+"h2": [
+"Wanneer verplaatsen?",
+"Zo werken wij",
+"Uitleg en veelgestelde vragen",
+"Twijfelt u? Stuur ons een foto",
+"Meterkast verplaatsen nodig?"
+],
+"w": 553,
+"tl": 47,
+"dl": 150
+},
+{
+"s": "tuinverlichting-aanleggen",
+"kw": "tuinverlichting aanleggen",
+"score": 80,
+"fail": [
+"kTitle",
+"kH1",
+"kAlt"
+],
+"t": "Tuinverlichting en buitenstopcontact aanleggen | Van Asch",
+"d": "Tuinverlichting aanleggen, buitenstopcontacten en stroom naar de schuur: veilig met grondkabel, eigen groep en aardlek. Vaste prijs vooraf.",
+"h1": "Tuinverlichting en buitenstopcontacten aanleggen",
+"h2": [
+"Wat wij buiten aanleggen",
+"Zo werken wij",
+"Uitleg en veelgestelde vragen",
+"Tuinverlichting aanleggen nodig?"
+],
+"w": 457,
+"tl": 57,
+"dl": 139
+},
+{
+"s": "elektrische-vloerverwarming-aanleggen",
+"kw": "elektrische vloerverwarming aanleggen",
+"score": 93,
+"fail": [
+"kH2"
+],
+"t": "Elektrische vloerverwarming aanleggen | Van Asch",
+"d": "Elektrische vloerverwarming aanleggen in badkamer, keuken of uitbouw: matten op een eigen groep met thermostaat en aardlek. Vaste prijs vooraf.",
+"h1": "Elektrische vloerverwarming aanleggen",
+"h2": [
+"Waar is het handig?",
+"Zo werken wij",
+"Uitleg en veelgestelde vragen",
+"Elektrische vloerverwarming laten aanleggen?"
+],
+"w": 444,
+"tl": 48,
+"dl": 143
+},
+{
+"s": "warmtepomp-aansluiten",
+"kw": "warmtepomp aansluiten",
+"score": 100,
+"fail": [],
+"t": "Warmtepomp aansluiten op de meterkast | Van Asch",
+"d": "Warmtepomp aansluiten: eigen groep, juiste kabel en beveiliging, en advies over 1-fase of 3-fase en verzwaren. Wij doen de elektra, vaste prijs vooraf.",
+"h1": "Warmtepomp aansluiten op de meterkast",
+"h2": [
+"Wat wij doen",
+"Zo werken wij",
+"Uitleg en veelgestelde vragen",
+"Warmtepomp aansluiten nodig?"
+],
+"w": 465,
+"tl": 48,
+"dl": 151
+},
+{
+"s": "zonnepanelen-aansluiten",
+"kw": "zonnepanelen aansluiten meterkast",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Zonnepanelen aansluiten op de meterkast | Van Asch",
+"d": "Zonnepanelen aansluiten op de meterkast: eigen groep voor de omvormer, juiste beveiliging, 1-fase of 3-fase en aanmelden. Ook met thuisbatterij.",
+"h1": "Zonnepanelen aansluiten op de meterkast",
+"h2": [
+"Wanneer schakelt u ons in?",
+"Zo werken wij",
+"Uitleg en veelgestelde vragen",
+"Zonnepanelen aansluiten op de meterkast?"
+],
+"w": 475,
+"tl": 50,
+"dl": 144
+},
+{
+"s": "ampere-berekenen",
+"kw": "ampère berekenen",
+"score": 87,
+"fail": [
+"kH2",
+"kAlt"
+],
+"t": "Watt naar ampère berekenen | Rekentool | Van Asch",
+"d": "Ampère berekenen: reken watt om naar ampère, op 1- of 3-fase, en zie wat een apparaat per uur en per jaar aan stroom kost. Met advies over de groep.",
+"h1": "Watt naar ampère berekenen, en wat kost het?",
+"h2": [
+"Zo berekenen wij de ampère",
+"Veelgestelde vragen",
+"Meer rekentools",
+"Hulp nodig in de meterkast?"
+],
+"w": 373,
+"tl": 49,
+"dl": 148
+},
+{
+"s": "groepen-berekenen",
+"kw": "hoeveel groepen meterkast",
+"score": 60,
+"fail": [
+"kTitle",
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Hoeveel groepen heeft uw meterkast nodig? | Van Asch",
+"d": "Bereken hoeveel groepen uw meterkast nodig heeft voor verlichting, stopcontacten en apparaten als inductie, warmtepomp, laadpaal en zonnepanelen.",
+"h1": "Hoeveel groepen heeft uw meterkast nodig?",
+"h2": [
+"Zo rekenen wij hoeveel groepen uw meterkast nodig heeft",
+"Veelgestelde vragen",
+"Meer rekentools",
+"Hulp nodig in de meterkast?"
+],
+"w": 330,
+"tl": 52,
+"dl": 145
+},
+{
+"s": "thuisbatterij-keuzehulp",
+"kw": "keuzehulp thuisbatterij",
+"score": 93,
+"fail": [
+"kH2"
+],
+"t": "Keuzehulp thuisbatterij: stel uw batterij samen | Van Asch",
+"d": "Keuzehulp thuisbatterij: beantwoord 6 korte vragen en zie direct welk merk, hoeveel kWh en wat de batterij in uw huis doet. Offerte met één klik.",
+"h1": "Keuzehulp thuisbatterij",
+"h2": [
+"",
+"Liever zelf samenstellen?",
+"Zo werkt uw batterij. Kwartier voor kwartier.",
+"Liever eerst lezen?"
+],
+"w": 752,
+"tl": 58,
+"dl": 145
+},
+{
+"s": "elektricien-hoevelaken",
+"kw": "Elektricien Hoevelaken",
+"score": 67,
+"fail": [
+"kDesc",
+"kH1",
+"kFirst",
+"kH2",
+"kAlt"
+],
+"t": "Elektricien Hoevelaken | 24/7 storingsdienst | Van Asch",
+"d": "Elektricien in Hoevelaken? Van Asch zit om de hoek in Amersfoort: groepenkast, keuken, thuisbatterij en elektra. Vaste prijs vooraf, storing 24/7.",
+"h1": "Elektricien in Hoevelaken",
+"h2": [
+"Wat wij doen in Hoevelaken",
+"Woningen in Hoevelaken",
+"Uw elektricien voor Hoevelaken",
+"Thuisbatterij installateur voor Hoevelaken",
+"Vragen over elektra in Hoevelaken",
+"Elektricien nodig in Hoevelaken?"
+],
+"w": 430,
+"tl": 55,
+"dl": 146
+}
+]

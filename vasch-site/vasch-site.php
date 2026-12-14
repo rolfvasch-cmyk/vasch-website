@@ -48,7 +48,7 @@ function vasch_fill($s) {
         '{{U}}' => vasch_base(),
         '{{REST}}' => esc_url(rest_url('vasch/v1/aanvraag')),
         '{{SOCIAL}}' => vasch_social_html(),
-        '"{{SAMEAS}}"' => wp_json_encode(array_values(array_map(function ($l) { return $l[1]; }, vasch_social_links())), JSON_UNESCAPED_SLASHES),
+        '"{{SAMEAS}}"' => wp_json_encode(array_merge(['https://www.google.com/maps?cid=9886393264014528068'], array_values(array_map(function ($l) { return $l[1]; }, vasch_social_links()))), JSON_UNESCAPED_SLASHES),
     ]);
 }
 /* ---------- social media (in te vullen onder Instellingen > Van Asch website) ---------- */

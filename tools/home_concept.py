@@ -9,6 +9,10 @@ CS = os.path.join(R, 'assets', 'style.css')
 U, T = '{{U}}', '{{T}}'
 ARW = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 PH = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>'
+IC_SH = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>'
+IC_TL = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>'
+IC_EU = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>'
+IC_CL = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
 OK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
 idx = open(os.path.join(C, 'index.html'), encoding='utf-8').read()
 rv = re.search(r'<section class="rv">.*?</section>', idx, re.S).group(0)
@@ -51,8 +55,11 @@ H = (f'<section class="hc-hero hc-hero--bp"><div class="c hc-hero-in hc-bp-g"><d
  '</div><ul class="hc-trust c"><li><b>NEN 1010</b> en <b>NEN 3140</b></li><li><b>VCA</b>-gecertificeerd</li><li><b>24/7</b> storingsdienst</li><li><b>Vaste prijs</b> vooraf</li></ul></section>\n'
  f'<section class="hc-quick"><div class="c hc-qg">{qk}</div></section>\n'
  f'<section class="hc-sec hc-stat"><div class="c"><p class="hc-big">Van Asch Elektrotechniek is het elektrotechnisch installatiebedrijf uit Amersfoort voor woningen, bedrijven, VvE\'s en de bouw. <span>Van één groepenkast tot de complete installatie van een pand.</span></p>'
- '<ul class="hc-sg"><li><b>24/7</b><span>Storingsdienst, dag en nacht bereikbaar</span></li><li><b>1 werkdag</b><span>Meestal binnen 1 werkdag reactie op uw aanvraag</span></li><li><b>3</b><span>Keurmerken: NEN 1010, NEN 3140 en VCA</span></li><li><b>4,9</b><span>Google-score uit 77 reviews*</span></li></ul>'
- '<p class="hc-fn">* Reviews van onze installaties via zusterbedrijf Laadpuntsnel.</p></div></section>\n'
+f'<ul class="hc-vw"><li><span class="hc-vi">{IC_SH}</span><b>Veilig</b><p>Alles volgens NEN 1010 en NEN 3140, doorgemeten en vastgelegd bij oplevering.</p></li>'
+ f'<li><span class="hc-vi">{IC_TL}</span><b>Vakkundig</b><p>Eigen gecertificeerde monteurs die hun vak verstaan, van woning tot bedrijfspand.</p></li>'
+ f'<li><span class="hc-vi">{IC_EU}</span><b>Duidelijk</b><p>Een vaste prijs vooraf. U weet precies wat er gebeurt en wat het kost.</p></li>'
+ f'<li><span class="hc-vi">{IC_CL}</span><b>Bereikbaar</b><p>Storingsdienst 24/7 en meestal binnen 1 werkdag reactie op uw aanvraag.</p></li></ul>'
+ f'<div class="hc-cert"><span>Gecertificeerd</span><img src="{T}/img/keur/vca.png" alt="VCA gecertificeerd" loading="lazy"><img src="{T}/img/keur/nen-1010.png" alt="Werkt volgens NEN 1010" loading="lazy"><img src="{T}/img/keur/nen-3140.png" alt="Werkt volgens NEN 3140" loading="lazy"></div></div></section>\n'
  f'<section class="hc-sec"><div class="c"><div class="hc-head"><div><p class="hc-k">Onze disciplines</p><h2>Alle elektrotechniek onder één dak</h2></div><a class="hc-link" href="{U}/diensten/">Alle diensten {ARW}</a></div><div class="hc-dg">{dis}</div></div></section>\n'
  f'<section class="hc-sec hc-sec--g"><div class="c hc-about"><div class="hc-about-img"><img src="{T}/img/team-bus.webp" alt="Monteurs van Van Asch Elektrotechniek in de bedrijfsbus" loading="lazy"></div>'
  '<div><p class="hc-k">Over Van Asch</p><h2>Eigen monteurs. Eigen bussen. Vaste prijs vooraf.</h2>'
@@ -159,13 +166,15 @@ CSS = r'''/* hc */.page-hc main{background:#fff}
 /* hc: stat */
 .hc-stat{padding-top:120px}
 .hc-big{margin:0 0 72px;max-width:1080px;font-size:clamp(26px,2.9vw,42px);line-height:1.25;letter-spacing:-.02em;font-weight:700;color:#0b2c22}.hc-big span{color:#8a9893}
-.hc-sg{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #dfe6e3}
-.hc-sg li{padding:30px 28px 0 0;border-right:1px solid #dfe6e3;margin-right:28px}.hc-sg li:last-child{border-right:0;margin-right:0}
-.hc-sg b{display:block;white-space:nowrap;font-size:clamp(40px,4.4vw,68px);line-height:1;letter-spacing:-.05em;color:#0b2c22}.hc-sg span{display:block;margin-top:12px;color:#56655f;max-width:220px;line-height:1.5}
-.hc-fn{margin:22px 0 0;font-size:13px;color:#8a9893}
+.hc-vw{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #dfe6e3}
+.hc-vw li{padding:34px 30px 0 0;margin-right:30px;border-right:1px solid #dfe6e3}.hc-vw li:last-child{border-right:0;margin-right:0}
+.hc-vi{display:grid;place-items:center;width:52px;height:52px;border-radius:4px;background:#0b2c22;color:#f2b200;margin-bottom:20px}.hc-vi .ic{width:26px;height:26px}
+.hc-vw b{display:block;font-size:24px;letter-spacing:-.02em;color:#0b2c22}.hc-vw p{margin:10px 0 0;color:#56655f;line-height:1.6}
+.hc-cert{display:flex;align-items:center;gap:36px;flex-wrap:wrap;margin-top:56px;padding-top:30px;border-top:1px solid #dfe6e3}.hc-cert span{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8a9893}.hc-cert img{height:46px;width:auto}
+@media(max-width:1000px){.hc-vw{grid-template-columns:repeat(2,1fr);row-gap:34px}.hc-vw li:nth-child(2){border-right:0;margin-right:0}}
+@media(max-width:640px){.hc-vw{grid-template-columns:1fr}.hc-vw li{border-right:0;margin-right:0;padding:26px 0 0}.hc-vw li+li{border-top:1px solid #dfe6e3}.hc-cert{gap:22px}.hc-cert img{height:38px}}
 .page-hc .rv{background:#f4f6f5}
-@media(max-width:1000px){.hc-sg{grid-template-columns:repeat(2,1fr);row-gap:30px}.hc-sg li:nth-child(2){border-right:0;margin-right:0}}
-@media(max-width:640px){.hc-hero-in{padding-top:120px}.hc-stat{padding-top:80px}.hc-big{margin-bottom:44px}.hc-sg li{padding-top:22px}}
+@media(max-width:640px){.hc-hero-in{padding-top:120px}.hc-stat{padding-top:80px}.hc-big{margin-bottom:44px}}
 /* hc: bouwtekening */
 .hc-hero--bp{background:radial-gradient(60% 70% at 75% 45%,rgba(29,107,85,.45) 0,rgba(7,28,21,0) 70%),#071c15}
 .hc-hero--bp::before{display:none}

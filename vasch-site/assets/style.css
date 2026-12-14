@@ -3809,13 +3809,15 @@ html.js-rv .tbx-sz.in .tbx-bat i{transform:scaleY(1)}
 /* hc: stat */
 .hc-stat{padding-top:120px}
 .hc-big{margin:0 0 72px;max-width:1080px;font-size:clamp(26px,2.9vw,42px);line-height:1.25;letter-spacing:-.02em;font-weight:700;color:#0b2c22}.hc-big span{color:#8a9893}
-.hc-sg{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #dfe6e3}
-.hc-sg li{padding:30px 28px 0 0;border-right:1px solid #dfe6e3;margin-right:28px}.hc-sg li:last-child{border-right:0;margin-right:0}
-.hc-sg b{display:block;white-space:nowrap;font-size:clamp(40px,4.4vw,68px);line-height:1;letter-spacing:-.05em;color:#0b2c22}.hc-sg span{display:block;margin-top:12px;color:#56655f;max-width:220px;line-height:1.5}
-.hc-fn{margin:22px 0 0;font-size:13px;color:#8a9893}
+.hc-vw{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #dfe6e3}
+.hc-vw li{padding:34px 30px 0 0;margin-right:30px;border-right:1px solid #dfe6e3}.hc-vw li:last-child{border-right:0;margin-right:0}
+.hc-vi{display:grid;place-items:center;width:52px;height:52px;border-radius:4px;background:#0b2c22;color:#f2b200;margin-bottom:20px}.hc-vi .ic{width:26px;height:26px}
+.hc-vw b{display:block;font-size:24px;letter-spacing:-.02em;color:#0b2c22}.hc-vw p{margin:10px 0 0;color:#56655f;line-height:1.6}
+.hc-cert{display:flex;align-items:center;gap:36px;flex-wrap:wrap;margin-top:56px;padding-top:30px;border-top:1px solid #dfe6e3}.hc-cert span{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8a9893}.hc-cert img{height:46px;width:auto}
+@media(max-width:1000px){.hc-vw{grid-template-columns:repeat(2,1fr);row-gap:34px}.hc-vw li:nth-child(2){border-right:0;margin-right:0}}
+@media(max-width:640px){.hc-vw{grid-template-columns:1fr}.hc-vw li{border-right:0;margin-right:0;padding:26px 0 0}.hc-vw li+li{border-top:1px solid #dfe6e3}.hc-cert{gap:22px}.hc-cert img{height:38px}}
 .page-hc .rv{background:#f4f6f5}
-@media(max-width:1000px){.hc-sg{grid-template-columns:repeat(2,1fr);row-gap:30px}.hc-sg li:nth-child(2){border-right:0;margin-right:0}}
-@media(max-width:640px){.hc-hero-in{padding-top:120px}.hc-stat{padding-top:80px}.hc-big{margin-bottom:44px}.hc-sg li{padding-top:22px}}
+@media(max-width:640px){.hc-hero-in{padding-top:120px}.hc-stat{padding-top:80px}.hc-big{margin-bottom:44px}}
 /* hc: bouwtekening */
 .hc-hero--bp{background:radial-gradient(60% 70% at 75% 45%,rgba(29,107,85,.45) 0,rgba(7,28,21,0) 70%),#071c15}
 .hc-hero--bp::before{display:none}

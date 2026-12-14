@@ -112,14 +112,14 @@
 "d": "Alarmsysteem of camerabeveiliging laten plaatsen voor woning of bedrijf. Wij adviseren, installeren en koppelen aan uw telefoon. Vaste prijs vooraf.",
 "h1": "Alarmsysteem en camerabeveiliging laten installeren",
 "h2": [
+"Welk alarmsysteem past bij u?",
 "Waar wij u mee helpen",
 "Advies of een offerte?",
 "Zo werken wij",
 "Veelgestelde vragen over een alarmsysteem",
-"Ook interessant",
-"Beveiliging nodig?"
+"Ook interessant"
 ],
-"w": 335,
+"w": 446,
 "tl": 59,
 "dl": 148
 },
@@ -2727,7 +2727,7 @@
 "Twee kasten, 20 groepen",
 "Woning gestript, nieuwe leidingen"
 ],
-"w": 835,
+"w": 841,
 "tl": 55,
 "dl": 148
 },
@@ -3342,12 +3342,13 @@
 "d": "Groepen berekenen: bereken hoeveel groepen uw meterkast nodig heeft voor verlichting, stopcontacten en apparaten als inductie, warmtepomp, laadpaal.",
 "h1": "Groepen berekenen: hoeveel groepen heeft uw meterkast nodig?",
 "h2": [
+"Groepen berekenen in de praktijk",
 "Zo werkt groepen berekenen",
 "Veelgestelde vragen",
 "Meer rekentools",
 "Hulp nodig in de meterkast?"
 ],
-"w": 333,
+"w": 440,
 "tl": 46,
 "dl": 148
 },

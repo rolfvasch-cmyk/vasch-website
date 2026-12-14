@@ -287,6 +287,24 @@ if 'id="pj-intro"' not in h:
     h = h[:i] + ('<section class="x-sec x-sec--tight" id="pj-intro"><div class="c"><h2>Recente projecten in Amersfoort en omgeving</h2><p>Een greep uit ons eigen werk: '
                  'nieuwe groepenkasten, keukens die wij van sloop tot schilderwerk voorbereidden, verlichting, thuisbatterijen en installaties voor bedrijven. Alle foto\'s zijn van onze eigen monteurs.</p></div></section>') + h[i:]
     wr(s, h)
+EXTRA = {
+ 'beveiliging': ('Welk alarmsysteem past bij u?', 'Een alarmsysteem voor een woning is meestal draadloos: een centrale, bewegingsmelders, deur- en raamcontacten en een sirene, die u met een app op uw telefoon bedient. Voor een bedrijfspand kiest u vaak een bedraad systeem met doormelding naar een meldkamer, eventueel met camerabeveiliging en toegangscontrole. Wij kijken eerst samen naar uw pand, uw gewoonten en wat de verzekeraar vraagt. Daarna adviseren wij een systeem dat past, plaatsen wij alles netjes en leggen wij uit hoe u het gebruikt. Camera\'s plaatsen wij zo dat u ziet wat nodig is, zonder de buren in beeld. U krijgt vooraf een vaste prijs en weet precies wat er geplaatst wordt.'),
+ 'groepen-berekenen': ('Groepen berekenen in de praktijk', 'Bij groepen berekenen tellen wij niet alleen het aantal ruimtes, maar vooral de zware apparaten. Een inductiekookplaat, oven, vaatwasser, wasmachine, droger, warmtepomp, airco en laadpaal krijgen elk een eigen groep. Voor verlichting en stopcontacten rekenen wij met meerdere ruimtes per groep, zolang de belasting laag blijft. Een gemiddelde woning komt zo al snel op acht tot twaalf groepen, met ruimte over voor later. Twijfelt u of uw huidige groepenkast genoeg groepen heeft? Stuur ons een foto van uw meterkast en een lijst van uw apparaten, dan rekenen wij het voor u na en vertellen wij of uitbreiden kan of vervangen slimmer is.'),
+}
+for s, (kop, tekst) in EXTRA.items():
+    h = rd(s)
+    if f'>{kop}</h2>' in h: continue
+    i = h.rfind('</section>') + len('</section>')
+    j = h.rfind('</section>', 0, i - 12); j = h.rfind('</section>', 0, j) if False else j
+    blok = f'<section class="x-sec x-sec--tight"><div class="c"><h2>{kop}</h2><p>{tekst}</p></div></section>'
+    k = h.find('<section', h.find('</section>') + 10)
+    h = h[:k] + blok + h[k:] if k > 0 else h + blok
+    wr(s, h)
+s = 'projecten'; h = rd(s)
+if 'pj-intro' in h and 'seo-fig' not in h[h.index('pj-intro'):h.index('pj-intro') + 2000]:
+    w, hh = Image.open(os.path.join(IMG, 'p/groepenkast-uitgebreid.webp')).size
+    h = h.replace('Alle foto\'s zijn van onze eigen monteurs.</p>', 'Alle foto\'s zijn van onze eigen monteurs.</p>' + f'<figure class="seo-fig"><img src="{{{{T}}}}/img/p/groepenkast-uitgebreid.webp" alt="Projecten van Van Asch Elektrotechniek: uitgebreide groepenkast" width="{w}" height="{hh}" loading="lazy" decoding="async"><figcaption>Eigen werk van Van Asch Elektrotechniek</figcaption></figure>', 1)
+    wr(s, h)
 s = 'privacyverklaring'; h = rd(s)
 if '>Wie wij zijn</h2>' in h: h = h.replace('>Wie wij zijn</h2>', '>Wie wij zijn en waarom deze privacyverklaring</h2>', 1); wr(s, h)
 

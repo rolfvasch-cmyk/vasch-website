@@ -94,7 +94,7 @@ CSS = '''/* menu5 */.hd.h2 .h2-c{position:relative}.h2-nav>.h2-it--dv{position:s
 .h2-mtg b{display:block;font-size:16px}.h2-mtg small{display:block;font-size:13px;color:#5d6b66;line-height:1.3}
 .h2-mt .h2-mtl{padding:8px 0 8px 76px!important;font-size:15px}
 .h2-mob .h2-chk{margin:14px 0 4px}
-body.page-hc .hd.h2:not(.sc) .h2-st2{color:#fff;border-color:rgba(255,255,255,.35)}body.page-hc .hd.h2:not(.sc) .h2-st2 .h2-st-dot{background:#ff6b5e}
+body.page-hc .hd.h2:not(.hdw) .h2-st2{color:#fff;border-color:rgba(255,255,255,.35)}body.page-hc .hd.h2:not(.hdw) .h2-st2 .h2-st-dot{background:#ff6b5e}
 @media (max-width:1180px){.h2-st2{display:none}.mt-g{gap:12px}}
 '''
 t = open(CS, encoding='utf-8').read()

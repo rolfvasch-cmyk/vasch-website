@@ -75,7 +75,7 @@ f'<ul class="hc-vw"><li><span class="hc-vi">{IC_SH}</span><b>Veilig</b><p>Alles 
  + faq + '\n' +
  f'<section class="hc-cta"><div class="c"><div><p class="hc-k">Klaar om te beginnen?</p><h2>Vraag een vrijblijvende offerte aan.</h2><p>Meestal binnen 1 werkdag reactie, met een vaste prijs vooraf.</p></div>'
  f'<div class="hc-act"><a class="hc-btn hc-btn--y" href="{U}/offerte/">Offerte aanvragen {ARW}</a><a class="hc-btn hc-btn--w" href="tel:+31853039293">{PH} 085 303 92 93</a></div></div></section>\n'
- '<script>(function(){var h=document.querySelector(".h2");if(!h)return;function f(){h.classList.toggle("sc",scrollY>40)}f();addEventListener("scroll",f,{passive:true});var v=document.querySelector(".hc-hero-bg");if(v&&matchMedia("(prefers-reduced-motion:reduce)").matches){v.removeAttribute("autoplay");v.pause()}})()</script>\n')
+ '<script>(function(){var h=document.querySelector(".h2");if(!h)return;var hero=document.querySelector(".hc-hero"),q=0;function f(){q=0;var y=scrollY,past=hero?hero.getBoundingClientRect().bottom<=h.offsetHeight+1:y>40;h.classList.toggle("hdw",past);h.classList.toggle("dk",!past&&y>8)}f();addEventListener("scroll",function(){if(!q){q=1;requestAnimationFrame(f)}},{passive:true});addEventListener("resize",f);var v=document.querySelector(".hc-hero-bg");if(v&&matchMedia("(prefers-reduced-motion:reduce)").matches){v.removeAttribute("autoplay");v.pause()}})()</script>\n')
 open(os.path.join(C, 'home-concept.html'), 'w', encoding='utf-8').write(H)
 m = json.load(open(os.path.join(C, 'manifest.json'), encoding='utf-8'))
 m['home-concept'] = {'title': 'Concept homepage | Van Asch Elektrotechniek', 'desc': 'Testpagina', 'ld': '', 'bodycls': 'page-hc', 'scripts': [], 'focus': ''}
@@ -155,10 +155,10 @@ CSS = r'''/* hc */.page-hc main{background:#fff}
 .hc-st{grid-template-columns:1fr;gap:22px}.hc-br .c{gap:18px}.hc-br li{font-size:17px}.hc-btn{height:52px;padding:0 20px}}
 /* hc: kop */
 .page-hc .hd.h2{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom:1px solid rgba(255,255,255,.14);transition:background .3s,border-color .3s,box-shadow .3s}
-.page-hc .hd.h2:not(.sc) .logo img{filter:brightness(0) invert(1)}
-.page-hc .hd.h2:not(.sc) .h2-nav>.h2-it>.h2-a,.page-hc .hd.h2:not(.sc) .h2-nav>.h2-it>a,.page-hc .hd.h2:not(.sc) .h2-sec a,.page-hc .hd.h2:not(.sc) .h2-tel,.page-hc .hd.h2:not(.sc) .h2-burger{color:#fff;border-color:rgba(255,255,255,.35)}
-.page-hc .hd.h2:not(.sc) .h2-burger span{background:#fff}.page-hc .hd.h2:not(.sc) .h2-burger,.page-hc .hd.h2:not(.sc) .h2-tel{background:transparent!important;border-color:rgba(255,255,255,.35)!important;color:#fff!important}.page-hc .hd.h2:not(.sc) .h2-burger b,.page-hc .hd.h2:not(.sc) .h2-tel .ic,.page-hc .hd.h2:not(.sc) .h2-tel span{color:#fff!important;stroke:#fff}.page-hc .hd.h2:not(.sc) .h2-sec a{border-color:rgba(255,255,255,.25)}
-.page-hc .hd.h2.sc{background:#fff;border-bottom-color:#e3ebe7;box-shadow:0 8px 30px rgba(5,20,15,.08)}
+.page-hc .hd.h2:not(.hdw) .logo img{filter:brightness(0) invert(1)}
+.page-hc .hd.h2:not(.hdw) .h2-nav>.h2-it>.h2-a,.page-hc .hd.h2:not(.hdw) .h2-nav>.h2-it>a,.page-hc .hd.h2:not(.hdw) .h2-sec a,.page-hc .hd.h2:not(.hdw) .h2-tel,.page-hc .hd.h2:not(.hdw) .h2-burger{color:#fff;border-color:rgba(255,255,255,.35)}
+.page-hc .hd.h2:not(.hdw) .h2-burger span{background:#fff}.page-hc .hd.h2:not(.hdw) .h2-burger,.page-hc .hd.h2:not(.hdw) .h2-tel{background:transparent!important;border-color:rgba(255,255,255,.35)!important;color:#fff!important}.page-hc .hd.h2:not(.hdw) .h2-burger b,.page-hc .hd.h2:not(.hdw) .h2-tel .ic,.page-hc .hd.h2:not(.hdw) .h2-tel span{color:#fff!important;stroke:#fff}.page-hc .hd.h2:not(.hdw) .h2-sec a{border-color:rgba(255,255,255,.25)}
+.page-hc .hd.h2.hdw{background:#fff;border-bottom-color:#e3ebe7;box-shadow:0 8px 30px rgba(5,20,15,.08)}
 .page-hc .hd.h2:has(.h2-burger[aria-expanded=true]){background:#fff}.page-hc .hd.h2:has(.h2-burger[aria-expanded=true]) .logo img{filter:none}
 .hc-hero{min-height:100svh}
 .hc-hero-in{padding-top:160px}

@@ -111,3 +111,4 @@
 - Kopbalk slanker: desktop 70 px (logo 36), mobiel 58 px (logo 28), kleinere knoppen.
 - Telefoon echt op 90%: inline script zet viewport op width=schermbreedte/0.9 (iOS negeert initial-scale<1).
 - Menu in 5 items (tools/menu5.py, draait na tb_menu3/seo_research_apply): Diensten (mega-menu 4 kolommen: Meterkast en groepen, Elektra in en om huis, Keukens, Zakelijk + zoekveld + Gratis checks) · Thuisbatterij · Projecten · Over ons (Over Van Asch, Werkwijze, Werkgebied, Kennisbank) · Contact. Rechts: Storing 24/7, telefoon, Offerte. Mobiel zelfde opbouw.
+- 14 dec (3): homepage-kop vloeiend (tools/hc_header.py): transparant → donkergroen glas boven de hero → wit pas na de hero, 0,35 s overgang. Fout gevonden: kop-klasse "sc" botste met de kaartstijl .sc (rand, radius, 28px padding) waardoor de witte kop dik en rond versprong; hernoemd naar "hdw".

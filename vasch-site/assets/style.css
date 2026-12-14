@@ -3798,10 +3798,10 @@ html.js-rv .tbx-sz.in .tbx-bat i{transform:scaleY(1)}
 .hc-st{grid-template-columns:1fr;gap:22px}.hc-br .c{gap:18px}.hc-br li{font-size:17px}.hc-btn{height:52px;padding:0 20px}}
 /* hc: kop */
 .page-hc .hd.h2{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom:1px solid rgba(255,255,255,.14);transition:background .3s,border-color .3s,box-shadow .3s}
-.page-hc .hd.h2:not(.sc) .logo img{filter:brightness(0) invert(1)}
-.page-hc .hd.h2:not(.sc) .h2-nav>.h2-it>.h2-a,.page-hc .hd.h2:not(.sc) .h2-nav>.h2-it>a,.page-hc .hd.h2:not(.sc) .h2-sec a,.page-hc .hd.h2:not(.sc) .h2-tel,.page-hc .hd.h2:not(.sc) .h2-burger{color:#fff;border-color:rgba(255,255,255,.35)}
-.page-hc .hd.h2:not(.sc) .h2-burger span{background:#fff}.page-hc .hd.h2:not(.sc) .h2-burger,.page-hc .hd.h2:not(.sc) .h2-tel{background:transparent!important;border-color:rgba(255,255,255,.35)!important;color:#fff!important}.page-hc .hd.h2:not(.sc) .h2-burger b,.page-hc .hd.h2:not(.sc) .h2-tel .ic,.page-hc .hd.h2:not(.sc) .h2-tel span{color:#fff!important;stroke:#fff}.page-hc .hd.h2:not(.sc) .h2-sec a{border-color:rgba(255,255,255,.25)}
-.page-hc .hd.h2.sc{background:#fff;border-bottom-color:#e3ebe7;box-shadow:0 8px 30px rgba(5,20,15,.08)}
+.page-hc .hd.h2:not(.hdw) .logo img{filter:brightness(0) invert(1)}
+.page-hc .hd.h2:not(.hdw) .h2-nav>.h2-it>.h2-a,.page-hc .hd.h2:not(.hdw) .h2-nav>.h2-it>a,.page-hc .hd.h2:not(.hdw) .h2-sec a,.page-hc .hd.h2:not(.hdw) .h2-tel,.page-hc .hd.h2:not(.hdw) .h2-burger{color:#fff;border-color:rgba(255,255,255,.35)}
+.page-hc .hd.h2:not(.hdw) .h2-burger span{background:#fff}.page-hc .hd.h2:not(.hdw) .h2-burger,.page-hc .hd.h2:not(.hdw) .h2-tel{background:transparent!important;border-color:rgba(255,255,255,.35)!important;color:#fff!important}.page-hc .hd.h2:not(.hdw) .h2-burger b,.page-hc .hd.h2:not(.hdw) .h2-tel .ic,.page-hc .hd.h2:not(.hdw) .h2-tel span{color:#fff!important;stroke:#fff}.page-hc .hd.h2:not(.hdw) .h2-sec a{border-color:rgba(255,255,255,.25)}
+.page-hc .hd.h2.hdw{background:#fff;border-bottom-color:#e3ebe7;box-shadow:0 8px 30px rgba(5,20,15,.08)}
 .page-hc .hd.h2:has(.h2-burger[aria-expanded=true]){background:#fff}.page-hc .hd.h2:has(.h2-burger[aria-expanded=true]) .logo img{filter:none}
 .hc-hero{min-height:100svh}
 .hc-hero-in{padding-top:160px}
@@ -3875,7 +3875,7 @@ html.js-rv .tbx-sz.in .tbx-bat i{transform:scaleY(1)}
 .h2-mtg b{display:block;font-size:16px}.h2-mtg small{display:block;font-size:13px;color:#5d6b66;line-height:1.3}
 .h2-mt .h2-mtl{padding:8px 0 8px 76px!important;font-size:15px}
 .h2-mob .h2-chk{margin:14px 0 4px}
-body.page-hc .hd.h2:not(.sc) .h2-st2{color:#fff;border-color:rgba(255,255,255,.35)}body.page-hc .hd.h2:not(.sc) .h2-st2 .h2-st-dot{background:#ff6b5e}
+body.page-hc .hd.h2:not(.hdw) .h2-st2{color:#fff;border-color:rgba(255,255,255,.35)}body.page-hc .hd.h2:not(.hdw) .h2-st2 .h2-st-dot{background:#ff6b5e}
 @media (max-width:1180px){.h2-st2{display:none}.mt-g{gap:12px}}
 /* fgbp */.f-gbp{display:inline-block;margin-top:8px;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:inherit}
 /* ofsnel */.of-snel{margin:10px 0 0;font-size:15.5px}.of-snel a{font-weight:700;color:#1b6b4f;text-underline-offset:3px}#terugbellen{scroll-margin-top:90px}
@@ -3883,3 +3883,7 @@ body.page-hc .hd.h2:not(.sc) .h2-st2{color:#fff;border-color:rgba(255,255,255,.3
 .stick3 .btn{padding:0 8px;min-height:46px;font-size:15px;gap:6px;white-space:nowrap}.stick3 .btn svg{width:18px;height:18px;flex:none}
 .page-of2 .stick.stick3,body.page-sd .stick.stick3{grid-template-columns:1fr 1fr}
 .stick3 .st-wa{color:#128c4a;border-color:#bfe8cf}.wa{display:none!important}body.h2-open .stick3{display:none}}
+/* hchdr */.page-hc .hd.h2{transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease,backdrop-filter .35s ease}
+.page-hc .hd.h2 .logo img,.page-hc .hd.h2 .h2-a,.page-hc .hd.h2 .h2-nav a,.page-hc .hd.h2 .h2-tel,.page-hc .hd.h2 .h2-tel span,.page-hc .hd.h2 .h2-tel .ic,.page-hc .hd.h2 .h2-burger,.page-hc .hd.h2 .h2-burger b,.page-hc .hd.h2 .h2-burger span,.page-hc .hd.h2 .h2-st2,.page-hc .hd.h2 .h2-a svg{transition:color .35s ease,background-color .35s ease,border-color .35s ease,filter .35s ease,stroke .35s ease}
+.page-hc .hd.h2.dk{background:rgba(7,28,21,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom-color:rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+@media (prefers-reduced-motion:reduce){.page-hc .hd.h2,.page-hc .hd.h2 *{transition:none!important}}

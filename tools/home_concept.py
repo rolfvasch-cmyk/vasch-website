@@ -1,6 +1,8 @@
 """Concept nieuwe homepage 'groot elektrabedrijf' (Rolf 13 dec). Testpagina /home-concept/ (noindex, niet in sitemap/menu).
 Echte foto's, strak raster, weinig kleur, geen tekeningen. Na akkoord wordt dit de homepage."""
-import json, re, os
+import json, re, os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+import hc_blueprint
 R = os.path.join(os.path.dirname(__file__), '..', 'vasch-site')
 C = os.path.join(R, 'content')
 CS = os.path.join(R, 'assets', 'style.css')
@@ -41,10 +43,11 @@ CHIPS = ['Amersfoort', 'Hoogland', 'Leusden', 'Soest', 'Baarn', 'Nijkerk', 'Hoev
 def pslug(n): return '' if n == 'Amersfoort' else 'elektricien-' + n.lower().replace(' ', '-')
 chips = ''.join(f'<a href="{U}/{pslug(n)}{"/" if pslug(n) else ""}">{n}</a>' for n in CHIPS)
 
-H = (f'<section class="hc-hero"><video class="hc-hero-bg" autoplay muted loop playsinline preload="metadata" poster="{T}/img/hero-werk.webp" aria-hidden="true" tabindex="-1"><source src="{T}/img/hero-werk.mp4" type="video/mp4"></video><div class="c hc-hero-in">'
+H = (f'<section class="hc-hero hc-hero--bp"><div class="c hc-hero-in hc-bp-g"><div class="hc-bp-t">'
  '<h1><span class="hc-eb">Elektricien in Amersfoort</span>Elektrotechniek voor woning, bedrijf en bouw.</h1>'
  '<p class="hc-lead">Van Asch Elektrotechniek is een gecertificeerd installatiebedrijf uit Amersfoort. Eigen monteurs, een vaste prijs vooraf en dag en nacht bereikbaar.</p>'
- f'<div class="hc-act"><a class="hc-btn hc-btn--y" href="{U}/offerte/">Offerte aanvragen {ARW}</a><a class="hc-btn hc-btn--w" href="tel:+31853039293">{PH} 085 303 92 93</a></div>'
+ f'<div class="hc-act"><a class="hc-btn hc-btn--y" href="{U}/offerte/">Offerte aanvragen {ARW}</a><a class="hc-btn hc-btn--w" href="tel:+31853039293">{PH} 085 303 92 93</a></div></div>'
+ f'<div class="hc-bp-v">{hc_blueprint.svg()}</div>'
  '</div><ul class="hc-trust c"><li><b>NEN 1010</b> en <b>NEN 3140</b></li><li><b>VCA</b>-gecertificeerd</li><li><b>24/7</b> storingsdienst</li><li><b>Vaste prijs</b> vooraf</li></ul></section>\n'
  f'<section class="hc-quick"><div class="c hc-qg">{qk}</div></section>\n'
  f'<section class="hc-sec hc-stat"><div class="c"><p class="hc-big">Van Asch Elektrotechniek is het elektrotechnisch installatiebedrijf uit Amersfoort voor woningen, bedrijven, VvE\'s en de bouw. <span>Van één groepenkast tot de complete installatie van een pand.</span></p>'
@@ -163,8 +166,17 @@ CSS = r'''/* hc */.page-hc main{background:#fff}
 .page-hc .rv{background:#f4f6f5}
 @media(max-width:1000px){.hc-sg{grid-template-columns:repeat(2,1fr);row-gap:30px}.hc-sg li:nth-child(2){border-right:0;margin-right:0}}
 @media(max-width:640px){.hc-hero-in{padding-top:120px}.hc-stat{padding-top:80px}.hc-big{margin-bottom:44px}.hc-sg li{padding-top:22px}}
+/* hc: bouwtekening */
+.hc-hero--bp{background:radial-gradient(60% 70% at 75% 45%,rgba(29,107,85,.45) 0,rgba(7,28,21,0) 70%),#071c15}
+.hc-hero--bp::before{display:none}
+.hc-bp-g{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:48px;align-items:center;flex:1}
+.hc-bp-g .hc-hero h1,.hc-bp-t h1{font-size:clamp(40px,4.8vw,76px)}
+.hc-bp-v{position:relative;margin-right:-4vw}
+@media(max-width:1000px){.hc-bp-g{grid-template-columns:minmax(0,1fr);gap:20px}.hc-bp-v{order:-1;margin:0 -8px}}
+@media(max-width:640px){.hc-hero--bp{min-height:0}.hc-hero--bp .hc-hero-in{padding-top:96px}}
 '''
 t = open(CS, encoding='utf-8').read()
 t = re.sub(r'\n/\* hc \*/.*?(?=\n/\* [a-z0-9]+ \*/|\n/\* =====|\Z)', '', t, flags=re.S)
-open(CS, 'w', encoding='utf-8').write(t.rstrip('\n') + '\n' + CSS)
+t = re.sub(r'\n/\* hcb \*/.*?(?=\n/\* [a-z0-9]+ \*/|\n/\* =====|\Z)', '', t, flags=re.S)
+open(CS, 'w', encoding='utf-8').write(t.rstrip('\n') + '\n' + CSS + hc_blueprint.CSS)
 print('ok')

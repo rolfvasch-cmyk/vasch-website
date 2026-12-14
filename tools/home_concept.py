@@ -41,12 +41,15 @@ CHIPS = ['Amersfoort', 'Hoogland', 'Leusden', 'Soest', 'Baarn', 'Nijkerk', 'Hoev
 def pslug(n): return '' if n == 'Amersfoort' else 'elektricien-' + n.lower().replace(' ', '-')
 chips = ''.join(f'<a href="{U}/{pslug(n)}{"/" if pslug(n) else ""}">{n}</a>' for n in CHIPS)
 
-H = (f'<section class="hc-hero"><img class="hc-hero-bg" src="{T}/img/p/meterruimte-vve.webp" alt="" fetchpriority="high"><div class="c hc-hero-in">'
+H = (f'<section class="hc-hero"><video class="hc-hero-bg" autoplay muted loop playsinline preload="metadata" poster="{T}/img/hero-werk.webp" aria-hidden="true" tabindex="-1"><source src="{T}/img/hero-werk.mp4" type="video/mp4"></video><div class="c hc-hero-in">'
  '<h1><span class="hc-eb">Elektricien in Amersfoort</span>Elektrotechniek voor woning, bedrijf en bouw.</h1>'
  '<p class="hc-lead">Van Asch Elektrotechniek is een gecertificeerd installatiebedrijf uit Amersfoort. Eigen monteurs, een vaste prijs vooraf en dag en nacht bereikbaar.</p>'
  f'<div class="hc-act"><a class="hc-btn hc-btn--y" href="{U}/offerte/">Offerte aanvragen {ARW}</a><a class="hc-btn hc-btn--w" href="tel:+31853039293">{PH} 085 303 92 93</a></div>'
  '</div><ul class="hc-trust c"><li><b>NEN 1010</b> en <b>NEN 3140</b></li><li><b>VCA</b>-gecertificeerd</li><li><b>24/7</b> storingsdienst</li><li><b>Vaste prijs</b> vooraf</li></ul></section>\n'
  f'<section class="hc-quick"><div class="c hc-qg">{qk}</div></section>\n'
+ f'<section class="hc-sec hc-stat"><div class="c"><p class="hc-big">Van Asch Elektrotechniek is het elektrotechnisch installatiebedrijf uit Amersfoort voor woningen, bedrijven, VvE\'s en de bouw. <span>Van één groepenkast tot de complete installatie van een pand.</span></p>'
+ '<ul class="hc-sg"><li><b>24/7</b><span>Storingsdienst, dag en nacht bereikbaar</span></li><li><b>1</b><span>Aanspreekpunt van opname tot oplevering</span></li><li><b>3</b><span>Keurmerken: NEN 1010, NEN 3140 en VCA</span></li><li><b>4,9</b><span>Google-score uit 77 reviews*</span></li></ul>'
+ '<p class="hc-fn">* Reviews van onze installaties via zusterbedrijf Laadpuntsnel.</p></div></section>\n'
  f'<section class="hc-sec"><div class="c"><div class="hc-head"><div><p class="hc-k">Onze disciplines</p><h2>Alle elektrotechniek onder één dak</h2></div><a class="hc-link" href="{U}/diensten/">Alle diensten {ARW}</a></div><div class="hc-dg">{dis}</div></div></section>\n'
  f'<section class="hc-sec hc-sec--g"><div class="c hc-about"><div class="hc-about-img"><img src="{T}/img/team-bus.webp" alt="Monteurs van Van Asch Elektrotechniek in de bedrijfsbus" loading="lazy"></div>'
  '<div><p class="hc-k">Over Van Asch</p><h2>Eigen monteurs. Eigen bussen. Eén aanspreekpunt.</h2>'
@@ -61,7 +64,8 @@ H = (f'<section class="hc-hero"><img class="hc-hero-bg" src="{T}/img/p/meterruim
  f'<section class="hc-sec hc-sec--g"><div class="c hc-area"><div><p class="hc-k">Werkgebied</p><h2>Elektricien in Amersfoort en Midden-Nederland</h2><p>Ons bedrijf zit aan het Bitterkruid in Amersfoort. Daardoor zijn wij snel in elke wijk, van de Binnenstad tot Vathorst, en in de plaatsen eromheen.</p></div><div class="hc-chips">{chips}<a href="{U}/werkgebied/">Heel het werkgebied {ARW}</a></div></div></section>\n'
  + faq + '\n' +
  f'<section class="hc-cta"><div class="c"><div><p class="hc-k">Klaar om te beginnen?</p><h2>Vraag een vrijblijvende offerte aan.</h2><p>Meestal binnen 1 werkdag reactie, met een vaste prijs vooraf.</p></div>'
- f'<div class="hc-act"><a class="hc-btn hc-btn--y" href="{U}/offerte/">Offerte aanvragen {ARW}</a><a class="hc-btn hc-btn--w" href="tel:+31853039293">{PH} 085 303 92 93</a></div></div></section>\n')
+ f'<div class="hc-act"><a class="hc-btn hc-btn--y" href="{U}/offerte/">Offerte aanvragen {ARW}</a><a class="hc-btn hc-btn--w" href="tel:+31853039293">{PH} 085 303 92 93</a></div></div></section>\n'
+ '<script>(function(){var h=document.querySelector(".h2");if(!h)return;function f(){h.classList.toggle("sc",scrollY>40)}f();addEventListener("scroll",f,{passive:true});var v=document.querySelector(".hc-hero-bg");if(v&&matchMedia("(prefers-reduced-motion:reduce)").matches){v.removeAttribute("autoplay");v.pause()}})()</script>\n')
 open(os.path.join(C, 'home-concept.html'), 'w', encoding='utf-8').write(H)
 m = json.load(open(os.path.join(C, 'manifest.json'), encoding='utf-8'))
 m['home-concept'] = {'title': 'Concept homepage | Van Asch Elektrotechniek', 'desc': 'Testpagina', 'ld': '', 'bodycls': 'page-hc', 'scripts': [], 'focus': ''}
@@ -139,6 +143,26 @@ CSS = r'''/* hc */.page-hc main{background:#fff}
 .hc-dg{grid-template-columns:1fr;gap:12px}.hc-dc{aspect-ratio:16/10}.hc-wg{grid-template-columns:1fr}.hc-wc{border-right:0;margin-right:0;border-bottom:1px solid rgba(255,255,255,.12);padding:24px 0}
 .hc-pg{grid-template-columns:1fr 1fr;grid-template-rows:220px 160px 160px}.hc-pf--l{grid-column:1/3;grid-row:auto}.hc-pf:nth-child(5){display:none}
 .hc-st{grid-template-columns:1fr;gap:22px}.hc-br .c{gap:18px}.hc-br li{font-size:17px}.hc-btn{height:52px;padding:0 20px}}
+/* hc: kop */
+.page-hc .hd.h2{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom:1px solid rgba(255,255,255,.14);transition:background .3s,border-color .3s,box-shadow .3s}
+.page-hc .hd.h2:not(.sc) .logo img{filter:brightness(0) invert(1)}
+.page-hc .hd.h2:not(.sc) .h2-nav>.h2-it>.h2-a,.page-hc .hd.h2:not(.sc) .h2-nav>.h2-it>a,.page-hc .hd.h2:not(.sc) .h2-sec a,.page-hc .hd.h2:not(.sc) .h2-tel,.page-hc .hd.h2:not(.sc) .h2-burger{color:#fff;border-color:rgba(255,255,255,.35)}
+.page-hc .hd.h2:not(.sc) .h2-burger span{background:#fff}.page-hc .hd.h2:not(.sc) .h2-burger,.page-hc .hd.h2:not(.sc) .h2-tel{background:transparent!important;border-color:rgba(255,255,255,.35)!important;color:#fff!important}.page-hc .hd.h2:not(.sc) .h2-burger b,.page-hc .hd.h2:not(.sc) .h2-tel .ic,.page-hc .hd.h2:not(.sc) .h2-tel span{color:#fff!important;stroke:#fff}.page-hc .hd.h2:not(.sc) .h2-sec a{border-color:rgba(255,255,255,.25)}
+.page-hc .hd.h2.sc{background:#fff;border-bottom-color:#e3ebe7;box-shadow:0 8px 30px rgba(5,20,15,.08)}
+.page-hc .hd.h2:has(.h2-burger[aria-expanded=true]){background:#fff}.page-hc .hd.h2:has(.h2-burger[aria-expanded=true]) .logo img{filter:none}
+.hc-hero{min-height:100svh}
+.hc-hero-in{padding-top:160px}
+.hc-hero h1{font-size:clamp(44px,6.6vw,96px)}
+/* hc: stat */
+.hc-stat{padding-top:120px}
+.hc-big{margin:0 0 72px;max-width:1080px;font-size:clamp(26px,2.9vw,42px);line-height:1.25;letter-spacing:-.02em;font-weight:700;color:#0b2c22}.hc-big span{color:#8a9893}
+.hc-sg{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #dfe6e3}
+.hc-sg li{padding:30px 28px 0 0;border-right:1px solid #dfe6e3;margin-right:28px}.hc-sg li:last-child{border-right:0;margin-right:0}
+.hc-sg b{display:block;font-size:clamp(48px,5vw,76px);line-height:1;letter-spacing:-.05em;color:#0b2c22}.hc-sg span{display:block;margin-top:12px;color:#56655f;max-width:220px;line-height:1.5}
+.hc-fn{margin:22px 0 0;font-size:13px;color:#8a9893}
+.page-hc .rv{background:#f4f6f5}
+@media(max-width:1000px){.hc-sg{grid-template-columns:repeat(2,1fr);row-gap:30px}.hc-sg li:nth-child(2){border-right:0;margin-right:0}}
+@media(max-width:640px){.hc-hero-in{padding-top:120px}.hc-stat{padding-top:80px}.hc-big{margin-bottom:44px}.hc-sg li{padding-top:22px}}
 '''
 t = open(CS, encoding='utf-8').read()
 t = re.sub(r'\n/\* hc \*/.*?(?=\n/\* [a-z0-9]+ \*/|\n/\* =====|\Z)', '', t, flags=re.S)

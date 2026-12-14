@@ -3879,11 +3879,11 @@ body.page-hc .hd.h2:not(.hdw) .h2-st2{color:#fff;border-color:rgba(255,255,255,.
 @media (max-width:1180px){.h2-st2{display:none}.mt-g{gap:12px}}
 /* fgbp */.f-gbp{display:inline-block;margin-top:8px;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:inherit}
 /* ofsnel */.of-snel{margin:10px 0 0;font-size:15.5px}.of-snel a{font-weight:700;color:#1b6b4f;text-underline-offset:3px}#terugbellen{scroll-margin-top:90px}
-/* mbar3 */@media (max-width:640px){.stick.stick3{grid-template-columns:1fr 1fr 1.15fr;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
-.stick3 .btn{padding:0 8px;min-height:46px;font-size:15px;gap:6px;white-space:nowrap}.stick3 .btn svg{width:18px;height:18px;flex:none}
-.page-of2 .stick.stick3,body.page-sd .stick.stick3{grid-template-columns:1fr 1fr}
-.stick3 .st-wa{color:#128c4a;border-color:#bfe8cf}.wa{display:none!important}body.h2-open .stick3{display:none}}
 /* hchdr */.page-hc .hd.h2{transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease,backdrop-filter .35s ease}
 .page-hc .hd.h2 .logo img,.page-hc .hd.h2 .h2-a,.page-hc .hd.h2 .h2-nav a,.page-hc .hd.h2 .h2-tel,.page-hc .hd.h2 .h2-tel span,.page-hc .hd.h2 .h2-tel .ic,.page-hc .hd.h2 .h2-burger,.page-hc .hd.h2 .h2-burger b,.page-hc .hd.h2 .h2-burger span,.page-hc .hd.h2 .h2-st2,.page-hc .hd.h2 .h2-a svg{transition:color .35s ease,background-color .35s ease,border-color .35s ease,filter .35s ease,stroke .35s ease}
 .page-hc .hd.h2.dk{background:rgba(7,28,21,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom-color:rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.18)}
 @media (prefers-reduced-motion:reduce){.page-hc .hd.h2,.page-hc .hd.h2 *{transition:none!important}}
+/* mbar3 */@media (max-width:640px){.stick.stick3{grid-template-columns:1fr 1.4fr;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.stick3 .btn{padding:0 8px;min-height:46px;font-size:15px;gap:6px;white-space:nowrap}.stick3 .btn svg{width:18px;height:18px;flex:none}
+.page-of2 .stick.stick3,body.page-sd .stick.stick3{grid-template-columns:1fr}
+.stick3 .st-wa{color:#128c4a;border-color:#bfe8cf}body.h2-open .stick3{display:none}}

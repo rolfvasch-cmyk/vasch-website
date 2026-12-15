@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261215.0600
+ * Version: 2.20261215.1212
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '325dc8ba');
+define('VASCH_VER', '9dd7aab4');
 
 /* www.vasch.nl -> vasch.nl (301), zodat Google één versie van de site ziet */
 add_action('init', function () {
@@ -533,8 +533,9 @@ add_filter('body_class', function ($c) {
 function vasch_sitemap() {
     header('Content-Type: application/xml; charset=UTF-8');
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-    $d = gmdate('Y-m-d', filemtime(VASCH_DIR . '/content/manifest.json'));
+    $d0 = gmdate('Y-m-d', filemtime(VASCH_DIR . '/content/manifest.json')); $lm = vasch_lastmods();
     foreach (array_keys(vasch_manifest()) as $s) {
+        $d = isset($lm[$s]['d']) ? $lm[$s]['d'] : $d0;
         if ($s === 'bedankt' || $s === 'home-concept') continue;
         $pr = $s === '' ? '1.0' : (strpos($s, 'elektricien-') === 0 || strpos($s, 'kennisbank-') === 0 ? '0.7' : '0.8');
         echo '<url><loc>' . esc_url(vasch_url($s)) . '</loc><lastmod>' . $d . '</lastmod><priority>' . $pr . "</priority></url>\n";
@@ -578,6 +579,23 @@ function vasch_llms_txt() {
     foreach ($g as $h => $rows) if ($rows) $o .= '## ' . ($h === 'Kennisbank' ? 'Optional' : $h) . "\n\n" . implode("\n", $rows) . "\n\n";
     return $o;
 }
+/* echte wijzigingsdatum per pagina (tools/lastmod.py) */
+function vasch_lastmods() {
+    static $lm = null; if ($lm !== null) return $lm;
+    $f = VASCH_DIR . '/content/lastmod.json';
+    $lm = file_exists($f) ? (json_decode(file_get_contents($f), true) ?: []) : [];
+    return $lm;
+}
+/* na een plugin-update alleen de inhoudelijk gewijzigde pagina's melden bij IndexNow */
+add_action('admin_init', function () {
+    if (get_option('vasch_lm_ver') === VASCH_VER) return;
+    update_option('vasch_lm_ver', VASCH_VER, false);
+    $cur = []; foreach (vasch_lastmods() as $s => $v) $cur[$s] = $v['h'];
+    $prev = get_option('vasch_lm_prev'); update_option('vasch_lm_prev', $cur, false);
+    if (!is_array($prev) || !$prev) return;
+    $u = []; foreach ($cur as $s => $h) if (!isset($prev[$s]) || $prev[$s] !== $h) if ($s !== 'bedankt') $u[] = vasch_url($s);
+    if ($u) { $u[] = home_url('/sitemap.xml'); update_option('vasch_lm_gemeld', wp_date('d-m-Y H:i') . ': ' . implode(' ', $u), false); vasch_indexnow($u); }
+});
 function vasch_sitemap_urls() {
     $u = [];
     foreach (array_keys(vasch_manifest()) as $s) if ($s !== 'bedankt' && $s !== 'home-concept') $u[] = vasch_url($s);

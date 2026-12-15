@@ -7,6 +7,8 @@ Pas dus de bestanden in vasch-site/ aan en draai daarna: python3 repack.py
 import datetime, glob, hashlib, os, re, zipfile
 
 REPO = os.path.dirname(os.path.abspath(__file__))
+import subprocess, sys
+subprocess.run([sys.executable, os.path.join(REPO, 'tools', 'lastmod.py')], check=True)  # echte <lastmod> per pagina
 OUT = os.path.join(REPO, 'vasch-site')
 PHP = os.path.join(OUT, 'vasch-site.php')
 

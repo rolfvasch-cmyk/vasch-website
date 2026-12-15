@@ -27,7 +27,7 @@
   "title": "Elektricien voor bedrijven en bedrijfspanden | Van Asch",
   "desc": "Elektricien voor bedrijven: elektrotechnische installaties voor kantoor, bedrijfspand of winkel. Aanleg, onderhoud, NEN 3140-inspectie en storingen 24/7.",
   "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Service\", \"name\": \"Zakelijk\", \"serviceType\": \"Zakelijk\", \"provider\": {\"@id\": \"{{U}}/#org\"}, \"areaServed\": [\"Amersfoort\", \"Hoogland\", \"Leusden\", \"Soest\", \"Baarn\", \"Bunschoten-Spakenburg\", \"Woudenberg\", \"Nijkerk\", \"Eemnes\", \"Utrecht\", \"Zeist\", \"De Bilt\", \"Bunnik\", \"Houten\", \"Nieuwegein\", \"Utrechtse Heuvelrug\", \"Veenendaal\", \"Scherpenzeel\", \"Barneveld\"], \"url\": \"{{U}}/bedrijfsinstallaties/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Werken jullie ook buiten kantoortijd?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, als dat voor uw bedrijf beter uitkomt plannen wij werk vroeg, laat of in het weekend.\"}}, {\"@type\": \"Question\", \"name\": \"Bieden jullie een onderhoudscontract?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Wij maken graag afspraken over periodieke controle en onderhoud. Vraag naar de mogelijkheden.\"}}, {\"@type\": \"Question\", \"name\": \"Doen jullie ook NEN 3140-inspecties?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, inclusief rapport en herstel van gebreken.\"}}, {\"@type\": \"Question\", \"name\": \"Voor welke bedrijven werken jullie?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Kantoren, winkels, horeca, praktijken, werkplaatsen, VvE's en aannemers in Midden-Nederland.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Diensten\", \"item\": \"{{U}}/diensten/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Zakelijk\", \"item\": \"{{U}}/bedrijfsinstallaties/\"}]}]}",
-  "bodycls": "page-ds2",
+  "bodycls": "page-ds2 zk",
   "scripts": [],
   "focus": "elektricien voor bedrijven"
  },
@@ -35,7 +35,7 @@
   "title": "Elektrotechnisch onderhoud voor VvE en bedrijven | Van Asch",
   "desc": "Elektrotechnisch onderhoud en technisch beheer voor VvE's, vastgoedbeheerders en bedrijven: meterruimtes, verlichting, inspectie en storingen 24/7.",
   "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Service\", \"name\": \"Beheer en onderhoud\", \"serviceType\": \"Beheer en onderhoud\", \"provider\": {\"@id\": \"{{U}}/#org\"}, \"areaServed\": [\"Amersfoort\", \"Hoogland\", \"Leusden\", \"Soest\", \"Baarn\", \"Bunschoten-Spakenburg\", \"Woudenberg\", \"Nijkerk\", \"Eemnes\", \"Utrecht\", \"Zeist\", \"De Bilt\", \"Bunnik\", \"Houten\", \"Nieuwegein\", \"Utrechtse Heuvelrug\", \"Veenendaal\", \"Scherpenzeel\", \"Barneveld\"], \"url\": \"{{U}}/beheer-onderhoud/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Voor wie is dit bedoeld?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Voor bedrijven, VvE's en vastgoedbeheerders met één of meer panden.\"}}, {\"@type\": \"Question\", \"name\": \"Is de storingsdienst inbegrepen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Wij maken vooraf afspraken over bereikbaarheid en tarieven bij storingen.\"}}, {\"@type\": \"Question\", \"name\": \"Doen jullie ook NEN 3140?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. De periodieke inspectie nemen wij mee in het onderhoud.\"}}, {\"@type\": \"Question\", \"name\": \"Werken jullie ook voor VvE's?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Voor VvE's beheren wij de installatie van gemeenschappelijke ruimtes en meterkasten.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Diensten\", \"item\": \"{{U}}/diensten/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Beheer en onderhoud\", \"item\": \"{{U}}/beheer-onderhoud/\"}]}]}",
-  "bodycls": "page-ds2",
+  "bodycls": "page-ds2 zk",
   "scripts": [],
   "focus": "elektrotechnisch onderhoud"
  },
@@ -43,7 +43,7 @@
   "title": "Alarmsysteem en camerabeveiliging laten plaatsen | Van Asch",
   "desc": "Alarmsysteem of camerabeveiliging laten plaatsen voor woning of bedrijf. Wij adviseren, installeren en koppelen aan uw telefoon. Vaste prijs vooraf.",
   "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Service\", \"name\": \"Beveiliging\", \"serviceType\": \"Beveiliging\", \"provider\": {\"@id\": \"{{U}}/#org\"}, \"areaServed\": [\"Amersfoort\", \"Hoogland\", \"Leusden\", \"Soest\", \"Baarn\", \"Bunschoten-Spakenburg\", \"Woudenberg\", \"Nijkerk\", \"Eemnes\", \"Utrecht\", \"Zeist\", \"De Bilt\", \"Bunnik\", \"Houten\", \"Nieuwegein\", \"Utrechtse Heuvelrug\", \"Veenendaal\", \"Scherpenzeel\", \"Barneveld\"], \"url\": \"{{U}}/beveiliging/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is dit ook voor bedrijven?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Wij beveiligen woningen en bedrijfspanden.\"}}, {\"@type\": \"Question\", \"name\": \"Kan ik de camera's op mijn telefoon bekijken?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Bij de meeste systemen wel. Wij stellen het samen met u in.\"}}, {\"@type\": \"Question\", \"name\": \"Leggen jullie de kabels netjes weg?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Waar het kan gaan kabels door wand of plafond, anders in nette goten.\"}}, {\"@type\": \"Question\", \"name\": \"Doen jullie ook onderhoud?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Wij controleren en breiden systemen uit wanneer dat nodig is.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Diensten\", \"item\": \"{{U}}/diensten/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Beveiliging\", \"item\": \"{{U}}/beveiliging/\"}]}]}",
-  "bodycls": "page-ds2",
+  "bodycls": "page-ds2 zk",
   "scripts": [],
   "focus": "alarmsysteem"
  },
@@ -1031,7 +1031,7 @@
   "title": "Keukenvoorbereiding voor keukenzaken | Van Asch",
   "desc": "Voor keukenzaken en keukenmonteurs: wij doen het voorwerk bij uw klanten. Sloop, elektra, water, stucwerk en schilderwerk volgens uw leidingschema.",
   "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Article\", \"headline\": \"Voor keukenzaken en keukenmonteurs\", \"author\": {\"@id\": \"{{U}}/#org\"}, \"publisher\": {\"@id\": \"{{U}}/#org\"}, \"mainEntityOfPage\": \"{{U}}/keukenzaken/\", \"inLanguage\": \"nl-NL\"}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Keuken voorbereiden\", \"item\": \"{{U}}/keuken-voorbereiden/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Voor keukenzaken\", \"item\": \"{{U}}/keukenzaken/\"}]}]}",
-  "bodycls": "page-kv",
+  "bodycls": "page-kv zk",
   "scripts": [],
   "focus": "keukenzaken"
  },
@@ -1057,7 +1057,7 @@
   "title": "NEN 3140-inspectie voor bedrijven | Van Asch",
   "desc": "NEN 3140-inspectie voor uw bedrijf: wij keuren de elektrische installatie en arbeidsmiddelen, met rapport en advies. Ook Scios Scope 8 en 10.",
   "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Service\", \"name\": \"NEN 3140-inspectie\", \"serviceType\": \"NEN 3140-inspectie\", \"provider\": {\"@id\": \"{{U}}/#org\"}, \"areaServed\": [\"Amersfoort\", \"Hoogland\", \"Leusden\", \"Soest\", \"Baarn\", \"Bunschoten-Spakenburg\", \"Woudenberg\", \"Nijkerk\", \"Eemnes\", \"Utrecht\", \"Zeist\", \"De Bilt\", \"Bunnik\", \"Houten\", \"Nieuwegein\", \"Utrechtse Heuvelrug\", \"Veenendaal\", \"Scherpenzeel\", \"Barneveld\"], \"url\": \"{{U}}/nen-3140-inspectie/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is een NEN 3140-inspectie verplicht?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Werkgevers moeten de veiligheid van hun installatie aantonen. Een NEN 3140-inspectie is daarvoor de gangbare methode.\"}}, {\"@type\": \"Question\", \"name\": \"Wat is het verschil met een Scope 10-inspectie?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Een Scope 10-inspectie is een specifieke inspectie op brandrisico's, vaak gevraagd door verzekeraars. NEN 3140 gaat over de veiligheid van de installatie en arbeidsmiddelen in het algemeen.\"}}, {\"@type\": \"Question\", \"name\": \"Moet de stroom eraf tijdens de inspectie?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Een deel van de metingen kan onder spanning. Waar de stroom eraf moet, plannen wij dat vooraf met u.\"}}, {\"@type\": \"Question\", \"name\": \"Krijg ik een rapport?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja, met alle bevindingen, metingen en een voorstel voor herstel.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Diensten\", \"item\": \"{{U}}/diensten/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"NEN 3140-inspectie\", \"item\": \"{{U}}/nen-3140-inspectie/\"}]}]}",
-  "bodycls": "page-ds2",
+  "bodycls": "page-ds2 zk",
   "scripts": [],
   "focus": "NEN 3140-inspectie"
  },
@@ -1065,7 +1065,7 @@
   "title": "Elektricien voor aannemers: nieuwbouw en renovatie",
   "desc": "Elektricien voor aannemers en bouwbedrijven: complete elektra bij nieuwbouw en renovatie, volgens tekening, planning en NEN 1010. Eén vast aanspreekpunt.",
   "ld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Service\", \"name\": \"Nieuwbouw en renovatie\", \"serviceType\": \"Nieuwbouw en renovatie\", \"provider\": {\"@id\": \"{{U}}/#org\"}, \"areaServed\": [\"Amersfoort\", \"Hoogland\", \"Leusden\", \"Soest\", \"Baarn\", \"Bunschoten-Spakenburg\", \"Woudenberg\", \"Nijkerk\", \"Eemnes\", \"Utrecht\", \"Zeist\", \"De Bilt\", \"Bunnik\", \"Houten\", \"Nieuwegein\", \"Utrechtse Heuvelrug\", \"Veenendaal\", \"Scherpenzeel\", \"Barneveld\"], \"url\": \"{{U}}/nieuwbouw-renovatie/\"}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Werken jullie voor aannemers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Wij werken voor aannemers en bouwbedrijven in Midden-Nederland, als vaste partner voor de elektra.\"}}, {\"@type\": \"Question\", \"name\": \"Kunnen jullie de netbeheerder regelen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Wij adviseren welke aansluiting u nodig heeft en helpen bij de aanvraag.\"}}, {\"@type\": \"Question\", \"name\": \"Doen jullie ook kleine renovaties?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Ook een aanbouw, zolder of badkamer is welkom.\"}}, {\"@type\": \"Question\", \"name\": \"Hoe snel kunnen jullie starten?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dat hangt af van de planning. Neem vroeg contact op, dan reserveren wij tijd.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"{{U}}/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Diensten\", \"item\": \"{{U}}/diensten/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Nieuwbouw en renovatie\", \"item\": \"{{U}}/nieuwbouw-renovatie/\"}]}]}",
-  "bodycls": "page-ds2",
+  "bodycls": "page-ds2 zk",
   "scripts": [],
   "focus": "elektricien voor aannemers"
  },
@@ -1399,5 +1399,13 @@
   "bodycls": "page-hc hc2",
   "scripts": [],
   "focus": "elektricien Amersfoort"
+ },
+ "zakelijk": {
+  "title": "Zakelijk: elektrotechniek voor bedrijven | Van Asch",
+  "desc": "Zakelijk: elektrotechniek voor bedrijven, VvE's en aannemers in Amersfoort en Midden-Nederland. Aanleg, NEN 3140-inspecties, beheer en storingsdienst 24/7.",
+  "ld": "{\"@context\": \"https://schema.org\", \"@type\": \"Service\", \"name\": \"Zakelijke elektrotechniek\", \"serviceType\": \"Elektrotechnische installaties voor bedrijven\", \"provider\": {\"@type\": \"Electrician\", \"name\": \"Van Asch Elektrotechniek\", \"telephone\": \"+31332022455\", \"url\": \"{{U}}/\"}, \"areaServed\": [\"Amersfoort\", \"Utrecht\", \"Midden-Nederland\"], \"url\": \"{{U}}/zakelijk/\"}",
+  "bodycls": "zk",
+  "scripts": [],
+  "focus": "zakelijk"
  }
 }

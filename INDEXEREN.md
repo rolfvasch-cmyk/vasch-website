@@ -8,7 +8,11 @@ Stand GSC 7 dec: 163 geïndexeerd, 63 niet (52 "Gecrawld, momenteel niet geïnde
 _15 dec 18:30: ronde gedaan (10 aangevraagd, quotum op bij de 11e). Quotum loopt ~24 uur na de eerste aanvraag vol, dus volgende ronde 16 dec na 18:45._
 _Werkwijze 15 dec: tab 1280x900 emuleren (resize_window), zoekbalk op (400,20) in 800-frame; eerst lege plek (520,500) klikken; knop INDEXERING AANVRAGEN zat op (712,233); Sluiten op (530,323); wachten tot de geïnspecteerde URL in de pagina staat._
 _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's worden met 301 doorgestuurd en hoeven niet meer aangevraagd._
-### Dag 7 (16 dec, na 18:45) EERST: rest van dag 6
+### Dag 7 (16 dec, na 18:45) EERST: zakelijke kant (nieuw 16 dec), dan rest van dag 6
+- zakelijk (nieuwe zakelijke voorpagina; 16 dec 00:15 quotum overschreden)
+- elektricien-bedrijven-amersfoort (nu zakelijk)
+- nen-3140-inspectie
+- keukenzaken
 - groepenkast-uitbreiden (15 dec: quotum overschreden bij deze; nieuwe interne links)
 - salderen-stopt-berekenen (titel/H2)
 - thuisbatterij-terugverdientijd-berekenen (titel)
@@ -115,3 +119,5 @@ _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's wor
 - keuken-voorbereiden
 - inductiekookplaat-aansluiten
 - stopcontacten
+
+- 16 dec 00:15: sitemap opnieuw ingediend (gelezen, succesvol, 207 ontdekte pagina's). Indexering aanvragen: quotum overschreden tot ±18:30.

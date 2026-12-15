@@ -5,19 +5,11 @@ Search Console (eigenschap https://vasch.nl/), ~11 aanvragen per dag, het quotum
 Stand GSC 7 dec: 163 geïndexeerd, 63 niet (52 "Gecrawld, momenteel niet geïndexeerd").
 
 ## Wachtrij (volgorde = prioriteit)
-_15 dec 11:20: ronde niet gedaan, ingebouwde browser offline (desktop-app niet bereikbaar). Dag 6 schuift naar 16 dec._
+_15 dec 18:30: ronde gedaan (10 aangevraagd, quotum op bij de 11e). Quotum loopt ~24 uur na de eerste aanvraag vol, dus volgende ronde 16 dec na 18:45._
+_Werkwijze 15 dec: tab 1280x900 emuleren (resize_window), zoekbalk op (400,20) in 800-frame; eerst lege plek (520,500) klikken; knop INDEXERING AANVRAGEN zat op (712,233); Sluiten op (530,323); wachten tot de geïnspecteerde URL in de pagina staat._
 _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's worden met 301 doorgestuurd en hoeven niet meer aangevraagd._
-### Dag 6 (15 dec) EERST: pagina's die 14 dec inhoudelijk veranderden
-- thuisbatterij-amersfoort (15 dec: regioblok per plaats, nieuwe titel)
-- thuisbatterij (15 dec: kop formaten en kosten)
-- elektrotechnische-installaties (14 dec: quotum overschreden bij deze)
-- beheer-onderhoud
-- nieuwbouw-renovatie
-- offerte
-- bedrijfsinstallaties (14 dec avond: nieuwe H1)
-- keuken-voorbereiden (nieuwe H1)
-- inductiekookplaat-aansluiten (titel)
-- stopcontacten (H1)
+### Dag 7 (16 dec, na 18:45) EERST: rest van dag 6
+- groepenkast-uitbreiden (15 dec: quotum overschreden bij deze; nieuwe interne links)
 - salderen-stopt-berekenen (titel/H2)
 - thuisbatterij-terugverdientijd-berekenen (titel)
 - kennisbank-thuisbatterij-hoeveel-kwh (H1)
@@ -111,3 +103,15 @@ _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's wor
 - HTML-sitemap /sitemap/ in de footer: elke pagina is vanaf elke pagina in 2 klikken bereikbaar.
 - Interne links vanuit pagina's die al geïndexeerd zijn (menu, footer, hub, gerelateerde artikelen).
 - Backlinks en Bedrijfsprofiel: Google indexeert sneller bij een site met meer vertrouwen.
+
+### Gedaan 15 dec
+- thuisbatterij-amersfoort
+- thuisbatterij
+- elektrotechnische-installaties
+- beheer-onderhoud
+- nieuwbouw-renovatie
+- offerte
+- bedrijfsinstallaties
+- keuken-voorbereiden
+- inductiekookplaat-aansluiten
+- stopcontacten

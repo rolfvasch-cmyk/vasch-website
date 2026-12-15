@@ -20,6 +20,7 @@ RGBA = {'11,44,34': '15,35,64', '7,28,21': '9,20,38', '7,29,22': '9,20,38', '22,
         '20,81,63': '27,63,110', '29,107,85': '35,92,158', '63,220,154': '90,169,255', '11,61,44': '19,48,90', '14,42,33': '13,32,56'}
 def ic(d): return f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{d}</svg>'
 ARR = ic('<path d="M5 12h14M13 6l6 6-6 6"/>')
+CK = ic('<path d="M5 12.5l4.5 4.5L19 7"/>')
 
 # ---------- palet genereren ----------
 def zakpal(css):
@@ -74,14 +75,17 @@ def img(f):
     w, h = Image.open(os.path.join(IMG, f)).size; return w, h
 D = [('bedrijfsinstallaties', 'p/verdeelkast-bedrijf.webp', 'Bedrijfsinstallaties', 'Kantoor, winkel, praktijk of werkplaats.'),
      ('nieuwbouw-renovatie', 'p/nieuwbouw-leidingen.webp', 'Nieuwbouw en renovatie', 'Complete elektra voor aannemers en ontwikkelaars.'),
-     ('beheer-onderhoud', 'p/meterruimte-vve.webp', 'Beheer en onderhoud', 'Vast aanspreekpunt voor uw panden.'),
+     ('beheer-onderhoud', 'p/meterruimte-vve.webp', 'Vastgoedbeheer en onderhoud', 'Technisch beheer voor eigenaren, beheerders en VvE\'s.'),
      ('nen-3140-inspectie', 'p/groepenkast-nieuw-3fase.webp', 'NEN 3140-inspectie', 'Keuring met rapport voor verzekeraar en Arbo.'),
+     ('storingen', 'p/groepenkast-abb-detail.webp', 'Storingsdienst 24/7', 'Valt er iets stil, dan zijn wij er snel.'),
+     ('https://laadpuntsnel.nl', 'p/tussenmeters-vve.webp', 'Laadpalen en onderhoud', 'Laadpleinen en wagenpark via ons zusterbedrijf Laadpuntsnel.'),
      ('beveiliging', 'p/verdeelkast-vve.webp', 'Alarm en camera', 'Beveiliging voor pand en terrein.'),
      ('keukenzaken', 'p/keuken-klaar-1.webp', 'Voor keukenzaken', 'Elektra en leidingwerk bij uw keukenmontage.')]
 dg = ''
 for n, (s, f, t, sub) in enumerate(D, 1):
     w, h = img(f)
-    dg += (f'<a class="hc-dc" href="{U}/{s}/"><img width="{w}" height="{h}" src="{{{{T}}}}/img/{f}" alt="{t}: zakelijk door Van Asch Elektrotechniek" loading="lazy">'
+    href = s if s.startswith('http') else f'{U}/{s}/'
+    dg += (f'<a class="hc-dc" href="{href}"><img width="{w}" height="{h}" src="{{{{T}}}}/img/{f}" alt="{t}: zakelijk door Van Asch Elektrotechniek" loading="lazy">'
            f'<span class="hc-dc-n">{n:02d}</span><span class="hc-dc-t"><b>{t}</b><small>{sub}</small></span><span class="hc-dc-a">{ARR}</span></a>')
 VW = [('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>', 'NEN 1010 en NEN 3140', 'Aanleg volgens NEN 1010, inspecties volgens NEN 3140, met rapport.'),
       ('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 015.5 5"/>', 'Eigen monteurs', 'Geen onderaannemers: onze eigen VCA-gecertificeerde mensen.'),
@@ -106,6 +110,10 @@ H = f'''<section class="x-hero zk-hero"><div class="c x-hg">
 <div class="x-img"><img width="{hw}" height="{hh}" src="{{{{T}}}}/img/{hero_img}" alt="Van Asch Zakelijk: verdeelkast in een bedrijfspand" style="object-position:50% 40%" fetchpriority="high"></div>
 </div></section>
 <section class="hc-sec"><div class="c"><div class="hc-head"><div><p class="hc-k">Zakelijke diensten</p><h2>Wat wij voor bedrijven doen</h2></div></div><div class="hc-dg">{dg}</div></div></section>
+<section class="hc-sec zk-vg"><div class="c zk-vg-g"><div><p class="hc-k">Vastgoed</p><h2>Technisch beheer voor vastgoed</h2>
+<p class="zk-lead">Voor vastgoedeigenaren, beheerders en VvE's zijn wij het vaste aanspreekpunt voor de elektrotechnische installatie van uw panden. Wij kennen de installatie, plannen onderhoud vooruit en zijn er bij storingen, ook buiten kantooruren.</p>
+<a class="hc-btn hc-btn--y" href="{U}/beheer-onderhoud/">Meer over beheer en onderhoud {ARR}</a></div>
+<ul class="zk-vl"><li>{CK}<span><b>Periodieke inspectie</b>NEN 3140-inspecties met rapport per pand.</span></li><li>{CK}<span><b>Onderhoud en herstel</b>Herstelpunten oplossen en onderhoud vooruit plannen.</span></li><li>{CK}<span><b>Storingen 24/7</b>Eén nummer voor al uw panden, dag en nacht.</span></li><li>{CK}<span><b>Meterruimtes en tussenmeters</b>Verdeling en verbruik per unit of woning.</span></li><li>{CK}<span><b>Laadpalen en laadpleinen</b>Installatie en onderhoud via ons zusterbedrijf <a href="https://laadpuntsnel.nl">Laadpuntsnel</a>.</span></li><li>{CK}<span><b>Alles op papier</b>Tekeningen, groepenschema's en meetrapporten per pand.</span></li></ul></div></section>
 <section class="hc-sec hc-sec--g"><div class="c"><div class="hc-head"><div><p class="hc-k">Waarom Van Asch</p><h2>Een vaste partner voor uw pand</h2></div></div><p class="zk-lead">Wij werken voor kantoren, winkels, praktijken, werkplaatsen, VvE's, aannemers en keukenzaken in Amersfoort en heel Midden-Nederland. U heeft één aanspreekpunt voor aanleg, uitbreiding, inspectie en onderhoud. Wij plannen het werk zo dat uw bedrijf zo min mogelijk stilligt, en na oplevering krijgt u alles op papier: tekeningen, groepenschema's en meetrapporten. Zo weet u altijd wat er in uw pand zit en kunt u aantonen dat de installatie veilig is.</p>{vw}</div></section>
 <section class="x-sec pf"><div class="c"><div class="x-head"><h2>Uit ons zakelijke werk</h2><a class="x-headlink" href="{U}/projecten/">Alle projecten</a></div><div class="pf-g">{pf}</div></div></section>
 <section class="hc-sec"><div class="c"><div class="hc-head"><div><p class="hc-k">Werkwijze</p><h2>Zo werken wij zakelijk</h2></div></div><ol class="hc-st"><li><span>01</span><b>Kennismaking</b><p>Wij bekijken het pand, de tekening of het bestek.</p></li><li><span>02</span><b>Offerte</b><p>Een vaste prijs per project, met planning.</p></li><li><span>03</span><b>Uitvoering</b><p>Eigen monteurs, in overleg met uw planning of de aannemer.</p></li><li><span>04</span><b>Oplevering en beheer</b><p>Doorgemeten, gedocumenteerd en daarna onderhoud als u wilt.</p></li></ol></div></section>
@@ -131,6 +139,18 @@ if f'href="{U}/zakelijk/"' not in hh_:
     hh_ = hh_.replace(f'<li><a href="{U}/bedrijfsinstallaties/">Elektrotechnische installaties</a></li>', f'<li><a href="{U}/zakelijk/"><b>Zakelijk: overzicht</b></a></li><li><a href="{U}/bedrijfsinstallaties/">Elektrotechnische installaties</a></li>', 1)
     hh_ = hh_.replace(f'<a href="{U}/bedrijfsinstallaties/">Elektrotechnische installaties</a><a href="{U}/nieuwbouw-renovatie/">', f'<a href="{U}/zakelijk/"><b>Zakelijk: overzicht</b></a><a href="{U}/bedrijfsinstallaties/">Elektrotechnische installaties</a><a href="{U}/nieuwbouw-renovatie/">', 1)
     open(HP, 'w', encoding='utf-8').write(hh_)
+
+# ---------- zakelijke footer ----------
+FP = os.path.join(C, '_footer.html'); f = open(FP, encoding='utf-8').read()
+i = f.index('<div class="f4-g">'); j = f.index('<div><h3>Contact</h3>')
+L = lambda items: '<ul>' + ''.join(f'<li><a href="{h if h.startswith("http") else U + "/" + h + "/"}">{t}</a></li>' for h, t in items) + '</ul>'
+cols = ('<div class="f4-g">'
+  '<div><details class="f4-d" open><summary><h3>Zakelijke diensten</h3></summary>' + L([('zakelijk', 'Zakelijk overzicht'), ('bedrijfsinstallaties', 'Bedrijfsinstallaties'), ('nieuwbouw-renovatie', 'Nieuwbouw en renovatie'), ('beheer-onderhoud', 'Vastgoedbeheer en onderhoud'), ('nen-3140-inspectie', 'NEN 3140-inspectie'), ('beveiliging', 'Alarm en camera'), ('https://laadpuntsnel.nl', 'Laadpalen via Laadpuntsnel')]) + '</details></div>'
+  '<div><details class="f4-d" open><summary><h3>Voor wie</h3></summary>' + L([('bedrijfsinstallaties', 'Bedrijven en kantoren'), ('beheer-onderhoud', "Vastgoed en VvE's"), ('nieuwbouw-renovatie', 'Aannemers en ontwikkelaars'), ('keukenzaken', 'Keukenzaken'), ('elektricien-bedrijven-amersfoort', 'Bedrijven in Amersfoort')]) + '<p class="f4-land"><b>Landelijk actief</b> voor bedrijven, vastgoed en projecten.</p></details></div>'
+  '<div><details class="f4-d" open><summary><h3>Zakelijk contact</h3></summary>' + L([('offerte/?dienst=zakelijk', 'Zakelijke aanvraag'), ('storingen', 'Storing melden 24/7'), ('projecten', 'Projecten'), ('over-ons', 'Over Van Asch'), ('contact', 'Contact')]) + '</details>'
+  '<details class="f4-d" open><summary><h3>Particulier</h3></summary>' + L([('', 'Naar de woningdiensten')]).replace('{{U}}//', '{{U}}/') + '</details></div>\n')
+open(os.path.join(C, '_footer_zk.html'), 'w', encoding='utf-8').write(f[:i] + cols + f[j:])
+
 CSS = """
 /* zakhub */
 .zk-k{display:inline-block;margin:6px 0 10px;padding:6px 12px;border-radius:999px;background:#0f2340;color:#f2b200;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
@@ -141,10 +161,26 @@ CSS = """
 .zk-vi{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:linear-gradient(145deg,#1b3f6e,#0f2340);margin-bottom:18px;box-shadow:0 10px 24px rgba(15,35,64,.25)}
 .zk-vi .ic{width:27px;height:27px;color:#f2b200;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .zk-vw b{display:block;font-size:18px;margin-bottom:6px}.zk-vw p{margin:0;color:#5a6575;font-size:15px}
-.zk .hc-dg{grid-template-columns:repeat(3,1fr)}
-body.zk .x-hero{background:linear-gradient(180deg,#eaf1fa 0%,#f6f9fd 60%,#fff 100%)}
+.zk .hc-dg{grid-template-columns:repeat(4,1fr)}
+.zk .hc-dg .hc-dc{height:auto!important;min-height:0!important;aspect-ratio:4/5}
+.zk .hc-dg .hc-dc-t b{font-size:18px}
+body.zk .x-hero{background:radial-gradient(120% 140% at 85% 0%,#1d4479 0%,#0f2340 55%,#0a1a31 100%);border-bottom:0;color:#fff}
+body.zk .x-hero h1{color:#fff}body.zk .x-hero .x-lead{color:rgba(255,255,255,.8)}body.zk .x-hero .crumb,body.zk .x-hero .crumb a,body.zk .x-hero .crumb span{color:rgba(255,255,255,.65)}
+body.zk .x-hero .x-ticks li{color:#fff}body.zk .x-hero .btn-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}body.zk .x-hero .btn-line:hover{background:#fff;color:#0f2340}
+body.zk .x-hero .btn-line .ic{color:currentColor}body.zk .x-hero .zk-k{background:rgba(242,178,0,.16);border:1px solid rgba(242,178,0,.35)}
+body.zk .x-sec--stone,body.zk .hc-sec--g{background:#eef3fa}
+body.zk .f4{background:#0f2340;color:rgba(255,255,255,.78);border-top:0}body.zk .f4 a{color:#fff}body.zk .f4 h3,body.zk .f4 b,body.zk .f4 summary{color:#fff}
+body.zk .f4 .f4-top p,body.zk .f4 .f4-n,body.zk .f4 address,body.zk .f4 small,body.zk .f4 li{color:rgba(255,255,255,.75)}body.zk .f4 .f4-logo img{filter:brightness(0) invert(1)}
+body.zk .f4 *{border-color:rgba(255,255,255,.14)!important}body.zk .f4 *:not(svg):not(path):not(circle){color:rgba(255,255,255,.75)!important}body.zk .f4 a,body.zk .f4 h3,body.zk .f4 b,body.zk .f4 strong{color:#fff!important}body.zk .f4 img{filter:brightness(0) invert(1);opacity:.9}
+.zk-vg-g{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.zk-vl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.zk-vl li{display:flex;gap:12px;padding:16px;border-radius:16px;background:#eef3fa;font-size:14.5px;color:#4d5766;line-height:1.45}
+.zk-vl li b{display:block;color:#141d2b;font-size:15.5px;margin-bottom:2px}.zk-vl li .ic{flex:none;width:22px;height:22px;color:#235c9e;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.zk-vl a{color:#235c9e;font-weight:700}
+@media(max-width:560px){.zk-vl{grid-template-columns:1fr}}
 body.zk .x-hero .x-img img{box-shadow:0 24px 60px rgba(15,35,64,.18)}
-@media(max-width:900px){.zk-vw{grid-template-columns:1fr 1fr}.zk .hc-dg{grid-template-columns:1fr 1fr}}
+@media(max-width:1100px){.zk .hc-dg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.zk-vw{grid-template-columns:1fr 1fr}.zk-vg-g{grid-template-columns:1fr!important}}
 @media(max-width:520px){.zk-vw{grid-template-columns:1fr}}
 """
 c = open(CSSP, encoding='utf-8').read()

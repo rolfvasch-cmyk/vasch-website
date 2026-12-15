@@ -318,3 +318,6 @@ var g={};E.forEach(function(e){var p=e.parentNode;g[p]=(g[p]||0);e.classList.add
 var io=new IntersectionObserver(function(x){x.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});E.forEach(function(e){io.observe(e)})})();/* /vms */
 /* Belofteblok: ring tekenen bij in beeld */
 (function(){var e=document.querySelector('.hc2-pr');if(!e)return;if(!('IntersectionObserver' in window)){e.classList.add('in');return}var o=new IntersectionObserver(function(x){if(x[0].isIntersecting){e.classList.add('in');o.disconnect()}},{threshold:.35});o.observe(e)})();
+
+/* Veilig/Vakkundig-blok: animatie starten bij in beeld */
+(function(){var e=document.querySelector('.hc-vw2');if(!e)return;if(!('IntersectionObserver' in window)){e.classList.add('in');return}var o=new IntersectionObserver(function(x){if(x[0].isIntersecting){e.classList.add('in');o.disconnect()}},{threshold:.25});o.observe(e)})();

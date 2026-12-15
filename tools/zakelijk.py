@@ -119,12 +119,14 @@ H = f'''<section class="x-hero zk-hero"><div class="c x-hg">
 <section class="hc-sec"><div class="c"><div class="hc-head"><div><p class="hc-k">Werkwijze</p><h2>Zo werken wij zakelijk</h2></div></div><ol class="hc-st"><li><span>01</span><b>Kennismaking</b><p>Wij bekijken het pand, de tekening of het bestek.</p></li><li><span>02</span><b>Offerte</b><p>Een vaste prijs per project, met planning.</p></li><li><span>03</span><b>Uitvoering</b><p>Eigen monteurs, in overleg met uw planning of de aannemer.</p></li><li><span>04</span><b>Oplevering en beheer</b><p>Doorgemeten, gedocumenteerd en daarna onderhoud als u wilt.</p></li></ol></div></section>
 <section class="hc-cta"><div class="c"><div><p class="hc-k">Zakelijk project?</p><h2>Vraag een zakelijke offerte aan.</h2><p>Bedrijfspand, VvE of bouwproject: meestal binnen 1 werkdag reactie.</p></div><div class="hc-act"><a class="hc-btn hc-btn--y" href="{U}/offerte/?dienst=zakelijk">Zakelijke aanvraag {ARR}</a><a class="hc-btn hc-btn--w" href="tel:+31332022455">{PH} 033 202 24 55</a></div></div></section>
 '''
-open(os.path.join(C, 'zakelijk.html'), 'w', encoding='utf-8').write(H)
+_zp = os.path.join(C, 'zakelijk.html')
+if not (os.path.exists(_zp) and 'hc-hero' in open(_zp, encoding='utf-8').read()):  # homepage-variant (zakelijk_home.py) niet overschrijven
+    open(_zp, 'w', encoding='utf-8').write(H)
 MP = os.path.join(C, 'manifest.json'); m = json.load(open(MP, encoding='utf-8'))
 ld = {"@context": "https://schema.org", "@type": "Service", "name": "Zakelijke elektrotechniek", "serviceType": "Elektrotechnische installaties voor bedrijven",
       "provider": {"@type": "Electrician", "name": "Van Asch Elektrotechniek", "telephone": "+31332022455", "url": "{{U}}/"},
       "areaServed": ["Amersfoort", "Utrecht", "Midden-Nederland"], "url": "{{U}}/zakelijk/"}
-m['zakelijk'] = {'title': 'Zakelijk: elektrotechniek voor bedrijven | Van Asch', 'desc': "Zakelijk: elektrotechniek voor bedrijven, VvE's en aannemers in Amersfoort en Midden-Nederland. Aanleg, NEN 3140-inspecties, beheer en storingsdienst 24/7.",
+if 'page-hc' not in m.get('zakelijk', {}).get('bodycls', ''): m['zakelijk'] = {'title': 'Zakelijk: elektrotechniek voor bedrijven | Van Asch', 'desc': "Zakelijk: elektrotechniek voor bedrijven, VvE's en aannemers in Amersfoort en Midden-Nederland. Aanleg, NEN 3140-inspecties, beheer en storingsdienst 24/7.",
                  'ld': json.dumps(ld, ensure_ascii=False), 'bodycls': 'zk', 'scripts': [], 'focus': 'zakelijk'}
 for s in ZAK:
     if s in m:
@@ -161,14 +163,12 @@ CSS = """
 .zk-vi{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:linear-gradient(145deg,#1b3f6e,#0f2340);margin-bottom:18px;box-shadow:0 10px 24px rgba(15,35,64,.25)}
 .zk-vi .ic{width:27px;height:27px;color:#f2b200;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .zk-vw b{display:block;font-size:18px;margin-bottom:6px}.zk-vw p{margin:0;color:#5a6575;font-size:15px}
-.zk .hc-dg{grid-template-columns:repeat(4,1fr)}
-.zk .hc-dg .hc-dc{height:auto!important;min-height:0!important;aspect-ratio:4/5}
-.zk .hc-dg .hc-dc-t b{font-size:18px}
 body.zk .x-hero{background:radial-gradient(120% 140% at 85% 0%,#1d4479 0%,#0f2340 55%,#0a1a31 100%);border-bottom:0;color:#fff}
 body.zk .x-hero h1{color:#fff}body.zk .x-hero .x-lead{color:rgba(255,255,255,.8)}body.zk .x-hero .crumb,body.zk .x-hero .crumb a,body.zk .x-hero .crumb span{color:rgba(255,255,255,.65)}
 body.zk .x-hero .x-ticks li{color:#fff}body.zk .x-hero .btn-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}body.zk .x-hero .btn-line:hover{background:#fff;color:#0f2340}
 body.zk .x-hero .btn-line .ic{color:currentColor}body.zk .x-hero .zk-k{background:rgba(242,178,0,.16);border:1px solid rgba(242,178,0,.35)}
 body.zk .x-sec--stone,body.zk .hc-sec--g{background:#eef3fa}
+body.zk .hc-q--s b{color:#fff!important}
 body.zk .f4{background:#0f2340;color:rgba(255,255,255,.78);border-top:0}body.zk .f4 a{color:#fff}body.zk .f4 h3,body.zk .f4 b,body.zk .f4 summary{color:#fff}
 body.zk .f4 .f4-top p,body.zk .f4 .f4-n,body.zk .f4 address,body.zk .f4 small,body.zk .f4 li{color:rgba(255,255,255,.75)}body.zk .f4 .f4-logo img{filter:brightness(0) invert(1)}
 body.zk .f4 *{border-color:rgba(255,255,255,.14)!important}body.zk .f4 *:not(svg):not(path):not(circle){color:rgba(255,255,255,.75)!important}body.zk .f4 a,body.zk .f4 h3,body.zk .f4 b,body.zk .f4 strong{color:#fff!important}body.zk .f4 img{filter:brightness(0) invert(1);opacity:.9}
@@ -179,7 +179,6 @@ body.zk .f4 *{border-color:rgba(255,255,255,.14)!important}body.zk .f4 *:not(svg
 .zk-vl a{color:#235c9e;font-weight:700}
 @media(max-width:560px){.zk-vl{grid-template-columns:1fr}}
 body.zk .x-hero .x-img img{box-shadow:0 24px 60px rgba(15,35,64,.18)}
-@media(max-width:1100px){.zk .hc-dg{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.zk-vw{grid-template-columns:1fr 1fr}.zk-vg-g{grid-template-columns:1fr!important}}
 @media(max-width:520px){.zk-vw{grid-template-columns:1fr}}
 """

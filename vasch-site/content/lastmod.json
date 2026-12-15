@@ -5,15 +5,15 @@
 },
 "3-fase-aansluiting": {
 "d": "2026-12-15",
-"h": "cdd2e7752658"
+"h": "cb89b77844e5"
 },
 "aardlekschakelaar-vervangen": {
 "d": "2026-12-15",
-"h": "740ed55e5465"
+"h": "5c53e86c7ec7"
 },
 "aardpen-slaan": {
 "d": "2026-12-15",
-"h": "340af7aeb0d2"
+"h": "8f0d58a1aaa1"
 },
 "algemene-voorwaarden": {
 "d": "2026-12-15",
@@ -29,11 +29,11 @@
 },
 "bedrijfsinstallaties": {
 "d": "2026-12-15",
-"h": "4c23a37c991a"
+"h": "788821ae21b1"
 },
 "beheer-onderhoud": {
 "d": "2026-12-15",
-"h": "90bf3f2f1745"
+"h": "70d712d38920"
 },
 "beveiliging": {
 "d": "2026-12-15",
@@ -49,7 +49,7 @@
 },
 "elektra-aanleggen-amersfoort": {
 "d": "2026-12-15",
-"h": "377bdf63ca94"
+"h": "f466db40c440"
 },
 "elektricien-baarn": {
 "d": "2026-12-15",
@@ -61,7 +61,7 @@
 },
 "elektricien-bedrijven-amersfoort": {
 "d": "2026-12-15",
-"h": "a2a3951b0dd0"
+"h": "71e9a0c2f7d8"
 },
 "elektricien-bunnik": {
 "d": "2026-12-15",
@@ -141,7 +141,7 @@
 },
 "elektrotechnische-installaties": {
 "d": "2026-12-15",
-"h": "590bfb010322"
+"h": "60349fd915d9"
 },
 "groepen-berekenen": {
 "d": "2026-12-15",
@@ -149,19 +149,15 @@
 },
 "groepenkast-uitbreiden": {
 "d": "2026-12-15",
-"h": "c12abc91f57b"
+"h": "a4d2c10a32a4"
 },
 "groepenkast-vervangen": {
 "d": "2026-12-15",
-"h": "fd796456a1cf"
+"h": "8761c8b7edc0"
 },
 "groepenkast-vervangen-amersfoort": {
 "d": "2026-12-15",
-"h": "ee6f6bf469d0"
-},
-"groepenkast-vervangen-concept": {
-"d": "2026-12-15",
-"h": "6230c19ac9f4"
+"h": "4ee1a4d6389a"
 },
 "home-concept": {
 "d": "2026-12-15",
@@ -169,7 +165,7 @@
 },
 "inductiekookplaat-aansluiten": {
 "d": "2026-12-15",
-"h": "6f851c0c9619"
+"h": "e88d7b8e7852"
 },
 "kennisbank": {
 "d": "2026-12-15",
@@ -177,387 +173,387 @@
 },
 "kennisbank-1-fase-of-3-fase": {
 "d": "2026-12-15",
-"h": "cf5c41b5b3ee"
+"h": "2300fef83601"
 },
 "kennisbank-aansluiting-verzwaren": {
 "d": "2026-12-15",
-"h": "b02e73ae5a1b"
+"h": "c8e81c204a8d"
 },
 "kennisbank-aardlek-slaat-af": {
 "d": "2026-12-15",
-"h": "0cb8a4cdb864"
+"h": "6081fb3d0b8f"
 },
 "kennisbank-aardlek-slaat-af-bij-regen": {
 "d": "2026-12-15",
-"h": "a4a6b871bfea"
+"h": "dc3bf9be811c"
 },
 "kennisbank-aardlek-testknop": {
 "d": "2026-12-15",
-"h": "6729952670c3"
+"h": "1ffe372bdfd6"
 },
 "kennisbank-aardlekautomaat-of-aardlekschakelaar": {
 "d": "2026-12-15",
-"h": "ef961e9e84c8"
+"h": "7102783d1cff"
 },
 "kennisbank-afzuigkap-aansluiten": {
 "d": "2026-12-15",
-"h": "43d83ae1a6fd"
+"h": "07c3c2da704e"
 },
 "kennisbank-airco-aansluiten": {
 "d": "2026-12-15",
-"h": "a41c42a7b9a6"
+"h": "e3747aa7f769"
 },
 "kennisbank-alarmsysteem-kiezen": {
 "d": "2026-12-15",
-"h": "a9af8a9b5e62"
+"h": "2dd32f74f1bf"
 },
 "kennisbank-asbest-in-meterkast": {
 "d": "2026-12-15",
-"h": "340efa35027c"
+"h": "f6a172c85690"
 },
 "kennisbank-bedrijfspand-elektra-huren": {
 "d": "2026-12-15",
-"h": "a80823233645"
+"h": "629fd7645d30"
 },
 "kennisbank-bewegingsmelder": {
 "d": "2026-12-15",
-"h": "8d9f6e086d86"
+"h": "4b93f63530e3"
 },
 "kennisbank-brandlucht-stopcontact-of-meterkast": {
 "d": "2026-12-15",
-"h": "cc2c1d997a67"
+"h": "85d5180b2407"
 },
 "kennisbank-buitenstopcontact": {
 "d": "2026-12-15",
-"h": "a1cbb12118ac"
+"h": "6ef86872fd73"
 },
 "kennisbank-camera-ophangen-regels": {
 "d": "2026-12-15",
-"h": "2b19261d8543"
+"h": "a7a649eb5b5b"
 },
 "kennisbank-draaistoppen-vervangen": {
 "d": "2026-12-15",
-"h": "38786d9793e5"
+"h": "01e816007c03"
 },
 "kennisbank-elektra-aanbouw": {
 "d": "2026-12-15",
-"h": "7fd1f8cbbc12"
+"h": "4706d0a7c58b"
 },
 "kennisbank-elektra-badkamer-verbouwen": {
 "d": "2026-12-15",
-"h": "29ccf9020976"
+"h": "25346c3f8843"
 },
 "kennisbank-elektra-garage-oprit": {
 "d": "2026-12-15",
-"h": "a8260445cbb0"
+"h": "e51822b1b4a8"
 },
 "kennisbank-elektra-keuring-woning-kopen": {
 "d": "2026-12-15",
-"h": "633833fc99fa"
+"h": "b79b2cd992ff"
 },
 "kennisbank-elektra-nieuwbouw-meerwerk": {
 "d": "2026-12-15",
-"h": "eeecaa06586b"
+"h": "77502f8f18a0"
 },
 "kennisbank-elektra-renovatie-bewoond": {
 "d": "2026-12-15",
-"h": "79eb72ee4ef1"
+"h": "7e5f6022c829"
 },
 "kennisbank-elektra-verzekering-schade": {
 "d": "2026-12-15",
-"h": "e4e4d2cf751d"
+"h": "c9b81fc60a7a"
 },
 "kennisbank-elektra-zolder": {
 "d": "2026-12-15",
-"h": "5478613080e6"
+"h": "984788a0bfc2"
 },
 "kennisbank-elektrische-boiler": {
 "d": "2026-12-15",
-"h": "b7b625dab618"
+"h": "442b3ed5d442"
 },
 "kennisbank-elektrische-schok": {
 "d": "2026-12-15",
-"h": "9d0c3073a612"
+"h": "fe3fc0d7cee9"
 },
 "kennisbank-geen-aarding": {
 "d": "2026-12-15",
-"h": "e96c9a296034"
+"h": "14003403b829"
 },
 "kennisbank-groep-bijplaatsen": {
 "d": "2026-12-15",
-"h": "38b82df556c7"
+"h": "b4981a246db5"
 },
 "kennisbank-groep-valt-steeds-uit": {
 "d": "2026-12-15",
-"h": "5074e16da3e7"
+"h": "73ef7fea6cfc"
 },
 "kennisbank-groepenkast-merk": {
 "d": "2026-12-15",
-"h": "e7a879e92fa6"
+"h": "3524780597c1"
 },
 "kennisbank-groepenkast-vervangen-kosten": {
 "d": "2026-12-15",
-"h": "75a6a1614cb9"
+"h": "8e6cb53d1e6c"
 },
 "kennisbank-groepenkast-warmtepomp": {
 "d": "2026-12-15",
-"h": "baf789748f56"
+"h": "9b56c5e1d91b"
 },
 "kennisbank-groepenkast-zelf-vervangen": {
 "d": "2026-12-15",
-"h": "cd9badd5783d"
+"h": "e0f58d316531"
 },
 "kennisbank-groepenschema": {
 "d": "2026-12-15",
-"h": "86f5ed4fa82f"
+"h": "f5c9f8cc4dad"
 },
 "kennisbank-hoeveel-groepen-keuken": {
 "d": "2026-12-15",
-"h": "8e00e3daf796"
+"h": "8f4236d8730d"
 },
 "kennisbank-hoofdschakelaar-meterkast": {
 "d": "2026-12-15",
-"h": "d6967e1dac2c"
+"h": "14fdda7a6210"
 },
 "kennisbank-hoofdzekering-doorgeslagen": {
 "d": "2026-12-15",
-"h": "ee4664dc39e8"
+"h": "0bd9f4ebe453"
 },
 "kennisbank-huurwoning-elektra": {
 "d": "2026-12-15",
-"h": "d0b6e9c19e22"
+"h": "3ba8c8aff41c"
 },
 "kennisbank-inbouwspots-plaatsen": {
 "d": "2026-12-15",
-"h": "3ba9dd131e8e"
+"h": "f763e9694ac7"
 },
 "kennisbank-infraroodpanelen": {
 "d": "2026-12-15",
-"h": "c6a38e1a7a0d"
+"h": "ac3b17e73235"
 },
 "kennisbank-kabelkleuren": {
 "d": "2026-12-15",
-"h": "668a9316cab9"
+"h": "acb24802de50"
 },
 "kennisbank-keuken-groepen-1-fase": {
 "d": "2026-12-15",
-"h": "7b3102736943"
+"h": "1475fe1ea4ef"
 },
 "kennisbank-keuken-planning-weken": {
 "d": "2026-12-15",
-"h": "893a47b7fef5"
+"h": "d49d11f28897"
 },
 "kennisbank-keuken-slopen": {
 "d": "2026-12-15",
-"h": "520c34c1aa4c"
+"h": "2fffbf9a7859"
 },
 "kennisbank-keuken-stopcontact-eiland": {
 "d": "2026-12-15",
-"h": "7fac2bbd628c"
+"h": "f705d02311c3"
 },
 "kennisbank-keuken-stucwerk-schilderen": {
 "d": "2026-12-15",
-"h": "03b24a5ea45b"
+"h": "19c644b73e5e"
 },
 "kennisbank-keuken-voorbereiden-checklist": {
 "d": "2026-12-15",
-"h": "19ae265a64ee"
+"h": "e51f84168541"
 },
 "kennisbank-keuken-water-afvoer-verleggen": {
 "d": "2026-12-15",
-"h": "f89c8c861159"
+"h": "2f9c64d3f3e5"
 },
 "kennisbank-keuken-zelf-plaatsen-elektra": {
 "d": "2026-12-15",
-"h": "29f7477207ff"
+"h": "b47d1a29a983"
 },
 "kennisbank-koelkast-vriezer-groep": {
 "d": "2026-12-15",
-"h": "cec0729cf622"
+"h": "1bbcb2b0e306"
 },
 "kennisbank-kokendwaterkraan-aansluiten": {
 "d": "2026-12-15",
-"h": "0a33be935445"
+"h": "db25fb3dbeff"
 },
 "kennisbank-kortsluiting-herkennen": {
 "d": "2026-12-15",
-"h": "ef5c33052055"
+"h": "7ea2ccc7f9a3"
 },
 "kennisbank-krachtstroom-perilex": {
 "d": "2026-12-15",
-"h": "b86d9a56c71a"
+"h": "4d7ff6b8cdb9"
 },
 "kennisbank-krachtstroom-werkplaats": {
 "d": "2026-12-15",
-"h": "b039a570e90b"
+"h": "5e5badee96b2"
 },
 "kennisbank-laadpaal-thuis-voorbereiden": {
 "d": "2026-12-15",
-"h": "12b8311ff137"
+"h": "6807619be12b"
 },
 "kennisbank-lampen-flikkeren": {
 "d": "2026-12-15",
-"h": "83c9f9329736"
+"h": "02ea41455691"
 },
 "kennisbank-led-dimmer-kiezen": {
 "d": "2026-12-15",
-"h": "bdd437944012"
+"h": "ca8a82d0e2aa"
 },
 "kennisbank-leidingschema-lezen": {
 "d": "2026-12-15",
-"h": "eaba6b60230c"
+"h": "fd3cd199a00f"
 },
 "kennisbank-meterkast-eisen": {
 "d": "2026-12-15",
-"h": "e4dc48c311e3"
+"h": "d7740579175c"
 },
 "kennisbank-meterkast-opruimen-verplaatsen": {
 "d": "2026-12-15",
-"h": "e02ebbf62aac"
+"h": "ccdf90120e2e"
 },
 "kennisbank-meterkast-vol": {
 "d": "2026-12-15",
-"h": "1c771781d9de"
+"h": "104e1e2affce"
 },
 "kennisbank-nen-3140-verplicht": {
 "d": "2026-12-15",
-"h": "11ca4bdb610d"
+"h": "5ec0e9d21aa1"
 },
 "kennisbank-netbeheerder-midden-nederland": {
 "d": "2026-12-15",
-"h": "ad8cae25c5c0"
+"h": "efb6efd5a93d"
 },
 "kennisbank-netwerkkabel-aanleggen": {
 "d": "2026-12-15",
-"h": "e27799daa0df"
+"h": "c4530196b0ca"
 },
 "kennisbank-noodverlichting": {
 "d": "2026-12-15",
-"h": "496df6059af5"
+"h": "dfd513a23608"
 },
 "kennisbank-oven-eigen-groep": {
 "d": "2026-12-15",
-"h": "d1a6fe7fc823"
+"h": "e75fdd4f0d66"
 },
 "kennisbank-overspanningsbeveiliging": {
 "d": "2026-12-15",
-"h": "ddbb7bbd8ff9"
+"h": "70aae9e0c6f1"
 },
 "kennisbank-rookmelders-verplicht": {
 "d": "2026-12-15",
-"h": "6476ec488f4a"
+"h": "dfe3ce2434b6"
 },
 "kennisbank-salderen-stopt-thuisbatterij": {
 "d": "2026-12-15",
-"h": "996c76fc4f1c"
+"h": "65174163f4a6"
 },
 "kennisbank-schakelmateriaal-vervangen": {
 "d": "2026-12-15",
-"h": "a35606a9400e"
+"h": "64ba35d874a1"
 },
 "kennisbank-scios-scope-8-10": {
 "d": "2026-12-15",
-"h": "a95da1e301a8"
+"h": "4997b61fbeb3"
 },
 "kennisbank-sigenergy-thuisbatterij": {
 "d": "2026-12-15",
-"h": "da6d58322f69"
+"h": "36948e20e769"
 },
 "kennisbank-slimme-meter": {
 "d": "2026-12-15",
-"h": "d54db34f6ae0"
+"h": "c4543159e8e6"
 },
 "kennisbank-slimme-schakelaars": {
 "d": "2026-12-15",
-"h": "59afdb4ab0d5"
+"h": "e2802c3f56b2"
 },
 "kennisbank-sluipverbruik": {
 "d": "2026-12-15",
-"h": "9e8b38fc6029"
+"h": "54e6615bb5dc"
 },
 "kennisbank-stopcontact-badkamer": {
 "d": "2026-12-15",
-"h": "7beee6355a39"
+"h": "f64bf87820f8"
 },
 "kennisbank-stopcontact-doet-het-niet": {
 "d": "2026-12-15",
-"h": "ffd1630344a4"
+"h": "149386b68260"
 },
 "kennisbank-stopcontact-verplaatsen": {
 "d": "2026-12-15",
-"h": "3c3073e417f2"
+"h": "41d397c55931"
 },
 "kennisbank-stopcontacten-keuken-hoogte": {
 "d": "2026-12-15",
-"h": "650d93340e95"
+"h": "efc863c1fe24"
 },
 "kennisbank-storing-bedrijf-stilstand": {
 "d": "2026-12-15",
-"h": "afa3bd3d639b"
+"h": "1846de5e721a"
 },
 "kennisbank-stroomstoring-wat-te-doen": {
 "d": "2026-12-15",
-"h": "87dc9205eb42"
+"h": "fef04d40950d"
 },
 "kennisbank-thermografie-elektra": {
 "d": "2026-12-15",
-"h": "ccd28cc0b773"
+"h": "2ea6783c802f"
 },
 "kennisbank-thuisbatterij-hoeveel-kwh": {
 "d": "2026-12-15",
-"h": "ab998930232c"
+"h": "6dd3800f5331"
 },
 "kennisbank-thuisbatterij-subsidie": {
 "d": "2026-12-15",
-"h": "24f8f39feb8c"
+"h": "c9cb1aa57127"
 },
 "kennisbank-tuinhuis-stroom": {
 "d": "2026-12-15",
-"h": "e0dda9234fad"
+"h": "8453a4cb1732"
 },
 "kennisbank-tussenmeter": {
 "d": "2026-12-15",
-"h": "22362c8f9ef2"
+"h": "9bf60a408723"
 },
 "kennisbank-usb-stopcontact": {
 "d": "2026-12-15",
-"h": "f9d4256f4d85"
+"h": "15ab8a69bd95"
 },
 "kennisbank-vaatwasser-aansluiten": {
 "d": "2026-12-15",
-"h": "fabb0b7da6cb"
+"h": "2c21101c6204"
 },
 "kennisbank-van-gas-naar-inductie-stappen": {
 "d": "2026-12-15",
-"h": "4badddfd9ec5"
+"h": "5763ab66c31c"
 },
 "kennisbank-verlengsnoer-en-stekkerdoos": {
 "d": "2026-12-15",
-"h": "908719041875"
+"h": "b43bddbe34f2"
 },
 "kennisbank-verlichting-keuken": {
 "d": "2026-12-15",
-"h": "3fc94c129b9b"
+"h": "ad64794c93e1"
 },
 "kennisbank-video-intercom": {
 "d": "2026-12-15",
-"h": "ab1541044117"
+"h": "a3734a4d3134"
 },
 "kennisbank-vve-elektra-verantwoordelijk": {
 "d": "2026-12-15",
-"h": "bd964fd442ec"
+"h": "022cae0eba0b"
 },
 "kennisbank-wasmachine-droger-eigen-groep": {
 "d": "2026-12-15",
-"h": "8c1325b310ca"
+"h": "1bad2422f75e"
 },
 "kennisbank-water-en-elektra": {
 "d": "2026-12-15",
-"h": "fc2f5c2719b5"
+"h": "dc57c0085b07"
 },
 "kennisbank-zonnepanelen-groepenkast": {
 "d": "2026-12-15",
-"h": "e0581e0f384e"
+"h": "34c113e7ea5a"
 },
 "keuken-check": {
 "d": "2026-12-15",
@@ -565,7 +561,7 @@
 },
 "keuken-elektra-aanleggen": {
 "d": "2026-12-15",
-"h": "90f822164aa9"
+"h": "78f8e5626eb2"
 },
 "keuken-voorbereiden": {
 "d": "2026-12-15",
@@ -573,7 +569,7 @@
 },
 "keuken-voorbereiden-amersfoort": {
 "d": "2026-12-15",
-"h": "e42358bde084"
+"h": "5df1b2bdd6da"
 },
 "keukenzaken": {
 "d": "2026-12-15",
@@ -585,15 +581,15 @@
 },
 "kookgroep-aanleggen": {
 "d": "2026-12-15",
-"h": "0437177a988d"
+"h": "f48c41eb03bf"
 },
 "krachtstroom-amersfoort": {
 "d": "2026-12-15",
-"h": "27e3b2ca7930"
+"h": "2b917eb50262"
 },
 "leidingwerk-keuken-verleggen": {
 "d": "2026-12-15",
-"h": "76c7980c2c44"
+"h": "28f231a62d26"
 },
 "meterkast-check": {
 "d": "2026-12-15",
@@ -601,15 +597,15 @@
 },
 "meterkast-verplaatsen": {
 "d": "2026-12-15",
-"h": "62287b8a2bc3"
+"h": "81f66c73ac16"
 },
 "nen-3140-inspectie": {
 "d": "2026-12-15",
-"h": "7cc365b6776b"
+"h": "80a56fd8e91c"
 },
 "nieuwbouw-renovatie": {
 "d": "2026-12-15",
-"h": "2433d8884970"
+"h": "1bb36a46e6e9"
 },
 "offerte": {
 "d": "2026-12-15",
@@ -621,7 +617,7 @@
 },
 "privacyverklaring": {
 "d": "2026-12-15",
-"h": "4f01813c9483"
+"h": "48c4f5306850"
 },
 "projecten": {
 "d": "2026-12-15",
@@ -637,7 +633,7 @@
 },
 "spoed-elektricien-amersfoort": {
 "d": "2026-12-15",
-"h": "5ecd2a8367fc"
+"h": "827a13f27adc"
 },
 "stopcontacten": {
 "d": "2026-12-15",
@@ -653,7 +649,7 @@
 },
 "thuisbatterij-amersfoort": {
 "d": "2026-12-15",
-"h": "f6d0f90586a8"
+"h": "e634ce2b9b83"
 },
 "thuisbatterij-dynamisch-contract-berekenen": {
 "d": "2026-12-15",
@@ -677,7 +673,7 @@
 },
 "warmtepomp-aansluiten": {
 "d": "2026-12-15",
-"h": "c08b9a2f32ec"
+"h": "f56e173a047b"
 },
 "werkgebied": {
 "d": "2026-12-15",
@@ -689,6 +685,6 @@
 },
 "zonnepanelen-aansluiten": {
 "d": "2026-12-15",
-"h": "42768877e02e"
+"h": "06a6772098d3"
 }
 }

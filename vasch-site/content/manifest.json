@@ -1391,5 +1391,13 @@
   "bodycls": "page-lp2",
   "scripts": [],
   "focus": "Elektricien Hoevelaken"
+ },
+ "home-concept": {
+  "title": "Concept homepage | Van Asch Elektrotechniek",
+  "desc": "Testpagina",
+  "ld": "",
+  "bodycls": "page-hc hc2",
+  "scripts": [],
+  "focus": "elektricien Amersfoort"
  }
 }

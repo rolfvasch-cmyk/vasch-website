@@ -316,3 +316,5 @@ var p=S.getItem('vprev');i.value='Binnengekomen via '+S.getItem('vland')+(p&&p!=
 /* vms */(function(){var S='.tbt-card,.tbx-sz,.tbx-st,.tbh-tools a';var E=document.querySelectorAll(S);if(!E.length||!('IntersectionObserver' in window))return;document.documentElement.classList.add('js-rv');
 var g={};E.forEach(function(e){var p=e.parentNode;g[p]=(g[p]||0);e.classList.add('vrv');e.style.setProperty('--i',[].indexOf.call(p.children,e))});
 var io=new IntersectionObserver(function(x){x.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});E.forEach(function(e){io.observe(e)})})();/* /vms */
+/* Belofteblok: ring tekenen bij in beeld */
+(function(){var e=document.querySelector('.hc2-pr');if(!e)return;if(!('IntersectionObserver' in window)){e.classList.add('in');return}var o=new IntersectionObserver(function(x){if(x[0].isIntersecting){e.classList.add('in');o.disconnect()}},{threshold:.35});o.observe(e)})();

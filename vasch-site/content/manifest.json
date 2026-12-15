@@ -1399,5 +1399,13 @@
   "bodycls": "page-hc hc2",
   "scripts": [],
   "focus": "elektricien Amersfoort"
+ },
+ "groepenkast-vervangen-concept": {
+  "title": "Concept dienstpagina | Van Asch",
+  "desc": "Testpagina",
+  "ld": "",
+  "bodycls": "page-ds2 lfvp",
+  "scripts": [],
+  "focus": "groepenkast vervangen"
  }
 }

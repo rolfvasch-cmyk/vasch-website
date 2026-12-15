@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261215.2226
+ * Version: 2.20261215.2304
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', 'e97236fc');
+define('VASCH_VER', '8a8d1044');
 
 /* www.vasch.nl -> vasch.nl (301), zodat Google één versie van de site ziet */
 add_action('init', function () {
@@ -35,6 +35,8 @@ function vasch_redirects() {
     if ($r === null) $r = json_decode(@file_get_contents(VASCH_DIR . '/content/redirects.json'), true) ?: [];
     return $r;
 }
+/* bedankt en conceptpagina's (slug eindigt op -concept): noindex, niet in sitemap/IndexNow */
+function vasch_is_hidden($s) { return $s === 'bedankt' || substr((string)$s, -8) === '-concept'; }
 function vasch_assets() { return plugins_url('assets', __FILE__); }
 /* width/height voor <img> (voorkomt verspringen bij laden) */
 function vasch_wh($url) {
@@ -188,7 +190,7 @@ function vasch_prepare($page) {
 function vasch_render($slug) {
     $p = vasch_manifest()[$slug];
     $p['slug'] = $slug;
-    if (in_array($slug, ['bedankt', 'home-concept'], true)) { $p['noindex'] = true; nocache_headers(); }
+    if (vasch_is_hidden($slug)) { $p['noindex'] = true; nocache_headers(); }
     vasch_seo_override($p, $slug);
     $main = vasch_main_html($slug);
     if (vasch_edit_mode()) {
@@ -536,7 +538,7 @@ function vasch_sitemap() {
     $d0 = gmdate('Y-m-d', filemtime(VASCH_DIR . '/content/manifest.json')); $lm = vasch_lastmods();
     foreach (array_keys(vasch_manifest()) as $s) {
         $d = isset($lm[$s]['d']) ? $lm[$s]['d'] : $d0;
-        if ($s === 'bedankt' || $s === 'home-concept') continue;
+        if (vasch_is_hidden($s)) continue;
         $pr = $s === '' ? '1.0' : (strpos($s, 'elektricien-') === 0 || strpos($s, 'kennisbank-') === 0 ? '0.7' : '0.8');
         echo '<url><loc>' . esc_url(vasch_url($s)) . '</loc><lastmod>' . $d . '</lastmod><priority>' . $pr . "</priority></url>\n";
     }
@@ -568,7 +570,7 @@ function vasch_llms_txt() {
     $g = ['Belangrijkste pagina\'s' => [], 'Diensten' => [], 'Werkgebied' => [], 'Kennisbank' => []];
     $top = ['', 'diensten', 'werkwijze', 'over-ons', 'projecten', 'contact', 'offerte', 'keuken-check'];
     foreach ($m as $slug => $p) {
-        if (in_array($slug, ['bedankt', 'home-concept'], true) || !empty($p['noindex'])) continue;
+        if (vasch_is_hidden($slug) || !empty($p['noindex'])) continue;
         $line = '- [' . ($slug === '' ? 'Home' : $t($p['title'])) . '](' . vasch_url($slug) . ')' . (!empty($p['desc']) ? ': ' . $d($p['desc']) : '');
         if (in_array($slug, $top, true)) $g['Belangrijkste pagina\'s'][] = $line;
         elseif (strpos($slug, 'kennisbank') === 0) $g['Kennisbank'][] = $line;
@@ -593,12 +595,12 @@ add_action('admin_init', function () {
     $cur = []; foreach (vasch_lastmods() as $s => $v) $cur[$s] = $v['h'];
     $prev = get_option('vasch_lm_prev'); update_option('vasch_lm_prev', $cur, false);
     if (!is_array($prev) || !$prev) return;
-    $u = []; foreach ($cur as $s => $h) if (!isset($prev[$s]) || $prev[$s] !== $h) if ($s !== 'bedankt') $u[] = vasch_url($s);
+    $u = []; foreach ($cur as $s => $h) if (!isset($prev[$s]) || $prev[$s] !== $h) if (!vasch_is_hidden($s)) $u[] = vasch_url($s);
     if ($u) { $u[] = home_url('/sitemap.xml'); update_option('vasch_lm_gemeld', wp_date('d-m-Y H:i') . ': ' . implode(' ', $u), false); vasch_indexnow($u); }
 });
 function vasch_sitemap_urls() {
     $u = [];
-    foreach (array_keys(vasch_manifest()) as $s) if ($s !== 'bedankt' && $s !== 'home-concept') $u[] = vasch_url($s);
+    foreach (array_keys(vasch_manifest()) as $s) if (!vasch_is_hidden($s)) $u[] = vasch_url($s);
     if (function_exists('vasch_pj_posts')) foreach (vasch_pj_posts() as $pp) $u[] = $pp->post_name ? home_url('/projecten/' . $pp->post_name . '/') : get_permalink($pp);
     return array_values(array_unique($u));
 }
@@ -1519,7 +1521,7 @@ add_action('template_redirect', function () {
 function vasch_sync_pages($force = false) {
     $m = vasch_manifest(); $n = 0;
     foreach ($m as $slug => $p) {
-        if (in_array($slug, ['bedankt', 'home-concept'], true)) continue;
+        if (vasch_is_hidden($slug)) continue;
         $name = $slug === '' ? 'home' : $slug;
         $ex = get_posts(['post_type' => 'page', 'name' => $name, 'post_status' => 'any', 'numberposts' => 1]);
         $title = trim(explode('|', html_entity_decode($p['title'], ENT_QUOTES, 'UTF-8'))[0]);

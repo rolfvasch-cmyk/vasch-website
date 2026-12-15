@@ -321,3 +321,10 @@ var io=new IntersectionObserver(function(x){x.forEach(function(en){if(en.isInter
 
 /* Veilig/Vakkundig-blok: animatie starten bij in beeld */
 (function(){var e=document.querySelector('.hc-vw2');if(!e)return;if(!('IntersectionObserver' in window)){e.classList.add('in');return}var o=new IntersectionObserver(function(x){if(x[0].isIntersecting){e.classList.add('in');o.disconnect()}},{threshold:.25});o.observe(e)})();
+
+
+
+
+/* vsw */
+(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.vsw-a');if(!a)return;try{localStorage.setItem('vside',a.dataset.side)}catch(x){}});if(document.body.classList.contains('zk')&&document.body.getAttribute('data-side')==='mix'){var pf=document.querySelector('.pj-f[data-f="Zakelijk"]');if(pf)setTimeout(function(){pf.click()},0)}})();
+/* /vsw */

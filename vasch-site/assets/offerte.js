@@ -5,15 +5,17 @@
       send=document.getElementById('ofsend'), err=document.getElementById('oferr'), bar=document.getElementById('ofbar'), stl=document.getElementById('ofstl'),
       pr=[].slice.call(f.querySelectorAll('.of2-pr li')), NAMES=JSON.parse(document.getElementById('ofnames').textContent),
       titles=['uw aanvraag','situatie','gegevens','versturen'];
+  var ZK=document.body.classList.contains('zk');if(ZK){var fm=f.querySelector('[name=formulier]');if(fm)fm.value='Zakelijke aanvraag'}
+  function tname(){var r=f.querySelector('input[name=dienst]:checked');if(!r)return '';var b=r.closest('.of-tile');b=b&&b.querySelector('b');return ZK&&b?b.textContent:(NAMES[r.value]||'')}
   function dienst(){var r=f.querySelector('input[name=dienst]:checked');return r?r.value:''}
   function visible(el){return !el.closest('[hidden]')}
   function apply(){
     var d=dienst();
-    f.querySelectorAll('[data-for]').forEach(function(q){var on=q.dataset.for.split(' ').indexOf(d)>-1;q.hidden=!on;q.querySelectorAll('input,select,textarea').forEach(function(i){i.disabled=!on})});
+    f.querySelectorAll('[data-for]').forEach(function(q){var on=q.dataset.for.split(' ').indexOf(d)>-1&&!(ZK&&q.classList.contains('oq-pt'));q.hidden=!on;q.querySelectorAll('input,select,textarea').forEach(function(i){i.disabled=!on})});
     document.getElementById('ofspoed').hidden=d!=='storing';
     var aann=(f.querySelector('input[name=rn_rol]:checked')||{}).value==='aannemer';
-    f.querySelector('.of-bedrijf').hidden=!(d==='zakelijk'||aann);
-    var n=NAMES[d]||''; document.getElementById('ofdn').textContent=n; f.querySelectorAll('.ofdn2').forEach(function(e){e.textContent=n});
+    f.querySelector('.of-bedrijf').hidden=!(d==='zakelijk'||aann||ZK);
+    var n=tname(); document.getElementById('ofdn').textContent=n; f.querySelectorAll('.ofdn2').forEach(function(e){e.textContent=n});
   }
   function show(n){
     cur=n; steps.forEach(function(s){s.hidden=+s.dataset.s!==n});
@@ -44,7 +46,7 @@
   }
   f.addEventListener('change',function(e){
     var t=e.target, q=t.closest('.bad'); q&&q.classList.remove('bad'); t.classList.remove('bad'); err.textContent='';
-    if(t.name==='dienst'){apply();if(cur===1)setTimeout(function(){show(2)},220)}
+    if(t.name==='dienst'){if(t.dataset.sub){var so=f.querySelector('input[name=zk_wat][value="'+t.dataset.sub+'"]');if(so)so.checked=true}apply();if(cur===1)setTimeout(function(){show(2)},220)}
     if(t.name==='rn_rol')apply();
     if(t.type==='file')files(t);
   });
@@ -72,13 +74,13 @@
     function block(title,go,keys){var rows=keys.filter(function(k){return vals[k]}).map(function(k){return '<dt>'+esc(lbl(k))+'</dt><dd>'+esc(vals[k].join(', '))+'</dd>'}).join('');return '<div class="of2-sb"><div class="of2-sh"><b>'+title+'</b><button type="button" class="of2-edit" data-go="'+go+'">Wijzigen</button></div><dl>'+rows+'</dl></div>'}
     var sit=order.filter(function(k){return adr.indexOf(k)<0&&geg.indexOf(k)<0});
     var nf=[].reduce.call(f.querySelectorAll('input[type=file]:not(:disabled)'),function(a,i){return a+i.files.length},0);
-    html+='<div class="of2-sb"><div class="of2-sh"><b>Aanvraag</b><button type="button" class="of2-edit" data-go="1">Wijzigen</button></div><dl><dt>Dienst</dt><dd>'+esc(NAMES[dienst()]||'')+'</dd></dl></div>';
+    html+='<div class="of2-sb"><div class="of2-sh"><b>Aanvraag</b><button type="button" class="of2-edit" data-go="1">Wijzigen</button></div><dl><dt>Dienst</dt><dd>'+esc(tname())+'</dd></dl></div>';
     html+=block('Situatie',2,sit).replace('</dl>',nf?'<dt>Foto\'s</dt><dd>'+nf+' toegevoegd</dd></dl>':'</dl>');
     var a=vals; var line=[a.straat,a.huisnummer&&(a.huisnummer+(a.toevoeging?' '+a.toevoeging:''))].filter(Boolean).join(' ')+', '+[a.postcode,a.plaats].filter(Boolean).join(' ');
     html+='<div class="of2-sb"><div class="of2-sh"><b>Adres</b><button type="button" class="of2-edit" data-go="2">Wijzigen</button></div><dl><dt>Adres</dt><dd>'+esc(line)+'</dd></dl></div>';
     html+=block('Contactgegevens',3,geg);
     box.innerHTML=html;
-    var rows=[['Dienst',NAMES[dienst()]||'']];sit.forEach(function(k){rows.push([lbl(k),vals[k].join(', ')])});rows.push(['Adres',line]);geg.forEach(function(k){if(vals[k])rows.push([lbl(k),vals[k].join(', ')])});
+    var rows=[['Dienst',tname()]];sit.forEach(function(k){rows.push([lbl(k),vals[k].join(', ')])});rows.push(['Adres',line]);geg.forEach(function(k){if(vals[k])rows.push([lbl(k),vals[k].join(', ')])});
     var ov=f.querySelector('[name=overzicht]');if(!ov){ov=document.createElement('input');ov.type='hidden';ov.name='overzicht';f.appendChild(ov)}ov.value=JSON.stringify(rows);
   }
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}

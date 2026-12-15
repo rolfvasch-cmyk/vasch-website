@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261215.2347
+ * Version: 2.20261216.0005
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '41528d1c');
+define('VASCH_VER', 'fed1683b');
 
 /* www.vasch.nl -> vasch.nl (301), zodat Google één versie van de site ziet */
 add_action('init', function () {
@@ -36,6 +36,22 @@ function vasch_redirects() {
     return $r;
 }
 /* bedankt en conceptpagina's (slug eindigt op -concept): noindex, niet in sitemap/IndexNow */
+/* Particulier | Zakelijk: zk-pagina's zijn zakelijk, 'mix'-pagina's (gedeeld) volgen de laatst gekozen kant van de bezoeker.
+   Google ziet altijd de standaardversie; de zakelijke header/footer staan in een <template>. */
+const VASCH_SIDE_MIX = ['contact', 'offerte', 'projecten', 'over-ons', 'werkwijze', 'werkgebied', 'storingen', 'beveiliging', 'bedankt'];
+const VASCH_SIDE_JS = "(function(){var b=document.body,m=b.getAttribute('data-side');try{if(m==='zk')localStorage.setItem('vside','zk');else if(m==='pt')localStorage.setItem('vside','pt');else if(m==='mix'){if(/[?&](type|dienst)=zakelijk/.test(location.search))localStorage.setItem('vside','zk');if(localStorage.getItem('vside')==='zk')b.classList.add('zk')}}catch(e){}})()";
+const VASCH_SIDE_SWAP_H = "(function(){if(!document.body.classList.contains('zk'))return;var t=document.getElementById('vz-h'),h=document.querySelector('header.hd');if(t&&h)h.replaceWith(t.content.cloneNode(true))})()";
+const VASCH_SIDE_SWAP_F = "(function(){if(!document.body.classList.contains('zk'))return;var t=document.getElementById('vz-f'),h=document.querySelector('footer.f4');if(t&&h)h.replaceWith(t.content.cloneNode(true))})()";
+const VASCH_SIDE_TXT = "(function(){if(!document.body.classList.contains('zk'))return;document.querySelectorAll('[data-zk]').forEach(function(e){e.textContent=e.getAttribute('data-zk')});document.querySelectorAll('[data-zksrc]').forEach(function(e){e.src=e.getAttribute('data-zksrc');e.removeAttribute('srcset')})})()";
+function vasch_side($p) {
+    $cls = (string) ($p['bodycls'] ?? '');
+    if (preg_match('/(^|\s)zk(\s|$)/', $cls) && file_exists(VASCH_DIR . '/content/_header_zk.html')) return 'zk';
+    $s = (string) ($p['slug'] ?? '');
+    if (strpos($cls, 'page-pjd') !== false || in_array($s, VASCH_SIDE_MIX, true)) return 'mix';
+    if (strpos($cls, 'page-404') !== false || strpos($cls, 'page-wp') !== false || strpos($s, 'kennisbank') === 0 || in_array($s, ['algemene-voorwaarden', 'privacyverklaring', 'sitemap'], true)) return 'neutraal';
+    return 'pt';
+}
+
 function vasch_is_hidden($s) { return $s === 'bedankt' || substr((string)$s, -8) === '-concept'; }
 function vasch_assets() { return plugins_url('assets', __FILE__); }
 /* width/height voor <img> (voorkomt verspringen bij laden) */
@@ -396,14 +412,15 @@ gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user
 gtag('set','ads_data_redaction',true);
 (function(){var m=document.cookie.match(/(?:^|; )vasch_consent=([^;]+)/);if(m&&m[1]==='stats')gtag('consent','update',{analytics_storage:'granted'})})();</script>
 <?php vasch_strip_trackers(); wp_head(); ?>
-</head><body <?php body_class($p['bodycls']); ?>>
+</head><?php $vside = vasch_side($p); ?><body <?php body_class($p['bodycls']); ?> data-side="<?php echo esc_attr($vside); ?>">
+<script><?php echo VASCH_SIDE_JS; ?></script>
 <?php wp_body_open(); ?>
 <a class="skip" href="#main">Naar inhoud</a>
-<?php $vh = (preg_match('/(^|\s)zk(\s|$)/', (string) $p['bodycls']) && file_exists(VASCH_DIR . '/content/_header_zk.html')) ? '_header_zk.html' : '_header.html'; echo vasch_fill(file_get_contents(VASCH_DIR . '/content/' . $vh)); ?>
+<?php echo vasch_fill(file_get_contents(VASCH_DIR . '/content/' . ($vside === 'zk' ? '_header_zk.html' : '_header.html'))); if ($vside === 'mix') { echo '<template id="vz-h">' . vasch_fill(file_get_contents(VASCH_DIR . '/content/_header_zk.html')) . '</template><script>' . VASCH_SIDE_SWAP_H . '</script>'; } ?>
 <main id="main">
 <?php echo $main; ?>
 </main>
-<?php $vf = (preg_match('/(^|\s)zk(\s|$)/', (string) $p['bodycls']) && file_exists(VASCH_DIR . '/content/_footer_zk.html')) ? '_footer_zk.html' : '_footer.html'; echo vasch_fill(file_get_contents(VASCH_DIR . '/content/' . $vf)); ?>
+<?php if ($vside === 'mix') echo '<script>' . VASCH_SIDE_TXT . '</script>'; echo vasch_fill(file_get_contents(VASCH_DIR . '/content/' . ($vside === 'zk' ? '_footer_zk.html' : '_footer.html'))); if ($vside === 'mix') { echo '<template id="vz-f">' . vasch_fill(file_get_contents(VASCH_DIR . '/content/_footer_zk.html')) . '</template><script>' . VASCH_SIDE_SWAP_F . '</script>'; } ?>
 <?php wp_footer(); ?>
 </body></html><?php
 }

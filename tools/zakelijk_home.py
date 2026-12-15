@@ -84,7 +84,7 @@ def sub(pat, rep, s, flags=re.S):
 h = sub(r'<svg class="hcb".*?</svg>', lambda m: svg_zak(), h)
 h = sub(r'<h1>.*?</h1>', lambda m: '<h1><span class="hc-eb">Van Asch Zakelijk</span> Elektrotechniek voor bedrijven, vastgoed en bouw.</h1>', h)
 h = sub(r'<p class="hc-lead">.*?</p>', lambda m: '<p class="hc-lead">Zakelijk partner voor kantoren, bedrijfshallen, VvE\'s en bouwprojecten. Van hoofdverdeler tot laadplein: wij leggen aan, inspecteren volgens NEN 3140 en blijven uw vaste aanspreekpunt, ook als er iets stilvalt.</p>', h)
-h = h.replace(f'<a class="hc-btn hc-btn--y" href="{U}/offerte/">Offerte aanvragen', f'<a class="hc-btn hc-btn--y" href="{U}/offerte/?dienst=zakelijk">Zakelijke aanvraag', 1)
+h = h.replace(f'<a class="hc-btn hc-btn--y" href="{U}/offerte/">Offerte aanvragen', f'<a class="hc-btn hc-btn--y" href="{U}/offerte/?type=zakelijk">Zakelijke aanvraag', 1)
 # vertrouwensbalk
 for a, b in [('Veilig volgens de norm', 'Inspectie met rapport'), ('Dag en nacht bereikbaar', 'Ook bij stilstand, dag en nacht'),
              ('<b>Vaste prijs</b> vooraf', '<b>Vaste prijs</b> per project'), ('Geen verrassingen achteraf', 'Met planning vooraf')]:
@@ -168,7 +168,7 @@ h = sub(r'<section class="x-sec x-sec--stone"><div class="c x-split">\s*<div><h2
 # CTA
 h = sub(r'(<section class="hc-cta">.*?<p class="hc-k">).*?(</p><h2>).*?(</h2><p>).*?(</p>)', lambda m: m.group(1) + 'Zakelijk project?' + m.group(2) + 'Vraag een zakelijke offerte aan.' + m.group(3) + 'Bedrijfspand, vastgoed of bouwproject: meestal binnen 1 werkdag reactie.' + m.group(4), h)
 h = h.replace(f'<section class="hc-cta"><div class="c"><div><p class="hc-k">Zakelijk project?</p>', f'<section class="hc-cta"><div class="c"><div><p class="hc-k">Zakelijk project?</p>', 1)
-h = re.sub(r'(<section class="hc-cta">.*?)<a class="hc-btn hc-btn--y" href="\{\{U\}\}/offerte/">Offerte aanvragen', lambda m: m.group(1) + f'<a class="hc-btn hc-btn--y" href="{U}/offerte/?dienst=zakelijk">Zakelijke aanvraag', h, count=1, flags=re.S)
+h = re.sub(r'(<section class="hc-cta">.*?)<a class="hc-btn hc-btn--y" href="\{\{U\}\}/offerte/">Offerte aanvragen', lambda m: m.group(1) + f'<a class="hc-btn hc-btn--y" href="{U}/offerte/?type=zakelijk">Zakelijke aanvraag', h, count=1, flags=re.S)
 open(os.path.join(C, 'zakelijk.html'), 'w', encoding='utf-8').write(h)
 MP = os.path.join(C, 'manifest.json'); m = json.load(open(MP, encoding='utf-8'))
 z = m.get('zakelijk', {}); z['bodycls'] = 'page-hc zk'

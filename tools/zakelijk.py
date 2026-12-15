@@ -9,7 +9,7 @@ from PIL import Image
 B = os.path.join(os.path.dirname(__file__), '..', 'vasch-site')
 C = os.path.join(B, 'content'); CSSP = os.path.join(B, 'assets', 'style.css'); IMG = os.path.join(B, 'assets', 'img')
 U = '{{U}}'
-ZAK = ['zakelijk', 'bedrijfsinstallaties', 'nieuwbouw-renovatie', 'beheer-onderhoud', 'nen-3140-inspectie', 'beveiliging', 'keukenzaken']
+ZAK = ['zakelijk', 'bedrijfsinstallaties', 'nieuwbouw-renovatie', 'beheer-onderhoud', 'nen-3140-inspectie', 'keukenzaken', 'elektricien-bedrijven-amersfoort']
 MAP = {'#0b2c22': '#0f2340', '#0b3d2c': '#13305a', '#0e2a21': '#0d2038', '#06140f': '#060d18', '#14513f': '#1b3f6e', '#0f3a2f': '#132d52',
        '#1d6b55': '#235c9e', '#2b8f70': '#2f6fb5', '#3da886': '#4a8fd6', '#3fdc9a': '#5aa9ff', '#7fd3b0': '#8cc4ff', '#7fd1a8': '#8cc4ff', '#9fe0c4': '#a9d2ff',
        '#edf7f3': '#edf3fa', '#e9f1ee': '#e9eff8', '#e8efe9': '#e8edf5', '#dff0e8': '#dde9f6', '#d3ece2': '#d3e3f4', '#cfe0d8': '#cfdcea', '#c9dcd3': '#c9d6e6',
@@ -67,7 +67,7 @@ def zakpal(css):
     handle(''.join(top))
     extra = ('body.zk{--mint:#edf3fa;--va:#0f2340;--leaf:#235c9e}'
              'body.zk .hd .logo{position:relative;display:inline-flex;align-items:center}'
-             'body.zk .hd .logo::after{content:"Zakelijk";margin-left:10px;padding:4px 9px;border-radius:999px;background:#0f2340;color:#f2b200;font:700 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}')
+             '')
     return css.rstrip() + '\n/* zakpal */\n' + extra + '\n' + '\n'.join(out) + '\n'
 
 # ---------- startpagina ----------
@@ -105,7 +105,7 @@ H = f'''<section class="x-hero zk-hero"><div class="c x-hg">
 <p class="zk-k">Van Asch Zakelijk</p>
 <h1>Zakelijk: elektrotechniek voor bedrijven, VvE's en aannemers</h1>
 <p class="x-lead">Van een verdeelkast in een bedrijfspand tot de complete installatie van een nieuwbouwproject. Wij leggen aan, inspecteren volgens NEN 3140 en blijven uw vaste aanspreekpunt, ook als er iets stilvalt.</p>
-<div class="x-act"><a class="btn btn-cta" href="{U}/offerte/?dienst=zakelijk">Zakelijke aanvraag</a><a class="btn btn-line" href="tel:+31332022455">{PH} 033 202 24 55</a></div>
+<div class="x-act"><a class="btn btn-cta" href="{U}/offerte/?type=zakelijk">Zakelijke aanvraag</a><a class="btn btn-line" href="tel:+31332022455">{PH} 033 202 24 55</a></div>
 <ul class="x-ticks"><li>Meestal binnen 1 werkdag reactie</li><li>Vaste prijs per project</li><li>NEN 1010 en NEN 3140</li></ul></div>
 <div class="x-img"><img width="{hw}" height="{hh}" src="{{{{T}}}}/img/{hero_img}" alt="Van Asch Zakelijk: verdeelkast in een bedrijfspand" style="object-position:50% 40%" fetchpriority="high"></div>
 </div></section>
@@ -117,7 +117,7 @@ H = f'''<section class="x-hero zk-hero"><div class="c x-hg">
 <section class="hc-sec hc-sec--g"><div class="c"><div class="hc-head"><div><p class="hc-k">Waarom Van Asch</p><h2>Een vaste partner voor uw pand</h2></div></div><p class="zk-lead">Wij werken voor kantoren, winkels, praktijken, werkplaatsen, VvE's, aannemers en keukenzaken in Amersfoort en heel Midden-Nederland. U heeft één aanspreekpunt voor aanleg, uitbreiding, inspectie en onderhoud. Wij plannen het werk zo dat uw bedrijf zo min mogelijk stilligt, en na oplevering krijgt u alles op papier: tekeningen, groepenschema's en meetrapporten. Zo weet u altijd wat er in uw pand zit en kunt u aantonen dat de installatie veilig is.</p>{vw}</div></section>
 <section class="x-sec pf"><div class="c"><div class="x-head"><h2>Uit ons zakelijke werk</h2><a class="x-headlink" href="{U}/projecten/">Alle projecten</a></div><div class="pf-g">{pf}</div></div></section>
 <section class="hc-sec"><div class="c"><div class="hc-head"><div><p class="hc-k">Werkwijze</p><h2>Zo werken wij zakelijk</h2></div></div><ol class="hc-st"><li><span>01</span><b>Kennismaking</b><p>Wij bekijken het pand, de tekening of het bestek.</p></li><li><span>02</span><b>Offerte</b><p>Een vaste prijs per project, met planning.</p></li><li><span>03</span><b>Uitvoering</b><p>Eigen monteurs, in overleg met uw planning of de aannemer.</p></li><li><span>04</span><b>Oplevering en beheer</b><p>Doorgemeten, gedocumenteerd en daarna onderhoud als u wilt.</p></li></ol></div></section>
-<section class="hc-cta"><div class="c"><div><p class="hc-k">Zakelijk project?</p><h2>Vraag een zakelijke offerte aan.</h2><p>Bedrijfspand, VvE of bouwproject: meestal binnen 1 werkdag reactie.</p></div><div class="hc-act"><a class="hc-btn hc-btn--y" href="{U}/offerte/?dienst=zakelijk">Zakelijke aanvraag {ARR}</a><a class="hc-btn hc-btn--w" href="tel:+31332022455">{PH} 033 202 24 55</a></div></div></section>
+<section class="hc-cta"><div class="c"><div><p class="hc-k">Zakelijk project?</p><h2>Vraag een zakelijke offerte aan.</h2><p>Bedrijfspand, VvE of bouwproject: meestal binnen 1 werkdag reactie.</p></div><div class="hc-act"><a class="hc-btn hc-btn--y" href="{U}/offerte/?type=zakelijk">Zakelijke aanvraag {ARR}</a><a class="hc-btn hc-btn--w" href="tel:+31332022455">{PH} 033 202 24 55</a></div></div></section>
 '''
 _zp = os.path.join(C, 'zakelijk.html')
 if not (os.path.exists(_zp) and 'hc-hero' in open(_zp, encoding='utf-8').read()):  # homepage-variant (zakelijk_home.py) niet overschrijven

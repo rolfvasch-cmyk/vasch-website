@@ -3959,3 +3959,9 @@ body.page-hc .hd.h2:not(.hdw) .h2-st2{color:#fff;border-color:rgba(255,255,255,.
 
 /* mrechts */
 @media(min-width:1061px){.h2-nav{flex:1 1 auto;margin-right:6px}.h2-nav>.h2-it--r{margin-left:auto}.h2-r{margin-left:0}.h2-nav>.h2-it--r~.h2-it .dd2{left:auto;right:-8px}.h2-nav>.h2-it--r::before{content:"";width:1px;height:22px;background:currentColor;opacity:.15;margin-right:10px}}
+
+/* menu6 */
+.h2-nav .dd2.dd2--pt{width:780px!important;max-width:94vw!important;min-width:0}.h2-nav>.h2-it:first-child .dd2--pt ul{columns:1}.h2-nav .dd2--pt li a{white-space:nowrap;font-size:14.5px}.dd2--pt .dd2-cols{grid-template-columns:1fr 1.15fr 1fr}.dd2--pt .dd2-cols>div:last-child{background:var(--mint);border-radius:12px;padding-bottom:6px}
+.dd2--pt .dd2-all{margin:8px 0 0;width:100%;justify-content:space-between;box-sizing:border-box}.dd2--pt .dd2-all .ic{width:16px;height:16px}
+.dd2--1{width:300px}.dd2--1 ul{columns:1}.dd2--1 li a{white-space:normal}
+

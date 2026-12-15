@@ -131,3 +131,4 @@
 
 Let op (15 dec): seo_onpage.py/seo_kaart.py NIET opnieuw draaien op de gecommitte content; die is al verwerkt en de scripts zijn niet volledig idempotent (dubbele alt-prefix). Losse wijzigingen alleen via een eigen script of directe edit.
 - 15 dec: tools/tech_fix.py (width/height op alle img, keurmerken WebP), vasch_wh() voor projectfoto's, ?author= en REST users dicht voor bezoekers.
+- 15 dec 11:20: indexeerronde overgeslagen, ingebouwde browser offline; volgende ronde 16 dec 11:20.

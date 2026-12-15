@@ -5,8 +5,11 @@ Search Console (eigenschap https://vasch.nl/), ~11 aanvragen per dag, het quotum
 Stand GSC 7 dec: 163 geïndexeerd, 63 niet (52 "Gecrawld, momenteel niet geïndexeerd").
 
 ## Wachtrij (volgorde = prioriteit)
+_15 dec 11:20: ronde niet gedaan, ingebouwde browser offline (desktop-app niet bereikbaar). Dag 6 schuift naar 16 dec._
 _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's worden met 301 doorgestuurd en hoeven niet meer aangevraagd._
 ### Dag 6 (15 dec) EERST: pagina's die 14 dec inhoudelijk veranderden
+- thuisbatterij-amersfoort (15 dec: regioblok per plaats, nieuwe titel)
+- thuisbatterij (15 dec: kop formaten en kosten)
 - elektrotechnische-installaties (14 dec: quotum overschreden bij deze)
 - beheer-onderhoud
 - nieuwbouw-renovatie

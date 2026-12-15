@@ -61,12 +61,12 @@ def page(slug, crumb, eyebrow, h1, lead, ticks, form, result, how, F, extra=''):
 <form class="tbc-f" onsubmit="return false"><div class="tbt-live" aria-hidden="true"></div>{form}</form>
 <div class="tbc-r" aria-live="polite">{result}
 <a class="btn btn-cta tbc-cta" data-tbt-cta href="{U}/offerte/?dienst=duurzaam&amp;bron={slug}">Vraag een vaste prijs aan {ARR}</a>
-<a class="tbc-call" href="tel:+31853039293">{TEL} Of bel 085 303 92 93</a>
+<a class="tbc-call" href="tel:+31332022455">{TEL} Of bel 033 202 24 55</a>
 </div></div></div></section>
 {extra}<section class="x-sec"><div class="c x-split"><div><h2>Zo rekenen wij</h2><p class="x-lead">Een eerlijke indicatie met gemiddelden. Uw eigen situatie rekenen wij bij de offerte na.</p></div><div><ul class="x-ticklist">{''.join(f'<li>{x}</li>' for x in how)}</ul></div></div></section>
 {toolcards(skip=slug, title='Meer rekentools', lead='Reken ook uit welke batterij past en wat hij oplevert.')}
 <section class="x-sec x-sec--stone"><div class="c x-split"><div><h2>Veelgestelde vragen</h2><p class="x-lead">Twijfelt u? Wij rekenen het graag met u na.</p><a class="btn btn-dark" href="{U}/thuisbatterij/">Alles over thuisbatterijen</a></div><div class="x-faq">{faq_html(F)}</div></div></section>
-<section class="x-cta"><div class="c"><h2>Wilt u weten wat het bij u oplevert?</h2><div class="x-cta-b"><a class="btn btn-cta" href="{U}/offerte/?dienst=duurzaam&amp;bron={slug}">Vraag een vaste prijs aan</a><a class="x-cta-tel" href="tel:+31853039293">{TEL} 085 303 92 93</a></div></div></section>
+<section class="x-cta"><div class="c"><h2>Wilt u weten wat het bij u oplevert?</h2><div class="x-cta-b"><a class="btn btn-cta" href="{U}/offerte/?dienst=duurzaam&amp;bron={slug}">Vraag een vaste prijs aan</a><a class="x-cta-tel" href="tel:+31332022455">{TEL} 033 202 24 55</a></div></div></section>
 '''
 
 HOW_BASE = ['Een zonnepaneel levert gemiddeld ongeveer 360 kWh per jaar. Zonder batterij gebruikt u daarvan ongeveer 30 procent direct zelf.',

@@ -13,7 +13,7 @@ def sec(cls_start):
 MCTA = sec('<section class="mcta">')
 RV = sec('<section class="rv-mini">')
 ARROW = re.search(r'<a class="x-row"[^>]*>.*?(<svg.*?</svg>)</a>', src, re.S).group(1)
-TEL_SVG = re.search(r'<a class="btn btn-line" href="tel:\+31853039293">(<svg.*?</svg>)', src, re.S).group(1)
+TEL_SVG = re.search(r'<a class="btn btn-line" href="tel:\+31332022455">(<svg.*?</svg>)', src, re.S).group(1)
 STRIP_SVG = re.search(r'<a class="x-strip"[^>]*>.*?(<svg.*?</svg>)</a>', src, re.S).group(1)
 CHIPS = re.search(r'<div class="x-chips">.*?</div>', src, re.S).group(0)
 AREA = json.loads(man['inductiekookplaat-aansluiten']['ld'])['@graph'][0]['areaServed']
@@ -33,7 +33,7 @@ def page(slug, crumb, h1, lead, img, alt, cta_dienst, intro_h2, intro_lead, tick
 <div><nav class="crumb" aria-label="Kruimelpad"><a href="{{{{U}}}}/">Home</a> / <a href="{{{{U}}}}/keuken-voorbereiden/">Keukens</a> / <span>{html.escape(crumb)}</span></nav>
 <h1>{html.escape(h1)}</h1>
 <p class="x-lead">{lead}</p>
-<div class="x-act"><a class="btn btn-cta" href="{{{{U}}}}/offerte/?dienst={cta_dienst}">Offerte aanvragen</a><a class="btn btn-line" href="tel:+31853039293">{TEL_SVG} 085 303 92 93</a></div>
+<div class="x-act"><a class="btn btn-cta" href="{{{{U}}}}/offerte/?dienst={cta_dienst}">Offerte aanvragen</a><a class="btn btn-line" href="tel:+31332022455">{TEL_SVG} 033 202 24 55</a></div>
 <ul class="x-ticks"><li>Vaste prijs vooraf</li><li>Meestal binnen 1 werkdag reactie</li><li>Volgens NEN 1010</li></ul></div>
 <div class="x-img"><img src="{{{{T}}}}/img/p/{img}" alt="{html.escape(alt)}" style="object-position:50% 45%" fetchpriority="high"></div>
 </div></section>
@@ -58,7 +58,7 @@ def page(slug, crumb, h1, lead, img, alt, cta_dienst, intro_h2, intro_lead, tick
 <div><h2>Ook interessant</h2></div>
 <div><div class="x-rows x-rows--1">{rel}</div><div class="x-near" style="margin-top:28px"><b>{html.escape(near_label)}</b>{CHIPS}</div></div>
 </div></section>
-<section class="x-cta"><div class="c"><h2>{html.escape(cta_h2)}</h2><div class="x-cta-b"><a class="btn btn-cta" href="{{{{U}}}}/offerte/?dienst={cta_dienst}">Offerte aanvragen</a><a class="x-cta-tel" href="tel:+31853039293">{TEL_SVG} 085 303 92 93</a></div></div></section>
+<section class="x-cta"><div class="c"><h2>{html.escape(cta_h2)}</h2><div class="x-cta-b"><a class="btn btn-cta" href="{{{{U}}}}/offerte/?dienst={cta_dienst}">Offerte aanvragen</a><a class="x-cta-tel" href="tel:+31332022455">{TEL_SVG} 033 202 24 55</a></div></div></section>
 '''
     open(C + slug + '.html', 'w').write(out)
     return faq

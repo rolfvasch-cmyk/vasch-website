@@ -38,7 +38,7 @@ STAP4=('<section class="x-sec tbj tbj4" data-tbj4><div class="c"><div class="tbj
  '<a class="tbo-edit" href="#samenstellen">Opstelling aanpassen</a></div>'
  '<div class="tbo-r"><p class="tbo-price">Vaste prijs vooraf</p><p>Wij bekijken uw meterkast, de plek en uw zonnepanelen en sturen een offerte met een vaste prijs inclusief installatie. Meestal binnen 1 werkdag.</p>'
  '<a class="btn btn-cta tbo-cta" data-q="cta" href="{{U}}/offerte/?dienst=duurzaam&amp;bron=keuzehulp">Vraag offerte aan voor deze batterij</a>'
- '<a class="tbo-tel" href="tel:+31853039293">Of bel 085 303 92 93</a></div></div></div></section>')
+ '<a class="tbo-tel" href="tel:+31332022455">Of bel 033 202 24 55</a></div></div></div></section>')
 
 s=open(F,encoding='utf-8').read()
 for k in ['data-tbj1','data-tbj3','data-tbj4']:

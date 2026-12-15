@@ -42,7 +42,7 @@ def page():
 <div class="tbc-sum"><div><p class="tbc-k">Besparing per jaar</p><b id="tbc-eur">€ 300 – € 400</b><small>indicatie vanaf 2027</small></div><div><p class="tbc-k">Indicatieprijs</p><b id="tbc-prijs">ca. € 6.500</b><small id="tbc-tvt">indicatie · exacte prijs via offerte</small></div></div>
 <p class="tbc-adv" id="tbc-adv"></p>
 <a class="btn btn-cta tbc-cta" id="tbc-cta" href="{{{{U}}}}/offerte/?dienst=duurzaam&amp;bron=thuisbatterij-berekenen">Vraag een vaste prijs aan {ARR}</a>
-<a class="tbc-call" href="tel:+31853039293">{TEL} Of bel 085 303 92 93</a>
+<a class="tbc-call" href="tel:+31332022455">{TEL} Of bel 033 202 24 55</a>
 </div>
 </div></div></section>
 <section class="x-sec"><div class="c x-split"><div><h2>Zo rekenen wij</h2><p class="x-lead">Een eerlijke indicatie, geen verkooppraatje. Dit zijn de aannames achter de rekenhulp.</p></div><div><ul class="x-ticklist">
@@ -55,7 +55,7 @@ def page():
 <li>Prijzen zijn indicaties op basis van gemiddelde marktprijzen inclusief installatie en btw: 5 kWh ca. € 4.500, 10 kWh ca. € 6.500, 15 kWh ca. € 8.000, 20 kWh ca. € 9.500. Uw exacte prijs hangt af van merk, meterkast en plaatsing; die krijgt u als vaste prijs in onze vrijblijvende offerte.</li>
 </ul><p class="tbc-small">Lees meer over <a href="{{{{U}}}}/kennisbank-thuisbatterij-hoeveel-kwh/">welk formaat u nodig heeft</a>, de <a href="{{{{U}}}}/kennisbank-thuisbatterij-terugverdientijd/">terugverdientijd</a> en <a href="{{{{U}}}}/kennisbank-terugleverkosten-2027/">terugleverkosten in 2027</a>.</p></div></div></section>
 <section class="x-sec x-sec--stone"><div class="c x-split"><div><h2>Veelgestelde vragen over thuisbatterij berekenen</h2><p class="x-lead">Twijfelt u over het formaat? Wij rekenen het graag met u na.</p><a class="btn btn-dark" href="{{{{U}}}}/thuisbatterij/">Alles over thuisbatterijen</a></div><div class="x-faq">{faq}</div></div></section>
-<section class="x-cta"><div class="c"><h2>Wilt u weten wat het bij u oplevert?</h2><div class="x-cta-b"><a class="btn btn-cta" href="{{{{U}}}}/offerte/?dienst=duurzaam&amp;bron=thuisbatterij-berekenen">Vraag een vaste prijs aan</a><a class="x-cta-tel" href="tel:+31853039293">{TEL} 085 303 92 93</a></div></div></section>
+<section class="x-cta"><div class="c"><h2>Wilt u weten wat het bij u oplevert?</h2><div class="x-cta-b"><a class="btn btn-cta" href="{{{{U}}}}/offerte/?dienst=duurzaam&amp;bron=thuisbatterij-berekenen">Vraag een vaste prijs aan</a><a class="x-cta-tel" href="tel:+31332022455">{TEL} 033 202 24 55</a></div></div></section>
 '''
 
 JS = r'''(function(){var R=document.querySelector('[data-tbc]');if(!R)return;

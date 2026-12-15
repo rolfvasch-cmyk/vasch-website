@@ -40,7 +40,7 @@ ST = [('Opname', 'Wij komen kijken of beoordelen het op foto\'s.'), ('Vaste prij
 st = ''.join(f'<li><span>0{i+1}</span><b>{a}</b><p>{b}</p></li>' for i, (a, b) in enumerate(ST))
 BR = ['ABB', 'Schneider Electric', 'Sigenergy', 'Enphase', 'KSTAR', 'Solis', 'Dyness', 'Pylontech']
 br = ''.join(f'<li>{b}</li>' for b in BR)
-CH = [('storingen', 'Storing?', 'Bel 24/7: 085 303 92 93', 'hc-q--s'), ('meterkast-check', 'Meterkast-check', 'Is uw groepenkast nog veilig?', ''),
+CH = [('storingen', 'Storing?', 'Bel 24/7: 033 202 24 55', 'hc-q--s'), ('meterkast-check', 'Meterkast-check', 'Is uw groepenkast nog veilig?', ''),
       ('keuken-check', 'Keuken-check', 'Hoeveel groepen heeft uw keuken nodig?', ''), ('thuisbatterij-keuzehulp', 'Thuisbatterij-check', 'Welke batterij past bij u?', '')]
 qk = ''.join(f'<a class="hc-q {c}" href="{U}/{s}/"><b>{t}</b><small>{d}</small>{ARW}</a>' for s, t, d, c in CH)
 CHIPS = ['Amersfoort', 'Hoogland', 'Leusden', 'Soest', 'Baarn', 'Nijkerk', 'Hoevelaken', 'Bunschoten-Spakenburg', 'Woudenberg', 'Zeist', 'Utrecht']
@@ -50,7 +50,7 @@ chips = ''.join(f'<a href="{U}/{pslug(n)}{"/" if pslug(n) else ""}">{n}</a>' for
 H = (f'<section class="hc-hero hc-hero--bp"><div class="c hc-hero-in hc-bp-g"><div class="hc-bp-t">'
  '<h1><span class="hc-eb">Elektricien in Amersfoort</span>Elektrotechniek voor woning, bedrijf en bouw.</h1>'
  '<p class="hc-lead">Van Asch Elektrotechniek is een gecertificeerd installatiebedrijf uit Amersfoort. Eigen monteurs, een vaste prijs vooraf en dag en nacht bereikbaar.</p>'
- f'<div class="hc-act"><a class="hc-btn hc-btn--y" href="{U}/offerte/">Offerte aanvragen {ARW}</a><a class="hc-btn hc-btn--w" href="tel:+31853039293">{PH} 085 303 92 93</a></div></div>'
+ f'<div class="hc-act"><a class="hc-btn hc-btn--y" href="{U}/offerte/">Offerte aanvragen {ARW}</a><a class="hc-btn hc-btn--w" href="tel:+31332022455">{PH} 033 202 24 55</a></div></div>'
  f'<div class="hc-bp-v">{hc_blueprint.svg()}</div>'
  '</div><ul class="hc-trust c"><li><b>NEN 1010</b> en <b>NEN 3140</b></li><li><b>VCA</b>-gecertificeerd</li><li><b>24/7</b> storingsdienst</li><li><b>Vaste prijs</b> vooraf</li></ul></section>\n'
  f'<section class="hc-quick"><div class="c hc-qg">{qk}</div></section>\n'
@@ -64,7 +64,7 @@ f'<ul class="hc-vw"><li><span class="hc-vi">{IC_SH}</span><b>Veilig</b><p>Alles 
  f'<section class="hc-sec hc-sec--g"><div class="c hc-about"><div class="hc-about-img"><img src="{T}/img/team-bus.webp" alt="Monteurs van Van Asch Elektrotechniek in de bedrijfsbus" loading="lazy"></div>'
  '<div><p class="hc-k">Over Van Asch</p><h2>Eigen monteurs. Eigen bussen. Vaste prijs vooraf.</h2>'
  '<p>Vanuit Amersfoort werken wij in heel Midden-Nederland voor particulieren, bedrijven, VvE\'s en aannemers. Voor grotere projecten zijn wij landelijk actief.</p>'
- f'<ul class="hc-ul"><li>{OK}Gecertificeerd: NEN 1010, NEN 3140 en VCA</li><li>{OK}Vaste prijs vooraf, geen verrassingen achteraf</li><li>{OK}Nette oplevering met nieuw groepenschema</li><li>{OK}Storingsdienst 24/7 op 085 303 92 93</li></ul>'
+ f'<ul class="hc-ul"><li>{OK}Gecertificeerd: NEN 1010, NEN 3140 en VCA</li><li>{OK}Vaste prijs vooraf, geen verrassingen achteraf</li><li>{OK}Nette oplevering met nieuw groepenschema</li><li>{OK}Storingsdienst 24/7 op 033 202 24 55</li></ul>'
  f'<div class="hc-act"><a class="hc-btn hc-btn--d" href="{U}/over-ons/">Over ons {ARW}</a><a class="hc-btn hc-btn--o" href="{U}/werkwijze/">Onze werkwijze</a></div></div></div></section>\n'
  f'<section class="hc-sec hc-sec--d"><div class="c"><div class="hc-head"><div><p class="hc-k">Voor wie wij werken</p><h2>Van woonhuis tot bedrijfspand</h2></div></div><div class="hc-wg">{who}</div></div></section>\n'
  f'<section class="hc-sec"><div class="c"><div class="hc-head"><div><p class="hc-k">Projecten</p><h2>Uit ons eigen werk</h2></div><a class="hc-link" href="{U}/projecten/">Alle projecten {ARW}</a></div><div class="hc-pg">{pj}</div></div></section>\n'
@@ -74,7 +74,7 @@ f'<ul class="hc-vw"><li><span class="hc-vi">{IC_SH}</span><b>Veilig</b><p>Alles 
  f'<section class="hc-sec hc-sec--g"><div class="c hc-area"><div><p class="hc-k">Werkgebied</p><h2>Elektricien in Amersfoort en Midden-Nederland</h2><p>Ons bedrijf zit aan het Bitterkruid in Amersfoort. Daardoor zijn wij snel in elke wijk, van de Binnenstad tot Vathorst, en in de plaatsen eromheen.</p></div><div class="hc-chips">{chips}<a href="{U}/werkgebied/">Heel het werkgebied {ARW}</a></div></div></section>\n'
  + faq + '\n' +
  f'<section class="hc-cta"><div class="c"><div><p class="hc-k">Klaar om te beginnen?</p><h2>Vraag een vrijblijvende offerte aan.</h2><p>Meestal binnen 1 werkdag reactie, met een vaste prijs vooraf.</p></div>'
- f'<div class="hc-act"><a class="hc-btn hc-btn--y" href="{U}/offerte/">Offerte aanvragen {ARW}</a><a class="hc-btn hc-btn--w" href="tel:+31853039293">{PH} 085 303 92 93</a></div></div></section>\n'
+ f'<div class="hc-act"><a class="hc-btn hc-btn--y" href="{U}/offerte/">Offerte aanvragen {ARW}</a><a class="hc-btn hc-btn--w" href="tel:+31332022455">{PH} 033 202 24 55</a></div></div></section>\n'
  '<script>(function(){var h=document.querySelector(".h2");if(!h)return;var hero=document.querySelector(".hc-hero"),q=0;function f(){q=0;var y=scrollY,past=hero?hero.getBoundingClientRect().bottom<=h.offsetHeight+1:y>40;h.classList.toggle("hdw",past);h.classList.toggle("dk",!past&&y>8)}f();addEventListener("scroll",function(){if(!q){q=1;requestAnimationFrame(f)}},{passive:true});addEventListener("resize",f);var v=document.querySelector(".hc-hero-bg");if(v&&matchMedia("(prefers-reduced-motion:reduce)").matches){v.removeAttribute("autoplay");v.pause()}})()</script>\n')
 open(os.path.join(C, 'home-concept.html'), 'w', encoding='utf-8').write(H)
 m = json.load(open(os.path.join(C, 'manifest.json'), encoding='utf-8'))

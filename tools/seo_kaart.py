@@ -275,7 +275,7 @@ if 'id="over-diensten"' not in h:
             'Bij woningen vervangen en breiden wij groepenkasten uit, leggen wij krachtstroom, kookgroepen en nieuwe elektra aan, en sluiten wij warmtepompen, zonnepanelen en thuisbatterijen aan. '
             'Voor een nieuwe keuken doen wij het hele voorwerk: slopen, elektra, water en afvoer, stucwerk en schilderwerk. Voor bedrijven verzorgen wij installaties, NEN 3140-inspecties en technisch beheer en onderhoud.</p>'
             '<p>Elke klus begint met een duidelijke vaste prijs vooraf, na een opname of op basis van foto\'s. U heeft één aanspreekpunt en onze eigen monteurs voeren het werk uit volgens NEN 1010 en NEN 3140. '
-            'Bij een storing zijn wij 24 uur per dag bereikbaar op 085 303 92 93. Twijfelt u welke dienst u nodig heeft? Bel ons of stuur een foto van uw meterkast, dan denken wij met u mee.</p></div></section>')
+            'Bij een storing zijn wij 24 uur per dag bereikbaar op 033 202 24 55. Twijfelt u welke dienst u nodig heeft? Bel ons of stuur een foto van uw meterkast, dan denken wij met u mee.</p></div></section>')
     i = h.rfind('</section>') + len('</section>'); h = h[:i] + blok + h[i:]; wr(s, h)
 if not m['sitemap'].get('ld'):
     m['sitemap']['ld'] = json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', 'name': 'Sitemap', 'url': '{{U}}/sitemap/'}, ensure_ascii=False)

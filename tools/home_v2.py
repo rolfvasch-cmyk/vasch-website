@@ -44,13 +44,13 @@ h = h.replace(old_trust, trust, 1)
 
 # 2. snelkeuze-tegels
 old_q = re.search(r'<section class="hc-quick">.*?</section>', h, re.S).group(0)
-T = [('storingen/', 'bolt', 'Storing?', 'Dag en nacht bereikbaar', 'Bel <span class="hc2-d">085 303 92 93</span><span class="hc2-m">direct</span>', True),
+T = [('storingen/', 'bolt', 'Storing?', 'Dag en nacht bereikbaar', 'Bel <span class="hc2-d">033 202 24 55</span><span class="hc2-m">direct</span>', True),
      ('meterkast-check/', 'panel', 'Meterkast-check', 'Is uw groepenkast nog veilig?', 'Start de check', False),
      ('keuken-check/', 'pan', 'Keuken-check', 'Hoeveel groepen heeft uw keuken nodig?', 'Start de check', False),
      ('thuisbatterij-keuzehulp/', 'battery', 'Thuisbatterij-check', 'Welke batterij past bij u?', 'Start de check', False)]
 q = '<section class="hc-quick"><div class="c hc-qg">'
 for href, icn, t, s, cta, dark in T:
-    url = 'tel:+31853039293' if dark else '{{U}}/' + href
+    url = 'tel:+31332022455' if dark else '{{U}}/' + href
     q += (f'<a class="hc-q{" hc-q--s" if dark else ""}" href="{url}"><span class="hc2-qi">{ic(I[icn])}</span>'
           f'<b>{t}</b><small>{s}</small><span class="hc2-qb">{cta} {ic(I["arrow"])}</span></a>')
 q += '</div></section>'

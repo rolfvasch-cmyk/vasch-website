@@ -178,12 +178,12 @@ def html(slug, d):
     rel = ''.join(f'<a class="x-row" href="{U}/{s}/"><b>{t}</b><span></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' for s, t in d['related'])
     towns = ''.join(f'<a href="{U}/elektricien-{s}/">{t}</a>' for s, t in TOWNS)
     q = f'{U}/offerte/?dienst={d["dienst"]}'
-    return f'''<section class="x-hero"><div class="c x-hg"> <div><nav class="crumb" aria-label="Kruimelpad"><a href="{U}/">Home</a> / <a href="{U}/diensten/">Diensten</a> / <span>{d['crumb']}</span></nav> <h1>{d['h1']}</h1> <p class="x-lead">{d['lead']}</p> <div class="x-act"><a class="btn btn-cta" href="{q}">Offerte aanvragen</a><a class="btn btn-line" href="tel:+31853039293">{TEL} 085 303 92 93</a></div> {ticks}</div> <div class="x-img"><img src="{T}/img/p/{d['img']}" alt="{d['h1']} door Van Asch Elektrotechniek" fetchpriority="high"></div> </div></section>
+    return f'''<section class="x-hero"><div class="c x-hg"> <div><nav class="crumb" aria-label="Kruimelpad"><a href="{U}/">Home</a> / <a href="{U}/diensten/">Diensten</a> / <span>{d['crumb']}</span></nav> <h1>{d['h1']}</h1> <p class="x-lead">{d['lead']}</p> <div class="x-act"><a class="btn btn-cta" href="{q}">Offerte aanvragen</a><a class="btn btn-line" href="tel:+31332022455">{TEL} 033 202 24 55</a></div> {ticks}</div> <div class="x-img"><img src="{T}/img/p/{d['img']}" alt="{d['h1']} door Van Asch Elektrotechniek" fetchpriority="high"></div> </div></section>
 <section class="x-sec"><div class="c x-split"> <div><h2>{d['when_h']}</h2><p class="x-lead">{d['when_l']}</p></div> <div><ul class="x-ticklist">{when}</ul></div> </div></section>
 <section class="x-sec x-sec--stone"><div class="c"> <div class="x-split"><div><h2>Zo werken wij</h2></div><p class="x-lead">Van aanvraag tot oplevering, met één aanspreekpunt.</p></div> <ol class="sd-st x-steps">{steps}</ol> </div></section>
 <section class="x-sec tbx-sec tbx-faq"><div class="c"><div class="tbt-head"><p class="eyebrow">Meer weten</p><h2>Uitleg en veelgestelde vragen</h2></div><div class="tbx-2"><div><h3 class="tbx-h">Uitleg</h3><div class="tbx-acc">{info}</div></div><div><h3 class="tbx-h">Veelgestelde vragen</h3><div class="x-faq">{faq}</div></div></div>
 <div class="tbx-links tbx-rel"><div><h3>Ook interessant</h3><div class="x-rows x-rows--1">{rel}</div></div><div class="x-near"><b>{d['crumb']} in</b><div class="x-chips">{towns}</div></div></div></div></section>
-<section class="x-cta"><div class="c"><h2>{d['crumb']} nodig?</h2><div class="x-cta-b"><a class="btn btn-cta" href="{q}">Offerte aanvragen</a><a class="x-cta-tel" href="tel:+31853039293">{TEL} 085 303 92 93</a></div></div></section>
+<section class="x-cta"><div class="c"><h2>{d['crumb']} nodig?</h2><div class="x-cta-b"><a class="btn btn-cta" href="{q}">Offerte aanvragen</a><a class="x-cta-tel" href="tel:+31332022455">{TEL} 033 202 24 55</a></div></div></section>
 '''
 
 def ld(slug, d):

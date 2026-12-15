@@ -3,7 +3,7 @@ Doel: meer klikken. Antwoord + voordeel + actie, max ~155 tekens. Idempotent."""
 import json, os
 C = os.path.join(os.path.dirname(__file__), '..', 'vasch-site', 'content')
 D = {
- '': 'Elektricien in Amersfoort nodig? Groepenkast, keuken, thuisbatterij of storing: vaste prijs vooraf, eigen monteurs en 24/7 bereikbaar op 085 303 92 93.',
+ '': 'Elektricien in Amersfoort nodig? Groepenkast, keuken, thuisbatterij of storing: vaste prijs vooraf, eigen monteurs en 24/7 bereikbaar op 033 202 24 55.',
  'kennisbank-groepenkast-zelf-vervangen': 'Groepenkast zelf vervangen mag niet zomaar: lees wat de NEN 1010 vraagt en wat de risico\'s zijn. Liever zeker? Wij doen het met vaste prijs vooraf.',
  'kennisbank-groepenkast-vervangen-kosten': 'Wat kost een nieuwe groepenkast? Zie wat de prijs bepaalt: aantal groepen, 1- of 3-fase en de bedrading. Daarna een vaste prijs, na foto\'s of opname.',
  'groepenkast-uitbreiden': 'Groepenkast vol? Wij plaatsen een extra groep voor inductie, oven, warmtepomp of laadpaal, of adviseren eerlijk als vervangen slimmer is. Vaste prijs.',
@@ -20,7 +20,7 @@ D = {
  'kennisbank-buitenstopcontact': 'Buitenstopcontact voor tuin, hogedrukreiniger of kerstverlichting? Welke uitvoering u nodig heeft en waarom een aardlek erbij hoort. Wij plaatsen hem.',
  'inductiekookplaat-aansluiten': 'Van gas naar inductie? Wij leggen de kookgroep en perilex aan, 2- of 3-fase, en sluiten uw kookplaat veilig aan. Vaste prijs vooraf.',
  'kennisbank-rookmelders-verplicht': 'Rookmelders zijn verplicht in elke woning. Lees waar ze moeten hangen, welke soort u kiest en wanneer gekoppelde melders handig zijn.',
- 'storingen': 'Stroom uitgevallen, aardlek die blijft afslaan of brandlucht? Onze elektricien is 24/7 bereikbaar in Amersfoort en omgeving: bel 085 303 92 93.',
+ 'storingen': 'Stroom uitgevallen, aardlek die blijft afslaan of brandlucht? Onze elektricien is 24/7 bereikbaar in Amersfoort en omgeving: bel 033 202 24 55.',
  'kennisbank-keuken-planning-weken': 'Hoe lang duurt het voorbereiden van een keuken, van sloop tot schilderwerk? Een eerlijke planning in weken, inclusief droogtijd.',
 }
 mf = os.path.join(C, 'manifest.json'); m = json.load(open(mf, encoding='utf-8'))

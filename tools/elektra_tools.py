@@ -30,11 +30,11 @@ def page(slug, crumb, h1, lead, ticks, form, result, how, F, cta_dienst):
 <form class="tbc-f" onsubmit="return false"><div class="tbt-live" aria-hidden="true"></div>{form}</form>
 <div class="tbc-r" aria-live="polite">{result}
 <a class="btn btn-cta tbc-cta" data-tbt-cta href="{U}/offerte/?dienst={cta_dienst}&amp;bron={slug}">Vraag een vaste prijs aan {ARR}</a>
-<a class="tbc-call" href="tel:+31853039293">{TEL} Of bel 085 303 92 93</a>
+<a class="tbc-call" href="tel:+31332022455">{TEL} Of bel 033 202 24 55</a>
 </div></div></div></section>
 <section class="x-sec tbx-sec tbx-faq"><div class="c"><div class="tbx-2"><div><h2>Zo rekenen wij</h2><ul class="x-ticklist">{''.join(f'<li>{x}</li>' for x in how)}</ul></div><div><h2>Veelgestelde vragen</h2><div class="x-faq">{faq}</div></div></div></div></section>
 <section class="x-sec tbt-sec"><div class="c"><div class="tbt-head"><p class="eyebrow">Rekenen</p><h2>Meer rekentools</h2></div><div class="tbt-grid tbt-grid--3">{more}</div></div></section>
-<section class="x-cta"><div class="c"><h2>Hulp nodig in de meterkast?</h2><div class="x-cta-b"><a class="btn btn-cta" href="{U}/offerte/?dienst={cta_dienst}&amp;bron={slug}">Offerte aanvragen</a><a class="x-cta-tel" href="tel:+31853039293">{TEL} 085 303 92 93</a></div></div></section>
+<section class="x-cta"><div class="c"><h2>Hulp nodig in de meterkast?</h2><div class="x-cta-b"><a class="btn btn-cta" href="{U}/offerte/?dienst={cta_dienst}&amp;bron={slug}">Offerte aanvragen</a><a class="x-cta-tel" href="tel:+31332022455">{TEL} 033 202 24 55</a></div></div></section>
 '''
 
 PRESETS = [('2200', 'Waterkoker'), ('2000', 'Wasmachine'), ('3500', 'Oven'), ('7400', 'Inductie'), ('2500', 'Droger'), ('1000', 'Airco'), ('11000', 'Laadpaal 11 kW'), ('100', 'Tv')]

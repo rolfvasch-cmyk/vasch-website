@@ -51,7 +51,7 @@ faq=[('Waarom sloeg de aardlek niet af?','Dan zit er geen aardlekbeveiliging op 
 ('Kan ik een statische tik verwarren met een schok?','Ja. Een korte tik bij het aanraken van een deurklink of auto is meestal statisch. Bij een apparaat, kraan of stopcontact is het verstandig om het te laten meten.'),
 ('Moet ik na een schok naar de dokter?','Bij klachten altijd. Bel 112 bij hartkloppingen, benauwdheid of als iemand is weggeweest. Neem bij twijfel contact op met de huisarts of huisartsenpost.'),
 ('Mag ik het apparaat nog gebruiken?','Nee. Gebruik het pas weer als het is nagekeken en in orde is bevonden.'),
-('Kunnen jullie vandaag nog komen?','Bij een gevaarlijke situatie zijn wij 24/7 bereikbaar op 085 303 92 93.')],
+('Kunnen jullie vandaag nog komen?','Bij een gevaarlijke situatie zijn wij 24/7 bereikbaar op 033 202 24 55.')],
 rel=[('storingen','Storingsdienst 24/7','Bij gevaar direct hulp'),('groepenkast-vervangen','Groepenkast vervangen','Aardlekautomaat per groep'),('spoed-elektricien-amersfoort','Spoed elektricien Amersfoort','Snel ter plaatse')])
 
 A['aardlek-slaat-af-bij-regen']=dict(
@@ -106,7 +106,7 @@ secs=[('eerst-het-apparaat-uitsluiten','Eerst het apparaat uitsluiten',P('Steek 
 faq=[('Mag ik zelf een stopcontact openschroeven?','Wij raden het af. Werk nooit aan een stopcontact terwijl de groep aan staat. Bij twijfel is het veiliger om een elektricien te laten meten.'),
 ('Kan een stopcontact slijten?','Ja. Door vaak in- en uitsteken worden de contacten slap. Stekkers zitten dan los en kunnen warm worden.'),
 ('Waarom doet alleen de bovenste helft van een dubbel stopcontact het niet?','Dan zit er vaak een losse verbinding in de doos of is het stopcontact zelf defect. Laat het vervangen.'),
-('Hoe snel kunnen jullie komen?','Bij een warm of verkleurd stopcontact is het een storing: bel 085 303 92 93. Voor andere klussen plannen wij een afspraak met u in.')],
+('Hoe snel kunnen jullie komen?','Bij een warm of verkleurd stopcontact is het een storing: bel 033 202 24 55. Voor andere klussen plannen wij een afspraak met u in.')],
 rel=[('stopcontacten','Stopcontacten en schakelaars','Vervangen en bijplaatsen'),('storingen','Storingsdienst 24/7','Bij warmte of brandlucht')])
 
 A['draaistoppen-vervangen']=dict(
@@ -165,7 +165,7 @@ rel=[('verlichting','Verlichting','Ledverlichting en dimmers'),('storingen','Sto
 
 A['brandlucht-stopcontact-of-meterkast']=dict(
 lead='Een brandlucht uit een stopcontact, schakelaar of de meterkast is altijd een waarschuwing. Meestal gaat het om een verbinding die te warm wordt. Neem het serieus. Hier leest u wat u direct doet en wat de oorzaak kan zijn.',
-secs=[('doe-dit-direct','Doe dit direct',ul('Ziet u rook of vuur? Bel 112 en verlaat de woning.','Zet de betreffende groep uit in de meterkast. Weet u niet welke, zet dan de hoofdschakelaar uit.','Haal stekkers uit het stopcontact als dat veilig kan.','Bel daarna een elektricien. Onze storingsdienst is 24/7 bereikbaar op 085 303 92 93.')),
+secs=[('doe-dit-direct','Doe dit direct',ul('Ziet u rook of vuur? Bel 112 en verlaat de woning.','Zet de betreffende groep uit in de meterkast. Weet u niet welke, zet dan de hoofdschakelaar uit.','Haal stekkers uit het stopcontact als dat veilig kan.','Bel daarna een elektricien. Onze storingsdienst is 24/7 bereikbaar op 033 202 24 55.')),
 ('mogelijke-oorzaken','Mogelijke oorzaken',ul('Een losse of gecorrodeerde verbinding in een stopcontact, schakelaar of de groepenkast.','Een stekker die los in een versleten stopcontact zit.','Een overbelaste stekkerdoos of verlengsnoer, bijvoorbeeld met een kachel of droger.','Een apparaat met een defect, zoals een wasdroger, kachel of waterkoker.','Verouderde bedrading waarvan de isolatie broos is geworden.','Een dimmer die te zwaar wordt belast.')),
 ('waar-komt-het-vandaan','Waar komt de lucht vandaan?',P('Ruik bij stopcontacten, schakelaars en de meterkast. Voel voorzichtig met de rug van uw hand of een afdekplaat warm aanvoelt. Let op verkleuring: een bruine of zwarte rand rond een stopcontact of stekker is een duidelijk teken.','Een vislucht of een scherpe plasticlucht wijst vaak op smeltend plastic van een stopcontact of schakelaar.')),
 ('waarom-niet-afwachten','Waarom niet afwachten?',P('Een warme verbinding wordt steeds slechter. De weerstand stijgt, waardoor hij nog warmer wordt. Een automaat of aardlekschakelaar grijpt hier niet altijd op in, omdat er geen kortsluiting of lekstroom hoeft te zijn. Daarom kan een verbinding heet worden zonder dat er iets afslaat.')),

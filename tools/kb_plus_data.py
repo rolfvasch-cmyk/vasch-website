@@ -92,19 +92,19 @@ secs=[('groep-of-aardlek','Groep of aardlek?',P(f'Kijk in de groepenkast welke s
 faq=[('Kan ik een zwaardere automaat plaatsen?','Nee. De automaat hoort bij de dikte van de bedrading. Een zwaardere automaat is gevaarlijk.'),
 ('Hoe snel kan er een groep bij?','Als er ruimte is in de groepenkast, is dat meestal binnen een dagdeel klaar.'),
 ('Is het gevaarlijk als een groep vaak uitvalt?','De automaat doet zijn werk, maar het is een signaal dat er iets niet klopt. Laat het nakijken, zeker als het vaker gebeurt.'),
-('Komen jullie ook buiten kantoortijd?','Ja. Bij een storing zijn wij 24/7 bereikbaar op 085 303 92 93.')],
+('Komen jullie ook buiten kantoortijd?','Ja. Bij een storing zijn wij 24/7 bereikbaar op 033 202 24 55.')],
 rel=[('storingen','Storingsdienst 24/7','Dag en nacht bereikbaar'),('groepenkast-uitbreiden','Groepenkast uitbreiden','Een extra groep bijplaatsen'),('kennisbank-aardlek-slaat-af','Aardlekschakelaar slaat af','Het verschil met een groep')])
 
 A['hoofdzekering-doorgeslagen']=dict(
 lead='Het hele huis zonder stroom en alles in de groepenkast staat aan? Dan kan de hoofdzekering zijn doorgeslagen. De hoofdzekering zit vóór de meter en beschermt de aansluiting. Zo herkent u het en dit doet u.',
 secs=[('herkennen','Hoe herkent u het?',ul('Er is geen stroom in het hele huis.','In uw groepenkast staan alle schakelaars aan, ook de aardlekschakelaars.','De hoofdschakelaar in de groepenkast staat aan.','De buren hebben wel stroom.')),
-('eerst-checken','Eerst checken: storing in de wijk?',P(f'Hebben de buren ook geen stroom, dan gaat het waarschijnlijk om een storing in het net. Die lost de netbeheerder op; op de site van uw netbeheerder ziet u actuele storingen. Twijfelt u, bel ons dan op 085 303 92 93. Wij zijn 24/7 bereikbaar. Lees ook {L("kennisbank-stroomstoring-wat-te-doen","wat te doen bij een stroomstoring")}.')),
+('eerst-checken','Eerst checken: storing in de wijk?',P(f'Hebben de buren ook geen stroom, dan gaat het waarschijnlijk om een storing in het net. Die lost de netbeheerder op; op de site van uw netbeheerder ziet u actuele storingen. Twijfelt u, bel ons dan op 033 202 24 55. Wij zijn 24/7 bereikbaar. Lees ook {L("kennisbank-stroomstoring-wat-te-doen","wat te doen bij een stroomstoring")}.')),
 ('oorzaak','Wat is de oorzaak?',P('Meestal is er te veel stroom tegelijk gebruikt, bijvoorbeeld inductie, een laadpaal en een warmtepomp tegelijk. Of er is een zware kortsluiting geweest. Soms is de zekering verouderd.')),
 ('wie-belt-u','Wie belt u?',P('De hoofdzekering is van de netbeheerder en zit achter een zegel. U mag hem niet zelf vervangen, en een installateur ook niet. Neem contact op met uw netbeheerder. Gebeurt het vaker, laat dan ook uw installatie nakijken: dan is de belasting te hoog of zit er een fout in.')),
 ('voorkomen','Hoe voorkomt u het?',P(f'Verdeel grote verbruikers over de dag en over de groepen. Stel een laadpaal in met laadstroombegrenzing, zodat hij minder laadt als het huis veel verbruikt. Is uw verbruik structureel te hoog, dan is {L("kennisbank-aansluiting-verzwaren","aansluiting verzwaren")} de oplossing.'))],
 faq=[('Mag een elektricien de hoofdzekering vervangen?','Nee. De hoofdzekering is van de netbeheerder en zit achter een zegel. Dat doet de netbeheerder.'),
 ('Hoe voorkom ik het?','Verdeel grote verbruikers, gebruik laadstroombegrenzing bij een laadpaal en laat de aansluiting zo nodig verzwaren.'),
-('Ik twijfel of het aan mijn installatie ligt. Wat nu?','Bel ons op 085 303 92 93. Wij zijn 24/7 bereikbaar en helpen u bepalen of het aan uw installatie ligt of aan het net.'),
+('Ik twijfel of het aan mijn installatie ligt. Wat nu?','Bel ons op 033 202 24 55. Wij zijn 24/7 bereikbaar en helpen u bepalen of het aan uw installatie ligt of aan het net.'),
 ('Kunnen jullie kijken waarom het steeds gebeurt?','Ja. Wij meten uw verbruik en installatie door en adviseren wat er nodig is. Bij storingen zijn wij 24/7 bereikbaar.')],
 rel=[('storingen','Storingsdienst 24/7','Dag en nacht bereikbaar'),('3-fase-aansluiting','3-fase aansluiting','Meer vermogen, minder uitval'),('kennisbank-aansluiting-verzwaren','Aansluiting verzwaren','Wanneer en hoe')])
 

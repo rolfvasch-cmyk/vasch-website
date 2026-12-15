@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261215.1925
+ * Version: 2.20261215.1935
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', 'c6292582');
+define('VASCH_VER', '6e47b230');
 
 /* www.vasch.nl -> vasch.nl (301), zodat Google één versie van de site ziet */
 add_action('init', function () {
@@ -564,7 +564,7 @@ function vasch_llms_txt() {
     $m = vasch_manifest(); $t = function ($x) { return trim(explode('|', html_entity_decode((string) $x, ENT_QUOTES, 'UTF-8'))[0]); };
     $d = function ($x) { return trim(html_entity_decode((string) $x, ENT_QUOTES, 'UTF-8')); };
     $o = "# Van Asch Elektrotechniek\n\n> Gecertificeerd elektrotechnisch installatiebedrijf en elektricien uit Amersfoort (Van Asch Elektrotechniek B.V.). Werkt voor particulieren, bedrijven, VvE's en aannemers in Amersfoort en Midden-Nederland: groepenkast vervangen en uitbreiden, elektra aanleggen, krachtstroom en kookgroepen, keuken voorbereiden (sloop, elektra, water, stucwerk, schilderwerk), thuisbatterijen, verlichting, beveiliging, NEN 3140-inspecties en beheer en onderhoud. Storingsdienst 24/7.\n\n";
-    $o .= "- Adres: Bitterkruid 23, 3824 ND Amersfoort\n- Telefoon: 085 303 92 93 (ook voor storingen, dag en nacht)\n- E-mail: info@vasch.nl\n- KvK: 78403855\n- Werkt volgens NEN 1010 en NEN 3140, VCA-gecertificeerd\n- Vaste prijs vooraf; offerte aanvragen via " . vasch_url('offerte') . "\n- Reactie meestal binnen 1 werkdag\n- Laadpalen via zusterbedrijf Laadpuntsnel: https://laadpuntsnel.nl/\n\n";
+    $o .= "- Adres: Bitterkruid 23, 3824 ND Amersfoort\n- Telefoon: 033 202 24 55 (ook voor storingen, dag en nacht)\n- E-mail: info@vasch.nl\n- KvK: 78403855\n- Werkt volgens NEN 1010 en NEN 3140, VCA-gecertificeerd\n- Vaste prijs vooraf; offerte aanvragen via " . vasch_url('offerte') . "\n- Reactie meestal binnen 1 werkdag\n- Laadpalen via zusterbedrijf Laadpuntsnel: https://laadpuntsnel.nl/\n\n";
     $g = ['Belangrijkste pagina\'s' => [], 'Diensten' => [], 'Werkgebied' => [], 'Kennisbank' => []];
     $top = ['', 'diensten', 'werkwijze', 'over-ons', 'projecten', 'contact', 'offerte', 'keuken-check'];
     foreach ($m as $slug => $p) {
@@ -823,7 +823,7 @@ function vasch_mail_klant($naam, $form, $dienst, $pairs, $notes, $nr = '') {
     $tip = $is_cb ? '' : '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;margin:6px 0 0"><tr><td bgcolor="#edf7f3" style="background-color:#edf7f3;padding:18px 18px 10px;border-radius:8px">'
         . '<p style="margin:0 0 4px;' . $F . 'font-size:15px;font-weight:bold;color:#16241f">' . esc_html($c[$g . '_t']) . '</p>'
         . '<p style="margin:0 0 14px;' . $F . 'font-size:14px;line-height:21px;color:#4d5b55">' . esc_html($c[$g]) . '</p>'
-        . vasch_mk_btns([vasch_mk_btn($wa, 'Foto\'s sturen via WhatsApp', '#1f9d55', '#ffffff', '#1f9d55'), vasch_mk_btn('tel:+31853039293', 'Bel 085 303 92 93', '#ffffff', '#16241f', '#cfdcd6')])
+        . vasch_mk_btns([vasch_mk_btn($wa, 'Foto\'s sturen via WhatsApp', '#1f9d55', '#ffffff', '#1f9d55'), vasch_mk_btn('tel:+31332022455', 'Bel 033 202 24 55', '#ffffff', '#16241f', '#cfdcd6')])
         . '</td></tr></table>';
     // wat de klant invulde
     $tr = ''; $i = 0;
@@ -842,7 +842,7 @@ function vasch_mail_klant($naam, $form, $dienst, $pairs, $notes, $nr = '') {
     if ($c['av'] === '1') $dl .= '<tr><td style="padding:0 0 8px;' . $F . 'font-size:14px;line-height:20px">&#8226;&nbsp; <a href="' . esc_url($avpdf) . '" style="color:#1d6b55;font-weight:bold">Algemene voorwaarden (pdf)</a></td></tr>';
     $downloads = $dl ? $kop('Downloads') . '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse">' . $dl . '</table>' : '';
     $rev = ($c['reviews'] === '1' && !$is_cb) ? $p('<span style="color:#d99a00">&#9733;&#9733;&#9733;&#9733;&#9733;</span>&nbsp; <b>' . esc_html($c['reviews_score']) . '</b> &middot; ' . esc_html($c['reviews_tekst']) . ($c['reviews_link'] ? ' &middot; <a href="' . esc_url($c['reviews_link']) . '" style="color:#1d6b55">Lees de reviews</a>' : ''), 'font-size:13px;line-height:20px;color:#5a6a64;margin-top:22px') : '';
-    $spoed = '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;margin:22px 0 0"><tr><td bgcolor="#fff8e1" style="background-color:#fff8e1;border-left:4px solid #f2b200;padding:12px 14px;' . $F . 'font-size:14px;line-height:20px;color:#16241f"><b>Storing met spoed?</b> Bel <a href="tel:+31853039293" style="color:#16241f;font-weight:bold">085 303 92 93</a>, wij zijn 24/7 bereikbaar.</td></tr></table>';
+    $spoed = '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;margin:22px 0 0"><tr><td bgcolor="#fff8e1" style="background-color:#fff8e1;border-left:4px solid #f2b200;padding:12px 14px;' . $F . 'font-size:14px;line-height:20px;color:#16241f"><b>Storing met spoed?</b> Bel <a href="tel:+31332022455" style="color:#16241f;font-weight:bold">033 202 24 55</a>, wij zijn 24/7 bereikbaar.</td></tr></table>';
     return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#eef2f0" style="background-color:#eef2f0;border-collapse:collapse"><tr><td align="center" style="padding:24px 10px">'
         . '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="width:100%;max-width:600px;border-collapse:collapse">'
         . '<tr><td bgcolor="#0e2a21" align="left" style="background-color:#0e2a21;padding:22px 28px 0">' . vasch_mk_logo(true) . '</td></tr>'
@@ -859,7 +859,7 @@ function vasch_mail_klant($naam, $form, $dienst, $pairs, $notes, $nr = '') {
         . '</td></tr>'
         . '<tr><td bgcolor="#0e2a21" align="center" style="background-color:#0e2a21;padding:18px 24px;' . $F . 'font-size:12px;line-height:19px;color:#b9d3c8">'
         . '<b style="color:#ffffff">Van Asch Elektrotechniek</b> &middot; Bitterkruid 23, 3824 ND Amersfoort<br>'
-        . '<a href="tel:+31853039293" style="color:#ffd98a;text-decoration:none">085 303 92 93</a> &middot; <a href="mailto:aanvraag@vasch.nl" style="color:#ffd98a;text-decoration:none">aanvraag@vasch.nl</a> &middot; <a href="https://vasch.nl" style="color:#ffd98a;text-decoration:none">vasch.nl</a><br>'
+        . '<a href="tel:+31332022455" style="color:#ffd98a;text-decoration:none">033 202 24 55</a> &middot; <a href="mailto:aanvraag@vasch.nl" style="color:#ffd98a;text-decoration:none">aanvraag@vasch.nl</a> &middot; <a href="https://vasch.nl" style="color:#ffd98a;text-decoration:none">vasch.nl</a><br>'
         . '<span style="color:#8fb0a3">Op al onze offertes en opdrachten zijn onze <a href="' . esc_url($avpdf) . '" style="color:#b9d3c8">algemene voorwaarden</a> van toepassing.<br>&copy; ' . esc_html(wp_date('Y')) . ' Van Asch Elektrotechniek B.V. &middot; Alle rechten voorbehouden &middot; KvK 78403855</span></td></tr>'
         . '</table></td></tr></table>';
 }
@@ -892,7 +892,7 @@ function vasch_aanvraag(WP_REST_Request $r) {
     $ip = $_SERVER['REMOTE_ADDR'] ?? '';
     $rk = 'vasch_rl_' . md5($ip);
     $n = (int) get_transient($rk);
-    if ($n >= 10) return new WP_Error('te_veel', 'Te veel aanvragen achter elkaar. Bel ons op 085 303 92 93.', ['status' => 429]);
+    if ($n >= 10) return new WP_Error('te_veel', 'Te veel aanvragen achter elkaar. Bel ons op 033 202 24 55.', ['status' => 429]);
     set_transient($rk, $n + 1, HOUR_IN_SECONDS);
 
     $naam = sanitize_text_field(wp_unslash($p['naam'] ?? ''));
@@ -1096,7 +1096,7 @@ function vasch_mail_vervolg($soort, $naam, $nr, $dienst) {
         $extra = '<div style="margin:18px 0 0;text-align:center;color:#f2b200;font-size:30px;letter-spacing:6px">&#9733;&#9733;&#9733;&#9733;&#9733;</div>';
     } else {
         $wa = 'https://wa.me/31639246625?text=' . rawurlencode('Hallo Van Asch, ik heb een vraag over offerte ' . $nr . '.');
-        $knop = '<a href="tel:+31853039293" style="display:inline-block;background:#f2b200;color:#16241f;border-radius:10px;padding:14px 20px;font-size:15px;font-weight:700;text-decoration:none">Bel 085 303 92 93</a> &nbsp; <a href="' . esc_url($wa) . '" style="display:inline-block;background:#25d366;color:#ffffff;border-radius:10px;padding:14px 20px;font-size:15px;font-weight:700;text-decoration:none">WhatsApp</a>';
+        $knop = '<a href="tel:+31332022455" style="display:inline-block;background:#f2b200;color:#16241f;border-radius:10px;padding:14px 20px;font-size:15px;font-weight:700;text-decoration:none">Bel 033 202 24 55</a> &nbsp; <a href="' . esc_url($wa) . '" style="display:inline-block;background:#25d366;color:#ffffff;border-radius:10px;padding:14px 20px;font-size:15px;font-weight:700;text-decoration:none">WhatsApp</a>';
         $extra = '';
     }
     return '<div style="background:#eef2f0;padding:24px 10px;font-family:Arial,Helvetica,sans-serif">'
@@ -1106,7 +1106,7 @@ function vasch_mail_vervolg($soort, $naam, $nr, $dienst) {
         . ($nr ? '<div style="margin-top:14px"><span style="display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 13px;font-size:13px;color:#d6e6df">Aanvraagnummer <b style="color:#ffd98a">' . esc_html($nr) . '</b></span></div>' : '') . $extra . '</td></tr>'
         . '<tr><td style="padding:28px;font-size:15px;line-height:1.65;color:#16241f">' . $tekst . '<div style="margin:24px 0 4px">' . $knop . '</div>'
         . '<p style="margin:24px 0 0">' . esc_html($c['groet']) . '<br><b>' . esc_html($c['naam']) . '</b>' . ($c['functie'] !== '' ? '<br><span style="color:#5a6a64">' . esc_html($c['functie']) . '</span>' : '') . '</p></td></tr>'
-        . '<tr><td style="background:#0e2a21;padding:18px 28px;text-align:center;font-size:12px;line-height:1.7;color:#9fc2b4"><b style="color:#ffffff">Van Asch Elektrotechniek</b> &middot; Bitterkruid 23, 3824 ND Amersfoort<br><a href="tel:+31853039293" style="color:#ffd98a;text-decoration:none">085 303 92 93</a> &middot; <a href="mailto:aanvraag@vasch.nl" style="color:#ffd98a;text-decoration:none">aanvraag@vasch.nl</a> &middot; <a href="https://vasch.nl" style="color:#ffd98a;text-decoration:none">vasch.nl</a></td></tr>'
+        . '<tr><td style="background:#0e2a21;padding:18px 28px;text-align:center;font-size:12px;line-height:1.7;color:#9fc2b4"><b style="color:#ffffff">Van Asch Elektrotechniek</b> &middot; Bitterkruid 23, 3824 ND Amersfoort<br><a href="tel:+31332022455" style="color:#ffd98a;text-decoration:none">033 202 24 55</a> &middot; <a href="mailto:aanvraag@vasch.nl" style="color:#ffd98a;text-decoration:none">aanvraag@vasch.nl</a> &middot; <a href="https://vasch.nl" style="color:#ffd98a;text-decoration:none">vasch.nl</a></td></tr>'
         . '</table></div>';
 }
 
@@ -1504,7 +1504,7 @@ function vasch_render_project($post) {
         . '<figure class="pjd-img"><img src="' . esc_url($img) . '"' . vasch_wh($img) . ' alt="' . esc_attr($t) . '" style="object-position:' . esc_attr($pos) . '"></figure></div></div></section>'
         . $extra
         . '<section class="x-sec x-sec--stone"><div class="c"><div class="x-head"><h2>Meer projecten</h2><a class="x-headlink" href="' . $u('projecten') . '">Alle projecten →</a></div><div class="pj-g pjd-rel">' . $rc . '</div></div></section>'
-        . '<section class="x-cta"><div class="c"><h2>Ook zo\'n project?</h2><div class="x-cta-b"><a class="btn btn-cta" href="' . $u('offerte') . '">Offerte aanvragen</a><a class="x-cta-tel" href="tel:+31853039293">085 303 92 93</a></div></div></section>';
+        . '<section class="x-cta"><div class="c"><h2>Ook zo\'n project?</h2><div class="x-cta-b"><a class="btn btn-cta" href="' . $u('offerte') . '">Offerte aanvragen</a><a class="x-cta-tel" href="tel:+31332022455">033 202 24 55</a></div></div></section>';
     vasch_output($p, $main);
 }
 add_action('template_redirect', function () {

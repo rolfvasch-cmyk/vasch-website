@@ -140,7 +140,7 @@
     var rows=[[s,'Start: sloop, uitzetten, elektra en water'],[add(s,3),'Stucwerk'],[add(s,4),'Droogtijd stucwerk'],[wd(add(L,-4)),'Schilderwerk en afmonteren'],[L,'Uw keuken wordt geleverd']];
     ol.innerHTML='';
     rows.forEach(function(r){var li=document.createElement('li');li.innerHTML='<b></b><span></span>';li.firstChild.textContent=fmt(r[0]);li.lastChild.textContent=r[1];ol.appendChild(li)});
-    if((s-new Date())/864e5<7){var w=document.createElement('li');w.className='kv-warn';w.innerHTML='<b>Let op</b><span>Dat is kort dag. Bel ons direct op <a href="tel:+31853039293">085 303 92 93</a>.</span>';ol.appendChild(w)}
+    if((s-new Date())/864e5<7){var w=document.createElement('li');w.className='kv-warn';w.innerHTML='<b>Let op</b><span>Dat is kort dag. Bel ons direct op <a href="tel:+31332022455">033 202 24 55</a>.</span>';ol.appendChild(w)}
     ol.classList.add('set');
   });
 })();

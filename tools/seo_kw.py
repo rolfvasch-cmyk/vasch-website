@@ -14,7 +14,7 @@ T = {
  '': ('Elektricien Amersfoort | Installatiebedrijf Midden-Nederland | Van Asch',
       'Elektricien en elektrotechnisch installatiebedrijf in Amersfoort en Midden-Nederland. Groepenkast, keuken, bedrijfspand of storing: vaste prijs vooraf, 24/7 bereikbaar.'),
  'groepenkast-vervangen': ('Meterkast of groepenkast vervangen | Vaste prijs | Van Asch',
-      'Meterkast of groepenkast vervangen? Nieuwe kast volgens NEN 1010, meestal in één dag klaar en met groepenschema. Vaste prijs vooraf. Bel 085 303 92 93.'),
+      'Meterkast of groepenkast vervangen? Nieuwe kast volgens NEN 1010, meestal in één dag klaar en met groepenschema. Vaste prijs vooraf. Bel 033 202 24 55.'),
  'groepenkast-vervangen-amersfoort': ('Meterkast vervangen Amersfoort | Groepenkast | Van Asch', None),
  'storingen': ('Elektrische storing oplossen | 24/7 elektricien | Van Asch',
       'Elektrische storing oplossen? Stroom uitgevallen, aardlek die blijft afslaan of brandlucht: onze elektricien is 24/7 bereikbaar in Amersfoort en omgeving.'),

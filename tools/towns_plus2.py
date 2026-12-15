@@ -120,7 +120,7 @@ for k,d in T.items():
     blok=(f'<!--plus--><section class="x-sec"><div class="c x-split">\n<div><h2>Elektra in {N}: wat wij het vaakst doen</h2></div>\n'
           f'<div><p class="x-lead">Elke kern en wijk heeft zijn eigen soort werk. Zo weet u wat u van ons kunt verwachten.</p>\n{paras}</div>\n</div></section>\n'
           f'<section class="x-sec x-sec--stone"><div class="c x-split">\n<div><h2>Uw elektricien voor {N}</h2></div>\n<div><p class="x-lead">{d["wij"]}</p>\n'
-          f'<ul class="x-ticks"><li>Gecertificeerd: NEN 1010, NEN 3140 en VCA</li><li>Vaste prijs vooraf, na opname of foto\'s</li><li>24/7 storingsdienst: 085 303 92 93</li></ul></div>\n</div></section>\n')
+          f'<ul class="x-ticks"><li>Gecertificeerd: NEN 1010, NEN 3140 en VCA</li><li>Vaste prijs vooraf, na opname of foto\'s</li><li>24/7 storingsdienst: 033 202 24 55</li></ul></div>\n</div></section>\n')
     anchor='<section class="rv">'
     assert t.count(anchor)==1,k
     t=t.replace(anchor,blok+anchor)

@@ -41,7 +41,7 @@ def tile(k, ti, sub, hub, hubtxt, L):
             f'<a class="mt-t" href="{U}/{hub}/">{ti}</a><p class="mt-s">{sub}</p><ul>' + ''.join(f'<li><a href="{U}/{s}/">{n}</a></li>' for s, n in L) +
             f'</ul><a class="mt-all" href="{U}/{hub}/">{hubtxt} {ARR}</a></div>')
 STOR = (f'<div class="mt mt--st"><span class="mt-ic">{BOLT}</span><a class="mt-t" href="{U}/storingen/">Storing?</a><p class="mt-s">Dag en nacht bereikbaar, ook in het weekend.</p>'
-        f'<a class="btn btn-cta mt-call" href="tel:+31853039293">Bel 085 303 92 93</a><ul><li><a href="{U}/storingen/">Storingsdienst</a></li><li><a href="{U}/kennisbank-stroomstoring-wat-te-doen/">Stroom uit: wat te doen?</a></li></ul></div>')
+        f'<a class="btn btn-cta mt-call" href="tel:+31332022455">Bel 033 202 24 55</a><ul><li><a href="{U}/storingen/">Storingsdienst</a></li><li><a href="{U}/kennisbank-stroomstoring-wat-te-doen/">Stroom uit: wat te doen?</a></li></ul></div>')
 mega = ('<div class="dd2 dd2--mega dd2--tiles"><div class="mt-g">' + ''.join(tile(*x) for x in TILES) + STOR +
         f'</div><div class="dd2-mf"><span class="mt-chk-l">Gratis checks</span><a class="mt-chip" href="{U}/meterkast-check/">Meterkast-check</a><a class="mt-chip" href="{U}/keuken-check/">Keuken-check</a><a class="mt-chip" href="{U}/thuisbatterij-keuzehulp/">Thuisbatterij-check</a>'
         f'<a class="dd2-all" href="{U}/diensten/">Alle diensten {ARR}</a></div></div>')

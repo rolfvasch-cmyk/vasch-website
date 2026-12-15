@@ -10,7 +10,7 @@ T={
   ('Achterveld en Stoutenburg.', f'Rond vrijstaande huizen en boerderijen leggen wij vaak stroom aan naar een schuur, tuinhuis of werkplaats, soms met {a("krachtstroom-amersfoort","krachtstroom")}. De kabel gaat dan netjes de grond in, met een eigen groep in de meterkast.'),
   ('Keukens en verbouwingen.', f'Voor een nieuwe keuken doen wij het hele voorwerk: slopen, elektra, water, stucwerk en schilderwerk. Zie {a("keuken-voorbereiden","keuken voorbereiden")}.')],
  wij=f'Van Asch Elektrotechniek zit in Amersfoort, op een paar kilometer van Leusden. Daardoor zijn wij snel ter plaatse, ook bij een storing buiten kantoortijd. In Leusden is Stedin de netbeheerder, net als in Amersfoort. Moet uw aansluiting zwaarder, dan regelen wij de aanvraag en passen wij de groepenkast aan. U krijgt vooraf een vaste prijs, eigen monteurs en bij oplevering een nieuw groepenschema.',
- faq=[('Hoe snel zijn jullie in Leusden?','Leusden grenst aan Amersfoort, waar wij gevestigd zijn. Voor een geplande klus spreken wij een datum af die u past. Bij een storing bent u dag en nacht welkom op 085 303 92 93.'),
+ faq=[('Hoe snel zijn jullie in Leusden?','Leusden grenst aan Amersfoort, waar wij gevestigd zijn. Voor een geplande klus spreken wij een datum af die u past. Bij een storing bent u dag en nacht welkom op 033 202 24 55.'),
       ('Wie is de netbeheerder in Leusden?','Dat is Stedin. Wilt u uw aansluiting verzwaren, bijvoorbeeld naar 3-fase, dan vraagt u dat bij Stedin aan. Wij helpen met de aanvraag en passen de groepenkast aan.')]),
 'soest':dict(
  vaak=[
@@ -28,7 +28,7 @@ T={
   ('Nijkerkerveen, Holkerveen en het buitengebied.', f'Rond boerderijen en vrijstaande huizen leggen wij stroom aan naar schuren en werkplaatsen, ook {a("krachtstroom-amersfoort","krachtstroom")}.'),
   ('Duurzaam en keuken.', f'Wij installeren {a("thuisbatterij","thuisbatterijen")} en maken uw keuken klaar voor montage: slopen, elektra, water, stucwerk en schilderwerk. Zie {a("keuken-voorbereiden","keuken voorbereiden")}.')],
  wij=f'Nijkerk ligt in Gelderland, maar direct naast Amersfoort. Daardoor zijn wij snel ter plaatse. Het verschil zit in de netbeheerder: dat is hier meestal Liander, niet Stedin. Wij weten hoe die aanvraag loopt en regelen het voor u. U krijgt vooraf een vaste prijs, eigen monteurs en bij oplevering een nieuw groepenschema.',
- faq=[('Hoe snel zijn jullie in Nijkerk en Hoevelaken?','Wij zijn gevestigd in Amersfoort, vlak bij Hoevelaken en Nijkerk. Voor een geplande klus spreken wij een datum af die u past. Bij een storing bent u dag en nacht welkom op 085 303 92 93.'),
+ faq=[('Hoe snel zijn jullie in Nijkerk en Hoevelaken?','Wij zijn gevestigd in Amersfoort, vlak bij Hoevelaken en Nijkerk. Voor een geplande klus spreken wij een datum af die u past. Bij een storing bent u dag en nacht welkom op 033 202 24 55.'),
       ('Regelen jullie ook de 3-fase aansluiting bij Liander?','Ja. Wij helpen met de aanvraag bij Liander en passen daarna uw groepenkast aan, zodat alles in één keer goed is.')]),
 'utrecht':dict(
  vaak=[
@@ -50,7 +50,7 @@ for k,d in T.items():
     blok=(f'<!--plus--><section class="x-sec"><div class="c x-split">\n<div><h2>Elektra in {N}: wat wij het vaakst doen</h2></div>\n'
           f'<div><p class="x-lead">Elke wijk in {N} heeft zijn eigen soort werk. Zo weet u wat u van ons kunt verwachten.</p>\n{paras}</div>\n</div></section>\n'
           f'<section class="x-sec x-sec--stone"><div class="c x-split">\n<div><h2>Uw elektricien voor {N}</h2></div>\n<div><p class="x-lead">{d["wij"]}</p>\n'
-          f'<ul class="x-ticks"><li>Gecertificeerd: NEN 1010, NEN 3140 en VCA</li><li>Vaste prijs vooraf, na opname of foto\'s</li><li>24/7 storingsdienst: 085 303 92 93</li></ul></div>\n</div></section>\n')
+          f'<ul class="x-ticks"><li>Gecertificeerd: NEN 1010, NEN 3140 en VCA</li><li>Vaste prijs vooraf, na opname of foto\'s</li><li>24/7 storingsdienst: 033 202 24 55</li></ul></div>\n</div></section>\n')
     anchor='<section class="rv">'
     assert t.count(anchor)==1,k
     t=t.replace(anchor,blok+anchor)

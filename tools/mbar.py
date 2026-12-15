@@ -3,9 +3,9 @@ import os, re
 R = os.path.join(os.path.dirname(__file__), '..', 'vasch-site')
 F = os.path.join(R, 'content', '_footer.html'); CS = os.path.join(R, 'assets', 'style.css')
 h = open(F, encoding='utf-8').read()
-TEL = re.search(r'<div class="stick[^"]*"><a class="btn btn-line" href="tel:\+31853039293">(<svg.*?</svg>)', h, re.S).group(1)
+TEL = re.search(r'<div class="stick[^"]*"><a class="btn btn-line" href="tel:\+31332022455">(<svg.*?</svg>)', h, re.S).group(1)
 WA = re.search(r'<a class="wa"[^>]*>(<svg.*?</svg>)', h, re.S).group(1)
-NEW = ('<div class="stick stick3"><a class="btn btn-line" href="tel:+31853039293">' + TEL + ' Bellen</a>'
+NEW = ('<div class="stick stick3"><a class="btn btn-line" href="tel:+31332022455">' + TEL + ' Bellen</a>'
        '<a class="btn btn-cta" href="{{U}}/offerte/">Offerte</a></div>')
 h = re.sub(r'<div class="stick[^"]*">.*?</div>', NEW, h, count=1, flags=re.S)
 open(F, 'w', encoding='utf-8').write(h)

@@ -116,7 +116,7 @@ if 'elektricien-hoevelaken' not in m:
     PH = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>'
     HV = ('<section class="x-hero"><div class="c x-hg">\n<div><nav class="crumb" aria-label="Kruimelpad"><a href="{{U}}/">Home</a> / <a href="{{U}}/werkgebied/">Werkgebied</a> / <span>Hoevelaken</span></nav>\n'
           '<h1>Elektricien in Hoevelaken</h1>\n<p class="x-lead">Zoekt u een elektricien in Hoevelaken? Hoevelaken ligt direct tegen Amersfoort aan, bij knooppunt Hoevelaken. Vanaf ons adres aan het Bitterkruid zijn wij er zo, voor particulieren en bedrijven.</p>\n'
-          f'<div class="x-act"><a class="btn btn-cta" href="{{{{U}}}}/offerte/">Offerte aanvragen</a><a class="btn btn-line" href="tel:+31853039293">{PH} 085 303 92 93</a></div>\n'
+          f'<div class="x-act"><a class="btn btn-cta" href="{{{{U}}}}/offerte/">Offerte aanvragen</a><a class="btn btn-line" href="tel:+31332022455">{PH} 033 202 24 55</a></div>\n'
           '<ul class="x-ticks"><li>24/7 storingsdienst</li><li>Vaste prijs vooraf</li><li>NEN 1010 en NEN 3140</li></ul></div>\n'
           '<div class="x-img"><img src="{{T}}/img/p/nieuwbouw-vloer.webp" alt="Werk van Van Asch Elektrotechniek, elektricien voor Hoevelaken" style="object-position:50% 55%" fetchpriority="high"></div>\n</div></section>\n\n'
           '<section class="x-sec"><div class="c">\n<div class="x-head"><h2>Wat wij doen in Hoevelaken</h2><p class="x-lead">Voor woningen en bedrijven in Hoevelaken en de buurtschappen eromheen.</p></div>\n' + cards + '\n\n'
@@ -126,17 +126,17 @@ if 'elektricien-hoevelaken' not in m:
           '<p>Hoevelaken hoort bij de gemeente Nijkerk, in Gelderland. De netbeheerder is hier Liander, niet Stedin zoals in Amersfoort. Moet uw aansluiting zwaarder, dan helpen wij met de aanvraag bij Liander.</p></div>\n</div></section>\n'
           '<section class="x-sec"><div class="c x-split">\n<div><h2>Uw elektricien voor Hoevelaken</h2></div>\n'
           '<div><p class="x-lead">Eigen monteurs, een vaste prijs vooraf en na afloop een nieuw groepenschema. Bij een storing zijn wij dag en nacht bereikbaar.</p>'
-          '<ul class="x-ticks"><li>Gecertificeerd: NEN 1010, NEN 3140 en VCA</li><li>Vaste prijs vooraf, na opname of foto\'s</li><li>24/7 storingsdienst: 085 303 92 93</li></ul></div>\n</div></section>\n' + rv + '\n'
+          '<ul class="x-ticks"><li>Gecertificeerd: NEN 1010, NEN 3140 en VCA</li><li>Vaste prijs vooraf, na opname of foto\'s</li><li>24/7 storingsdienst: 033 202 24 55</li></ul></div>\n</div></section>\n' + rv + '\n'
           '<section class="x-sec x-sec--stone"><div class="c"><div class="x-head"><h2>Vragen over elektra in Hoevelaken</h2></div><div class="faq">'
           '<details><summary>Werken jullie ook in Hoevelaken?</summary><p>Ja. Hoevelaken ligt direct naast Amersfoort en valt binnen ons vaste werkgebied.</p></details>'
           '<details><summary>Wie is de netbeheerder in Hoevelaken?</summary><p>Liander. Een zwaardere aansluiting vraagt u daar aan; wij helpen met de aanvraag en passen de groepenkast aan.</p></details>'
           '<details><summary>Krijg ik een vaste prijs?</summary><p>Ja, altijd vooraf, na een opname of op basis van foto\'s.</p></details>'
-          '<details><summary>Zijn jullie 24/7 bereikbaar bij storing?</summary><p>Ja. Bij een storing belt u 085 303 92 93.</p></details></div></div></section>\n'
-          '<section class="x-cta"><div class="c"><h2>Elektricien nodig in Hoevelaken?</h2><div class="x-act"><a class="btn btn-cta" href="{{U}}/offerte/">Offerte aanvragen</a><a class="btn btn-line" href="tel:+31853039293">Bel 085 303 92 93</a></div></div></section>\n')
+          '<details><summary>Zijn jullie 24/7 bereikbaar bij storing?</summary><p>Ja. Bij een storing belt u 033 202 24 55.</p></details></div></div></section>\n'
+          '<section class="x-cta"><div class="c"><h2>Elektricien nodig in Hoevelaken?</h2><div class="x-act"><a class="btn btn-cta" href="{{U}}/offerte/">Offerte aanvragen</a><a class="btn btn-line" href="tel:+31332022455">Bel 033 202 24 55</a></div></div></section>\n')
     wr('elektricien-hoevelaken', HV)
     e = dict(m['elektricien-nijkerk'])
     e['title'] = 'Elektricien Hoevelaken | 24/7 storingsdienst | Van Asch'
-    e['desc'] = 'Elektricien in Hoevelaken? Van Asch zit om de hoek in Amersfoort: groepenkast, keuken, thuisbatterij en elektra. Vaste prijs vooraf, storing 24/7: 085 303 92 93.'
+    e['desc'] = 'Elektricien in Hoevelaken? Van Asch zit om de hoek in Amersfoort: groepenkast, keuken, thuisbatterij en elektra. Vaste prijs vooraf, storing 24/7: 033 202 24 55.'
     e['focus'] = 'Elektricien Hoevelaken'
     e['ld'] = e['ld'].replace('Elektricien Nijkerk', 'Elektricien Hoevelaken').replace('"Nijkerk"', '"Hoevelaken"').replace('elektricien-nijkerk', 'elektricien-hoevelaken').replace('/ Nijkerk', '/ Hoevelaken')
     m['elektricien-hoevelaken'] = e

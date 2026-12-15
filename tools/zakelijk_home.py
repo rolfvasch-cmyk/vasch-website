@@ -27,17 +27,14 @@ def svg_zak():
     st('M230 580 V535 H330 V580 M250 535 V515 H310 V535', 0.7)          # machine
     st('M440 492 H502 V576 H440 Z', 0.75)                                 # hoofdverdeler
     for i, y in enumerate((505, 520, 535, 550, 565)): st(f'M447 {y} H495', 0.8 + i * 0.03)
-    for i in range(5):                                                    # zonnepanelen op de sheds
-        x = 60 + i * 92; st(f'M{x+18} 342 L{x+70} 356 L{x+66} 362 L{x+14} 348 Z', 0.95 + i * 0.05)
-    st('M532 522 H600 V580 H532 Z M540 534 H592 M540 546 H592 M540 558 H592', 1.0)   # batterijcontainer
     # kantoortoren
     st('M630 580 V200 H900 V580', 0.25)
     for i, y in enumerate((263, 326, 389, 452, 515)): st(f'M630 {y} H900', 0.4 + i * 0.05)
     st('M735 580 V530 H795 V580', 0.7)
-    for r in range(3): st(f'M{655 + r*82} 200 L{672 + r*82} 184 H{730 + r*82} L{713 + r*82} 200', 0.95 + r * 0.06)
+    st('M680 200 V178 H760 V200 M700 178 V168 H740 V178', 0.95)          # installatieruimte op het dak
+    st('M150 404 H178 V414 H150 Z M410 404 H438 V414 H410 Z', 1.0)        # noodverlichting
     # laadplein met overkapping
     st('M935 470 H1185 M935 470 V580 M1185 470 V580', 0.5)
-    for i in range(5): st(f'M{945 + i*48} 470 L{960 + i*48} 456 H{990 + i*48} L{975 + i*48} 470', 1.0 + i * 0.05)
     chargers = [975, 1050, 1125]
     for i, x in enumerate(chargers): st(f'M{x} 580 V530 M{x-9} 530 H{x+9} V502 H{x-9} Z', 0.85 + i * 0.06)
     # maatvoering
@@ -46,8 +43,6 @@ def svg_zak():
     wi('M0 640 H470 V576', 1.4, 0.0)                                       # hoofdaansluiting -> hoofdverdeler
     wi('M445 500 V378 H120 M200 378 V372 M290 378 V372 M380 378 V372', 1.6, 0.6)   # hal-verlichting
     wi('M470 560 H330', 1.7, 0.9)                                         # krachtstroom machine
-    wi('M520 330 Q566 330 566 522', 1.8, 0.4)                             # pv -> batterij
-    wi('M502 540 H532', 1.85)                                             # batterij -> verdeler
     wi('M502 520 H660 V580', 1.9, 1.1)
     wi('M660 580 V220', 2.0, 1.4)                                          # stijgleiding toren
     for i, y in enumerate((240, 303, 366, 429, 492)): wi(f'M660 {y} H880', 2.1 + i * 0.06, 1.6 + i * 0.3)
@@ -59,8 +54,8 @@ def svg_zak():
         for c in range(4): wins.append((650 + c * 62, y + 10, 3.2 + (5 - f) * 0.3 + c * 0.06))
     leds = [(x, 510, 3.6 + i * 0.25) for i, x in enumerate(chargers)]
     labels = [('01', 'Hoofdaansluiting', 14, 604, 2.2), ('02', 'Hoofdverdeler', 300, 430, 2.4), ('03', 'Krachtstroom', 186, 470, 2.6),
-              ('04', 'Zonnepanelen', 150, 262, 2.8), ('05', 'Laadplein', 990, 420, 3.0), ('06', 'Kantoorpand', 680, 150, 3.2)]
-    o = ['<svg class="hcb" viewBox="0 130 1200 530" role="img" aria-label="Technische tekening: hoofdaansluiting, hoofdverdeler en krachtstroom in een bedrijfshal, een kantoorpand dat verdieping voor verdieping oplicht, zonnepanelen, batterijopslag en een laadplein">',
+              ('04', 'Verlichting', 150, 262, 2.8), ('05', 'Laadplein', 990, 420, 3.0), ('06', 'Kantoorpand', 680, 150, 3.2)]
+    o = ['<svg class="hcb" viewBox="0 130 1200 530" role="img" aria-label="Technische tekening: hoofdaansluiting, hoofdverdeler, krachtstroom en verlichting in een bedrijfshal, een kantoorpand dat verdieping voor verdieping oplicht en een laadplein">',
          '<defs><pattern id="hcbg" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(233,241,238,.05)" stroke-width="1"/></pattern>'
          '<filter id="hcgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
          '<radialGradient id="hclc" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffd54a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient></defs>',
@@ -112,7 +107,7 @@ D = [('bedrijfsinstallaties', 'p/verdeelkast-bedrijf.webp', 'Bedrijfsinstallatie
      ('nieuwbouw-renovatie', 'p/nieuwbouw-vloer.webp', 'Nieuwbouw en renovatie', 'Complete elektra voor aannemers.', '50% 50%'),
      ('beheer-onderhoud', 'p/meterruimte-vve.webp', 'Vastgoedbeheer en onderhoud', 'Technisch beheer voor eigenaren en VvE\'s.', '50% 40%'),
      ('nen-3140-inspectie', 'p/groepenkast-nieuw-3fase.webp', 'NEN 3140-inspectie', 'Keuring met rapport voor verzekeraar en Arbo.', '50% 40%'),
-     ('https://laadpuntsnel.nl', 'p/batterijopslag-bedrijf.webp', 'Laadpleinen en energie', 'Laadpalen via Laadpuntsnel, opslag en zonnestroom.', '50% 50%'),
+     ('https://laadpuntsnel.nl', 'p/verdeelkast-vve.webp', 'Laadpalen en laadpleinen', 'Via ons zusterbedrijf Laadpuntsnel.', '50% 40%'),
      ('storingen', 'p/groepenkast-abb-detail.webp', 'Storingsdienst 24/7', 'Dag en nacht bereikbaar bij stilstand.', '50% 40%')]
 dg = ''
 for n, (s, f, t, sb, pos) in enumerate(D, 1):
@@ -145,12 +140,12 @@ h = sub(r'<h2>Van woonhuis tot bedrijfspand</h2>', lambda m: '<h2>Van bedrijfsha
 WG = [('bedrijfsinstallaties', 'Bedrijven en kantoren', 'Installaties, uitbreiding en onderhoud voor panden en units.'),
       ('beheer-onderhoud', 'Vastgoed en VvE\'s', 'Technisch beheer, inspecties en planmatig onderhoud.'),
       ('nieuwbouw-renovatie', 'Aannemers en ontwikkelaars', 'Een vaste elektrotechnische partner voor uw projecten.'),
-      ('keukenzaken', 'Keukenzaken', 'Elektra en leidingwerk rond uw keukenmontages.')]
+      ('keukenzaken', 'Keukenbedrijven', 'Elektra en leidingwerk rond uw keukenmontages.')]
 h = sub(r'<div class="hc-wg">.*?</div>(?=</div></section>)', lambda m: '<div class="hc-wg">' + ''.join(
     f'<a class="hc-wc" href="{U}/{s}/"><b>{t}</b><p>{p}</p><span>Meer {ARR}</span></a>' for s, t, p in WG) + '</div>', h)
 # projecten
 PJ = [('p/verdeelkast-bedrijf.webp', 'Bedrijf', 'Verdeelkast bedrijfspand', True), ('p/tussenmeters-vve.webp', 'VvE', 'Tussenmeters per woning', False),
-      ('p/batterijopslag-bedrijf.webp', 'Energie', 'Energieopslag bij een bedrijf', False), ('p/nieuwbouw-leidingen.webp', 'Nieuwbouw', 'Leidingwerk nieuwbouwproject', False),
+      ('p/verdeelkast-vve.webp', 'VvE', 'Verdeelkast algemene ruimtes', False), ('p/nieuwbouw-leidingen.webp', 'Nieuwbouw', 'Leidingwerk nieuwbouwproject', False),
       ('p/meterruimte-vve.webp', 'Vastgoed', 'Meterruimte appartementengebouw', False)]
 pg = ''
 for f, k, t, big in PJ:

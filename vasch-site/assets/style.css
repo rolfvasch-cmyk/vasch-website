@@ -4695,3 +4695,6 @@ body.zk .f4 *{border-color:rgba(255,255,255,.14)!important}body.zk .f4 *:not(svg
 body.zk .x-hero .x-img img{box-shadow:0 24px 60px rgba(15,35,64,.18)}
 @media(max-width:900px){.zk-vw{grid-template-columns:1fr 1fr}.zk-vg-g{grid-template-columns:1fr!important}}
 @media(max-width:520px){.zk-vw{grid-template-columns:1fr}}
+/* zkmenu */
+.dd2--zk{width:560px}.dd2--zk .dd2-cols--2{grid-template-columns:1fr 1fr}.dd2--zk ul{columns:1!important}.dd2--zk li a{white-space:nowrap}
+.h2-sw{display:inline-flex;align-items:center;gap:6px;opacity:.8;font-size:14px}.h2-sw .ic{width:14px;height:14px}.h2-sw:hover{opacity:1}

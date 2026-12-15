@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261214.2325
+ * Version: 2.20261215.0600
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '5b44c357');
+define('VASCH_VER', '325dc8ba');
 
 /* www.vasch.nl -> vasch.nl (301), zodat Google één versie van de site ziet */
 add_action('init', function () {
@@ -36,6 +36,25 @@ function vasch_redirects() {
     return $r;
 }
 function vasch_assets() { return plugins_url('assets', __FILE__); }
+/* width/height voor <img> (voorkomt verspringen bij laden) */
+function vasch_wh($url) {
+    static $c = []; if (isset($c[$url])) return $c[$url];
+    $f = ''; $a = vasch_assets();
+    if (strpos($url, $a) === 0) $f = plugin_dir_path(__FILE__) . 'assets' . substr(strtok($url, '?'), strlen($a));
+    else { $id = attachment_url_to_postid($url); if ($id) { $m = wp_get_attachment_image_src($id, 'full'); if ($m) return $c[$url] = ' width="' . (int)$m[1] . '" height="' . (int)$m[2] . '"'; } }
+    $d = ($f && file_exists($f)) ? @getimagesize($f) : false;
+    return $c[$url] = $d ? ' width="' . (int)$d[0] . '" height="' . (int)$d[1] . '"' : '';
+}
+/* inlognamen niet openbaar: ?author=N en REST users alleen voor ingelogde beheerders */
+add_action('template_redirect', function () {
+    if (!is_admin() && isset($_GET['author']) && !current_user_can('list_users')) { wp_safe_redirect(home_url('/'), 301); exit; }
+}, 1);
+add_filter('rest_endpoints', function ($e) {
+    if (!current_user_can('list_users')) { unset($e['/wp/v2/users'], $e['/wp/v2/users/(?P<id>[\\d]+)']); }
+    return $e;
+});
+add_filter('author_link', function () { return home_url('/'); });
+add_filter('wp_sitemaps_add_provider', function ($p, $n) { return $n === 'users' ? false : $p; }, 10, 2);
 function vasch_base() {
     global $wp_rewrite;
     $pre = ($wp_rewrite && $wp_rewrite->using_index_permalinks()) || !get_option('permalink_structure') ? '/index.php' : '';
@@ -301,7 +320,7 @@ function vasch_render_wp_page() {
     $secs = '';
     foreach (['vraag' => 'De vraag van de klant', 'aanpak' => 'Onze aanpak', 'resultaat' => 'Het resultaat'] as $k => $h) if ($g($k) !== '') $secs .= '<div class="pjd-s"><h2>' . $h . '</h2>' . wpautop(esc_html($g($k))) . '</div>';
     if ($g('quote') !== '') $secs .= '<blockquote class="pjd-q"><span class="rv-st" aria-hidden="true">★★★★★</span><p>“' . esc_html($g('quote')) . '”</p>' . ($g('quote_naam') ? '<cite>' . esc_html($g('quote_naam')) . '</cite>' : '') . '</blockquote>';
-    $gal = ''; foreach (array_filter(array_map('absint', explode(',', $g('gal')))) as $gid) { $u2 = wp_get_attachment_image_url($gid, 'large'); if ($u2) $gal .= '<figure><img src="' . esc_url($u2) . '" alt="' . esc_attr(get_post_meta($gid, '_wp_attachment_image_alt', true) ?: $t) . '" loading="lazy"></figure>'; }
+    $gal = ''; foreach (array_filter(array_map('absint', explode(',', $g('gal')))) as $gid) { $u2 = wp_get_attachment_image_url($gid, 'large'); if ($u2) $gal .= '<figure><img src="' . esc_url($u2) . '"' . vasch_wh($u2) . ' alt="' . esc_attr(get_post_meta($gid, '_wp_attachment_image_alt', true) ?: $t) . '" loading="lazy"></figure>'; }
     $plain = trim(wp_strip_all_tags($content));
     $extra = ($secs || $gal || ($plain !== '' && $plain !== trim(wp_strip_all_tags(get_the_excerpt($post))))) ? '<section class="x-sec pjd-more"><div class="c"><div class="pjd-cols">' . $secs . ($plain !== '' && $plain !== trim(wp_strip_all_tags(get_the_excerpt($post))) ? '<div class="pjd-s pjd-free">' . $content . '</div>' : '') . '</div>' . ($gal ? '<div class="pf-g pf-g3 pjd-gal2">' . $gal . '</div>' : '') . '</div></section>' : '';
     if (!$kort && !$secs) $kort = trim(wp_strip_all_tags(get_the_excerpt($post)));
@@ -1391,7 +1410,7 @@ function vasch_pj_posts($args = []) {
 function vasch_pj_card($p, $h = 'h2', $more = true) {
     $c = get_post_meta($p->ID, '_vasch_cat', true); [$img, $pos] = vasch_pj_img($p->ID, 'medium_large');
     $ex = get_the_excerpt($p); $t = get_the_title($p);
-    return '<article class="pj pj2" data-c="' . esc_attr($c) . '"><a href="' . esc_url(get_permalink($p)) . '" class="pj-lk"><img src="' . esc_url($img) . '" alt="' . esc_attr($t) . '" loading="lazy" style="object-position:' . esc_attr($pos) . '"><div><span class="pj-tag">' . esc_html($c) . '</span><' . $h . '>' . esc_html($t) . '</' . $h . '>'
+    return '<article class="pj pj2" data-c="' . esc_attr($c) . '"><a href="' . esc_url(get_permalink($p)) . '" class="pj-lk"><img src="' . esc_url($img) . '"' . vasch_wh($img) . ' alt="' . esc_attr($t) . '" loading="lazy" style="object-position:' . esc_attr($pos) . '"><div><span class="pj-tag">' . esc_html($c) . '</span><' . $h . '>' . esc_html($t) . '</' . $h . '>'
         . ($more ? '<p>' . esc_html($ex) . '</p><span class="pj-more">Bekijk project →</span>' : '') . '</div></a></article>';
 }
 /* overzicht /projecten/ vullen met de projecten uit WordPress */
@@ -1464,7 +1483,7 @@ function vasch_render_project($post) {
         . ($specs ? '<dl class="pjd-spec">' . $specs . '</dl>' : '')
         . $body
         . '<div class="pjd-cta"><a class="btn btn-cta" href="' . $u('offerte') . '">Offerte aanvragen</a><a class="btn btn-line" href="' . $u($ds) . '">Meer over ' . esc_html(strtolower($dn)) . '</a></div></div>'
-        . '<figure class="pjd-img"><img src="' . esc_url($img) . '" alt="' . esc_attr($t) . '" style="object-position:' . esc_attr($pos) . '"></figure></div></div></section>'
+        . '<figure class="pjd-img"><img src="' . esc_url($img) . '"' . vasch_wh($img) . ' alt="' . esc_attr($t) . '" style="object-position:' . esc_attr($pos) . '"></figure></div></div></section>'
         . $extra
         . '<section class="x-sec x-sec--stone"><div class="c"><div class="x-head"><h2>Meer projecten</h2><a class="x-headlink" href="' . $u('projecten') . '">Alle projecten →</a></div><div class="pj-g pjd-rel">' . $rc . '</div></div></section>'
         . '<section class="x-cta"><div class="c"><h2>Ook zo\'n project?</h2><div class="x-cta-b"><a class="btn btn-cta" href="' . $u('offerte') . '">Offerte aanvragen</a><a class="x-cta-tel" href="tel:+31853039293">085 303 92 93</a></div></div></section>';

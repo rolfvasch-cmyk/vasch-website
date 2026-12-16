@@ -8,23 +8,9 @@ Stand GSC 7 dec: 163 geïndexeerd, 63 niet (52 "Gecrawld, momenteel niet geïnde
 _15 dec 18:30: ronde gedaan (10 aangevraagd, quotum op bij de 11e). Quotum loopt ~24 uur na de eerste aanvraag vol, dus volgende ronde 16 dec na 18:45._
 _Werkwijze 15 dec: tab 1280x900 emuleren (resize_window), zoekbalk op (400,20) in 800-frame; eerst lege plek (520,500) klikken; knop INDEXERING AANVRAGEN zat op (712,233); Sluiten op (530,323); wachten tot de geïnspecteerde URL in de pagina staat._
 _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's worden met 301 doorgestuurd en hoeven niet meer aangevraagd._
-### Dag 7 (16 dec, na 18:45) EERST: zakelijke kant (nieuw 16 dec), dan rest van dag 6
-- zakelijk (nieuwe zakelijke voorpagina; 16 dec 00:15 quotum overschreden)
-- elektricien-bedrijven-amersfoort (nu zakelijk)
-- nen-3140-inspectie
-- keukenzaken
-- groepenkast-uitbreiden (15 dec: quotum overschreden bij deze; nieuwe interne links)
-- salderen-stopt-berekenen (titel/H2)
-- thuisbatterij-terugverdientijd-berekenen (titel)
-- kennisbank-thuisbatterij-hoeveel-kwh (H1)
 
-### Daarna (oude dag 5)
-- thuisbatterij-terugverdientijd-berekenen
-- salderen-stopt-berekenen
-- thuisbatterij-dynamisch-contract-berekenen
+### Dag 8 (17 dec, na 18:45) EERST: pagina's met nieuwe titels (zodra die live staan), dan:
 - sitemap
-- kookgroep-aanleggen
-- warmtepomp-aansluiten
 - zonnepanelen-aansluiten
 - aardlekschakelaar-vervangen
 - groepen-berekenen
@@ -48,18 +34,6 @@ _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's wor
 - kennisbank-wasmachine-droger-eigen-groep
 - kennisbank-keuken-slopen
 
-### Dag 7 (16 dec)
-- kennisbank-afzuigkap-aansluiten
-- kennisbank-airco-aansluiten
-- kennisbank-elektrische-boiler
-- kennisbank-verlichting-keuken
-- kennisbank-kokendwaterkraan-aansluiten
-- kennisbank-keuken-zelf-plaatsen-elektra
-- kennisbank-keuken-stucwerk-schilderen
-- kennisbank-rookmelders-verplicht
-- kennisbank-elektra-aanbouw
-- kennisbank-elektra-zolder
-- kennisbank-tuinhuis-stroom
 
 ### Dag 8 (17 dec)
 - kennisbank-elektra-garage-oprit
@@ -84,7 +58,6 @@ _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's wor
 - kennisbank-stroomstoring-wat-te-doen
 - kennisbank-1-fase-of-3-fase
 - kennisbank-salderen-stopt-thuisbatterij
-- nen-3140-inspectie
 
 ### Dag 10 (19 dec)
 - elektricien-hoogland
@@ -121,3 +94,6 @@ _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's wor
 - stopcontacten
 
 - 16 dec 00:15: sitemap opnieuw ingediend (gelezen, succesvol, 207 ontdekte pagina's). Indexering aanvragen: quotum overschreden tot ±18:30.
+
+- Gedaan 16 dec 18:52-19:05 (11, zonder quotum-melding): zakelijk, elektricien-bedrijven-amersfoort, nen-3140-inspectie, keukenzaken, groepenkast-uitbreiden, salderen-stopt-berekenen, thuisbatterij-terugverdientijd-berekenen, kennisbank-thuisbatterij-hoeveel-kwh, thuisbatterij-dynamisch-contract-berekenen, kookgroep-aanleggen, warmtepomp-aansluiten.
+- Titels (commit f995cc9) en homepage-title (908596e) nog NIET live: WordPress-login verlopen; eerst deployen, dan homepage, elektricien-amersfoort, groepenkast-vervangen, storingen en plaatspagina's opnieuw aanvragen.

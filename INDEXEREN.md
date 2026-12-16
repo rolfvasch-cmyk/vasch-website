@@ -96,4 +96,4 @@ _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's wor
 - 16 dec 00:15: sitemap opnieuw ingediend (gelezen, succesvol, 207 ontdekte pagina's). Indexering aanvragen: quotum overschreden tot ±18:30.
 
 - Gedaan 16 dec 18:52-19:05 (11, zonder quotum-melding): zakelijk, elektricien-bedrijven-amersfoort, nen-3140-inspectie, keukenzaken, groepenkast-uitbreiden, salderen-stopt-berekenen, thuisbatterij-terugverdientijd-berekenen, kennisbank-thuisbatterij-hoeveel-kwh, thuisbatterij-dynamisch-contract-berekenen, kookgroep-aanleggen, warmtepomp-aansluiten.
-- Titels (commit f995cc9) en homepage-title (908596e) nog NIET live: WordPress-login verlopen; eerst deployen, dan homepage, elektricien-amersfoort, groepenkast-vervangen, storingen en plaatspagina's opnieuw aanvragen.
+- 16 dec 19:25: titels (f995cc9, incl. homepage 908596e) LIVE. Volgende ronde begint met de titelpagina's.

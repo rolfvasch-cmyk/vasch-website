@@ -11,7 +11,7 @@ def sub1(h, old, new, s):
 
 # 1. titels en omschrijvingen
 T = {
- '': ('Elektricien Amersfoort | Installatiebedrijf Midden-Nederland | Van Asch',
+ '': ('Elektricien Amersfoort | Van Asch Elektrotechniek',
       'Elektricien en elektrotechnisch installatiebedrijf in Amersfoort en Midden-Nederland. Groepenkast, keuken, bedrijfspand of storing: vaste prijs vooraf, 24/7 bereikbaar.'),
  'groepenkast-vervangen': ('Meterkast of groepenkast vervangen | Vaste prijs | Van Asch',
       'Meterkast of groepenkast vervangen? Nieuwe kast volgens NEN 1010, meestal in één dag klaar en met groepenschema. Vaste prijs vooraf. Bel 033 202 24 55.'),

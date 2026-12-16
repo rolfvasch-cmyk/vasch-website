@@ -9,7 +9,7 @@ def wr(s, h): open(os.path.join(C, (s or 'index') + '.html'), 'w', encoding='utf
 
 # 1. titels en omschrijvingen (lengte + zoekwoord)
 T = {
- '': 'Elektricien Amersfoort | Installatiebedrijf | Van Asch',
+ '': 'Elektricien Amersfoort | Van Asch Elektrotechniek',
  'inductiekookplaat-aansluiten': 'Inductiekookplaat aansluiten | Kookgroep | Van Asch',
  'kennisbank-afzuigkap-aansluiten': 'Afzuigkap aansluiten, ook op ventilatie | Van Asch',
  'kennisbank-groepenschema': 'Groepenschema: wat is het en waarom? | Van Asch',

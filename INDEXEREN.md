@@ -9,7 +9,7 @@ _15 dec 18:30: ronde gedaan (10 aangevraagd, quotum op bij de 11e). Quotum loopt
 _Werkwijze 15 dec: tab 1280x900 emuleren (resize_window), zoekbalk op (400,20) in 800-frame; eerst lege plek (520,500) klikken; knop INDEXERING AANVRAGEN zat op (712,233); Sluiten op (530,323); wachten tot de geïnspecteerde URL in de pagina staat._
 _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's worden met 301 doorgestuurd en hoeven niet meer aangevraagd._
 
-### Dag 8 (17 dec, na 18:45) EERST: pagina's met nieuwe titels (zodra die live staan), dan:
+### Volgende ronde (17 dec, na 18:45) EERST (als titels live staan): /, elektricien-amersfoort, groepenkast-vervangen, storingen, thuisbatterij-amersfoort, keuken-voorbereiden-amersfoort; dan:
 - sitemap
 - zonnepanelen-aansluiten
 - aardlekschakelaar-vervangen

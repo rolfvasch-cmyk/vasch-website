@@ -9,12 +9,9 @@ _15 dec 18:30: ronde gedaan (10 aangevraagd, quotum op bij de 11e). Quotum loopt
 _Werkwijze 15 dec: tab 1280x900 emuleren (resize_window), zoekbalk op (400,20) in 800-frame; eerst lege plek (520,500) klikken; knop INDEXERING AANVRAGEN zat op (712,233); Sluiten op (530,323); wachten tot de geïnspecteerde URL in de pagina staat._
 _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's worden met 301 doorgestuurd en hoeven niet meer aangevraagd._
 
-### Volgende ronde (17 dec, na 18:45) EERST (als titels live staan): /, elektricien-amersfoort, groepenkast-vervangen, storingen, thuisbatterij-amersfoort, keuken-voorbereiden-amersfoort; dan:
+### Volgende ronde (18 dec, na 18:45)
+- ampere-berekenen (17 dec: quotum)
 - sitemap
-- zonnepanelen-aansluiten
-- aardlekschakelaar-vervangen
-- groepen-berekenen
-- ampere-berekenen
 
 ### Dag 5b (extra dag)
 - aardpen-slaan
@@ -97,3 +94,4 @@ _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's wor
 
 - Gedaan 16 dec 18:52-19:05 (11, zonder quotum-melding): zakelijk, elektricien-bedrijven-amersfoort, nen-3140-inspectie, keukenzaken, groepenkast-uitbreiden, salderen-stopt-berekenen, thuisbatterij-terugverdientijd-berekenen, kennisbank-thuisbatterij-hoeveel-kwh, thuisbatterij-dynamisch-contract-berekenen, kookgroep-aanleggen, warmtepomp-aansluiten.
 - 16 dec 19:25: titels (f995cc9, incl. homepage 908596e) LIVE. Volgende ronde begint met de titelpagina's.
+- Gedaan 17 dec 18:52-19:10 (10, daarna quotum): /, groepenkast-vervangen, thuisbatterij-amersfoort, storingen (1e poging 'Er is iets misgegaan', 2e ok), keuken-voorbereiden-amersfoort, groepenkast-vervangen-amersfoort, spoed-elektricien-amersfoort, zonnepanelen-aansluiten, aardlekschakelaar-vervangen, groepen-berekenen. Let op: venster was 800x600 i.p.v. 800x563; in desktopweergave (1024x768) zit de zoekbalk op (450,25), knop op (692,324), lege plek (792,450).

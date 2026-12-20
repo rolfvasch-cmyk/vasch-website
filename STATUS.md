@@ -148,3 +148,4 @@ Let op (15 dec): seo_onpage.py/seo_kaart.py NIET opnieuw draaien op de gecommitt
 - 16 dec 19:05: indexering 11 URL's (zakelijk, elektricien-bedrijven-amersfoort, nen-3140, keukenzaken, groepenkast-uitbreiden, 3 rekentools thuisbatterij, kb-hoeveel-kwh, kookgroep, warmtepomp). Crawlstatistieken 90 dgn: 1,94K verzoeken, 33,5 MB, gem. reactietijd 587 ms, hoststatus geen problemen; 200 95%, 404 3%, 301 2%. Deploy f995cc9 (titels) NIET gelukt: WP-login verlopen, inlogkaart verlopen.
 - 16 dec 19:25: f995cc9 live (titels + homepage-title/description + alternateName). Live gecontroleerd.
 - 17 dec 19:10: indexering 10 URL's (homepage + titelpagina's), daarna quotum. Volgende ronde 18 dec 18:50.
+- 20 dec 22:25: indexering 12 URL's (zie INDEXEREN.md). GSC: 63 klikken totaal (was 47 op 16 dec).

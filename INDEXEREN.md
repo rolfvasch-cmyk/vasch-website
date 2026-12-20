@@ -9,23 +9,11 @@ _15 dec 18:30: ronde gedaan (10 aangevraagd, quotum op bij de 11e). Quotum loopt
 _Werkwijze 15 dec: tab 1280x900 emuleren (resize_window), zoekbalk op (400,20) in 800-frame; eerst lege plek (520,500) klikken; knop INDEXERING AANVRAGEN zat op (712,233); Sluiten op (530,323); wachten tot de geïnspecteerde URL in de pagina staat._
 _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's worden met 301 doorgestuurd en hoeven niet meer aangevraagd._
 
-### Volgende ronde (18 dec, na 18:45)
-- ampere-berekenen (17 dec: quotum)
-- sitemap
-
+### Volgende ronde (21 dec, na 22:00)
+- kennisbank-groepenschema (20 dec: quotum)
 ### Dag 5b (extra dag)
-- aardpen-slaan
-- meterkast-verplaatsen
-- tuinverlichting-aanleggen
-- elektrische-vloerverwarming-aanleggen
-- diensten
 
 ### Volgende
-- kennisbank-meterkast-vol
-- kennisbank-hoofdzekering-doorgeslagen
-- kennisbank-stopcontact-doet-het-niet
-- kennisbank-kortsluiting-herkennen
-- kennisbank-meterkast-eisen
 - kennisbank-groepenschema
 - kennisbank-hoofdschakelaar-meterkast
 - kennisbank-wasmachine-droger-eigen-groep
@@ -95,3 +83,5 @@ _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's wor
 - Gedaan 16 dec 18:52-19:05 (11, zonder quotum-melding): zakelijk, elektricien-bedrijven-amersfoort, nen-3140-inspectie, keukenzaken, groepenkast-uitbreiden, salderen-stopt-berekenen, thuisbatterij-terugverdientijd-berekenen, kennisbank-thuisbatterij-hoeveel-kwh, thuisbatterij-dynamisch-contract-berekenen, kookgroep-aanleggen, warmtepomp-aansluiten.
 - 16 dec 19:25: titels (f995cc9, incl. homepage 908596e) LIVE. Volgende ronde begint met de titelpagina's.
 - Gedaan 17 dec 18:52-19:10 (10, daarna quotum): /, groepenkast-vervangen, thuisbatterij-amersfoort, storingen (1e poging 'Er is iets misgegaan', 2e ok), keuken-voorbereiden-amersfoort, groepenkast-vervangen-amersfoort, spoed-elektricien-amersfoort, zonnepanelen-aansluiten, aardlekschakelaar-vervangen, groepen-berekenen. Let op: venster was 800x600 i.p.v. 800x563; in desktopweergave (1024x768) zit de zoekbalk op (450,25), knop op (692,324), lege plek (792,450).
+- Gedaan 20 dec 22:00-22:25 (12, daarna quotum): ampere-berekenen, sitemap, aardpen-slaan, meterkast-verplaatsen, tuinverlichting-aanleggen, elektrische-vloerverwarming-aanleggen, diensten, kennisbank-meterkast-vol, kennisbank-hoofdzekering-doorgeslagen, kennisbank-stopcontact-doet-het-niet, kennisbank-kortsluiting-herkennen, kennisbank-meterkast-eisen. Ronde van 18 dec is niet gedraaid (taak kwam 2 dagen te laat binnen).
+- Werkwijze 20 dec (werkt ongeacht paneelgrootte): Escape; JS: input[aria-label^="Een URL"] zoeken (anders [aria-label=Zoeken] klikken), focus+select; ctrl+a, URL typen, Enter, 8s wachten; JS: blad-element met tekst 'INDEXERING AANVRAGEN' zoeken en middelpunt bepalen (viewport = klikframe 1:1, check innerWidth); echte klik op die coördinaten; wachten op 'Indexering aangevraagd'/'Quotum overschreden'.

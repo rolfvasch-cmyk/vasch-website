@@ -4721,3 +4721,22 @@ body.zk .of-tile:has([value=renovatie]){order:4}body.zk .of-tile:has([value=beve
 /* zkmenu */
 .dd2--zk{width:560px}.dd2--zk .dd2-cols--2{grid-template-columns:1fr 1fr}.dd2--zk ul{columns:1!important}.dd2--zk li a{white-space:nowrap}
 .h2-sw{display:inline-flex;align-items:center;gap:6px;opacity:.8;font-size:14px}.h2-sw .ic{width:14px;height:14px}.h2-sw:hover{opacity:1}
+
+/* rust: minder sjabloonkenmerken (20 dec) */
+.hc-sec .hc-k,.hc-cta .hc-k{display:none}
+.hc-k,.hc-eb,.tbj-k,.tbw-chap,.lfv-k,.dd2-h,.h2-mh,.hc-cert span,.f4 h3,.f4 h4{text-transform:none;letter-spacing:0}
+.hc-k::before,.hc-eb::before,.eyebrow::before{display:none}
+.f4 h3,.f4 h4{font-size:15px}
+.hc-dc-n{display:none}
+.hc-big span{color:inherit}
+body.zk .hc-big span{color:inherit}
+.hc-vw2 li{opacity:1;transform:none;transition:none;border:0!important;border-top:2px solid #0b2c22!important;border-radius:0;padding:20px 0 0!important;background:none;overflow:visible}
+.hc-vw2.in li{transition:none}
+.hc-vw2 li::before,.hc-vw2 li::after,.hc-vw2 .hc-vi::after{display:none}
+.hc-vw2 li:hover{transform:none;box-shadow:none}
+.hc-vw2 li:hover .hc-vi{transform:none}
+.hc-vw2 .hc-vi{width:auto!important;height:auto!important;background:none!important;box-shadow:none;border-radius:0!important;margin-bottom:14px;place-items:start}
+.hc-vw2 .hc-vi .ic{color:#1d6b55;width:26px!important;height:26px!important}
+.hc-vw2 *,.hc-vw2.in *{animation:none!important}
+.hc-vw2 .d,.hc-vw2 [pathLength]{stroke-dasharray:none;stroke-dashoffset:0}
+.hc-cert2 .hc-cb:hover{transform:none;box-shadow:none}

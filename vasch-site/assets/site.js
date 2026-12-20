@@ -196,7 +196,7 @@ t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);u
     if(b){b.hidden=false;b.querySelector('.vck-in').focus({preventScroll:true});return}
     b=D.createElement('div');b.className='vck';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('aria-live','polite');b.setAttribute('aria-labelledby','ckt');
     var priv=(window.VB!==undefined?(window.VB||'')+'/privacyverklaring/':(window.VB||'')+'/privacyverklaring/');
-    b.innerHTML='<div class="vck-in" tabindex="-1"><p class="vck-t" id="ckt">Wij gebruiken cookies</p>'+
+    b.innerHTML='<div class="vck-in" tabindex="-1"><span class="vck-ic" aria-hidden="true">🍪</span><p class="vck-t" id="ckt">Wij gebruiken cookies</p>'+
       '<p class="vck-m">Zo werkt onze website beter. <a href="'+priv+'">Meer info</a></p>'+
       '<div class="vck-pref" hidden><label class="vck-row"><span><b>Functioneel</b><small>Nodig om de website te laten werken</small></span><span class="vck-on">Altijd aan</span></label>'+
       '<label class="vck-row"><span><b>Statistieken</b><small>Anoniem meten hoe de website wordt gebruikt</small></span><input type="checkbox" class="vck-sw" id="ckstat"></label></div>'+

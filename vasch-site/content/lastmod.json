@@ -165,7 +165,7 @@
 },
 "inductiekookplaat-aansluiten": {
 "d": "2026-12-21",
-"h": "8c8202c730c1"
+"h": "42b1ce6cfac9"
 },
 "kennisbank": {
 "d": "2026-12-21",
@@ -196,8 +196,8 @@
 "h": "7102783d1cff"
 },
 "kennisbank-afzuigkap-aansluiten": {
-"d": "2026-12-15",
-"h": "07c3c2da704e"
+"d": "2026-12-21",
+"h": "e8ea3a267c8b"
 },
 "kennisbank-airco-aansluiten": {
 "d": "2026-12-15",
@@ -308,8 +308,8 @@
 "h": "f5c9f8cc4dad"
 },
 "kennisbank-hoeveel-groepen-keuken": {
-"d": "2026-12-15",
-"h": "8f4236d8730d"
+"d": "2026-12-21",
+"h": "015d1ac56ffe"
 },
 "kennisbank-hoofdschakelaar-meterkast": {
 "d": "2026-12-15",
@@ -336,36 +336,36 @@
 "h": "efacb0565c40"
 },
 "kennisbank-keuken-groepen-1-fase": {
-"d": "2026-12-15",
-"h": "1475fe1ea4ef"
+"d": "2026-12-21",
+"h": "cb4b4d4e3d26"
 },
 "kennisbank-keuken-planning-weken": {
-"d": "2026-12-15",
-"h": "d49d11f28897"
+"d": "2026-12-21",
+"h": "e3ade494e6ec"
 },
 "kennisbank-keuken-slopen": {
-"d": "2026-12-15",
-"h": "2fffbf9a7859"
+"d": "2026-12-21",
+"h": "08a9aa437801"
 },
 "kennisbank-keuken-stopcontact-eiland": {
-"d": "2026-12-15",
-"h": "f705d02311c3"
+"d": "2026-12-21",
+"h": "44cabdc71505"
 },
 "kennisbank-keuken-stucwerk-schilderen": {
-"d": "2026-12-15",
-"h": "19c644b73e5e"
+"d": "2026-12-21",
+"h": "1cfda9143c4b"
 },
 "kennisbank-keuken-voorbereiden-checklist": {
-"d": "2026-12-15",
-"h": "e51f84168541"
+"d": "2026-12-21",
+"h": "5986a4c891e7"
 },
 "kennisbank-keuken-water-afvoer-verleggen": {
-"d": "2026-12-15",
-"h": "2f9c64d3f3e5"
+"d": "2026-12-21",
+"h": "abae5b2dd37a"
 },
 "kennisbank-keuken-zelf-plaatsen-elektra": {
-"d": "2026-12-15",
-"h": "b47d1a29a983"
+"d": "2026-12-21",
+"h": "104dbf923fe0"
 },
 "kennisbank-koelkast-vriezer-groep": {
 "d": "2026-12-15",
@@ -380,8 +380,8 @@
 "h": "7ea2ccc7f9a3"
 },
 "kennisbank-krachtstroom-perilex": {
-"d": "2026-12-15",
-"h": "4d7ff6b8cdb9"
+"d": "2026-12-21",
+"h": "9eb74edef77b"
 },
 "kennisbank-krachtstroom-werkplaats": {
 "d": "2026-12-16",
@@ -428,8 +428,8 @@
 "h": "dfd513a23608"
 },
 "kennisbank-oven-eigen-groep": {
-"d": "2026-12-16",
-"h": "5e01a0351f72"
+"d": "2026-12-21",
+"h": "36c407bd1823"
 },
 "kennisbank-overspanningsbeveiliging": {
 "d": "2026-12-15",
@@ -476,8 +476,8 @@
 "h": "149386b68260"
 },
 "kennisbank-stopcontacten-keuken-hoogte": {
-"d": "2026-12-15",
-"h": "efc863c1fe24"
+"d": "2026-12-21",
+"h": "adbbf2b237ae"
 },
 "kennisbank-storing-bedrijf-stilstand": {
 "d": "2026-12-16",
@@ -512,20 +512,20 @@
 "h": "d7285896812e"
 },
 "kennisbank-vaatwasser-aansluiten": {
-"d": "2026-12-15",
-"h": "2c21101c6204"
+"d": "2026-12-21",
+"h": "92e2962943f4"
 },
 "kennisbank-van-gas-naar-inductie-stappen": {
-"d": "2026-12-15",
-"h": "5763ab66c31c"
+"d": "2026-12-21",
+"h": "1f83da70d481"
 },
 "kennisbank-verlengsnoer-en-stekkerdoos": {
 "d": "2026-12-21",
 "h": "f0d20810195b"
 },
 "kennisbank-verlichting-keuken": {
-"d": "2026-12-16",
-"h": "dc02907b356d"
+"d": "2026-12-21",
+"h": "6c347885dec9"
 },
 "kennisbank-video-intercom": {
 "d": "2026-12-15",
@@ -548,40 +548,40 @@
 "h": "34c113e7ea5a"
 },
 "keuken-check": {
-"d": "2026-12-15",
-"h": "e8fdeb03a116"
+"d": "2026-12-21",
+"h": "f9505c3fc25b"
 },
 "keuken-elektra-aanleggen": {
-"d": "2026-12-16",
-"h": "dfc44f54ef8c"
+"d": "2026-12-21",
+"h": "9f120c0f176f"
 },
 "keuken-voorbereiden": {
-"d": "2026-12-15",
-"h": "6c4ba23b449e"
+"d": "2026-12-21",
+"h": "88fd10e98ff5"
 },
 "keuken-voorbereiden-amersfoort": {
-"d": "2026-12-16",
-"h": "44c21be27a8f"
+"d": "2026-12-21",
+"h": "10a073436fdd"
 },
 "keukenzaken": {
 "d": "2026-12-21",
-"h": "ab7879989dbc"
+"h": "8e6c3356cf68"
 },
 "kookeiland-aansluiten": {
 "d": "2026-12-21",
-"h": "5684aa1fb01c"
+"h": "835e18a587c6"
 },
 "kookgroep-aanleggen": {
 "d": "2026-12-21",
-"h": "37248b146ed9"
+"h": "0429755f6cab"
 },
 "krachtstroom-amersfoort": {
 "d": "2026-12-21",
 "h": "839218676f57"
 },
 "leidingwerk-keuken-verleggen": {
-"d": "2026-12-15",
-"h": "28f231a62d26"
+"d": "2026-12-21",
+"h": "95ba59f23bd4"
 },
 "meterkast-check": {
 "d": "2026-12-21",

@@ -5,7 +5,7 @@
 },
 "3-fase-aansluiting": {
 "d": "2026-12-21",
-"h": "900cf77b943d"
+"h": "88045a26909a"
 },
 "aardlekschakelaar-vervangen": {
 "d": "2026-12-21",
@@ -28,8 +28,8 @@
 "h": "1c15f2175488"
 },
 "bedrijfsinstallaties": {
-"d": "2026-12-16",
-"h": "3b2cad17563f"
+"d": "2026-12-21",
+"h": "78fd0ed674c6"
 },
 "beheer-onderhoud": {
 "d": "2026-12-21",
@@ -49,7 +49,7 @@
 },
 "elektra-aanleggen-amersfoort": {
 "d": "2026-12-21",
-"h": "1b5e3728f8bb"
+"h": "8bdad2b6ec5d"
 },
 "elektricien-baarn": {
 "d": "2026-12-21",
@@ -61,7 +61,7 @@
 },
 "elektricien-bedrijven-amersfoort": {
 "d": "2026-12-21",
-"h": "b1de77576ff5"
+"h": "6c12e3a0dcec"
 },
 "elektricien-bunnik": {
 "d": "2026-12-21",
@@ -140,24 +140,24 @@
 "h": "5dbe649bb8f9"
 },
 "elektrotechnische-installaties": {
-"d": "2026-12-15",
-"h": "09c72daae027"
+"d": "2026-12-21",
+"h": "855a76c3bb26"
 },
 "groepen-berekenen": {
 "d": "2026-12-15",
 "h": "d0e93c100fff"
 },
 "groepenkast-uitbreiden": {
-"d": "2026-12-15",
-"h": "b2369d5fb1c6"
+"d": "2026-12-21",
+"h": "ad9133fcb843"
 },
 "groepenkast-vervangen": {
 "d": "2026-12-21",
-"h": "93e186f6770f"
+"h": "66bfce0bf683"
 },
 "groepenkast-vervangen-amersfoort": {
 "d": "2026-12-21",
-"h": "c4c598bdb235"
+"h": "7fb152235012"
 },
 "home-concept": {
 "d": "2026-12-15",
@@ -165,11 +165,11 @@
 },
 "inductiekookplaat-aansluiten": {
 "d": "2026-12-21",
-"h": "e66879ce5bf0"
+"h": "bf1d7b3a44a0"
 },
 "inductiekookplaat-aansluiten-amersfoort": {
 "d": "2026-12-21",
-"h": "c2c8b733b0b0"
+"h": "8ffd3daf7034"
 },
 "kennisbank": {
 "d": "2026-12-21",
@@ -557,7 +557,7 @@
 },
 "keuken-elektra-aanleggen": {
 "d": "2026-12-21",
-"h": "c5478128b67e"
+"h": "66ae0f90f750"
 },
 "keuken-voorbereiden": {
 "d": "2026-12-21",
@@ -565,7 +565,7 @@
 },
 "keuken-voorbereiden-amersfoort": {
 "d": "2026-12-21",
-"h": "72374536e97d"
+"h": "59dd7683440c"
 },
 "keukenzaken": {
 "d": "2026-12-21",
@@ -577,11 +577,11 @@
 },
 "kookgroep-aanleggen": {
 "d": "2026-12-21",
-"h": "317a6b8dbd6e"
+"h": "daaf5946b11e"
 },
 "krachtstroom-amersfoort": {
 "d": "2026-12-21",
-"h": "f12d750f62e9"
+"h": "f7b84b01f2c5"
 },
 "leidingwerk-keuken-verleggen": {
 "d": "2026-12-21",
@@ -597,11 +597,11 @@
 },
 "nen-3140-inspectie": {
 "d": "2026-12-21",
-"h": "0f619dd69599"
+"h": "4eda2eefe4ee"
 },
 "nen-3140-inspectie-amersfoort": {
 "d": "2026-12-21",
-"h": "4d98214192e0"
+"h": "94a8339df7b3"
 },
 "nieuwbouw-renovatie": {
 "d": "2026-12-15",
@@ -633,7 +633,7 @@
 },
 "spoed-elektricien-amersfoort": {
 "d": "2026-12-21",
-"h": "a78135717078"
+"h": "4f7edc1057f6"
 },
 "stopcontacten": {
 "d": "2026-12-21",
@@ -649,7 +649,7 @@
 },
 "thuisbatterij-amersfoort": {
 "d": "2026-12-21",
-"h": "923a396e7148"
+"h": "3fb0c712b0a8"
 },
 "thuisbatterij-dynamisch-contract-berekenen": {
 "d": "2026-12-21",
@@ -673,11 +673,11 @@
 },
 "warmtepomp-aansluiten": {
 "d": "2026-12-21",
-"h": "4bc4a5d8fd39"
+"h": "73cee0894638"
 },
 "warmtepomp-aansluiten-amersfoort": {
 "d": "2026-12-21",
-"h": "57c78bcf5e25"
+"h": "ed48b6dbe4bc"
 },
 "werkgebied": {
 "d": "2026-12-16",

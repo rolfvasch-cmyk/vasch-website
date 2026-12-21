@@ -40,10 +40,15 @@
   }
   /* per vraag: waar zoomt de tekening op in */
   var FOC={koop:'all',lever:'all',tek:'all',werk:'all',app:'apps',kook:'inductie',kast:'kast'};
+  /* wie nog oriënteert, krijgt geen vragen over leverdatum en tekening: teller en balk tellen mee */
+  function seq(){return qs.map(function(q,j){return j}).filter(function(j){var n=qs[j].dataset.q;return !(A.koop==='orient'&&(n==='lever'||n==='tek'))})}
+  function nxt(i){var o=seq(),k=o.indexOf(i);return k<0?o.filter(function(j){return j>i})[0]:o[k+1]}
+  function prv(i){var o=seq(),k=o.indexOf(i);return k>0?o[k-1]:o.filter(function(j){return j<i}).pop()}
   function show(i){
     cur=i; root.dataset.state='q'; card.hidden=false; res.hidden=true;
     qs.forEach(function(q,j){q.hidden=j!==i});
-    seg.forEach(function(s,j){s.className=j<i?'done':(j===i?'on':'')});
+    var o=seq(),k=o.indexOf(i),N=o.length,nn=qs[i].querySelector('.kq-n'); if(nn)nn.textContent='Vraag '+(k+1)+' van '+N;
+    seg.forEach(function(s,j){s.hidden=j>=N;s.className=j<k?'done':(j===k?'on':'')});
     back.hidden=i===0; card.scrollTop=0;
     var h=qs[i].querySelector('h2'); h&&h.focus({preventScroll:true});
     var F=FOC[qs[i].dataset.q==='apps'?'app':qs[i].dataset.q]||'all';
@@ -55,15 +60,15 @@
   root.querySelector('.kc2-start').addEventListener('click',start);
   root.querySelector('.kc2-stop').addEventListener('click',function(){lock(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('is-full'))lock(false)});
-  back.addEventListener('click',function(){if(!res.hidden){show(qs.length-1);return}if(cur>0)show(cur-1)});
+  back.addEventListener('click',function(){if(!res.hidden){show(qs.length-1);return}var j=prv(cur);if(j!=null)show(j)});
   root.addEventListener('change',function(e){
     var t=e.target;
     if(t.name==='app'){light(apps(),false);zoom(t.checked?t.value:null);return}
     if(t.name==='werk'){light(apps(),true);var m={water:'water',plek:'water',elektra:'kast',stuc:'wcd',schilder:'wcd'};zoom(t.checked?(m[t.value]||null):null);return}
-    if(t.type==='radio'){A[t.name]=t.value;setTimeout(function(){cur<qs.length-1?show(cur+1):result()},260)}
+    if(t.type==='radio'){A[t.name]=t.value;if(t.name==='koop'&&t.value==='orient'){delete A.tek;root.querySelectorAll('input[name=tek]').forEach(function(r){r.checked=false});root.querySelector('input[name=lever]').value=''}setTimeout(function(){var j=nxt(cur);j!=null?show(j):result()},260)}
   });
-  root.querySelectorAll('.kq-next').forEach(function(b){b.addEventListener('click',function(){if(cur<qs.length-1)show(cur+1);else result()})});
-  root.querySelector('.kq-nodate').addEventListener('click',function(){root.querySelector('input[name=lever]').value='';show(cur+1)});
+  root.querySelectorAll('.kq-next').forEach(function(b){b.addEventListener('click',function(){var j=nxt(cur);if(j!=null)show(j);else result()})});
+  root.querySelector('.kq-nodate').addEventListener('click',function(){root.querySelector('input[name=lever]').value='';show(nxt(cur))});
   root.querySelector('.kq-again').addEventListener('click',function(){A={};root.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false});show(0)});
 
   function li(ul,t){var e=document.createElement('li');e.textContent=t;ul.appendChild(e)}

@@ -50,9 +50,9 @@ CSS = """
 .hc-vw2.in .d2{animation-delay:.9s!important}
 .hc-vw2.in .vw-l2{animation-delay:1.05s!important}
 .hc-vw2.in li .vw-ck{animation:vwDraw .6s 1s forwards,vwCheck 4s 2.4s infinite}
-.vw-wr{transform-origin:12px 12px;transform-box:view-box}
-.hc-vw2.in .vw-wr{animation:vwWrench 4.5s 1.6s ease-in-out infinite}
-.hc-vw2 li:hover .vw-wr{animation:vwWrench 1s ease-in-out infinite}
+g.vw-wr{transform-origin:12px 12px;transform-box:view-box}
+.hc-vw2.in g.vw-wr{animation:vwWrench 4.5s 1.6s ease-in-out infinite}
+.hc-vw2 li:hover g.vw-wr{animation:vwWrench 1s ease-in-out infinite}
 .hc-vw2.in li .vw-l3{animation:vwDraw .5s 1.6s forwards,vwWrite 4s 3s infinite}
 .vw-hm,.vw-hh{transform-origin:12px 12px;transform-box:view-box}
 .hc-vw2.in .vw-hm{animation:vwSpin 6s linear infinite}.hc-vw2.in .vw-hh{animation:vwSpin 72s linear infinite}

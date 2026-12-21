@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261216.0651
+ * Version: 2.20261221.0749
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', 'aa242880');
+define('VASCH_VER', '8e764857');
 
 /* www.vasch.nl -> vasch.nl (301), zodat Google één versie van de site ziet */
 add_action('init', function () {
@@ -386,7 +386,7 @@ function vasch_output($p, $main) {
     $noindex = !empty($p['noindex']);
     ?><!doctype html>
 <html lang="nl"><head>
-<meta charset="utf-8"><meta name="viewport" id="vvp" content="width=device-width,initial-scale=0.9"><script>/* 90% op telefoon: iOS negeert initial-scale<1 bij device-width, daarom een iets bredere layout die precies past */(function(){try{var w=Math.min(screen.width,screen.height);if(w&&w<768){document.getElementById("vvp").setAttribute("content","width="+Math.round(w/0.9)+",initial-scale=0.9")}}catch(e){}})()</script>
+<meta charset="utf-8"><script>try{var q=location.search;if(/[?&]v2\b/.test(q))localStorage.setItem('vasch_v2','1');if(/[?&]v1\b/.test(q))localStorage.removeItem('vasch_v2');if(localStorage.getItem('vasch_v2'))document.documentElement.classList.add('v2')}catch(e){}</script><meta name="viewport" id="vvp" content="width=device-width,initial-scale=0.9"><script>/* 90% op telefoon: iOS negeert initial-scale<1 bij device-width, daarom een iets bredere layout die precies past */(function(){try{var w=Math.min(screen.width,screen.height);if(w&&w<768){document.getElementById("vvp").setAttribute("content","width="+Math.round(w/0.9)+",initial-scale=0.9")}}catch(e){}})()</script>
 <title><?php echo esc_html(html_entity_decode($title, ENT_QUOTES, 'UTF-8')); ?></title>
 <?php if ($desc): ?><meta name="description" content="<?php echo esc_attr(html_entity_decode($desc, ENT_QUOTES, 'UTF-8')); ?>">
 <?php endif; ?>

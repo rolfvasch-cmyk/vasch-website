@@ -150,3 +150,4 @@ Let op (15 dec): seo_onpage.py/seo_kaart.py NIET opnieuw draaien op de gecommitt
 - 17 dec 19:10: indexering 10 URL's (homepage + titelpagina's), daarna quotum. Volgende ronde 18 dec 18:50.
 - 20 dec 22:25: indexering 12 URL's (zie INDEXEREN.md). GSC: 63 klikken totaal (was 47 op 16 dec).
 - 21 dec: design-audit (design-critique): 10 hoekafrondingen, containers 1200/1280 (linkerrand verspringt), 8 schaduwen, sectie-afstand 40-120px. Concept 'strak v2' (tools/strak_v2.py) als schakelbare laag: vasch.nl/?v2 aan, ?v1 uit (localStorage, inline script in head). Bugfix live: kaart 'Vakkundig' draaide mee met de sleutel-animatie (li had class vw-wr) -> alleen g.vw-wr.
+- 21 dec 22:50: indexering 11 kennisbank-URL's, daarna quotum.

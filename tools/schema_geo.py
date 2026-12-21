@@ -4,7 +4,7 @@ Coördinaten alleen invullen als ze uit een betrouwbare bron komen (PDOK Locatie
 import json, os, sys
 F = os.path.join(os.path.dirname(__file__), '..', 'vasch-site', 'content', 'manifest.json')
 MAP = 'https://www.google.com/maps/search/?api=1&query=Van+Asch+Elektrotechniek+Bitterkruid+23+3824+ND+Amersfoort'
-GEO = None  # (lat, lon) uit PDOK; None = niet toevoegen
+GEO = (52.200773, 5.386767)  # PDOK Locatieserver: Bitterkruid 23, 3824ND Amersfoort
 if len(sys.argv) == 3:
     GEO = (float(sys.argv[1]), float(sys.argv[2]))
 m = json.load(open(F))

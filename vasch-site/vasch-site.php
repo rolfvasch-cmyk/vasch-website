@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261221.1852
+ * Version: 2.20261221.1855
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '783303f9');
+define('VASCH_VER', 'b6db0a49');
 
 /* www.vasch.nl -> vasch.nl (301), zodat Google één versie van de site ziet */
 add_action('init', function () {
@@ -110,6 +110,14 @@ function vasch_social_html() {
     }
     if ($h !== '') $h = '<div class="f4-so">' . $h . '</div>';
     return $h;
+}
+/* Google Ads: ID (AW-...) en conversielabels, in te vullen onder Instellingen > Van Asch */
+function vasch_ads() {
+    $o = get_option('vasch_ads'); $o = is_array($o) ? $o : [];
+    $r = ['id' => '', 'generate_lead' => '', 'click_tel' => '', 'click_whatsapp' => ''];
+    foreach ($r as $k => $v) $r[$k] = preg_replace('/[^A-Za-z0-9_\-]/', '', (string) ($o[$k] ?? ''));
+    if ($r['id'] && !preg_match('/^AW-\d{6,}$/', $r['id'])) $r['id'] = '';
+    return $r;
 }
 function vasch_is_live() { return get_option('vasch_live') === '1'; }
 function vasch_preview() {
@@ -410,7 +418,11 @@ function vasch_output($p, $main) {
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
 gtag('set','ads_data_redaction',true);
-(function(){var m=document.cookie.match(/(?:^|; )vasch_consent=([^;]+)/);if(m&&m[1]==='stats')gtag('consent','update',{analytics_storage:'granted'})})();</script>
+(function(){var m=document.cookie.match(/(?:^|; )vasch_consent=([^;]+)/),v=m&&m[1],s=v==='stats'||v==='all',a=v==='ads'||v==='all';if(s||a)gtag('consent','update',{analytics_storage:s?'granted':'denied',ad_storage:a?'granted':'denied',ad_user_data:a?'granted':'denied'})})();
+<?php $vads = vasch_ads(); if ($vads['id']): ?>window.VADS=<?php echo wp_json_encode($vads); ?>;gtag('js',new Date());gtag('config',VADS.id,{allow_enhanced_conversions:false});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo esc_attr($vads['id']); ?>"></script><script><?php endif; ?>
+/* Google Ads-conversie naast het GA4-event; doet niets zolang er geen Ads-ID is ingevuld */
+window.vaschConv=function(k){var V=window.VADS;if(!V||!V.id||!V[k]||!window.gtag)return;gtag('event','conversion',{send_to:V.id+'/'+V[k]})};</script>
 <?php vasch_strip_trackers(); wp_head(); ?>
 </head><?php $vside = vasch_side($p); ?><body <?php body_class($p['bodycls']); ?> data-side="<?php echo esc_attr($vside); ?>">
 <script><?php echo VASCH_SIDE_JS; ?></script>
@@ -1254,6 +1266,13 @@ function vasch_settings_page() {
             echo $ok ? '<div class="updated"><p>Testmail verstuurd naar ' . esc_html($to) . '.</p></div>' : '<div class="error"><p>Testmail mislukt: ' . esc_html(get_option('vasch_mail_fout', '')) . '</p></div>';
         }
     }
+    if (isset($_POST['vasch_ads_f']) && check_admin_referer('vasch_ads')) {
+        $in = wp_unslash($_POST['vasch_ads'] ?? []); $o = [];
+        foreach (['id', 'generate_lead', 'click_tel', 'click_whatsapp'] as $k) $o[$k] = sanitize_text_field((string) ($in[$k] ?? ''));
+        update_option('vasch_ads', $o); do_action('litespeed_purge_all');
+        $chk = vasch_ads();
+        echo ($o['id'] && !$chk['id']) ? '<div class="error"><p>Het Ads-ID moet beginnen met AW- gevolgd door cijfers.</p></div>' : '<div class="updated"><p>Google Ads opgeslagen.</p></div>';
+    }
     if (isset($_POST['vasch_social']) && check_admin_referer('vasch_social')) {
         foreach (['facebook', 'linkedin', 'instagram'] as $k) update_option('vasch_social_' . $k, esc_url_raw(trim(wp_unslash($_POST['vasch_social_' . $k] ?? ''))));
         do_action('litespeed_purge_all');
@@ -1294,7 +1313,14 @@ function vasch_settings_page() {
     }
     echo '</table>';
     submit_button('Social media opslaan');
-    echo '</form></div>';
+    echo '</form>';
+    $a = vasch_ads();
+    echo '<h2>Google Ads: conversies meten</h2><p>Vul het ID en de conversielabels in uit Google Ads (Doelen &gt; Conversies &gt; conversieactie &gt; Tag instellen &gt; Zelf installeren). Zolang het ID leeg is, wordt er niets geladen. Conversies tellen alleen bij bezoekers die toestemming geven voor advertentiecookies.</p><form method="post">';
+    wp_nonce_field('vasch_ads'); echo '<input type="hidden" name="vasch_ads_f" value="1"><table class="form-table">';
+    foreach (['id' => 'Ads-ID (AW-...)', 'generate_lead' => 'Label: aanvraag via formulier', 'click_tel' => 'Label: klik op telefoonnummer', 'click_whatsapp' => 'Label: klik op WhatsApp'] as $k => $n) {
+        echo '<tr><th><label for="va-' . $k . '">' . $n . '</label></th><td><input class="regular-text" id="va-' . $k . '" name="vasch_ads[' . $k . ']" value="' . esc_attr($a[$k]) . '"' . ($k === 'id' ? ' placeholder="AW-123456789"' : ' placeholder="bijv. AbCdEfGh123"') . '></td></tr>';
+    }
+    echo '</table>'; submit_button('Google Ads opslaan'); echo '</form></div>';
 }
 
 /* =====================================================================

@@ -60,8 +60,19 @@
         size=all.reduce(function(a,x){return a+x.size},0), lab=inp.closest('.of-ph');
     lab.querySelector('em').textContent=inp.files.length?(inp.files.length===1?inp.files[0].name:inp.files.length+' bestanden'):'';
     lab.classList.toggle('has',inp.files.length>0);
-    if(all.length>5||size>10*1024*1024){err.textContent='Maximaal 5 foto\'s, samen maximaal 10 MB.';inp.value='';lab.querySelector('em').textContent='';lab.classList.remove('has')}
+    var big=all.filter(function(x){return !SH.test(x.type)}).reduce(function(a,x){return a+x.size},0);
+    if(all.length>10||big>10*1024*1024||size>80*1024*1024){err.textContent='Maximaal 10 foto\'s. PDF-bestanden samen maximaal 10 MB.';inp.value='';lab.querySelector('em').textContent='';lab.classList.remove('has')}else err.textContent=''
   }
+  /* grote foto's verkleinen voor het versturen (telefoonfoto's zijn vaak 4 tot 6 MB) */
+  var SH=/^image\/(jpeg|png|webp)$/;
+  function one(x){
+    if(!SH.test(x.type)||x.size<900*1024||!window.createImageBitmap||!HTMLCanvasElement.prototype.toBlob)return Promise.resolve(x);
+    return createImageBitmap(x).then(function(im){var m=2000,r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');
+      c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      return new Promise(function(ok){c.toBlob(function(b){ok(b&&b.size<x.size?new File([b],x.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):x)},'image/jpeg',.82)})}).catch(function(){return x})}
+  function shrink(fd){var out=new FormData(),job=[];
+    fd.forEach(function(v,k){job.push(v instanceof File&&v.size?one(v).then(function(n){return [k,n]}):Promise.resolve([k,v]))});
+    return Promise.all(job).then(function(l){l.forEach(function(e){e[1] instanceof File?out.append(e[0],e[1],e[1].name):out.append(e[0],e[1])});return out})}
 
   /* overzicht */
   function summary(){
@@ -101,7 +112,7 @@
     var ep=f.dataset.endpoint;
     if(!ep){done();return} 
     send.disabled=true; send.textContent='Versturen…';
-    fetch(ep,{method:'POST',body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;return r.json().catch(function(){return {}})}).then(function(j){try{if(j&&j.nr)sessionStorage.setItem('vasch_nr',j.nr)}catch(e){}done()}).catch(function(){
+    shrink(new FormData(f)).then(function(fd){return fetch(ep,{method:'POST',body:fd})}).then(function(r){if(!r.ok)throw 0;return r.json().catch(function(){return {}})}).then(function(j){try{if(j&&j.nr)sessionStorage.setItem('vasch_nr',j.nr)}catch(e){}done()}).catch(function(){
       send.disabled=false; send.textContent='Aanvraag versturen';
       err.innerHTML='Versturen lukte niet. Probeer het opnieuw of bel <a href="tel:+31332022455">033 202 24 55</a>.';
     });
@@ -139,6 +150,16 @@
   if(q.get('vraag')){var ta=f.querySelector('textarea[name=omschrijving]');if(ta)ta.value='Mijn vraag: '+q.get('vraag')}
   var r=pre&&f.querySelector('input[name=dienst][value="'+pre+'"]');
   if(r){r.checked=true;apply();show(2)}else{apply();show(1)}
+  /* antwoorden uit een check overnemen, bijv. ?kk_werk=slopen,elektra&fase=3 */
+  q.forEach(function(v,k){if(!v||/^(dienst|bron|uitslag|vraag|type|start|formulier|website|akkoord)$/.test(k))return;
+    var els=[].slice.call(f.querySelectorAll('[name="'+k.replace(/"/g,'')+'"]:not(:disabled)'));if(!els.length)return;
+    if(els[0].type==='radio'||els[0].type==='checkbox'){var vs=v.split(',');els.forEach(function(i){if(vs.indexOf(i.value)>-1&&!i.checked){i.checked=true;try{i.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}}})}
+    else if(els[0].type!=='file'&&els[0].type!=='hidden'&&!els[0].value)els[0].value=v});
+  (function(){var b=q.get('bron')||'',u=q.get('uitslag')||'',C={'keuken-check':['Uw keuken-check','/keuken-check/'],'meterkast-check':['Uw meterkast-check','/meterkast-check/']}[b];if(!C||!u)return;
+    var box=document.createElement('div');box.className='of-cfg';box.innerHTML='<span class="of-cfg-i" aria-hidden="true"></span><div><b></b><p></p><small>Uw antwoorden staan hieronder al ingevuld. Controleer ze en vul aan wat nog ontbreekt.</small> <a href="'+(window.VB||'')+C[1]+'">Opnieuw doen</a></div>';
+    box.querySelector('b').textContent=C[0];var L=u.split(/;\s*/),P=box.querySelector('p');P.textContent=L.length>1&&b==='meterkast-check'?L.shift():'';
+    var ul=document.createElement('ul');ul.className='of-cfg-l';(P.textContent?L:u.split(/;\s*/)).forEach(function(t){if(!t)return;var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});P.after(ul);if(!P.textContent)P.remove();
+    f.parentNode.insertBefore(box,f)})();
   /* thuisbatterij-samensteller: samenstelling tonen en velden invullen (of-cfg) */
   (function(){var u=q.get('uitslag')||'';if(!/thuisbatterij/i.test(u))return;var cfg=u.replace(/^[^:]*:\s*/,'');
     var dz=f.querySelector('input[name=dz_wat][value=batterij]');if(dz){dz.checked=true;try{dz.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}

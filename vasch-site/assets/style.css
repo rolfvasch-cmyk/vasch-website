@@ -4761,3 +4761,6 @@ body.zk .of-tile:has([value=renovatie]){order:4}body.zk .of-tile:has([value=beve
 .kc2.is-full .kl .lb text{font-weight:600}
 .kc2.is-full .kl .lb path{stroke:#a9c2b7;stroke-width:1.4}
 /* /kc3 */
+
+/* ofchk */.of-cfg-l{margin:6px 0 8px;padding-left:18px;font-size:14.5px;line-height:1.5}.of-cfg-l li{margin:1px 0}.of-cfg small{color:#3d4a45;font-size:13.5px}/* /ofchk */
+/* kcupl */.kc-upl{margin:0 0 12px;font-size:14px;line-height:1.5;color:#3d4a45}/* /kcupl */

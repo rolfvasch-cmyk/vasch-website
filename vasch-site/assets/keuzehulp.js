@@ -109,7 +109,8 @@
   }
   function lab(q){return q.dataset.key==='trip'&&A.type==='stop'?'de stoppen (zekeringen)':q.dataset.lab}
   /* ---------- vragen ---------- */
-  function show(i){
+  var adv=0; /* één openstaande stap tegelijk: snel klikken kan de check niet laten vastlopen */
+  function show(i){clearTimeout(adv);
     var dw=qs[i].querySelector('.kh-wat'); if(dw&&innerWidth<820&&i>0&&!dw.dataset.t){dw.open=false;dw.dataset.t=1}
     cur=i; root.dataset.state='q';
     qs.forEach(function(q,j){q.hidden=j!==i});res.hidden=true;form.hidden=true;card.scrollTop=0;
@@ -131,10 +132,11 @@
         q.querySelectorAll('.kh-o').forEach(function(x){x.classList.toggle('sel',A.extra.indexOf(x.dataset.v)>-1)});
         nxt.disabled=!A.extra.length; draw(A); return;
       }
+      if(cur!==i||root.dataset.state!=='q')return;
       A[key]=b.dataset.v; q.querySelectorAll('.kh-o').forEach(function(x){x.classList.toggle('sel',x===b)}); draw(A);
-      setTimeout(function(){var n=i+1;while(n<qs.length&&window.__khPre&&window.__khPre[qs[n].dataset.key]){delete window.__khPre[qs[n].dataset.key];n++}n<qs.length?show(n):result()},RM?0:420);
+      clearTimeout(adv);adv=setTimeout(function(){if(cur!==i||root.dataset.state!=='q')return;var n=i+1;while(n<qs.length&&window.__khPre&&window.__khPre[qs[n].dataset.key]){delete window.__khPre[qs[n].dataset.key];n++}n<qs.length?show(n):result()},RM?0:420);
     })});
-    if(nxt)nxt.addEventListener('click',result);
+    if(nxt)nxt.addEventListener('click',function(){if(cur===i&&root.dataset.state==='q')result()});
   });
   back.addEventListener('click',function(){
     if(!form.hidden){form.hidden=true;res.hidden=false;return}
@@ -145,7 +147,7 @@
   root.querySelector('.kh-start').addEventListener('click',function(){full(true);card.hidden=false;show(0)});
   root.querySelector('.kh-stop').addEventListener('click',function(){intro()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('kh-full'))intro()});
-  function intro(){if(cap)cap.hidden=true;full(false);root.dataset.state='intro';card.hidden=true;cam('intro');draw({type:'auto',aardlek:'2',hoofd:'ja',age:'nieuw',fase:'3'})}
+  function intro(){clearTimeout(adv);if(cap)cap.hidden=true;full(false);root.dataset.state='intro';card.hidden=true;cam('intro');draw({type:'auto',aardlek:'2',hoofd:'ja',age:'nieuw',fase:'3'})}
 
   /* ---------- uitslag ---------- */
   var P={fase:{'?':0},type:{stop:3,mix:2,'?':1},aardlek:{'0':3,'1':2,'?':1},hoofd:{nee:2,'?':1},age:{oud:2,mid:1,'?':1},trip:{vaak:2,soms:1}},
@@ -154,7 +156,7 @@
          hoofd:{nee:'Er is geen hoofdschakelaar om alles in één keer uit te zetten.'},
          age:{oud:'De kast is ouder dan 30 jaar en voldoet waarschijnlijk niet meer aan de huidige eisen (NEN 1010).'},
          trip:{vaak:'De stroom valt regelmatig uit. Daar zit een oorzaak achter die gevonden moet worden.',soms:'De stroom valt af en toe uit in een deel van het huis.'}};
-  function result(){
+  function result(){clearTimeout(adv);
     if(cap)cap.hidden=true;
     var sc=0,f=[],u=0;
     Object.keys(P).forEach(function(k){if(A[k]==='?'){if(k!=='fase')u++;return}sc+=(P[k][A[k]]||0);if(F[k]&&F[k][A[k]])f.push(F[k][A[k]])});
@@ -183,7 +185,17 @@
   function setView(v){view=v;root.querySelectorAll('.kh-toggle button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.view===v)});
     draw(v==='na'?{type:'auto',aardlek:'2',hoofd:'ja',age:'nieuw',fase:A.fase==='1'&&A.extra.some(function(x){return x!=='niets'})?'3':A.fase,extra:A.extra}:A)}
   root.querySelectorAll('.kh-toggle button').forEach(function(b){b.addEventListener('click',function(){setView(b.dataset.view)})});
-  root.querySelector('.kh-go').addEventListener('click',function(){res.hidden=true;form.hidden=false;card.scrollTop=0;form.querySelector('input:not([type=hidden])').focus()});
+  /* naar de offertepagina, met alle antwoorden al ingevuld */
+  function offUrl(){
+    var r=res.dataset.r||'let', t=[document.getElementById('khpill').textContent];
+    qs.forEach(function(q){var k=q.dataset.key,v=k==='extra'?A.extra:[A[k]];if(!v.length||v[0]==null)return;
+      var w=v.map(function(x){var b=q.querySelector('.kh-o[data-v="'+x+'"] b');return b?b.textContent:x});
+      t.push(q.querySelector('legend').textContent.replace(/\?$/,'')+': '+w.join(', '))});
+    var gk=r==='slecht'?'vervangen':(A.extra.some(function(x){return x!=='niets'})?'uitbreiden':'advies'),
+        nu={auto:'automaten',stop:'stoppen',mix:'stoppen','?':'?'}[A.type]||'',
+        u=(window.VB||'')+'/offerte/?dienst=groepenkast&bron=meterkast-check&gk_wat='+gk+(nu?'&gk_nu='+encodeURIComponent(nu):'')+(A.fase?'&fase='+encodeURIComponent(A.fase):'')+'&uitslag='+encodeURIComponent(t.join('; '));
+    return u}
+  root.querySelector('.kh-go').addEventListener('click',function(){location.href=offUrl()});
   root.querySelector('.kh-again').addEventListener('click',function(){A={extra:[]};qs.forEach(function(q){var n=q.querySelector('.kh-next');if(n)n.disabled=true});show(0)});
   /* Formulier: koppelen aan het formulier van de WordPress-site (bijv. Gravity Forms / WPForms). */
 

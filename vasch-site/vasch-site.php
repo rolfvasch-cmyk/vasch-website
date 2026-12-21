@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261221.2153
+ * Version: 2.20261221.2203
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', 'f174cd31');
+define('VASCH_VER', 'fe3513ce');
 
 /* www.vasch.nl -> vasch.nl (301), zodat Google één versie van de site ziet */
 add_action('init', function () {
@@ -985,7 +985,7 @@ function vasch_aanvraag(WP_REST_Request $r) {
             $ft = wp_check_filetype_and_ext($one['tmp_name'], $one['name'], ['jpg|jpeg|jpe' => 'image/jpeg', 'png' => 'image/png', 'gif' => 'image/gif', 'webp' => 'image/webp', 'heic' => 'image/heic', 'pdf' => 'application/pdf']);
             if (!$ft['ext'] && !preg_match('~\.heic$~i', $one['name'])) continue;
             if (!$tmpdir) { $tmpdir = trailingslashit(get_temp_dir()) . 'vasch-' . wp_generate_password(10, false); wp_mkdir_p($tmpdir); }
-            $dest = $tmpdir . '/' . (count($att) + 1) . '-' . sanitize_file_name($one['name']);
+            $dest = $tmpdir . '/' . (count($att) + 1) . '-' . sanitize_file_name(str_replace('_', '-', preg_replace('~^foto_?~', '', $field)) . '-' . $one['name']);
             if (@move_uploaded_file($one['tmp_name'], $dest)) { $att[] = $dest; $names[] = $one['name']; }
         }
     }

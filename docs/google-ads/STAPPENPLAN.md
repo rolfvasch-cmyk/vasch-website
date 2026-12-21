@@ -57,4 +57,4 @@ Stel na het importeren zelf in:
 
 ## 5. Nog van u nodig
 - Toestemming om de reviewlink in de plugin te zetten, zodat klanten na oplevering automatisch een reviewverzoek krijgen. Meer reviews helpen ook de advertenties.
-- "Vanaf"-prijzen. Concurrenten zetten die in hun advertenties en op een tarievenpagina. Zonder uw cijfers zetten wij geen prijzen online.
+- Prijzen: bewust geen bedragen. Op de dienstpagina's staat "Wat kost ...?" met de factoren en een knop naar de offerte; zet daarom ook geen prijzen in de advertenties.

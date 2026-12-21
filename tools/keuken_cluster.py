@@ -7,7 +7,7 @@ C = os.path.join(H, 'content')
 m = json.load(open(os.path.join(C, 'manifest.json'), encoding='utf-8'))
 esc = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
-DIENST = ['keuken-voorbereiden', 'keuken-voorbereiden-amersfoort', 'keuken-elektra-aanleggen', 'kookgroep-aanleggen',
+DIENST = ['keuken-voorbereiden', 'keuken-voorbereiden-amersfoort', 'inductiekookplaat-aansluiten-amersfoort', 'keuken-elektra-aanleggen', 'kookgroep-aanleggen',
           'inductiekookplaat-aansluiten', 'kookeiland-aansluiten', 'leidingwerk-keuken-verleggen', 'keukenzaken']
 TOOL = ['keuken-check']
 KB = sorted(s for s in m if s.startswith('kennisbank-') and re.search(r'keuken|kook|inductie|perilex|afzuig|vaatwas|oven', s))

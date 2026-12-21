@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261221.2049
+ * Version: 2.20261221.2111
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '62186ff8');
+define('VASCH_VER', '181d9255');
 
 /* www.vasch.nl -> vasch.nl (301), zodat Google één versie van de site ziet */
 add_action('init', function () {
@@ -554,6 +554,7 @@ add_action('wp_head', function () {
     remove_action('wp_head', 'wp_generator');
     remove_action('wp_head', 'rest_output_link_wp_head', 10);
     remove_action('wp_head', 'wp_oembed_add_discovery_links');
+    remove_action('wp_head', 'wp_site_icon', 99); /* eigen favicon staat al in onze head; WP-site-icoon gaf een tweede, ander icoon */
 }, -100);
 add_filter('body_class', function ($c) {
     if (!$GLOBALS['vasch_page']) return $c;

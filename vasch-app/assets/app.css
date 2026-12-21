@@ -1,0 +1,87 @@
+@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--ink:#16241f;--text:#33433d;--muted:#5a6a64;--va:#0b3d2c;--va-700:#08301f;--leaf:#1d6b55;--mint:#edf7f3;--stone:#f2f2f2;--line:#dbe4e0;--rand:#81918a;--y:#ffb800;--y-600:#f0a800;--y-50:#fff6dc;--rood:#a3261b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.5 Figtree,system-ui,sans-serif;color:var(--text);background:#fff}
+a{color:var(--leaf)}
+h1,h2{color:var(--ink);line-height:1.15;letter-spacing:-.02em;font-weight:650;overflow-wrap:anywhere}
+h1{font-size:30px;margin:0 0 20px}
+h2{font-size:21px;margin:36px 0 8px}
+p{margin:0 0 16px}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.m{max-width:680px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 16px calc(104px + env(safe-area-inset-bottom))}
+.m-login{max-width:420px;padding-top:15vh}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+
+.nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;background:var(--va);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;border-radius:10px;color:#c9dcd3;font-size:13px;font-weight:600;text-decoration:none}
+.nav a[aria-current]{color:var(--y)}
+.nav a:focus-visible{outline-color:var(--y);outline-offset:-3px}
+
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 22px;border:1.5px solid transparent;border-radius:12px;font:700 17px/1.2 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn-geel{background:var(--y);color:var(--ink)}.btn-geel:hover{background:var(--y-600)}
+.btn-donker{background:var(--va);color:#fff}.btn-donker:hover{background:var(--va-700)}
+.btn-lijn{background:#fff;color:var(--ink);border-color:var(--rand)}.btn-lijn:hover{border-color:var(--ink)}
+.btn-groot{width:100%;min-height:60px;font-size:19px}
+.btn[disabled]{opacity:.6;cursor:progress}
+.btn-tekst{margin-top:20px;padding:12px 0;border:0;background:none;color:var(--rood);font:600 16px Figtree,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.terug{display:inline-block;padding:4px 0 12px;font-weight:600}
+
+.snel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 28px}
+.snel a{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:12px;background:var(--mint);color:var(--va);font-weight:650;text-decoration:none}
+.snel a:hover{background:#d3ece2}
+
+.dag{margin:20px 0 0;font-size:15px;font-weight:600;color:var(--muted)}
+.lijst{list-style:none;margin:0 0 16px;padding:0}
+.lijst li+li{border-top:1px solid var(--line)}
+.lijst a{display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 0;color:var(--text);text-decoration:none}
+.lijst .ic{color:var(--leaf)}
+.lijst .t{flex:1;min-width:0}
+.lijst b{display:block;color:var(--ink);font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lijst a:hover b{text-decoration:underline}
+.lijst small{display:block;font-size:15px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lijst .w{font-weight:650;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.lijst .open{padding:4px 10px;border-radius:8px;background:var(--y-50);font-size:15px}
+.leeg,.hint{color:var(--muted)}
+.totaal{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px 20px;margin:24px 0;padding:16px;border-radius:12px;background:var(--stone)}
+.totaal dt{font-size:15px}
+.totaal dd{margin:0;font-size:20px;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.flits,.fout{padding:12px 16px;border-radius:12px;background:var(--mint);color:var(--va);font-weight:600}
+.fout{background:#fdeeec;color:var(--rood)}
+.links{list-style:none;margin:0;padding:0}.links li{padding:10px 0}.links small{display:block;color:var(--muted)}
+
+.form{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-bottom:16px}
+.form>*{grid-column:1/-1;margin:0;min-width:0}
+.form>.half{grid-column:auto;display:flex;flex-direction:column;justify-content:flex-end}
+label{display:block;font-weight:600;color:var(--ink)}
+label small{display:block;margin-top:4px;font-size:15px;font-weight:400;color:var(--muted)}
+input:not([type=checkbox]):not([type=file]),select,textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:11px 14px;border:1.5px solid var(--rand);border-radius:10px;background:#fff;color:var(--ink);font:400 17px/1.4 Figtree,system-ui,sans-serif}
+input[type=date]{-webkit-appearance:none;appearance:none}
+::placeholder{color:var(--muted);opacity:1}
+.getal{position:relative;display:block}
+.getal i{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:400;color:var(--muted)}
+.getal i+input{padding-left:34px!important}
+.vink{display:flex;align-items:center;gap:10px;min-height:44px}
+.vink input{width:22px;height:22px;margin:0;accent-color:var(--va)}
+.best{border:0;padding:0}
+.best legend{padding:0;margin-bottom:8px;font-weight:600;color:var(--ink)}
+.kies{display:flex;flex-wrap:wrap;gap:10px}
+.kies .btn{flex:1 1 auto}
+.kies input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:0}
+.kies .btn:focus-within{outline:3px solid var(--leaf);outline-offset:2px}
+.fotos{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:0 0 12px;padding:0}
+.fotos:empty{display:none}
+.fotos img,.fotos .doc{display:flex;align-items:center;justify-content:center;width:100%;height:170px;object-fit:cover;border-radius:10px;background:var(--stone);padding:0}
+.fotos .doc{padding:12px;font-size:15px;overflow-wrap:anywhere;text-align:center}
+.fotos .vink{font-size:15px;font-weight:500}
+.fotos button{width:100%;min-height:44px;border:0;background:none;color:var(--rood);font:600 15px Figtree,system-ui,sans-serif;cursor:pointer}
+.filter{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.filter .breed{grid-column:1/-1}
+
+@media(min-width:900px){
+  .nav{right:auto;top:0;width:120px;flex-direction:column;gap:6px;padding:24px 10px}
+  .nav a{flex:none;padding:12px 0;font-size:15px}
+  .m:not(.m-login){margin-left:max(168px,calc(50vw - 340px));padding-top:48px}
+}
+@media(max-width:340px){.snel,.filter{grid-template-columns:1fr}}

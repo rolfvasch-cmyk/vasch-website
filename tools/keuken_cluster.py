@@ -22,7 +22,7 @@ def block(cur):
         li = ''.join(f'<li><b>{esc(label(s))}</b></li>' if s == cur else
                      f'<li><a href="{{{{U}}}}/{s}/">{esc(label(s))}</a></li>' for s in items if s in m)
         return f'<div><h3>{h}</h3><ul>{li}</ul></div>'
-    return ('<!--kc--><section class="x-sec x-sec--stone kc"><div class="c">'
+    return ('<!--kc--><section class="x-sec x-sec--stone kcl"><div class="c">'
             '<div class="x-head"><h2>Alles over uw keukeninstallatie</h2></div>'
             '<div class="kc-g">' + col('Diensten', DIENST) + col('Keuken-check', TOOL) .replace('<h3>Keuken-check</h3>', '<h3>Hulpmiddel</h3>')
             + col('Kennisbank', KB) + '</div></div></section><!--/kc-->')
@@ -36,12 +36,12 @@ for s in ALL:
     t = t[:c] + b + t[c:] if c > 0 else t + b
     if t != t0: open(f, 'w', encoding='utf-8').write(t); n += 1
 cp = os.path.join(H, 'assets', 'style.css'); css = open(cp, encoding='utf-8').read()
-if '/* kc */' not in css:
+if '/* kcl */' not in css:
     open(cp, 'a', encoding='utf-8').write(
-        '/* kc */.kc-g{display:grid;grid-template-columns:1fr 1fr 2fr;gap:28px;margin-top:22px}'
-        '.kc h3{font-size:15px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px;color:#40504a}'
-        '.kc ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15.5px;line-height:1.4}'
+        '/* kcl */.kc-g{display:grid;grid-template-columns:1fr 1fr 2fr;gap:28px;margin-top:22px}'
+        '.kcl h3{font-size:15px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px;color:#40504a}'
+        '.kcl ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15.5px;line-height:1.4}'
         '.kc-g>div:last-child ul{grid-template-columns:1fr 1fr;column-gap:24px}'
-        '.kc a{color:var(--ink);text-decoration:none}.kc a:hover{text-decoration:underline}.kc li b{color:#40504a;font-weight:600}'
+        '.kcl a{color:var(--ink);text-decoration:none}.kcl a:hover{text-decoration:underline}.kcl li b{color:#40504a;font-weight:600}'
         '@media(max-width:860px){.kc-g{grid-template-columns:1fr}.kc-g>div:last-child ul{grid-template-columns:1fr}}\n')
 print('keukencluster op', len(ALL), 'pagina\'s, gewijzigd', n)

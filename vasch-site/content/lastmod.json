@@ -440,8 +440,8 @@
 "h": "dfe3ce2434b6"
 },
 "kennisbank-salderen-stopt-thuisbatterij": {
-"d": "2026-12-15",
-"h": "65174163f4a6"
+"d": "2026-12-21",
+"h": "5ee634ef5710"
 },
 "kennisbank-schakelmateriaal-vervangen": {
 "d": "2026-12-21",
@@ -452,8 +452,8 @@
 "h": "4997b61fbeb3"
 },
 "kennisbank-sigenergy-thuisbatterij": {
-"d": "2026-12-15",
-"h": "36948e20e769"
+"d": "2026-12-21",
+"h": "e85895bf4dfa"
 },
 "kennisbank-slimme-meter": {
 "d": "2026-12-15",
@@ -492,12 +492,12 @@
 "h": "3f5e80758faf"
 },
 "kennisbank-thuisbatterij-hoeveel-kwh": {
-"d": "2026-12-15",
-"h": "6dd3800f5331"
+"d": "2026-12-21",
+"h": "b158af5f9496"
 },
 "kennisbank-thuisbatterij-subsidie": {
-"d": "2026-12-15",
-"h": "c9cb1aa57127"
+"d": "2026-12-21",
+"h": "c2a605d963d6"
 },
 "kennisbank-tuinhuis-stroom": {
 "d": "2026-12-15",
@@ -616,8 +616,8 @@
 "h": "49f55411f228"
 },
 "salderen-stopt-berekenen": {
-"d": "2026-12-15",
-"h": "7d4a0304461d"
+"d": "2026-12-21",
+"h": "5bcaf9541bf6"
 },
 "sitemap": {
 "d": "2026-12-21",
@@ -636,24 +636,24 @@
 "h": "8b10bb537afe"
 },
 "thuisbatterij": {
-"d": "2026-12-15",
-"h": "710c999a02b1"
+"d": "2026-12-21",
+"h": "3b5af2a17192"
 },
 "thuisbatterij-amersfoort": {
-"d": "2026-12-16",
-"h": "b8871459c165"
+"d": "2026-12-21",
+"h": "3368b01de62a"
 },
 "thuisbatterij-dynamisch-contract-berekenen": {
-"d": "2026-12-15",
-"h": "f9270abb1bfb"
+"d": "2026-12-21",
+"h": "3077928b4ca9"
 },
 "thuisbatterij-keuzehulp": {
-"d": "2026-12-14",
-"h": "957abf326264"
+"d": "2026-12-21",
+"h": "44abdc229d00"
 },
 "thuisbatterij-terugverdientijd-berekenen": {
-"d": "2026-12-15",
-"h": "bfc1a5d6b65e"
+"d": "2026-12-21",
+"h": "92dbdf2f53bb"
 },
 "tuinverlichting-aanleggen": {
 "d": "2026-12-21",

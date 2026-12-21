@@ -149,21 +149,21 @@
 
   /* ---------- uitslag ---------- */
   var P={fase:{'?':0},type:{stop:3,mix:2,'?':1},aardlek:{'0':3,'1':2,'?':1},hoofd:{nee:2,'?':1},age:{oud:2,mid:1,'?':1},trip:{vaak:2,soms:1}},
-      F={type:{stop:'Er zitten nog draaistoppen in. Die beveiligen minder goed dan automaten.',mix:'Er zitten nog deels draaistoppen in.'},
-         aardlek:{'0':'Er is geen aardlekschakelaar: geen bescherming tegen een elektrische schok.','1':'Eén aardlekschakelaar: bij een storing valt een groot deel van het huis uit.'},
+      F={type:{stop:'Er zitten nog draaistoppen in. Die beschermen minder goed dan moderne schakelaartjes.',mix:'Er zitten nog deels draaistoppen in.'},
+         aardlek:{'0':'Er is geen aardlekschakelaar. Dan bent u niet beschermd tegen een elektrische schok.','1':'Er is maar één aardlekschakelaar. Bij een storing valt dan een groot deel van het huis uit.'},
          hoofd:{nee:'Er is geen hoofdschakelaar om alles in één keer uit te zetten.'},
-         age:{oud:'De kast is ouder dan 30 jaar en voldoet waarschijnlijk niet meer aan de huidige NEN 1010.'},
-         trip:{vaak:'Er slaat regelmatig iets af. Daar zit een oorzaak achter die gevonden moet worden.',soms:'Er slaat af en toe iets af.'}};
+         age:{oud:'De kast is ouder dan 30 jaar en voldoet waarschijnlijk niet meer aan de huidige eisen (NEN 1010).'},
+         trip:{vaak:'De stroom valt regelmatig uit. Daar zit een oorzaak achter die gevonden moet worden.',soms:'De stroom valt af en toe uit in een deel van het huis.'}};
   function result(){
     if(cap)cap.hidden=true;
     var sc=0,f=[],u=0;
     Object.keys(P).forEach(function(k){if(A[k]==='?'){if(k!=='fase')u++;return}sc+=(P[k][A[k]]||0);if(F[k]&&F[k][A[k]])f.push(F[k][A[k]])});
     var ex=A.extra.filter(function(x){return x!=='niets'});
-    if(ex.length){sc+=ex.length>1?2:1;f.push('Er komt een grote verbruiker bij. Daarvoor zijn extra groepen nodig'+(A.fase==='1'?', en waarschijnlijk een 3-fase aansluiting.':'.'))}
+    if(ex.length){sc+=ex.length>1?2:1;f.push('Er komt een apparaat bij dat veel stroom gebruikt. Daarvoor zijn extra groepen nodig'+(A.fase==='1'?', en waarschijnlijk een 3-fase aansluiting.':'.'))}
     var r=sc>=5?'slecht':sc>=2?'let':'goed'; if(r==='goed'&&u>=2)r='let';
     if(u)f.push(u===1?'Eén onderdeel weet u niet zeker. Dat kijken wij bij de opname voor u na.':'Een paar onderdelen weet u niet zeker. Die kijken wij bij de opname voor u na.');
     var T=
-{slecht:['Vervangen aanbevolen','Uw groepenkast is waarschijnlijk niet meer veilig','Op basis van uw antwoorden raden wij aan de groepenkast te vervangen.','Een nieuwe groepenkast met aardlekautomaten en ruimte voor extra groepen. Meestal in één dag geplaatst, met een vaste prijs vooraf.'],
+{slecht:['Vervangen aanbevolen','Uw groepenkast is waarschijnlijk niet meer veilig','Op basis van uw antwoorden raden wij aan de groepenkast te vervangen.','Een nieuwe groepenkast, met per groep een eigen beveiliging tegen een schok en ruimte voor extra groepen. Meestal in één dag geplaatst, met een vaste prijs vooraf.'],
            let:['Laat hem nakijken','Uw groepenkast verdient aandacht','Er zijn een paar punten die wij graag bekijken.','Misschien is uitbreiden genoeg, misschien is vervangen verstandiger. Bij een opname meten wij uw installatie door en krijgt u een vaste prijs.'],
            goed:['Ziet er goed uit','Uw groepenkast lijkt in orde','Uw antwoorden wijzen op een moderne, veilige groepenkast.','Er is nu niets nodig. Komt er later iets bij, zoals inductie of een warmtepomp? Dan breiden wij uw kast uit met een extra groep.']}[r];
     if(r==='goed'&&ex.length){T=T.slice();T[1]='Uw groepenkast lijkt in orde, er komt wel iets bij';T[2]='Uw antwoorden wijzen op een moderne groepenkast.';

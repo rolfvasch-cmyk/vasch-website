@@ -171,3 +171,15 @@ EXTRA2 = {
   'Wij zorgen dat de groepenkast vooraf klaar is voor de nieuwe aansluiting en verdelen de groepen over de fasen. Zo kunt u na het omzetten meteen verder. Twijfelt u wat u moet aanvragen? Bel ons, dan kijken wij mee naar uw situatie.'],
  ['Aanvraag bij Liander, wij helpen mee', 'Groepenkast vooraf klaar', 'Groepen verdeeld over de fasen']),
 }
+
+# Prijsblokken zonder bedragen (21 dec, Rolf: alles op basis van offerte per situatie)
+# slug: (onderwerp voor kop, [factoren], faq-vraag)
+KOST = {
+'groepenkast-vervangen': ('een groepenkast vervangen', ['Het aantal groepen dat u nodig heeft, nu en later', '1-fase of 3-fase', 'De staat van de bedrading en de aarding', 'Extra groepen, zoals een kookgroep of een groep voor een warmtepomp', 'Of de kast op dezelfde plek blijft']),
+'kookgroep-aanleggen': ('een kookgroep aanleggen', ['De afstand tussen meterkast en keuken', '1-fase of 2-fase', 'Of er nog ruimte is in de groepenkast', 'Of er bestaande buizen zijn of dat er gefreesd moet worden', 'Perilex of een vaste aansluiting']),
+'inductiekookplaat-aansluiten': ('een inductiekookplaat aansluiten', ['Of er al een kookgroep en perilex-aansluiting is', '1-fase of 2-fase aansluiten', 'Of er nog ruimte is in de groepenkast', 'De afstand tussen meterkast en kookplaat']),
+'3-fase-aansluiting': ('een 3-fase-aansluiting', ['Of de huidige groepenkast geschikt is of vervangen moet worden', 'Hoeveel groepen er over de fasen verdeeld worden', 'Extra groepen voor inductie, warmtepomp of laadpaal', 'De kosten van de netbeheerder komen apart en vraagt u daar zelf op']),
+'warmtepomp-aansluiten': ('een warmtepomp aansluiten', ['De afstand tussen meterkast en buitenunit', 'Of er ruimte is voor een eigen groep', '1-fase of 3-fase', 'De route van de kabel, binnen en langs de gevel']),
+'stopcontacten': ('stopcontacten verplaatsen of bijplaatsen', ['Het aantal stopcontacten', 'Gipswand of stenen muur', 'Of er een bestaande leiding in de buurt is', 'Of er een extra groep nodig is', 'De afwerking van de muur']),
+'aardlekschakelaar-vervangen': ('een aardlekschakelaar vervangen', ['Hoeveel groepen er achter de aardlekschakelaar zitten', 'Een aardlekschakelaar of een aardlekautomaat per groep', 'De staat van de groepenkast', 'Of er eerst een storing gezocht moet worden']),
+}

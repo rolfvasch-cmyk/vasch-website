@@ -4,12 +4,12 @@
 "h": "ca0bf0d37c8b"
 },
 "3-fase-aansluiting": {
-"d": "2026-12-15",
-"h": "b461674f7d4b"
+"d": "2026-12-21",
+"h": "900cf77b943d"
 },
 "aardlekschakelaar-vervangen": {
 "d": "2026-12-21",
-"h": "6c4fa4570cf7"
+"h": "4d42839c5dc1"
 },
 "aardpen-slaan": {
 "d": "2026-12-21",
@@ -152,8 +152,8 @@
 "h": "b2369d5fb1c6"
 },
 "groepenkast-vervangen": {
-"d": "2026-12-16",
-"h": "75c8de40cb85"
+"d": "2026-12-21",
+"h": "93e186f6770f"
 },
 "groepenkast-vervangen-amersfoort": {
 "d": "2026-12-16",
@@ -164,8 +164,8 @@
 "h": "e0cb573fea02"
 },
 "inductiekookplaat-aansluiten": {
-"d": "2026-12-16",
-"h": "a966b7ffa7a9"
+"d": "2026-12-21",
+"h": "8c8202c730c1"
 },
 "kennisbank": {
 "d": "2026-12-21",
@@ -573,7 +573,7 @@
 },
 "kookgroep-aanleggen": {
 "d": "2026-12-21",
-"h": "db09663b4030"
+"h": "37248b146ed9"
 },
 "krachtstroom-amersfoort": {
 "d": "2026-12-21",
@@ -629,7 +629,7 @@
 },
 "stopcontacten": {
 "d": "2026-12-21",
-"h": "9ec737125773"
+"h": "a0a18c622975"
 },
 "storingen": {
 "d": "2026-12-16",
@@ -665,7 +665,7 @@
 },
 "warmtepomp-aansluiten": {
 "d": "2026-12-21",
-"h": "683029a8a152"
+"h": "4bc4a5d8fd39"
 },
 "werkgebied": {
 "d": "2026-12-16",

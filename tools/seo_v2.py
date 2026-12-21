@@ -3,7 +3,7 @@ Idempotent: elk ingevoegd blok heeft een <!--sv2:...--> marker. Draai daarna too
 Inhoud zonder prijzen of verzonnen feiten; teksten staan in seo_v2_data.py."""
 import json, re, os, glob, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from seo_v2_data import EXTRA, EXTRA2, FAQ_ADD
+from seo_v2_data import EXTRA, EXTRA2, FAQ_ADD, KOST
 H = os.path.join(os.path.dirname(__file__), '..', 'vasch-site')
 C = os.path.join(H, 'content')
 mf = os.path.join(C, 'manifest.json'); m = json.load(open(mf, encoding='utf-8'))
@@ -169,6 +169,32 @@ if t2 != t: wr_html('beveiliging', t2)
 if m.get('nieuwbouw-renovatie', {}).get('focus') == 'elektricien voor aannemers':
     m['nieuwbouw-renovatie']['focus'] = 'nieuwbouw en renovatie'
 
+# 6c. Wat kost het? Prijsfactoren zonder bedragen, met FAQ-vraag in de pagina en in het schema
+for s, (ond, fac, ) in ((k, v[:2]) for k, v in KOST.items()):
+    if s not in m: continue
+    t = rd_html(s); mk = f'<!--sv2kost:{s}-->'
+    q = f'Wat kost {ond}?'
+    a = ('Dat hangt af van uw situatie: ' + ', '.join(f[0].lower() + f[1:] for f in fac[:3]).replace('1-fase', '1-fase') +
+         '. Stuur ons foto\'s of laat ons komen kijken, dan krijgt u een vaste prijs vooraf.')
+    if mk not in t:
+        li = ''.join(f'<li>{esc(x)}</li>' for x in fac)
+        blk = (f'{mk}<section class="x-sec"><div class="c x-split">\n<div><h2>Wat kost {esc(ond)}?</h2></div>\n'
+               f'<div class="sx2"><p class="x-lead">Elke woning is anders. Daarom krijgt u van ons altijd een vaste prijs op maat, vooraf.</p>'
+               f'<p>De prijs hangt vooral af van:</p><ul class="sx2-l sx2-d">{li}</ul>'
+               f'<p>Stuur ons een paar foto\'s van uw meterkast en de plek van het werk, of laat ons langskomen voor een opname. '
+               f'Wij reageren meestal binnen 1 werkdag. Pas als u akkoord bent met de prijs, plannen wij het werk.</p>'
+               f'<p><a class="lo-btn" href="{{{{U}}}}/offerte/">Vraag een vaste prijs aan</a></p></div>\n</div></section>')
+        t = before_tail(t, blk); wr_html(s, t); print('kost', s)
+    if 'class="x-faq"' in t and '<summary>Wat kost' not in t:
+        j = t.find('class="x-faq"'); i = t.rfind('</details>', j, t.find('</section>', j)) + len('</details>')
+        t = t[:i] + f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' + t[i:]; wr_html(s, t); print('kostfaq', s)
+    ld = json.loads(m[s]['ld']) if m[s].get('ld') else None
+    if ld and '@graph' in ld and f'<summary>{esc(q)}' in t:
+        for n in ld['@graph']:
+            if n.get('@type') == 'FAQPage' and not any(x.get('name') == q for x in n.get('mainEntity', [])):
+                n['mainEntity'].append({'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}})
+        m[s]['ld'] = json.dumps(ld, ensure_ascii=False)
+
 # 7. Opgeheven pagina's uit schema (kennisbank hasPart) en HTML-sitemap halen
 for s in m:
     if not m[s].get('ld') or not any(o in m[s]['ld'] for o in GO): continue
@@ -191,8 +217,10 @@ if '/* sx2 */' not in css:
     css += ('\n/* sx2 */.sx2 p:not(.x-lead){font-size:16px;line-height:1.65;color:#40504a;max-width:40em;margin:14px 0 0}'
             '.sx2-l{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;font-size:16px;line-height:1.5;color:#40504a}'
             '.sx2-l a{color:var(--ink);text-decoration:none}.sx2-l a:hover b{text-decoration:underline}'
-            '.sx2-n{margin:18px 0 0;font-size:15.5px;color:#40504a}.sx2-n a{color:inherit;text-decoration:underline}\n')
+            '.sx2-d{list-style:disc;padding-left:20px;gap:6px}.sx2-n{margin:18px 0 0;font-size:15.5px;color:#40504a}.sx2-n a{color:inherit;text-decoration:underline}\n')
     open(cp, 'w', encoding='utf-8').write(css)
+if '/* sx2d */' not in css:
+    open(cp, 'a', encoding='utf-8').write('/* sx2d */.sx2-d{list-style:disc;padding-left:20px;gap:6px}.sx2 .lo-btn{margin-top:4px}\n')
 print('ok', len(m))
 
 # 8. Eemnes en Woudenberg leken te veel op elkaar: algemene zin vervangen door een zin over de ligging

@@ -56,7 +56,7 @@ p{margin:0 0 16px}
 .form>.half{grid-column:auto;display:flex;flex-direction:column;justify-content:flex-end}
 label{display:block;font-weight:600;color:var(--ink)}
 label small{display:block;margin-top:4px;font-size:15px;font-weight:400;color:var(--muted)}
-input:not([type=checkbox]):not([type=file]),select,textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:11px 14px;border:1.5px solid var(--rand);border-radius:10px;background:#fff;color:var(--ink);font:400 17px/1.4 Figtree,system-ui,sans-serif}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:11px 14px;border:1.5px solid var(--rand);border-radius:10px;background:#fff;color:var(--ink);font:400 17px/1.4 Figtree,system-ui,sans-serif}
 input[type=date]{-webkit-appearance:none;appearance:none}
 ::placeholder{color:var(--muted);opacity:1}
 .getal{position:relative;display:block}
@@ -85,3 +85,48 @@ input[type=date]{-webkit-appearance:none;appearance:none}
   .m:not(.m-login){margin-left:max(168px,calc(50vw - 340px));padding-top:48px}
 }
 @media(max-width:340px){.snel,.filter{grid-template-columns:1fr}}
+
+/* agenda */
+.afs{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.afs a{display:block;padding:12px 14px;border-radius:12px;background:var(--mint);color:var(--text);text-decoration:none}
+.afs time{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.afs b{display:block;color:var(--ink);font-weight:650;overflow-wrap:anywhere}
+.afs a:hover b{text-decoration:underline}
+.afs small{display:block;font-size:15px;overflow-wrap:anywhere}
+.afs .s-afspraak,.maand .s-afspraak{background:var(--y-50)}
+.afs .s-vrij,.afs .s-overig,.maand .s-vrij,.maand .s-overig{background:var(--stone)}
+.agnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.agnav h2{margin:0}.agnav .btn{width:50px;padding:0;font-size:26px}
+.agopt{display:flex;justify-content:center;gap:8px;margin:6px 0 10px}
+.agopt a{padding:10px 12px;font-weight:600}
+.wiefilter{display:flex;gap:10px;align-items:end;margin-bottom:16px}.wiefilter label{flex:1}
+.week h3{margin:22px 0 8px;font-size:18px;font-weight:650}
+.week h3 span{font-weight:400;color:var(--muted)}
+.week .nu h3{color:var(--leaf)}
+.week .leeg{margin:0}
+.maand{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mk{text-align:center;font-size:15px;color:var(--muted)}
+.maand a{min-height:64px;padding:4px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;border:1px solid var(--line)}
+.maand a:hover{border-color:var(--ink)}
+.maand i{display:block;font-style:normal;font-weight:600;text-align:center}
+.maand .nu i{width:26px;margin:0 auto;border-radius:13px;background:var(--va);color:#fff}
+.maand .buiten i{color:var(--muted);font-weight:400}
+.maand a span{display:block;height:7px;margin-top:3px;border-radius:4px;overflow:hidden;color:transparent;background:#a9d9c6}
+.maand a .s-afspraak{background:var(--y)}.maand a .s-vrij,.maand a .s-overig{background:#bcc7c2}
+.maand em{display:block;font-style:normal;font-size:13px;text-align:center}
+.feit dt{font-size:15px;color:var(--muted)}.feit dd{margin:0 0 14px;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.niveaus,.lees{border:0;padding:0}
+.niveaus legend{padding:0;font-weight:600;color:var(--ink)}
+.niveaus .vink{align-items:flex-start;padding:10px 0}.niveaus .vink+.vink{border-top:1px solid var(--line)}
+.niveaus input{flex:none;margin-top:2px!important}
+.rij{display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 0}
+.lees input,.lees select,.lees textarea{border-color:var(--line)!important;opacity:1}
+.nav a{min-width:0}
+@media(max-width:359px){.nav a{font-size:12px}}
+@media(min-width:900px){
+  .m.m-breed:not(.m-login){max-width:none;margin:0 0 0 120px;padding:48px 32px}
+  .m-breed>.btn-groot{width:auto}
+  .maand a{min-height:112px;padding:6px}
+  .maand a span{height:auto;padding:2px 6px;color:var(--ink)!important;white-space:nowrap;text-overflow:ellipsis;background:#d3ece2}
+}
+@media(min-width:1200px){.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}.week h3 span{display:block;font-size:15px}}

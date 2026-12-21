@@ -15,11 +15,13 @@ Formulieren gaan naar aanvraag@vasch.nl (aan te passen onder Instellingen › Va
 ## Offertes
 `offerte/offerte.py` maakt een offerte-pdf in de huisstijl uit een json-bestand (zie `offerte/voorbeeld.json`): `python3 offerte/offerte.py offerte/voorbeeld.json`.
 
-## App (bonnen en registraties)
+## VAkwerk, de app
 `vasch-app/` is een aparte WordPress-plugin, los van de website-plugin. Na activeren staat de app op `https://vasch.nl/app/`.
 
-- Inkoopbonnen (foto of pdf), uren, kilometers, materiaal en installaties, eventueel per klus.
-- Beheerders zien alles; de rol "Monteur (Van Asch app)" ziet alleen eigen registraties.
-- Bestanden staan in `wp-content/vasch-app-<willekeurig>/` (exacte map: WordPress-menu "Van Asch app"). Neem die map en de database mee in de back-up.
-- Verwijderen is altijd naar de prullenbak; er wordt niets echt gewist.
+- Agenda, klussen, inkoopbonnen (foto of pdf), uren, kilometers, materiaal en installaties.
+- Niveaus: beheerder, kantoor, monteur, inhuur of stagiair, boekhouder. Wat elk niveau mag staat in `inc/rechten.php`. Websitebeheerders zijn altijd beheerder in de app.
+- Mensen toegang geven of intrekken: in de app onder Meer, Mensen en toegang.
+- Naam van de app: `VAPP_NAAM` in `vasch-app/vasch-app.php`.
+- Bestanden staan in `wp-content/vasch-app-<willekeurig>/` (exacte map: WordPress-menu "VAkwerk"). Neem die map en de database mee in de back-up.
+- Registraties verwijderen is altijd naar de prullenbak; er wordt niets echt gewist.
 - Wijzigen: pas `vasch-app/` aan, verhoog de versie en draai `python3 repack_app.py`.

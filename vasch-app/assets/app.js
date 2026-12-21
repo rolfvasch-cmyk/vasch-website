@@ -31,6 +31,20 @@
     });
   }
 
+  /* installeren als app + melding als er geen bereik is */
+  var man = document.querySelector('link[rel=manifest]');
+  if ('serviceWorker' in navigator && man) navigator.serviceWorker.register(man.href.replace('manifest.json', 'sw.js')).catch(function () {});
+  addEventListener('beforeinstallprompt', function (e) {
+    var p = document.querySelector('[data-installeer]');
+    if (!p) return;
+    e.preventDefault(); p.hidden = false;
+    p.firstChild.onclick = function () { e.prompt(); p.hidden = true; };
+  });
+  document.querySelectorAll('select[data-direct]').forEach(function (s) {
+    s.form.querySelector('button').hidden = true;
+    s.addEventListener('change', function () { s.form.submit(); });
+  });
+
   document.querySelectorAll('form[data-vraag]').forEach(function (f) {
     f.addEventListener('submit', function (e) { if (!confirm(f.dataset.vraag)) e.preventDefault(); });
   });
@@ -79,6 +93,13 @@
         else if (t !== 'gemengd') el.btw.value = b === null ? '' : nl(b * t / (100 + Number(t)), true);
       };
       el.bedrag.addEventListener('input', btw); el.tarief.addEventListener('change', btw);
+    }
+    if (form.dataset.soort === 'agenda') {
+      var heel = function () { form.querySelectorAll('[data-tijd]').forEach(function (l) { l.hidden = el.hele_dag.checked; }); };
+      var begin = el.datum.value;
+      el.hele_dag.addEventListener('change', heel); heel();
+      el.soort.addEventListener('change', function () { if (el.soort.value === 'vrij') { el.hele_dag.checked = true; heel(); } });
+      el.datum.addEventListener('change', function () { if (el.einddatum.value === begin || el.einddatum.value < el.datum.value) el.einddatum.value = el.datum.value; begin = el.datum.value; });
     }
     if (form.dataset.soort === 'km') {
       var km = function () { var a = getal(el.begin.value), b = getal(el.eind.value); if (a !== null && b !== null && b >= a) el.aantal.value = nl(b - a); };

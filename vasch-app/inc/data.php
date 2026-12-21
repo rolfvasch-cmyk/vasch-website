@@ -83,21 +83,36 @@ function vapp_naam($id) {
 }
 
 /* ---------- lezen ---------- */
-function vapp_klus($id) { global $wpdb; return $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . vapp_t('klussen') . ' WHERE id=%d', $id)); }
-function vapp_klussen($klaar = 0) { global $wpdb; return $wpdb->get_results($wpdb->prepare('SELECT * FROM ' . vapp_t('klussen') . ' WHERE klaar=%d ORDER BY id DESC LIMIT 500', $klaar)); }
-function vapp_mag_klus($k) { return vapp_beheer() || (int) $k->user_id === get_current_user_id(); }
+/* zonder recht 'klussen' alleen klussen waarop je staat ingepland */
+function vapp_klus_waar() {
+    global $wpdb;
+    if (vapp_kan('klussen')) return '1=1';
+    return $wpdb->prepare('id IN (SELECT a.klus_id FROM ' . vapp_t('afspraken') . ' a JOIN ' . vapp_t('afspraak_mensen') . ' m ON m.afspraak_id=a.id WHERE a.weg=0 AND m.user_id=%d)', get_current_user_id());
+}
+function vapp_klus($id, $altijd = false) { global $wpdb; return $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . vapp_t('klussen') . ' WHERE id=%d', $id) . ' AND ' . ($altijd ? '1=1' : vapp_klus_waar())); }
+/* gekozen of nieuw getypte klus uit het formulier; false = opslaan mislukt */
+function vapp_kies_klus($oud = 0) {
+    $nieuw = mb_substr(sanitize_text_field(vapp_in('nieuwe_klus')), 0, 190);
+    if ($nieuw !== '' && vapp_kan('klussen_maken')) return vapp_nieuwe_klus($nieuw, mb_substr(sanitize_text_field(vapp_in('adres')), 0, 190)) ?: false;
+    $k = (int) vapp_in('klus_id');
+    return $k && ($k === $oud || vapp_klus($k)) ? $k : 0;
+}
+function vapp_klussen($klaar = 0) { global $wpdb; return $wpdb->get_results($wpdb->prepare('SELECT * FROM ' . vapp_t('klussen') . ' WHERE klaar=%d', $klaar) . ' AND ' . vapp_klus_waar() . ' ORDER BY id DESC LIMIT 500'); }
+function vapp_mag_klus($k) { return vapp_kan('plannen') || (vapp_kan('klussen_maken') && (int) $k->user_id === get_current_user_id()); }
 function vapp_uitpakken($r) { $r->velden = json_decode($r->velden, true) ?: []; return $r; }
 function vapp_regel($id) {
     global $wpdb;
     $r = $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . vapp_t('regels') . ' WHERE id=%d', $id));
-    if (!$r || (!vapp_beheer() && ((int) $r->user_id !== get_current_user_id() || $r->weg))) return null;
+    if (!$r || !in_array($r->soort, vapp_ziet_soorten(), true)) return null;
+    if ((!vapp_kan('alles_zien') && (int) $r->user_id !== get_current_user_id()) || ($r->weg && !vapp_kan('prullenbak'))) return null;
     return vapp_uitpakken($r);
 }
-/* WHERE-deel van een filter; een monteur krijgt altijd alleen eigen regels */
+/* WHERE-deel van een filter; rechten zitten hierin, dus gelden voor lijsten, totalen en export */
 function vapp_waar($f) {
     global $wpdb;
     $w = [$wpdb->prepare('r.weg=%d', empty($f['weg']) ? 0 : 1)];
-    if (!vapp_beheer()) $w[] = $wpdb->prepare('r.user_id=%d', get_current_user_id());
+    $w[] = "r.soort IN ('" . implode("','", vapp_ziet_soorten() ?: ['-']) . "')";
+    if (!vapp_kan('alles_zien')) $w[] = $wpdb->prepare('r.user_id=%d', get_current_user_id());
     elseif (!empty($f['wie'])) $w[] = $wpdb->prepare('r.user_id=%d', $f['wie']);
     if (!empty($f['soort'])) $w[] = $wpdb->prepare('r.soort=%s', $f['soort']);
     if (!empty($f['klus'])) $w[] = $wpdb->prepare('r.klus_id=%d', $f['klus']);
@@ -222,7 +237,7 @@ function vapp_bewaar_regel($soort, $r) {
         if (!preg_match('/^[a-f0-9]{32}$/', $uid)) $uid = bin2hex(random_bytes(16));
         /* zelfde formulier nog eens verstuurd: bijwerken in plaats van dubbel opslaan */
         $id = $wpdb->get_var($wpdb->prepare("SELECT id FROM $t WHERE uid=%s", $uid));
-        if ($id) { $r = vapp_regel((int) $id); if (!$r || $r->soort !== $soort) { vapp_antwoord_fout('Dit formulier is al gebruikt. Begin opnieuw.'); return; } }
+        if ($id) { $r = vapp_regel((int) $id); if (!$r || $r->soort !== $soort || !vapp_mag_wijzig($r)) { vapp_antwoord_fout('Dit formulier is al gebruikt. Begin opnieuw.'); return; } }
     }
     $datum = vapp_in('datum');
     if (!vapp_is_datum($datum)) { vapp_antwoord_fout('Vul een geldige datum in.'); return; }
@@ -261,9 +276,8 @@ function vapp_bewaar_regel($soort, $r) {
     if ($fout) { vapp_antwoord_fout($fout); return; }
     if ($soort === 'bon' && !$r && !$bestanden) { vapp_antwoord_fout('Voeg een foto of pdf van de bon toe.'); return; }
 
-    $klus = (int) vapp_in('klus_id'); $nieuw = mb_substr(sanitize_text_field(vapp_in('nieuwe_klus')), 0, 190);
-    if ($nieuw !== '') { if (!($klus = vapp_nieuwe_klus($nieuw))) { vapp_antwoord_fout('De klus kon niet worden opgeslagen.', 500); return; } }
-    elseif ($klus && !vapp_klus($klus)) $klus = 0;
+    $klus = vapp_kies_klus($r ? (int) $r->klus_id : 0);
+    if ($klus === false) { vapp_antwoord_fout('De klus kon niet worden opgeslagen.', 500); return; }
 
     $rij = ['klus_id' => $klus, 'datum' => $datum, 'titel' => $w['titel'] ?? '', 'aantal' => $w['aantal'] ?? null, 'bedrag' => $w['bedrag'] ?? null, 'btw' => $w['btw'] ?? null,
         'velden' => wp_json_encode(array_diff_key($w, array_flip(['titel', 'aantal', 'bedrag', 'btw'])), JSON_UNESCAPED_UNICODE),

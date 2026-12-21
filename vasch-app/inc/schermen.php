@@ -11,6 +11,7 @@ function vapp_ic($n) {
         'start' => '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
         'lijst' => '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
         'klus' => '<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>',
+        'agenda' => '<path d="M4 6h16v14H4zM4 10.5h16M8 3.5v4M16 3.5v4"/>',
         'meer' => '<path d="M5 12h.01M12 12h.01M19 12h.01"/>',
         'camera' => '<path d="M4 8h4l1.5-3h5L16 8h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
         'clip' => '<path d="M8 12l6-6a3 3 0 014 4l-8 8a5 5 0 01-7-7l7-7"/>',
@@ -19,22 +20,24 @@ function vapp_ic($n) {
 }
 
 /* ---------- raamwerk ---------- */
-function vapp_kop($titel, $actief = '', $terug = '') {
+function vapp_kop($titel, $actief = '-', $terug = '', $klas = '') {
     header('Content-Type: text/html; charset=utf-8');
     $a = plugins_url('assets/', VAPP_DIR . '/vasch-app.php');
     $in = is_user_logged_in() && vapp_mag();
     echo '<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-        . '<title>' . esc_html($titel) . ' | Van Asch app</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b3d2c">'
-        . '<meta name="apple-mobile-web-app-title" content="Van Asch"><meta name="mobile-web-app-capable" content="yes"><meta name="format-detection" content="telephone=no">'
+        . '<title>' . esc_html($titel === VAPP_NAAM ? 'Inloggen' : $titel) . ' | ' . VAPP_NAAM . '</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b3d2c">'
+        . '<meta name="apple-mobile-web-app-title" content="' . VAPP_NAAM . '"><meta name="mobile-web-app-capable" content="yes"><meta name="format-detection" content="telephone=no">'
         . '<link rel="manifest" href="' . esc_url(vapp_url('manifest.json')) . '" crossorigin="use-credentials"><link rel="icon" href="' . esc_url($a . 'favicon-64.png') . '"><link rel="apple-touch-icon" href="' . esc_url($a . 'apple-touch-icon.png') . '">'
         . '<link rel="stylesheet" href="' . esc_url($a . 'app.css?v=' . VAPP_VER) . '"><script defer src="' . esc_url($a . 'app.js?v=' . VAPP_VER) . '"></script></head><body>';
     if ($in) {
         echo '<nav class="nav" aria-label="Hoofdmenu">';
-        foreach (['' => ['Start', 'start'], 'overzicht' => ['Overzicht', 'lijst'], 'klussen' => ['Klussen', 'klus'], 'meer' => ['Meer', 'meer']] as $p => $n)
+        $items = ['' => ['Start', 'start'], 'agenda' => ['Agenda', 'agenda'], 'klussen' => ['Klussen', 'klus'], 'overzicht' => ['Overzicht', 'lijst'], 'meer' => ['Meer', 'meer']];
+        if (!vapp_kan('agenda')) unset($items['agenda'], $items['klussen']);
+        foreach ($items as $p => $n)
             echo '<a href="' . esc_url(vapp_url($p)) . '"' . ($actief === $p ? ' aria-current="page"' : '') . '>' . vapp_ic($n[1]) . $n[0] . '</a>';
         echo '</nav>';
     }
-    echo '<main class="' . ($in ? 'm' : 'm m-login') . '">';
+    echo '<main class="' . trim(($in ? 'm ' : 'm m-login ') . $klas) . '">';
     if ($terug) echo '<a class="terug" href="' . esc_url($terug) . '">Terug</a>';
     echo '<h1>' . esc_html($titel) . '</h1>';
     if ($in && ($f = get_transient('vapp_flits_' . get_current_user_id()))) {
@@ -60,7 +63,8 @@ function vapp_scherm_login($post) {
     } elseif ($post) {
         vapp_antwoord_fout('Je bent uitgelogd. Log in een nieuw tabblad in en verstuur dit formulier daarna opnieuw.', 401); return;
     }
-    vapp_kop('Inloggen');
+    vapp_kop(VAPP_NAAM, '-');
+    echo '<p>Van Asch Elektrotechniek</p>';
     if ($fout) echo '<p class="fout" role="alert">' . esc_html($fout) . '</p>';
     echo '<form method="post" class="form"><label>E-mailadres of inlognaam<input name="login" autocomplete="username" autocapitalize="none" required value="' . esc_attr(vapp_in('login')) . '"></label>'
         . '<label>Wachtwoord<input type="password" name="ww" autocomplete="current-password" required></label><button class="btn btn-geel">Inloggen</button></form>'
@@ -83,7 +87,7 @@ function vapp_lijst($rs, $leeg, $metklus = true) {
         if ($r->datum !== $dag) { echo ($dag ? '</ul>' : '') . '<h3 class="dag">' . esc_html(vapp_datum($r->datum)) . '</h3><ul class="lijst">'; $dag = $r->datum; }
         $def = vapp_soorten()[$r->soort];
         $titel = $r->soort === 'km' ? ($r->velden['van'] ?? '') . ' naar ' . $r->titel : ($r->titel ?: $def['naam']);
-        $sub = array_filter([$titel === $def['naam'] ? '' : $def['naam'], $metklus ? $r->klus : '', vapp_beheer() && (int) $r->user_id !== get_current_user_id() ? vapp_naam($r->user_id) : '',
+        $sub = array_filter([$titel === $def['naam'] ? '' : $def['naam'], $metklus ? $r->klus : '', vapp_kan('alles_zien') && (int) $r->user_id !== get_current_user_id() ? vapp_naam($r->user_id) : '',
             $r->soort === 'bon' && ($r->velden['betaald'] ?? '') === 'prive' ? 'privé betaald' : '', $r->soort === 'bon' && !$r->bijlagen ? 'geen foto' : '']);
         echo '<li><a href="' . esc_url(vapp_url("$r->soort/$r->id")) . '">' . vapp_ic($r->soort) . '<span class="t"><b>' . esc_html($titel) . '</b><small>' . esc_html(implode(', ', $sub)) . '</small></span>'
             . '<span class="w' . (vapp_is_open($r) ? ' open' : '') . '">' . esc_html(vapp_is_open($r) && $r->bedrag !== null ? 'Aanvullen' : vapp_waarde($r)) . '</span></a></li>';
@@ -104,8 +108,9 @@ function vapp_totaalblok($t) {
 }
 function vapp_knoppen($klus = 0) {
     $a = $klus ? ['klus' => $klus] : [];
-    echo '<a class="btn btn-geel btn-groot" href="' . esc_url(vapp_url('bon/nieuw', $a)) . '">' . vapp_ic('camera') . 'Bon toevoegen</a><div class="snel">';
-    foreach (vapp_soorten() as $k => $s) if ($k !== 'bon') echo '<a href="' . esc_url(vapp_url("$k/nieuw", $a)) . '">' . vapp_ic($k) . esc_html($s['naam']) . '</a>';
+    if (vapp_maakt('bon')) echo '<a class="btn btn-geel btn-groot" href="' . esc_url(vapp_url('bon/nieuw', $a)) . '">' . vapp_ic('camera') . 'Bon toevoegen</a>';
+    echo '<div class="snel">';
+    foreach (vapp_soorten() as $k => $s) if ($k !== 'bon' && vapp_maakt($k)) echo '<a href="' . esc_url(vapp_url("$k/nieuw", $a)) . '">' . vapp_ic($k) . esc_html($s['naam']) . '</a>';
     echo '</div>';
 }
 
@@ -113,9 +118,14 @@ function vapp_knoppen($klus = 0) {
 function vapp_scherm_start() {
     vapp_kop('Hoi ' . (wp_get_current_user()->first_name ?: wp_get_current_user()->display_name), '');
     vapp_knoppen();
+    if (vapp_kan('agenda')) {
+        $d = wp_date('Y-m-d'); $xs = vapp_afspraken("$d 00:00:00", vapp_dagen($d, 1) . ' 00:00:00');
+        echo '<h2>Vandaag</h2>';
+        if ($xs) vapp_afspraaklijst($xs, $d); else echo '<p class="leeg">Niets gepland. <a href="' . esc_url(vapp_url('agenda')) . '">Bekijk de week</a></p>';
+    }
     if ($open = vapp_regels(['open' => 1], 20)) { echo '<h2>Nog aanvullen</h2>'; vapp_lijst($open, ''); }
     echo '<h2>Laatst toegevoegd</h2>';
-    vapp_lijst(vapp_regels([], 12), 'Nog niets toegevoegd. Begin met een foto van je eerste bon.');
+    vapp_lijst(vapp_regels([], 12), 'Nog niets toegevoegd.');
     vapp_voet();
 }
 function vapp_kwartalen() {
@@ -129,18 +139,18 @@ function vapp_kwartalen() {
 }
 function vapp_scherm_overzicht() {
     $kw = vapp_kwartalen(); $p = vapp_in('periode', $_GET);
-    $f = ['soort' => vapp_in('soort', $_GET), 'wie' => (int) vapp_in('wie', $_GET), 'q' => vapp_in('q', $_GET), 'weg' => vapp_beheer() && vapp_in('weg', $_GET) === '1'];
+    $f = ['soort' => vapp_in('soort', $_GET), 'wie' => (int) vapp_in('wie', $_GET), 'q' => vapp_in('q', $_GET), 'weg' => vapp_kan('prullenbak') && vapp_in('weg', $_GET) === '1'];
     if (!isset(vapp_soorten()[$f['soort']])) $f['soort'] = '';
     if ($p === 'maand') { $f['van'] = wp_date('Y-m-01'); $f['tot'] = wp_date('Y-m-t'); }
     elseif (isset($kw[$p])) { $f['van'] = $kw[$p][1]; $f['tot'] = $kw[$p][2]; }
     vapp_kop($f['weg'] ? 'Prullenbak' : 'Overzicht', $f['weg'] ? 'meer' : 'overzicht');
     echo '<form class="filter" method="get" action="' . esc_url(vapp_url('overzicht')) . '">' . ($f['weg'] ? '<input type="hidden" name="weg" value="1">' : '')
         . '<label class="breed">Zoeken<input type="search" name="q" value="' . esc_attr($f['q']) . '" placeholder="Leverancier, klus, serienummer"></label><label>Soort<select name="soort"><option value="">Alles</option>';
-    foreach (vapp_soorten() as $k => $s) echo '<option value="' . $k . '"' . selected($f['soort'], $k, false) . '>' . esc_html($s['meer']) . '</option>';
+    foreach (vapp_soorten() as $k => $s) if (in_array($k, vapp_ziet_soorten(), true)) echo '<option value="' . $k . '"' . selected($f['soort'], $k, false) . '>' . esc_html($s['meer']) . '</option>';
     echo '</select></label><label>Periode<select name="periode"><option value="">Alles</option><option value="maand"' . selected($p, 'maand', false) . '>Deze maand</option>';
     foreach ($kw as $k => $x) echo '<option value="' . $k . '"' . selected($p, $k, false) . '>' . esc_html($x[0]) . '</option>';
     echo '</select></label>';
-    if (vapp_beheer()) {
+    if (vapp_kan('alles_zien')) {
         global $wpdb;
         $ids = $wpdb->get_col('SELECT DISTINCT user_id FROM ' . vapp_t('regels'));
         if (count($ids) > 1) {
@@ -159,9 +169,9 @@ function vapp_scherm_overzicht() {
 function vapp_scherm_klussen() {
     $klaar = vapp_in('klaar', $_GET) === '1';
     vapp_kop($klaar ? 'Afgeronde klussen' : 'Klussen', 'klussen', $klaar ? vapp_url('klussen') : '');
-    if (!$klaar) echo '<a class="btn btn-geel btn-groot" href="' . esc_url(vapp_url('klus/nieuw')) . '">Klus toevoegen</a>';
+    if (!$klaar && vapp_kan('klussen_maken')) echo '<a class="btn btn-geel btn-groot" href="' . esc_url(vapp_url('klus/nieuw')) . '">Klus toevoegen</a>';
     $ks = vapp_klussen($klaar ? 1 : 0);
-    if (!$ks) echo '<p class="leeg">' . ($klaar ? 'Nog geen afgeronde klussen.' : 'Nog geen lopende klussen. Maak er een aan om uren, materiaal en bonnen te groeperen.') . '</p>';
+    if (!$ks) echo '<p class="leeg">' . ($klaar ? 'Nog geen afgeronde klussen.' : 'Nog geen lopende klussen.') . '</p>';
     else {
         echo '<ul class="lijst">';
         foreach ($ks as $k) echo '<li><a href="' . esc_url(vapp_url("klus/$k->id")) . '">' . vapp_ic('klus') . '<span class="t"><b>' . esc_html($k->naam) . '</b><small>' . esc_html($k->adres) . '</small></span></a></li>';
@@ -175,6 +185,14 @@ function vapp_scherm_klus($k) {
     if ($k->adres) echo '<p><a href="' . esc_url('https://www.google.com/maps/search/?api=1&query=' . rawurlencode($k->adres)) . '" target="_blank" rel="noopener noreferrer">' . esc_html($k->adres) . '</a></p>';
     if ($k->notitie) echo '<p>' . nl2br(esc_html($k->notitie)) . '</p>';
     if ($k->klaar) echo '<p class="flits">Deze klus is afgerond.</p>'; else vapp_knoppen((int) $k->id);
+    if (vapp_kan('agenda')) {
+        $xs = vapp_afspraken(wp_date('Y-m-d 00:00:00'), '2100-01-01', ['klus' => $k->id]);
+        echo '<h2>Gepland</h2>';
+        if (!$xs) echo '<p class="leeg">Niets gepland.</p>';
+        foreach (array_slice($xs, 0, 10) as $x) { $d = substr($x->start, 0, 10); echo '<h3 class="dag">' . esc_html(ucfirst(vapp_dagnaam($d)) . ' ' . vapp_datum_vol($d)) . '</h3>'; vapp_afspraaklijst([$x], $d); }
+        if (!$k->klaar && vapp_kan('agenda_zelf')) echo '<p><a class="btn btn-lijn" href="' . esc_url(vapp_url('agenda/nieuw', ['klus' => (string) $k->id])) . '">Deze klus inplannen</a></p>';
+        echo '<h2>Geregistreerd</h2>';
+    }
     vapp_totaalblok(vapp_totalen(['klus' => $k->id]));
     vapp_lijst(vapp_regels(['klus' => $k->id], 500), 'Nog niets geregistreerd op deze klus.', false);
     if (vapp_mag_klus($k)) echo '<p><a class="btn btn-lijn" href="' . esc_url(vapp_url("klus/$k->id/wijzig")) . '">Klus wijzigen</a></p>';
@@ -190,18 +208,24 @@ function vapp_scherm_klus_form($k) {
         . '<button class="btn btn-geel btn-groot">Klus opslaan</button></form>';
     vapp_voet();
 }
+function vapp_klusveld($kid) {
+    $ks = vapp_klussen(); $h = '<label>Klus<select name="klus_id"><option value="0">Geen klus</option>';
+    if ($kid && !in_array($kid, array_map(function ($k) { return (int) $k->id; }, $ks), true) && ($x = vapp_klus($kid, true))) array_unshift($ks, $x);
+    foreach ($ks as $x) $h .= '<option value="' . (int) $x->id . '"' . selected($kid, (int) $x->id, false) . '>' . esc_html($x->naam . ($x->adres ? ', ' . $x->adres : '')) . '</option>';
+    return $h . '</select></label>' . (vapp_kan('klussen_maken') ? '<label>Of een nieuwe klus<input name="nieuwe_klus" maxlength="190" autocomplete="off" placeholder="Naam van de klus"></label>' : '');
+}
 function vapp_scherm_regel($soort, $r) {
     global $wpdb;
     $def = vapp_soorten()[$soort];
-    $kid = $r ? (int) $r->klus_id : (int) vapp_in('klus', $_GET);
-    vapp_kop($r ? $def['naam'] : $def['naam'] . ' toevoegen', '', $kid && !$r ? vapp_url("klus/$kid") : vapp_url($r ? 'overzicht' : ''));
+    $kid = $r ? (int) $r->klus_id : (int) vapp_in('klus', $_GET); $lees = $r && !vapp_mag_wijzig($r);
+    vapp_kop($r ? $def['naam'] : $def['naam'] . ' toevoegen', '-', $kid && !$r ? vapp_url("klus/$kid") : vapp_url($r ? 'overzicht' : ''));
     $act = vapp_url($r ? "$soort/$r->id" : "$soort/nieuw");
     if ($r && $r->weg) {
         echo '<p class="fout">Deze registratie staat in de prullenbak.</p><form method="post" action="' . esc_url("$act/terug") . '">' . vapp_nonce() . '<button class="btn btn-geel">Terugzetten</button></form>';
         vapp_voet(); return;
     }
     if ($r && (int) $r->user_id !== get_current_user_id()) echo '<p>Toegevoegd door ' . esc_html(vapp_naam($r->user_id)) . '</p>';
-    echo '<form method="post" enctype="multipart/form-data" class="form" action="' . esc_url($act) . '" data-stuur data-soort="' . $soort . '">' . vapp_nonce()
+    echo $lees ? '<fieldset class="form lees" disabled>' : '<form method="post" enctype="multipart/form-data" class="form" action="' . esc_url($act) . '" data-stuur data-soort="' . $soort . '">' . vapp_nonce()
         . '<input type="hidden" name="uid" value="' . ($r ? esc_attr($r->uid) : bin2hex(random_bytes(16))) . '">' . (!$r && $kid ? '<input type="hidden" name="terug" value="klus">' : '');
 
     if (isset($def['bestand'])) {
@@ -212,19 +236,20 @@ function vapp_scherm_regel($soort, $r) {
             foreach ($bs as $b) {
                 $u = esc_url(vapp_url("bestand/$b->id"));
                 echo '<li><a href="' . $u . '" target="_blank">' . (preg_match('~^image/(jpeg|png|webp)$~', $b->mime) ? '<img src="' . $u . '" alt="' . esc_attr($b->naam) . '" loading="lazy">' : '<span class="doc">' . esc_html($b->naam) . '</span>')
-                    . '</a><label class="vink"><input type="checkbox" name="bestand_weg[]" value="' . (int) $b->id . '">Verwijderen</label></li>';
+                    . '</a>' . ($lees ? '' : '<label class="vink"><input type="checkbox" name="bestand_weg[]" value="' . (int) $b->id . '">Verwijderen</label>') . '</li>';
             }
             echo '</ul>';
         }
-        echo '<ul class="fotos" data-nieuw></ul><div class="kies"><label class="btn btn-donker" data-camera hidden>' . vapp_ic('camera') . 'Foto maken<input type="file" accept="image/*" capture="environment"></label>'
+        echo $lees ? '</fieldset>' : '<ul class="fotos" data-nieuw></ul><div class="kies"><label class="btn btn-donker" data-camera hidden>' . vapp_ic('camera') . 'Foto maken<input type="file" accept="image/*" capture="environment"></label>'
             . '<label class="btn btn-lijn">' . vapp_ic('clip') . 'Bestand kiezen<input type="file" name="bestanden[]" multiple accept="image/*,application/pdf"></label></div></fieldset>';
         if ($soort === 'bon' && !$r) echo '<p class="hint">Weinig tijd? Sla alleen de foto op en vul de rest later aan.</p>';
     }
-    echo '<label>Datum<input type="date" name="datum" required value="' . esc_attr($r ? $r->datum : wp_date('Y-m-d')) . '"></label>';
+    echo '<label>Datum<input type="date" name="datum" required value="' . esc_attr($r ? $r->datum : (vapp_is_datum(vapp_in('datum', $_GET)) ? vapp_in('datum', $_GET) : wp_date('Y-m-d'))) . '"></label>';
 
     foreach ($def['velden'] as $k => $v) {
         $w = !$r ? '' : (in_array($k, ['titel', 'aantal', 'bedrag', 'btw'], true) ? $r->$k : ($r->velden[$k] ?? ''));
         if (!$r && !empty($v['onthoud'])) $w = get_user_meta(get_current_user_id(), 'vapp_' . $k, true);
+        if (!$r && $k === 'aantal') $w = vapp_getal(vapp_in('aantal', $_GET)) ?: '';
         $req = !empty($v['verplicht']) ? ' required' : '';
         echo '<label class="' . (!empty($v['half']) || in_array($k, ['tarief', 'btw'], true) ? 'half' : '') . '"><span>' . esc_html($v[0]) . '</span>';
         if ($v[1] === 'keuze') {
@@ -240,7 +265,7 @@ function vapp_scherm_regel($soort, $r) {
             echo '<input name="' . $k . '" maxlength="190" autocomplete="off" value="' . esc_attr($w) . '"' . $req . (!empty($v['lijst']) ? ' list="l-' . $k . '"' : '') . '>';
             if (!empty($v['lijst'])) {
                 echo '<datalist id="l-' . $k . '">';
-                $eigen = vapp_beheer() ? '' : $wpdb->prepare(' AND user_id=%d', get_current_user_id());
+                $eigen = vapp_kan('alles_zien') ? '' : $wpdb->prepare(' AND user_id=%d', get_current_user_id());
                 foreach ($wpdb->get_col($wpdb->prepare('SELECT titel FROM ' . vapp_t('regels') . " WHERE soort=%s AND weg=0 AND titel<>''", $soort) . $eigen . ' GROUP BY titel ORDER BY COUNT(*) DESC LIMIT 60') as $x) echo '<option value="' . esc_attr($x) . '"></option>';
                 echo '</datalist>';
             }
@@ -248,24 +273,22 @@ function vapp_scherm_regel($soort, $r) {
         echo (!empty($v['hint']) ? '<small>' . esc_html($v['hint']) . '</small>' : '') . '</label>';
     }
 
-    $ks = vapp_klussen(); $huidig = $kid ? vapp_klus($kid) : null;
-    if ($huidig && $huidig->klaar) array_unshift($ks, $huidig);
-    echo '<label>Klus<select name="klus_id"><option value="0">Geen klus</option>';
-    foreach ($ks as $x) echo '<option value="' . (int) $x->id . '"' . selected($kid, (int) $x->id, false) . '>' . esc_html($x->naam . ($x->adres ? ', ' . $x->adres : '')) . '</option>';
-    echo '</select></label><label>Of een nieuwe klus<input name="nieuwe_klus" maxlength="190" autocomplete="off" placeholder="Naam van de klus"></label>'
-        . '<p class="fout" role="alert" hidden></p><button class="btn btn-geel btn-groot">' . esc_html($def['naam']) . ' opslaan</button></form>';
+    echo vapp_klusveld($kid);
+    if ($lees) { echo '</fieldset>'; vapp_voet(); return; }
+    echo '<p class="fout" role="alert" hidden></p><button class="btn btn-geel btn-groot">' . esc_html($def['naam']) . ' opslaan</button></form>';
     if ($r) echo '<form method="post" action="' . esc_url("$act/weg") . '" data-vraag="Naar de prullenbak verplaatsen?">' . vapp_nonce() . '<button class="btn-tekst">Naar prullenbak</button></form>';
     vapp_voet();
 }
 function vapp_scherm_meer() {
     vapp_kop('Meer', 'meer');
-    if (vapp_beheer()) {
+    if (vapp_kan('mensen') || vapp_kan('prullenbak')) echo '<ul class="links"><li><a href="' . esc_url(vapp_url('mensen')) . '">Mensen en toegang</a><small>Wie mag wat in de app</small></li><li><a href="' . esc_url(vapp_url('overzicht', ['weg' => '1'])) . '">Prullenbak</a></li></ul>';
+    if (vapp_kan('export')) {
         echo '<h2>Downloaden voor de boekhouding</h2><p>Je krijgt een zip met alle bonnen en per soort een lijst voor Excel.</p><form method="post" class="form" action="' . esc_url(vapp_url('export')) . '">' . vapp_nonce() . '<label>Periode<select name="periode">';
         foreach (vapp_kwartalen() as $k => $x) echo '<option value="' . $k . '">' . esc_html($x[0]) . '</option>';
-        echo '<option value="alles">Alles</option></select></label><button class="btn btn-geel">Zip downloaden</button></form>'
-            . '<h2>Beheer</h2><ul class="links"><li><a href="' . esc_url(admin_url('user-new.php')) . '">Monteur toevoegen</a><small>Kies de rol Monteur (Van Asch app)</small></li><li><a href="' . esc_url(vapp_url('overzicht', ['weg' => '1'])) . '">Prullenbak</a></li></ul>';
+        echo '<option value="alles">Alles</option></select></label><button class="btn btn-geel">Zip downloaden</button></form>';
     }
-    echo '<h2>Op je beginscherm</h2><p>iPhone: tik in Safari op Delen en kies Zet op beginscherm. Android: open het menu van Chrome en kies Toevoegen aan startscherm.</p>'
-        . '<h2>Account</h2><p>Ingelogd als ' . esc_html(wp_get_current_user()->display_name) . '</p><form method="post" action="' . esc_url(vapp_url('uitloggen')) . '">' . vapp_nonce() . '<button class="btn btn-lijn">Uitloggen</button></form>';
+    if (vapp_kan('agenda')) vapp_ics_blok();
+    echo '<h2>Installeren als app</h2><p data-installeer hidden><button type="button" class="btn btn-lijn">Installeren</button></p><p>iPhone: tik in Safari op Delen en kies Zet op beginscherm. Android: open het menu van Chrome en kies Toevoegen aan startscherm.</p>'
+        . '<h2>Account</h2><p>Ingelogd als ' . esc_html(wp_get_current_user()->display_name . ' (' . vapp_niveaus()[vapp_niveau()]['naam'] . ')') . '</p><form method="post" action="' . esc_url(vapp_url('uitloggen')) . '">' . vapp_nonce() . '<button class="btn btn-lijn">Uitloggen</button></form>';
     vapp_voet();
 }

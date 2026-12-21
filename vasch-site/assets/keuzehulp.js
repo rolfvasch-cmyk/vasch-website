@@ -53,7 +53,7 @@
       var cols=['#d9553b','#3d6fb6','#d9553b','#e2b33a','#3d6fb6','#d9553b','#e2b33a','#d9553b'];
       el('rect',{x:852,y:186,width:276,height:206,rx:8,fill:'#3b2f27'});el('rect',{x:852,y:186,width:276,height:206,rx:8,fill:'none',stroke:'#241c17','stroke-width':4});
       for(var i=0;i<8;i++)stop(895+(i%4)*64,240+Math.floor(i/4)*98,cols[i]);
-      if(al>0)row(['a','m','m'],430,tint,-1);
+      if(al>0)row(al>=2?['a','m','m','a','m','m']:['a','m','m'],430,tint,-1);
       if(hoofd)row(['h'],560,tint,-1);
     }else{
       var r1=[],r2=[];
@@ -70,7 +70,7 @@
     if(pop&&!RM){[].forEach.call(gk.children,function(c,i){c.style.setProperty('--i',i)});gk.classList.remove('pop');void gk.getBBox;requestAnimationFrame(function(){gk.classList.add('pop')})}
     if(cur>=0&&qs[cur])hilite(qs[cur].dataset.key);
     var m=svg.querySelector('#mkfase'), m2=svg.querySelector('#mkfase2');
-    m.textContent=s.fase==='1'?'230V':(s.fase==='?'?'– – –':'3x230V'); m2.textContent=s.fase==='1'?'230V':'3x230/400V';
+    m.textContent=s.fase==='1'?'230V':(s.fase==='?'?'– – –':'3x230V'); m2.textContent=s.fase==='1'?'230V':(s.fase==='?'?'– – –':'3x230/400V');
     while(tags.firstChild)tags.removeChild(tags.firstChild);
     var L={inductie:'Inductie koken',wp:'Warmtepomp',laadpaal:'Laadpaal',batterij:'Thuisbatterij'};
     (s.extra||[]).filter(function(x){return L[x]}).forEach(function(x,i){
@@ -95,9 +95,19 @@
     else if(k==='hoofd'&&POS.h){box(POS.h.x-6,POS.h.y-6,POS.h.w+12,88,6)}
     else if(k==='hoofd'){box(850,236,280,120,10)}
     else if(k==='age'){box(836,166,308,528,12)}
+    else if(k==='trip'&&A.type==='stop'){box(846,180,288,218,12)}
     else if(k==='trip'&&POS.t){box(POS.t.x-6,POS.t.y-6,POS.t.w+12,88,6)}
   }
 
+  /* camera op het onderdeel zoals het nu getekend is (bij stoppen staat alles anders) */
+  function dyn(q){
+    var k=q.dataset.key, f=q.dataset.focus, P=null;
+    if(k==='aardlek'&&POS.a)P=[POS.a.x+POS.a.w/2,POS.a.y+38,2.4];
+    else if(k==='hoofd'&&POS.h)P=[POS.h.x+POS.h.w/2,POS.h.y+38,2.5];
+    else if(k==='trip')P=A.type==='stop'?[990,290,1.9]:(POS.t?[POS.t.x+POS.t.w/2,POS.t.y+38,2.5]:null);
+    if(!P)return f; FOCUS.dyn=P; return 'dyn';
+  }
+  function lab(q){return q.dataset.key==='trip'&&A.type==='stop'?'de stoppen (zekeringen)':q.dataset.lab}
   /* ---------- vragen ---------- */
   function show(i){
     var dw=qs[i].querySelector('.kh-wat'); if(dw&&innerWidth<820&&i>0&&!dw.dataset.t){dw.open=false;dw.dataset.t=1}
@@ -109,7 +119,7 @@
     root.classList.remove('chap');void root.offsetWidth;root.classList.add('chap');
     var k=q.dataset.key, v=A[k];
     q.querySelectorAll('.kh-o').forEach(function(b){b.classList.toggle('sel',q.hasAttribute('data-multi')?A.extra.indexOf(b.dataset.v)>-1:b.dataset.v===v)});
-    cam(q.dataset.focus); draw(A); if(cap){capT.textContent=q.dataset.lab;cap.hidden=false;cap.classList.remove('in');void cap.offsetWidth;cap.classList.add('in')}
+    draw(A); cam(dyn(q)); if(cap){capT.textContent=lab(q);cap.hidden=false;cap.classList.remove('in');void cap.offsetWidth;cap.classList.add('in')}
     var f=q.querySelector('.kh-o.sel')||q.querySelector('.kh-o'); if(f&&i>0)f.focus({preventScroll:true});
   }
   qs.forEach(function(q,i){
@@ -146,19 +156,23 @@
          trip:{vaak:'Er slaat regelmatig iets af. Daar zit een oorzaak achter die gevonden moet worden.',soms:'Er slaat af en toe iets af.'}};
   function result(){
     if(cap)cap.hidden=true;
-    var sc=0,f=[];
-    Object.keys(P).forEach(function(k){sc+=(P[k][A[k]]||0);if(F[k]&&F[k][A[k]])f.push(F[k][A[k]])});
+    var sc=0,f=[],u=0;
+    Object.keys(P).forEach(function(k){if(A[k]==='?'){if(k!=='fase')u++;return}sc+=(P[k][A[k]]||0);if(F[k]&&F[k][A[k]])f.push(F[k][A[k]])});
     var ex=A.extra.filter(function(x){return x!=='niets'});
     if(ex.length){sc+=ex.length>1?2:1;f.push('Er komt een grote verbruiker bij. Daarvoor zijn extra groepen nodig'+(A.fase==='1'?', en waarschijnlijk een 3-fase aansluiting.':'.'))}
-    var r=sc>=5?'slecht':sc>=2?'let':'goed',
-        T={slecht:['Vervangen aanbevolen','Uw groepenkast is waarschijnlijk niet meer veilig','Op basis van uw antwoorden raden wij aan de groepenkast te vervangen.','Een nieuwe groepenkast met aardlekautomaten en ruimte voor extra groepen. Meestal in één dag geplaatst, met een vaste prijs vooraf.'],
+    var r=sc>=5?'slecht':sc>=2?'let':'goed'; if(r==='goed'&&u>=2)r='let';
+    if(u)f.push(u===1?'Eén onderdeel weet u niet zeker. Dat kijken wij bij de opname voor u na.':'Een paar onderdelen weet u niet zeker. Die kijken wij bij de opname voor u na.');
+    var T=
+{slecht:['Vervangen aanbevolen','Uw groepenkast is waarschijnlijk niet meer veilig','Op basis van uw antwoorden raden wij aan de groepenkast te vervangen.','Een nieuwe groepenkast met aardlekautomaten en ruimte voor extra groepen. Meestal in één dag geplaatst, met een vaste prijs vooraf.'],
            let:['Laat hem nakijken','Uw groepenkast verdient aandacht','Er zijn een paar punten die wij graag bekijken.','Misschien is uitbreiden genoeg, misschien is vervangen verstandiger. Bij een opname meten wij uw installatie door en krijgt u een vaste prijs.'],
            goed:['Ziet er goed uit','Uw groepenkast lijkt in orde','Uw antwoorden wijzen op een moderne, veilige groepenkast.','Er is nu niets nodig. Komt er later iets bij, zoals inductie of een warmtepomp? Dan breiden wij uw kast uit met een extra groep.']}[r];
+    if(r==='goed'&&ex.length){T=T.slice();T[1]='Uw groepenkast lijkt in orde, er komt wel iets bij';T[2]='Uw antwoorden wijzen op een moderne groepenkast.';
+      T[3]='Voor de nieuwe verbruiker komt er een eigen groep bij'+(A.fase==='1'?', en waarschijnlijk een 3-fase aansluiting':'')+'. Bij de opname kijken wij of er ruimte is in uw kast of dat uitbreiden nodig is.'}
     res.dataset.r=r;
     document.getElementById('khpill').textContent=T[0];document.getElementById('khh').textContent=T[1];
     document.getElementById('khp').textContent=T[2];document.getElementById('khadv').textContent=T[3];
     var ul=document.getElementById('khf');ul.innerHTML='';f.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
-    root.querySelector('.kh-go').textContent=r==='goed'?'Vraag vrijblijvend advies aan':'Vraag een gratis offerte aan';
+    root.querySelector('.kh-go').textContent=r==='goed'&&!ex.length?'Vraag vrijblijvend advies aan':'Vraag een gratis offerte aan';
     root.querySelector('.kh-toggle').hidden=r==='goed';
     document.getElementById('khsum').value=JSON.stringify({uitslag:r,antwoorden:A});
     qs.forEach(function(q){q.hidden=true});res.hidden=false;form.hidden=true;root.dataset.state='res';

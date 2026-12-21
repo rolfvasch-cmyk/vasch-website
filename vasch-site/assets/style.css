@@ -4741,3 +4741,23 @@ body.zk .of-tile:has([value=renovatie]){order:4}body.zk .of-tile:has([value=beve
 @media(max-width:700px){.awk-f{padding:10px}.awk-n{margin-left:0}}
 /* /awk */
 /* pjba */.pjd-ba .fx-ba img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.pjd-ba .fx-ba-o img{height:100%}.pj-tag.pj-ba{margin-left:6px;background:var(--y,#f2b200);color:#16241f}
+/* kc3 */.kc2 .kl .hit rect{fill:transparent;stroke:transparent;stroke-width:1.5;transition:fill .2s,stroke .2s}
+.kc2 .kl .hit{cursor:pointer;outline:none}
+.kc2 .kl .hit:hover rect,.kc2 .kl .hit:focus-visible rect,.kc2 .kl .hit.sel rect{fill:rgba(255,210,63,.09);stroke:var(--y);stroke-dasharray:5 5}
+.kc2[data-state=intro] .kl .hit:hover rect{fill:transparent;stroke:transparent}
+.kc-pk{margin:6px 0 20px;padding:16px 18px;border-radius:12px;background:var(--mint,#edf7f3);border:1px solid #cfe5db}
+.kc-pk-t{margin:0 0 8px;font-weight:700;color:#16241f;font-size:15.5px;line-height:1.35}
+.kc-pk ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.kc-pk li{position:relative;padding-left:22px;font-size:14px;line-height:1.4;color:#16241f}
+.kc-pk li::before{content:"";position:absolute;left:2px;top:4px;width:11px;height:6px;border-left:2px solid #1d6b55;border-bottom:2px solid #1d6b55;transform:rotate(-45deg)}
+.kc-pk-s{margin:10px 0 0;font-size:13.5px;color:var(--muted,#5a6a64)}
+@media(max-width:520px){.kc-pk ul{grid-template-columns:1fr}}
+@media(min-width:1001px){.kc2.is-full .kc2-g{max-width:1560px;grid-template-columns:minmax(0,1fr) 580px;gap:40px}
+.kc2.is-full .kc2-v{width:100%;align-self:center;padding:22px 22px 60px}
+.kc2.is-full .kc2-v svg{width:100%;height:auto;max-height:calc(100dvh / .9 - 230px)}
+.kc2.is-full .kc2-cap{font-size:16px;left:24px;right:24px;bottom:20px}}
+.kc2.is-full .kl .ln{stroke:#e2ede8;stroke-width:2;opacity:1}
+.kc2.is-full .kl .cb{stroke-width:2.6}
+.kc2.is-full .kl .lb text{font-weight:600}
+.kc2.is-full .kl .lb path{stroke:#a9c2b7;stroke-width:1.4}
+/* /kc3 */

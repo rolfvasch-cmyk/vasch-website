@@ -9,7 +9,7 @@
     vaat:'Vaatwasser op een eigen groep',quooker:'Kokendwaterkraan: stopcontact in het onderkastje',koel:'Stopcontact voor koelkast en vriezer',
     kap:'Aansluiting voor de afzuigkap',licht:'Verlichting boven werkblad of eiland',eiland:'Kookeiland: voeding via vloer of plafond',
     wcd:'Stopcontacten boven het werkblad',water:'Koud en warm water en de afvoer onder de spoelbak',kast:'Groepenkast: hier komen de nieuwe groepen bij',
-    full:'Elke gele lijn is een eigen groep vanuit de groepenkast'};
+    full:'Klik op een onderdeel in de tekening. Elke gele lijn is een eigen groep vanuit de groepenkast.'};
   function vals(n){return [].map.call(root.querySelectorAll('input[name='+n+']:checked'),function(i){return i.value})}
   function apps(){return vals('app')}
   function light(list,all){
@@ -45,6 +45,7 @@
   function nxt(i){var o=seq(),k=o.indexOf(i);return k<0?o.filter(function(j){return j>i})[0]:o[k+1]}
   function prv(i){var o=seq(),k=o.indexOf(i);return k>0?o[k-1]:o.filter(function(j){return j<i}).pop()}
   function show(i){
+    sel=null;svg.querySelectorAll('.hit.sel').forEach(function(h){h.classList.remove('sel')});
     cur=i; root.dataset.state='q'; card.hidden=false; res.hidden=true;
     qs.forEach(function(q,j){q.hidden=j!==i});
     var o=seq(),k=o.indexOf(i),N=o.length,nn=qs[i].querySelector('.kq-n'); if(nn)nn.textContent='Vraag '+(k+1)+' van '+N;
@@ -66,6 +67,24 @@
     if(t.name==='app'){light(apps(),false);zoom(t.checked?t.value:null);return}
     if(t.name==='werk'){light(apps(),true);var m={water:'water',plek:'water',elektra:'kast',stuc:'wcd',schilder:'wcd'};zoom(t.checked?(m[t.value]||null):null);return}
     if(t.type==='radio'){A[t.name]=t.value;if(t.name==='koop'&&t.value==='orient'){delete A.tek;root.querySelectorAll('input[name=tek]').forEach(function(r){r.checked=false});root.querySelector('input[name=lever]').value=''}setTimeout(function(){var j=nxt(cur);j!=null?show(j):result()},260)}
+  });
+  /* klikken in de tekening: uitleg en inzoomen; bij de apparatenvraag ook aan- of uitvinken */
+  var sel=null;
+  function hit(k){
+    if(!root.classList.contains('is-full')){start();return}
+    var q=root.dataset.state==='q'&&qs[cur]?qs[cur].dataset.q:'';
+    var box=q==='apps'?root.querySelector('input[name=app][value="'+k+'"]'):(q==='werk'&&k==='water'?root.querySelector('input[name=werk][value=water]'):null);
+    svg.querySelectorAll('.hit.sel').forEach(function(h){h.classList.remove('sel')});
+    if(box){box.click();sel=null;return}
+    if(sel===k){sel=null;var F=root.dataset.state==='res'?'all':root.dataset.f;light(apps(),F==='all');zoom(F==='apps'||F==='all'?null:F);return}
+    sel=k;var h=svg.querySelector('.hit[data-h="'+k+'"]');h&&h.classList.add('sel');
+    light(apps(),root.dataset.state==='res'||root.dataset.f==='all');
+    svg.querySelectorAll('[data-k="'+k+'"]').forEach(function(e){e.classList.add('on')});
+    zoom(k);
+  }
+  svg.querySelectorAll('.hit').forEach(function(h){
+    h.addEventListener('click',function(){hit(h.dataset.h);h.blur()});
+    h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();hit(h.dataset.h)}});
   });
   root.querySelectorAll('.kq-next').forEach(function(b){b.addEventListener('click',function(){var j=nxt(cur);if(j!=null)show(j);else result()})});
   root.querySelector('.kq-nodate').addEventListener('click',function(){root.querySelector('input[name=lever]').value='';show(nxt(cur))});

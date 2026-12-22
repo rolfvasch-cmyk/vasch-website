@@ -203,3 +203,11 @@ Let op (15 dec): seo_onpage.py/seo_kaart.py NIET opnieuw draaien op de gecommitt
 - WordPress: 10 oude pagina's naar prullenbak (al gedaan, 301's gecontroleerd)
 - QR-code reviewlink: /tmp/cv/QR-Google-review-Van-Asch.png (naar Rolf gestuurd)
 - Gezien: Google Ads-campagne 'Storing in uw meterkast?' beperkt (betaalmethode, onbetaalde factuur, belextensie afgekeurd); GBP Thuisaccusnel 'Dubbele vermelding'
+
+## 22 dec 18:15 — design: balk, footer, hoofdpagina (nog NIET live, wacht op akkoord)
+- Subnav thuisbatterij/keukens: witte tabbalk met gele onderstreping (geen pillen, geen tik-hover op mobiel)
+- Nieuwe footer f5 (particulier en zakelijk), 4 linkgroepen, helpblok bellen/WhatsApp, oude rekentool-links weg; SWAP_F selector footer.f5,footer.f4
+- Hoofdpagina: Google-score in de bovenkant, rustiger Veilig/Vakkundig op mobiel, projecten veegrij, werkwijze 2x2, plaatsen ingeklapt, storingsfoto lager
+- Koppen niet meer midden in een woord afgebroken (hyphens:manual)
+- Poster intro-video opnieuw gemaakt (grijs vlak weg)
+- tools/ds_v1.py, backups tools/backup/_footer*_voor_ds1.html

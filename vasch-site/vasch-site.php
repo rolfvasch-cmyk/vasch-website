@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261222.1601
+ * Version: 2.20261222.1743
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', 'e7a5a83a');
+define('VASCH_VER', 'bec4ef94');
 
 /* www.vasch.nl -> vasch.nl (301), zodat Google één versie van de site ziet */
 add_action('init', function () {
@@ -41,7 +41,7 @@ function vasch_redirects() {
 const VASCH_SIDE_MIX = ['contact', 'offerte', 'projecten', 'over-ons', 'werkwijze', 'werkgebied', 'storingen', 'beveiliging', 'bedankt'];
 const VASCH_SIDE_JS = "(function(){var b=document.body,m=b.getAttribute('data-side');try{if(m==='zk')localStorage.setItem('vside','zk');else if(m==='pt')localStorage.setItem('vside','pt');else if(m==='mix'){if(/[?&](type|dienst)=zakelijk/.test(location.search))localStorage.setItem('vside','zk');if(localStorage.getItem('vside')==='zk')b.classList.add('zk')}}catch(e){}})()";
 const VASCH_SIDE_SWAP_H = "(function(){if(!document.body.classList.contains('zk'))return;var t=document.getElementById('vz-h'),h=document.querySelector('header.hd');if(t&&h)h.replaceWith(t.content.cloneNode(true))})()";
-const VASCH_SIDE_SWAP_F = "(function(){if(!document.body.classList.contains('zk'))return;var t=document.getElementById('vz-f'),h=document.querySelector('footer.f4');if(t&&h)h.replaceWith(t.content.cloneNode(true))})()";
+const VASCH_SIDE_SWAP_F = "(function(){if(!document.body.classList.contains('zk'))return;var t=document.getElementById('vz-f'),h=document.querySelector('footer.f5,footer.f4');if(t&&h)h.replaceWith(t.content.cloneNode(true))})()";
 const VASCH_SIDE_TXT = "(function(){if(!document.body.classList.contains('zk'))return;document.querySelectorAll('[data-zk]').forEach(function(e){e.textContent=e.getAttribute('data-zk')});document.querySelectorAll('[data-zksrc]').forEach(function(e){e.src=e.getAttribute('data-zksrc');e.removeAttribute('srcset')})})()";
 function vasch_side($p) {
     $cls = (string) ($p['bodycls'] ?? '');

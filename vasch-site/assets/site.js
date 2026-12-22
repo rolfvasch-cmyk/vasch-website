@@ -351,3 +351,11 @@ var io=new IntersectionObserver(function(x){x.forEach(function(en){if(en.isInter
     b.addEventListener('click',function(){p.classList.remove('fq-c');b.remove()});D[D.length-1].after(b);
     if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&p.contains(t))p.classList.remove('fq-c')}});
 })();
+
+/* Lange lijsten met links (plaatsen en diensten) op mobiel inkorten (22 dec) */
+(function(){
+  if(!window.matchMedia||!matchMedia('(max-width:760px)').matches)return;
+  document.querySelectorAll('.wk-chips .x-chips').forEach(function(w){var a=w.querySelectorAll('a');if(a.length<9)return;
+    for(var i=6;i<a.length;i++)a[i].classList.add('chip-x');w.classList.add('chips-c');
+    var b=document.createElement('button');b.type='button';b.className='chips-b';b.textContent='Toon alle '+a.length;b.addEventListener('click',function(){w.classList.remove('chips-c');b.remove()});w.appendChild(b)});
+})();

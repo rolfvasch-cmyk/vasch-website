@@ -175,3 +175,12 @@ Let op (15 dec): seo_onpage.py/seo_kaart.py NIET opnieuw draaien op de gecommitt
 - GBP-post thuisbatterij geplaatst op Van Asch-profiel (22 dec ~13:58), knop Meer informatie -> /thuisbatterij/, zonder foto
 - Reviewlink Van Asch: https://g.page/r/CUSOZhNLhjOJEBE/review
 - Google Ads: niet gestart (budget + betaalmethode eerst door Rolf)
+
+## 22 dec 14:57 — Keukens vernieuwd (commit 9398e6c, nog NIET live, wacht op akkoord)
+- 5 pagina's (keuze Rolf): keuken-voorbereiden, keuken-check, kookeiland-aansluiten, inductiekookplaat-aansluiten, keuken-voorbereiden-amersfoort
+- 301: keuken-elektra-aanleggen + leidingwerk-keuken-verleggen -> hub (#elektra, #water-en-afvoer); kookgroep-aanleggen -> inductie#kookgroep; inductiekookplaat-aansluiten-amersfoort -> amersfoort#inductie
+- Klikbare keuken (#samenstellen, 14 onderdelen) -> offerte met kk_werk; kookeiland: vloer + onderdelen kiezen, routes bewegen
+- Tegelwerk toegevoegd (Rolf), geen keukenmontage, geen bedragen; offerte heeft nu kk_werk=tegelwerk
+- Planning teruggerekend: start ca. 3 weken voor levering (gelijk aan kennisbank)
+- Concurrenten: OXAVIX (Huizen/Amersfoort), Mooijwerk, Van der Bijl, Emonts, Madern, Pieter Kuiper; De Keuken Voorbereider (Werkspot)
+- tools/kk_v1.py, assets/kk.js, backups tools/backup/*_voor_kk.html

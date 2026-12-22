@@ -5,7 +5,8 @@ import os, json, re
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); C = os.path.join(R, 'vasch-site', 'content')
 VANDAAG = '2026-12-22'
 NU = {'kennisbank-hoofdschakelaar-meterkast', 'kennisbank-tussenmeter', 'kennisbank-afzuigkap-aansluiten', 'kennisbank-elektrische-schok',
-      'kennisbank-koelkast-vriezer-groep', 'kennisbank-buitenstopcontact', 'kennisbank-rookmelders-verplicht', 'kennisbank-draaistoppen-vervangen'}
+      'kennisbank-koelkast-vriezer-groep', 'kennisbank-buitenstopcontact', 'kennisbank-rookmelders-verplicht', 'kennisbank-draaistoppen-vervangen',
+      'kennisbank-meterkast-eisen', 'kennisbank-kortsluiting-herkennen'}  # laatste twee: seo_r3 (22 dec 22:30)
 MND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december']
 M = os.path.join(C, 'manifest.json'); m = json.load(open(M, encoding='utf-8')); n = 0
 for slug in sorted(k for k in m if k.startswith('kennisbank-')):

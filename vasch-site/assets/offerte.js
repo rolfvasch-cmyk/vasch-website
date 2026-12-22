@@ -143,6 +143,8 @@
     pc.addEventListener('blur',look);
   })();
 
+  /* korte formulieren (thuisbatterij): postcode en huisnummer via sessionStorage, niet via de URL */
+  try{var vp=JSON.parse(sessionStorage.getItem('vaschPre')||'null');if(vp){sessionStorage.removeItem('vaschPre');setTimeout(function(){[['ofpc',vp.postcode],['ofhn',vp.huisnummer]].forEach(function(x){var el=document.getElementById(x[0]);if(el&&x[1]&&!el.value){el.value=x[1];try{el.dispatchEvent(new Event('input',{bubbles:true}))}catch(e){}}});var pc=document.getElementById('ofpc');if(pc)try{pc.dispatchEvent(new Event('blur'))}catch(e){}},50)}}catch(e){}
   /* voorinvullen via de URL */
   var q=new URLSearchParams(location.search), map={kookgroep:'kookgroep',keuken:'keuken',groepenkast:'groepenkast',storing:'storing',zakelijk:'zakelijk',duurzaam:'duurzaam',klein:'elektra',verlichting:'elektra',installatie:'renovatie',anders:'elektra'},
       pre=map[q.get('dienst')]||q.get('dienst')||(q.get('type')==='storing'?'storing':'')||(/meterkast/.test(q.get('bron')||'')?'groepenkast':'');

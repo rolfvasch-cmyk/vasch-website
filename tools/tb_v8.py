@@ -61,7 +61,7 @@ def hub():
     m = re.search(r'<section class="x-sec tbt-sec" data-tbt-tools>.*?</section>', s, re.S); assert m
     blk = m.group(0); s = s.replace(blk, '', 1)
     blk = blk.replace('<h2>Rekentool thuisbatterij</h2><p class="x-lead">Gratis, in 1 minuut en zonder dat u gegevens hoeft achter te laten.',
-                      '<h2>Wat levert uw thuisbatterij op?</h2><p class="x-lead">Met actief handelen op de stroommarkt verdient een batterij zich vaak binnen 5 tot 7 jaar terug. Reken het gratis uit, in 1 minuut.')
+                      '<h2>Bereken wat uw thuisbatterij oplevert</h2><p class="x-lead">Met actief handelen op de stroommarkt verdient een batterij zich vaak binnen 5 tot 7 jaar terug. Reken het gratis uit, in 1 minuut.')
     k = s.find('id="samenstellen"'); k = s.find('</section>', k) + len('</section>')
     s = s[:k] + '\n' + blk + s[k:]
     s = s.replace('<a class="btn btn-cta" href="{{U}}/thuisbatterij-terugverdientijd-berekenen/#dynamisch">Reken uit wat slim handelen u oplevert</a>',

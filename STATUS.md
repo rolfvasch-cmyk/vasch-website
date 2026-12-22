@@ -235,3 +235,7 @@ Volgende fase: subpagina's (kabel bij koppen, meer eigen foto's, minder kaartjes
 - Subnavigatie (Overzicht/Keuzehulp/... en Keukens-balk) verwijderd op 9 pagina's (tools/sn_v1.py, backups *_voor_sn1.html).
 - Kabel van drie aders alleen nog in het eerste stuk van de hoofdpagina; geen aftakkingen naast koppen.
 Herstelpunt live: 1850 = 5968eb6.
+**19:31 LIVE: 2.20261222.1928** (subnav weg, kabel alleen hero). Gecontroleerd: 14 pagina's 200, geen subnav.
+
+## 22 dec 19:45 — hoofdpagina kop: foto eruit, bewegende tekening op wit (NIET live, wacht op akkoord)
+Rolf: 'eerste foto is lelijk, bewegend iets in het wit'. Tekening (klikbaar) verhuisd naar de kop, lichte kleuren, labels in de kop verborgen; donkere sectie 'Alle elektrotechniek' nu alleen lijst in 3 kolommen. Herstelpunt live: 1928 = 9bb49c6.

@@ -58,6 +58,23 @@ body.nwp{font-family:Archivo,system-ui,sans-serif;font-stretch:100%}
 .nw-proof li:nth-child(2){--c:var(--nw-nul)}.nw-proof li:nth-child(3){--c:repeating-linear-gradient(180deg,var(--nw-aarde-y) 0 6px,var(--nw-aarde-g) 6px 12px)}.nw-proof li:nth-child(4){--c:var(--nw-geel)}
 .nw-proof b{display:block;color:var(--nw-ink);font-size:16px;font-stretch:108%}
 
+/* kop: bewegende tekening op wit (Rolf 22 dec 19:30: foto eruit, 'bewegend iets in het wit') */
+.nw-hero-v{position:relative}
+.nw-hero .hcb-lb{display:none}
+@media (min-width:1101px){.nw-hero-g{grid-template-columns:.95fr 1.05fr}.nw-hero-v{margin-right:-70px;margin-left:-20px}.nw-hero .kh-c{margin-top:-10px}}
+.nw-hero .hcb-s{stroke:#1d332a;stroke-width:2.2}
+.nw-hero .hcb-k{stroke:#1f8f5f;opacity:1}
+.nw-hero .hcb-w{fill:#fff;stroke:#9fb0a8;animation-name:nwWin}
+.nw-hero .hcb-l{fill:#dfe5e1;stroke:#8a9a93;animation-name:nwLamp}
+.nw-hero .hcb-lb rect{fill:#fff;stroke:#cfd8d3}
+.nw-hero .hcb-lb text{fill:#10201a}
+.nw-hero .hcb-t{fill:#7b8a84}
+.nw-hero .hcb-p{stroke:#ffb800}
+.nw-hero .kh-tip{background:#fff;color:#10201a;border:1px solid #d9ddd9;border-radius:3px;animation:none}
+.nw-hero .kh-p span{box-shadow:0 0 0 3px #fff,0 2px 6px rgba(0,0,0,.25)}
+.nw-hero .kh-s:after{background:radial-gradient(circle,rgba(255,184,0,.38),rgba(255,184,0,0) 70%)}
+@keyframes nwWin{to{fill:#ffe39a;stroke:#d9a400}}
+@keyframes nwLamp{to{fill:#ffb800;stroke:#d9a400}}
 /* 2. snelkeuze als automaten op een rail */
 .nw-kast{background:var(--nw-kalk);padding-top:40px}
 .nw-mods{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#1c2a24;padding:22px;border-radius:6px;position:relative}
@@ -104,6 +121,9 @@ body.nwp{font-family:Archivo,system-ui,sans-serif;font-stretch:100%}
 .nw-tek-h h2{margin:0;max-width:12em}
 .nw-tek-h p{max-width:24em;color:#a9bdb4}
 .nw-tek-g{display:grid;grid-template-columns:1.45fr .55fr;gap:48px;align-items:start}
+.nw-tek-g--l{display:block}
+.nw-tek-g--l .nw-ln{display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px}
+.nw-tek-g--l .nw-ln b{font-size:19px}
 .nw-tek-v .hcb{width:100%;height:auto}
 .nw-ln{list-style:none;margin:0;padding:0}
 .nw-ln a{display:block;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12);text-decoration:none}
@@ -184,6 +204,7 @@ body.nwp{font-family:Archivo,system-ui,sans-serif;font-stretch:100%}
  .nw-hero-m{left:-10px;bottom:-30px;width:40%}
  .nw-mods,.nw-four,.nw-wie-g,.nw-proof{grid-template-columns:1fr 1fr}
  .nw-tek-h{display:block}.nw-tek-h p{margin-top:12px}
+ .nw-tek-g--l .nw-ln{grid-template-columns:1fr 1fr}
 }
 @media (max-width:760px){
  :root{--nw-gut:42px;--nw-wx:12px}
@@ -198,7 +219,7 @@ body.nwp{font-family:Archivo,system-ui,sans-serif;font-stretch:100%}
  .nw-hero-t{display:contents}
  .nw-hero-g{display:flex;flex-direction:column;align-items:stretch;gap:0}
  .nw-hero h1{order:1;font-size:40px;font-stretch:112%}
- .nw-hero-f{order:2;margin:22px 0 34px}
+ .nw-hero-v{order:2;margin:18px -6px 28px}
  .nw .nw-lead{order:3}
  .nw-act{order:4}
  .nw-rv{order:5}
@@ -231,6 +252,7 @@ body.nwp{font-family:Archivo,system-ui,sans-serif;font-stretch:100%}
  .nw-steps li{padding:6px 0 26px 64px;min-height:44px}
  .nw-score b{font-size:84px}
  .nw-quote-g{gap:36px}
+ .nw-tek-g--l .nw-ln{grid-template-columns:1fr}
  .nw-end{padding:80px 0}
 }
 @media (max-width:760px){.nw-s:not(.nw-hero) .nw-c,.nwp .wk-sec>.c,.nwp .nw-faq>.c{padding-left:20px}}

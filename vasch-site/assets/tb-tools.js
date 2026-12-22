@@ -9,7 +9,7 @@ var last=null;
 function terug(){var s=+v('s'),n=+$('t-pv').value,V=+$('t-v').value,dyn=v('c')==='dyn',net=+v('net'),g=+v('g'),p=.25;
 if(last!==s){last=s;$('t-pr').value=PR[s]||6500}
 var pr=+$('t-pr').value,m=sun(n,V,.3,s),yr=m.st*p-m.st/.9*net;
-if(dyn)yr+=m.arbK*.12;
+var hd=dyn&&v('h')!=='nee',hv=0;if(dyn&&!hd)yr+=m.arbK*.12;if(hd){var cp=s*.9;hv=Math.max(0,365-m.days)*cp*.15*.9+m.days*cp*.5*.12*.9+m.st*.04;yr+=hv}var hb=document.getElementById('t-hd');if(hb){hb.hidden=!hd;hb.textContent=hd?'waarvan ca. '+eur(r10(hv))+' door slim handelen':''}f.querySelectorAll('[data-hd]').forEach(function(e){e.hidden=!dyn});
 $('t-pr-o').textContent='€ '+nl(pr);$('t-pv-o').textContent=n;$('t-v-o').textContent=nl(V)+' kWh';
 var cum=[-pr],pay=null;for(var k=1;k<=15;k++){var sk=yr*Math.pow(.985,k-1)*Math.pow(1+g,k-1),c=cum[k-1]+sk;if(pay===null&&c>=0&&sk>0)pay=k-1+(-cum[k-1])/sk;cum.push(c)}
 $('t-jr').textContent=pay===null?'15+':pay.toFixed(1).replace('.',',');
@@ -22,8 +22,8 @@ o+='<text x="'+(L-8)+'" y="'+(Y(mx)+4)+'" text-anchor="end">'+eur(r10(mx))+'</te
 var ap=d+'L'+X(15)+' '+z+'L'+X(0)+' '+z+'Z';o+='<clipPath id="t-cp1"><rect x="0" y="0" width="'+W+'" height="'+z+'"/></clipPath><clipPath id="t-cp2"><rect x="0" y="'+z+'" width="'+W+'" height="'+(H-z)+'"/></clipPath><path d="'+ap+'" class="ar ap" clip-path="url(#t-cp1)"/><path d="'+ap+'" class="ar an" clip-path="url(#t-cp2)"/><path d="'+d+'" class="ln"/>';
 if(pay!==null){var px=X(pay);o+='<circle cx="'+px+'" cy="'+z+'" r="7" class="pt"/><text x="'+px+'" y="'+(z-14)+'" text-anchor="middle" class="pl">'+pay.toFixed(1).replace('.',',')+' jaar</text>'}
 $('t-ch').innerHTML=o;
-$('t-adv').textContent=n?('Met '+n+' panelen slaat een batterij van '+s+' kWh ongeveer '+nl(m.st)+' kWh zonnestroom per jaar op'+(dyn?' en laadt hij daarnaast in goedkope uren.':'.')+' De prijs is een indicatie; de exacte prijs krijgt u in onze offerte.'):'Zonder zonnepanelen verdient een batterij alleen met een dynamisch contract iets op. Kies hierboven \'Dynamisch\'.';
-cta('Terugverdientijd: '+s+' kWh, prijs €'+pr+', '+n+' panelen, '+V+' kWh, '+(dyn?'dynamisch':'vast')+', ca. '+(pay===null?'15+':pay.toFixed(1))+' jaar')}
+$('t-adv').textContent=n?('Met '+n+' panelen slaat een batterij van '+s+' kWh ongeveer '+nl(m.st)+' kWh zonnestroom per jaar op'+(hd?' en handelt hij daarnaast slim op de EPEX-stroommarkt: laden als stroom goedkoop is, gebruiken als hij duur is.':dyn?' en laadt hij daarnaast in goedkope uren.':'.')+' De prijs is een indicatie; de exacte prijs krijgt u in onze offerte.'):'Zonder zonnepanelen verdient een batterij alleen met een dynamisch contract iets op. Kies hierboven \'Dynamisch\'.';
+cta('Terugverdientijd: '+s+' kWh, prijs €'+pr+', '+n+' panelen, '+V+' kWh, '+(dyn?'dynamisch'+(hd?' + slim handelen':''):'vast')+', ca. '+(pay===null?'15+':pay.toFixed(1))+' jaar')}
 function sald(){var n=+$('s-pv').value,V=+$('s-v').value,dp=+$('s-d').value/100,net=+v('net'),s=+v('s'),p=.25;
 var O=n*360,direct=Math.min(O*dp,V),T=O-direct,I=V-direct;
 var c26=I>=T?(I-T)*p:-(T-I)*.07,c27=I*p-T*net;

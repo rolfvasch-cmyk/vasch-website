@@ -184,3 +184,9 @@ Let op (15 dec): seo_onpage.py/seo_kaart.py NIET opnieuw draaien op de gecommitt
 - Planning teruggerekend: start ca. 3 weken voor levering (gelijk aan kennisbank)
 - Concurrenten: OXAVIX (Huizen/Amersfoort), Mooijwerk, Van der Bijl, Emonts, Madern, Pieter Kuiper; De Keuken Voorbereider (Werkspot)
 - tools/kk_v1.py, assets/kk.js, backups tools/backup/*_voor_kk.html
+
+## 22 dec 15:07 — LIVE 2.20261222.1507 (commit 6a90c51), akkoord Rolf ("Ja")
+- Keukens live: 5 pagina's, 4x 301 gecontroleerd, klikbare keuken, kookeiland-routes, tegelwerk in offerte
+- Bovenkant keukenpagina: 8 pulserende, aanklikbare punten op de tekening; kaartje loopt vanzelf rond; "Zet in mijn keukenklus" zet het onderdeel aan in de planner (tools/kk_v2.py)
+- Live gecontroleerd: 10 pagina's 200 + meta, menu, formulieren aanwezig (niets verstuurd), mobiel geen overloop
+- Terugzetten: zip van commit 3ff586a (2.20261222.1400)

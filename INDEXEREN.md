@@ -84,3 +84,5 @@ _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's wor
 - Gedaan 21 dec 22:30-22:50 (11, daarna quotum): kennisbank-groepenschema, kennisbank-hoofdschakelaar-meterkast, kennisbank-wasmachine-droger-eigen-groep, kennisbank-keuken-slopen, kennisbank-elektra-garage-oprit, kennisbank-schakelmateriaal-vervangen, kennisbank-slimme-schakelaars, kennisbank-netwerkkabel-aanleggen, kennisbank-thermografie-elektra, kennisbank-noodverlichting, kennisbank-nen-3140-verplicht.
 
 - 22 dec (na live 1333): https://vasch.nl/thuisbatterij-terugverdientijd-berekenen/ en https://vasch.nl/thuisbatterij-keuzehulp/ ook aanvragen
+
+- 22 dec (keukens live 1507): keuken-voorbereiden, kookeiland-aansluiten, inductiekookplaat-aansluiten, keuken-voorbereiden-amersfoort, keuken-check aanvragen

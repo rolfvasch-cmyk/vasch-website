@@ -171,8 +171,8 @@
   function fmt(d){return d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})}
   inp.addEventListener('change',function(){
     if(!inp.value)return;
-    var L=new Date(inp.value+'T12:00:00'), s=add(L,-14); s=add(s,-((s.getDay()+6)%7));
-    var rows=[[s,'Start: sloop, uitzetten, elektra en water'],[add(s,3),'Stucwerk'],[add(s,4),'Droogtijd stucwerk'],[wd(add(L,-4)),'Schilderwerk en afmonteren'],[L,'Uw keuken wordt geleverd']];
+    var L=new Date(inp.value+'T12:00:00'), s=add(L,-21); s=add(s,-((s.getDay()+6)%7));
+    var rows=[[s,'Sloop en afvoer'],[add(s,1),'Uitzetten, elektra, water en afvoer'],[add(s,7),'Stucwerk, daarna droogtijd'],[wd(add(L,-7)),'Tegelwerk'],[wd(add(L,-3)),'Schilderwerk en afmonteren'],[L,'Uw keuken wordt geleverd']];
     ol.innerHTML='';
     rows.forEach(function(r){var li=document.createElement('li');li.innerHTML='<b></b><span></span>';li.firstChild.textContent=fmt(r[0]);li.lastChild.textContent=r[1];ol.appendChild(li)});
     if((s-new Date())/864e5<7){var w=document.createElement('li');w.className='kv-warn';w.innerHTML='<b>Let op</b><span>Dat is kort dag. Bel ons direct op <a href="tel:+31332022455">033 202 24 55</a>.</span>';ol.appendChild(w)}

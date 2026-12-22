@@ -599,7 +599,7 @@ add_action('init', function () {
 function vasch_llms_txt() {
     $m = vasch_manifest(); $t = function ($x) { return trim(explode('|', html_entity_decode((string) $x, ENT_QUOTES, 'UTF-8'))[0]); };
     $d = function ($x) { return trim(html_entity_decode((string) $x, ENT_QUOTES, 'UTF-8')); };
-    $o = "# Van Asch Elektrotechniek\n\n> Gecertificeerd elektrotechnisch installatiebedrijf en elektricien uit Amersfoort (Van Asch Elektrotechniek B.V.). Werkt voor particulieren, bedrijven, VvE's en aannemers in Amersfoort en Midden-Nederland: groepenkast vervangen en uitbreiden, elektra aanleggen, krachtstroom en kookgroepen, keuken voorbereiden (sloop, elektra, water, stucwerk, schilderwerk), thuisbatterijen, verlichting, beveiliging, NEN 3140-inspecties en beheer en onderhoud. Storingsdienst 24/7.\n\n";
+    $o = "# Van Asch Elektrotechniek\n\n> Gecertificeerd elektrotechnisch installatiebedrijf en elektricien uit Amersfoort. Werkt voor particulieren, bedrijven, VvE's en aannemers in Amersfoort en Midden-Nederland: groepenkast vervangen en uitbreiden, elektra aanleggen, krachtstroom en kookgroepen, keuken voorbereiden (sloop, elektra, water, stucwerk, schilderwerk), thuisbatterijen, verlichting, beveiliging, NEN 3140-inspecties en beheer en onderhoud. Storingsdienst 24/7.\n\n";
     $o .= "- Adres: Bitterkruid 23, 3824 ND Amersfoort\n- Telefoon: 033 202 24 55 (ook voor storingen, dag en nacht)\n- E-mail: info@vasch.nl\n- KvK: 78403855\n- Werkt volgens NEN 1010 en NEN 3140, VCA-gecertificeerd\n- Vaste prijs vooraf; offerte aanvragen via " . vasch_url('offerte') . "\n- Reactie meestal binnen 1 werkdag\n- Laadpalen via zusterbedrijf Laadpuntsnel: https://laadpuntsnel.nl/\n\n";
     $g = ['Belangrijkste pagina\'s' => [], 'Diensten' => [], 'Werkgebied' => [], 'Kennisbank' => []];
     $top = ['', 'diensten', 'werkwijze', 'over-ons', 'projecten', 'contact', 'offerte', 'keuken-check'];
@@ -896,7 +896,7 @@ function vasch_mail_klant($naam, $form, $dienst, $pairs, $notes, $nr = '') {
         . '<tr><td bgcolor="#0e2a21" align="center" style="background-color:#0e2a21;padding:18px 24px;' . $F . 'font-size:12px;line-height:19px;color:#b9d3c8">'
         . '<b style="color:#ffffff">Van Asch Elektrotechniek</b> &middot; Bitterkruid 23, 3824 ND Amersfoort<br>'
         . '<a href="tel:+31332022455" style="color:#ffd98a;text-decoration:none">033 202 24 55</a> &middot; <a href="mailto:aanvraag@vasch.nl" style="color:#ffd98a;text-decoration:none">aanvraag@vasch.nl</a> &middot; <a href="https://vasch.nl" style="color:#ffd98a;text-decoration:none">vasch.nl</a><br>'
-        . '<span style="color:#8fb0a3">Op al onze offertes en opdrachten zijn onze <a href="' . esc_url($avpdf) . '" style="color:#b9d3c8">algemene voorwaarden</a> van toepassing.<br>&copy; ' . esc_html(wp_date('Y')) . ' Van Asch Elektrotechniek B.V. &middot; Alle rechten voorbehouden &middot; KvK 78403855</span></td></tr>'
+        . '<span style="color:#8fb0a3">Op al onze offertes en opdrachten zijn onze <a href="' . esc_url($avpdf) . '" style="color:#b9d3c8">algemene voorwaarden</a> van toepassing.<br>&copy; ' . esc_html(wp_date('Y')) . ' Van Asch Elektrotechniek &middot; Alle rechten voorbehouden &middot; KvK 78403855</span></td></tr>'
         . '</table></td></tr></table>';
 }
 

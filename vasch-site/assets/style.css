@@ -5123,3 +5123,7 @@ html.v2 .hc-br li:first-child{border-left:0;padding-left:0}
 /* tb10 */
 @media (max-width:760px){.tb3-hero .tb3-v{order:0;margin-top:22px}}
 .tb10-cf{margin-top:8px}.tb10-cf .tb9-qf{margin:20px 0 0}
+
+/* tb11 */
+.tb11-g{color:#fff;font-weight:600}.tb11-g:before{display:none!important}.tb11-g span{color:#ffb800;letter-spacing:1px;margin-right:4px}
+.x-ticks .tb11-g:before{display:none!important}

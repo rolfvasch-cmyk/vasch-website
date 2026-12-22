@@ -10,6 +10,9 @@ _Werkwijze 15 dec: tab 1280x900 emuleren (resize_window), zoekbalk op (400,20) i
 _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's worden met 301 doorgestuurd en hoeven niet meer aangevraagd._
 
 ### Volgende ronde (22 dec, na 22:30)
+- kennisbank-hoofdschakelaar-meterkast (22 dec: plan vindbaarheid, nieuw stuk + titel)
+- kennisbank-tussenmeter (22 dec: plan vindbaarheid)
+- kennisbank-buitenstopcontact (22 dec: plan vindbaarheid)
 - / (homepage, nieuw ontwerp 22 dec)
 - inductiekookplaat-aansluiten-amersfoort (nieuw 21 dec)
 - nen-3140-inspectie-amersfoort (nieuw 21 dec)
@@ -18,6 +21,14 @@ _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's wor
 - thuisbatterij-amersfoort (koppen 22 dec)
 - storingen (22 dec)
 - kennisbank-scios-scope-8-10 (21 dec: quotum)
+### Ronde 23 dec
+- kennisbank-rookmelders-verplicht
+- kennisbank-afzuigkap-aansluiten
+- kennisbank-elektrische-schok
+- kennisbank-koelkast-vriezer-groep
+- kennisbank-draaistoppen-vervangen
+- ampere-berekenen
+
 ### Dag 5b (extra dag)
 
 ### Volgende

@@ -240,3 +240,10 @@ Herstelpunt live: 1850 = 5968eb6.
 ## 22 dec 19:45 — hoofdpagina kop: foto eruit, bewegende tekening op wit (NIET live, wacht op akkoord)
 Rolf: 'eerste foto is lelijk, bewegend iets in het wit'. Tekening (klikbaar) verhuisd naar de kop, lichte kleuren, labels in de kop verborgen; donkere sectie 'Alle elektrotechniek' nu alleen lijst in 3 kolommen. Herstelpunt live: 1928 = 9bb49c6.
 **19:38 LIVE: 2.20261222.1933** (kop met bewegende tekening op wit). Gecontroleerd: 9 pagina's 200, tekening tekent en punten werken op mobiel, geen JS-fouten, niets breder dan scherm. Herstelpunt: 1928 = 9bb49c6.
+
+## 22 dec 20:15 — plan vindbaarheid toegepast (NIET live, wacht op akkoord)
+Plan: Claude Doc 'Plan: hoger in Google zonder ads en backlinks'. Search Console 28 dgn: 64 klikken, 19,5K vertoningen, gem. plek 48; 239 geindexeerd.
+- tools/seo_plan_v1.py: 9 pagina's die al op plek 4-35 staan beter laten aansluiten op echte zoekvragen (titels, omschrijvingen, H1, nieuwe stukken: hoofdschakelaar laten plaatsen, wat is een tussenmeter, stopcontact buiten in de regen, rookmelders koppelen/NEN 2555; extra FAQ + schema). Backups *_voor_sp1.html, manifest_voor_sp1.json.
+- tools/kb_datum_v1.py (draaien NA seo_plan_v1): 'bijgewerkt op' zichtbaar bij 89 kennisbankartikelen, gelijk aan dateModified.
+- INDEXEREN.md: deze pagina's in de wachtrij (vanavond 3, 23 dec 6).
+Wacht op Rolf: akkoord reviewmail (reviewlink in instellingen), foto's van klussen voor projectpagina's en Maps-posts.

@@ -9,25 +9,15 @@ _15 dec 18:30: ronde gedaan (10 aangevraagd, quotum op bij de 11e). Quotum loopt
 _Werkwijze 15 dec: tab 1280x900 emuleren (resize_window), zoekbalk op (400,20) in 800-frame; eerst lege plek (520,500) klikken; knop INDEXERING AANVRAGEN zat op (712,233); Sluiten op (530,323); wachten tot de geïnspecteerde URL in de pagina staat._
 _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's worden met 301 doorgestuurd en hoeven niet meer aangevraagd._
 
-### Volgende ronde (22 dec, na 22:30)
-- kennisbank-hoofdschakelaar-meterkast (22 dec: plan vindbaarheid, nieuw stuk + titel)
-- kennisbank-tussenmeter (22 dec: plan vindbaarheid)
-- kennisbank-buitenstopcontact (22 dec: plan vindbaarheid)
-- / (homepage, nieuw ontwerp 22 dec)
-- inductiekookplaat-aansluiten-amersfoort (nieuw 21 dec)
-- nen-3140-inspectie-amersfoort (nieuw 21 dec)
-- warmtepomp-aansluiten-amersfoort (nieuw 21 dec)
-- thuisbatterij (nieuwe indeling 22 dec)
-- thuisbatterij-amersfoort (koppen 22 dec)
-- storingen (22 dec)
-- kennisbank-scios-scope-8-10 (21 dec: quotum)
-### Ronde 23 dec
-- kennisbank-rookmelders-verplicht
-- kennisbank-afzuigkap-aansluiten
-- kennisbank-elektrische-schok
-- kennisbank-koelkast-vriezer-groep
+### Volgende ronde (23 dec, na 22:30)
+- kennisbank-koelkast-vriezer-groep (22 dec: quotum)
 - kennisbank-draaistoppen-vervangen
 - ampere-berekenen
+- thuisbatterij-amersfoort (koppen 22 dec)
+- elektricien-barneveld (titel 22 dec)
+- kennisbank-kortsluiting-herkennen (pas na live van seo_r3: extra stukken + FAQ)
+- kennisbank-meterkast-eisen (pas na live van seo_r3: afmetingen, indeling, invoer)
+- elektricien-soest (pas na live: titel)
 
 ### Dag 5b (extra dag)
 
@@ -100,8 +90,6 @@ _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's wor
 
 - 22 dec (na verbeterronde): /contact/ opnieuw aanvragen (Google toont nog oud 085-nummer in de snippet), /groepenkast-vervangen/
 
-## Ronde 23 dec (vervolg)
-- https://vasch.nl/groepenkast-vervangen/ (samengevoegd met kosten + zelf vervangen)
-- https://vasch.nl/kennisbank-kortsluiting-herkennen/
-- https://vasch.nl/kennisbank-meterkast-eisen/
-- https://vasch.nl/elektricien-barneveld/
+
+- Gedaan 22 dec 22:37-23:05 (10 aangevraagd, 11e quotum): kennisbank-hoofdschakelaar-meterkast, kennisbank-tussenmeter, kennisbank-buitenstopcontact, /, warmtepomp-aansluiten-amersfoort (was niet geïndexeerd), thuisbatterij, groepenkast-vervangen, storingen, kennisbank-rookmelders-verplicht, kennisbank-afzuigkap-aansluiten, kennisbank-elektrische-schok. Overgeslagen (al geïndexeerd, ongewijzigd): nen-3140-inspectie-amersfoort, kennisbank-scios-scope-8-10. inductiekookplaat-aansluiten-amersfoort bestaat niet (samengevoegd).
+- Let op werkwijze: na Escape blijft de tekst 'Indexering aangevraagd' in de DOM staan; tel alleen een zichtbare melding (getBoundingClientRect().width>0).

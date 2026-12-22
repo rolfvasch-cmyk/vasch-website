@@ -222,3 +222,10 @@ Bevat ook ds_v1 (848db4f: subnav, nieuwe footer, home mobiel).
 - Kopbalk desktop rustiger (hdr_v1). Kennisbank-knop 111 i.p.v. 100 (kbn_v1); zoeken en filters bestonden al.
 Checks: crawl 164/0, seo 162 100%, thuisbatterij 4 100%, qa 0 overflow.
 Herstelpunt live: 2.20261222.1601 = cd925d9.
+
+## 22 dec 18:50 — versie 2.20261222.1850 (commit c0e9a20, NIET live, wacht op akkoord)
+Rolf: 'Dit is al beter inderdaad' over proefontwerp. Doorgezet (tools/nw_v1.py, bron proto/home-nieuw.html + proto/nieuw.css):
+- Hoofdpagina nieuwe stijl: drie aders als kabel, automaten als snelkeuze, eigen foto's, Archivo. Bodycls 'page-nw nwp'. Backup tools/backup/index_voor_nw1.html.
+- Sitebreed: Archivo (koppen iets breder), kopbalk met drie aders als onderrand, kleine kopjes als groepenstickers.
+- Bevat ook 1815 (8 punten) en ds_v1. Checks: crawl 164/0, seo 162 100%.
+Volgende fase: subpagina's (kabel bij koppen, meer eigen foto's, minder kaartjes), footer.

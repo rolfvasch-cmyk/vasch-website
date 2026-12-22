@@ -155,3 +155,10 @@ Let op (15 dec): seo_onpage.py/seo_kaart.py NIET opnieuw draaien op de gecommitt
 - 22 dec 09:05: branch claude/awesome-albattani-y62ve2 (werk 21 dec 18:52-22:03: SEO v2, Amersfoort-landingspagina's, keuzehulpen, keuken-tekeningen, homepage klikbare tekening + storingsblok, menu) was nooit in main samengevoegd; daardoor ontbrak het in 2.20261222.0853. Samengevoegd zonder iets te verwijderen; conflicten: style.css beide blokken, homepage = versie van gisteravond (tegels/stappen van vanochtend vervallen), manifest homepage = gisteravond. Branch claude/confident-brown-6aijy4 (Van Asch app / VAkwerk) is een aparte plugin en NIET meegenomen.
 
 - 22 dec 09:26 LIVE 2.20261222.0926 (commits 2a489c1, 358000f, 9f92d46; back-up van 0903 in backups/vasch-site-2.20261222.0903.zip en commit 0e52727). Overzicht Rolf: logo-intro terug op homepage (1x per 24 u, ?intro forceert; B.V. uit de video), homepage volgens ontwerp 'Van Asch homepage concept' (Voor wie wij werken met foto's vóór disciplines, disciplines als donkere lijst), storingen: donkere stappenband + gele belbalk, donkere footer + donkere projectband op dienstpagina's, /thuisbatterij/ eigen H2's (past, samenstellen, kosten, opbrengst, subsidie, meterkast/noodstroom, zonder panelen, installatie, merken, projecten, rekentools, FAQ; 'Uitleg' weg), thuisbatterij-amersfoort koppen. Script tools/rolf_2212.py, oude pagina's in tools/backup/*_voor_2212.html. Open vraag Rolf: blok 'U betaalt pas als alles werkt' op homepage?
+
+## 22 dec 13:24 — punten 5 t/m 8 (commit 9d64796, nog NIET live)
+- Kort formulier bovenaan /thuisbatterij/ en /thuisbatterij-amersfoort/ (postcode/huisnr via sessionStorage naar offerte)
+- Amersfoort in cijfers (Stedin, Amersfoort 5 + 6 wijken, 25% -> 60-70% eigen gebruik; bronnen op pagina)
+- Combi-aanbod (batterij + groepenkast + laadpaal via Laadpuntsnel + 3-fase + zonnepanelen) -> offerte met keuze
+- Mobiel: kaartrijen veegbaar, vergelijktabel inklapbaar; hub mobiel 30.041 -> 25.804 px
+- GSC (90 dgn) 6 samengevoegde URL's: 0 klikken, positie 64-84 -> 301 naar hub/rekentool is veilig

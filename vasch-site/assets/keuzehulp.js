@@ -53,7 +53,7 @@
       var cols=['#d9553b','#3d6fb6','#d9553b','#e2b33a','#3d6fb6','#d9553b','#e2b33a','#d9553b'];
       el('rect',{x:852,y:186,width:276,height:206,rx:8,fill:'#3b2f27'});el('rect',{x:852,y:186,width:276,height:206,rx:8,fill:'none',stroke:'#241c17','stroke-width':4});
       for(var i=0;i<8;i++)stop(895+(i%4)*64,240+Math.floor(i/4)*98,cols[i]);
-      if(al>0)row(['a','m','m'],430,tint,-1);
+      if(al>0)row(al>=2?['a','m','m','a','m','m']:['a','m','m'],430,tint,-1);
       if(hoofd)row(['h'],560,tint,-1);
     }else{
       var r1=[],r2=[];
@@ -70,7 +70,7 @@
     if(pop&&!RM){[].forEach.call(gk.children,function(c,i){c.style.setProperty('--i',i)});gk.classList.remove('pop');void gk.getBBox;requestAnimationFrame(function(){gk.classList.add('pop')})}
     if(cur>=0&&qs[cur])hilite(qs[cur].dataset.key);
     var m=svg.querySelector('#mkfase'), m2=svg.querySelector('#mkfase2');
-    m.textContent=s.fase==='1'?'230V':(s.fase==='?'?'– – –':'3x230V'); m2.textContent=s.fase==='1'?'230V':'3x230/400V';
+    m.textContent=s.fase==='1'?'230V':(s.fase==='?'?'– – –':'3x230V'); m2.textContent=s.fase==='1'?'230V':(s.fase==='?'?'– – –':'3x230/400V');
     while(tags.firstChild)tags.removeChild(tags.firstChild);
     var L={inductie:'Inductie koken',wp:'Warmtepomp',laadpaal:'Laadpaal',batterij:'Thuisbatterij'};
     (s.extra||[]).filter(function(x){return L[x]}).forEach(function(x,i){
@@ -95,11 +95,22 @@
     else if(k==='hoofd'&&POS.h){box(POS.h.x-6,POS.h.y-6,POS.h.w+12,88,6)}
     else if(k==='hoofd'){box(850,236,280,120,10)}
     else if(k==='age'){box(836,166,308,528,12)}
+    else if(k==='trip'&&A.type==='stop'){box(846,180,288,218,12)}
     else if(k==='trip'&&POS.t){box(POS.t.x-6,POS.t.y-6,POS.t.w+12,88,6)}
   }
 
+  /* camera op het onderdeel zoals het nu getekend is (bij stoppen staat alles anders) */
+  function dyn(q){
+    var k=q.dataset.key, f=q.dataset.focus, P=null;
+    if(k==='aardlek'&&POS.a)P=[POS.a.x+POS.a.w/2,POS.a.y+38,2.4];
+    else if(k==='hoofd'&&POS.h)P=[POS.h.x+POS.h.w/2,POS.h.y+38,2.5];
+    else if(k==='trip')P=A.type==='stop'?[990,290,1.9]:(POS.t?[POS.t.x+POS.t.w/2,POS.t.y+38,2.5]:null);
+    if(!P)return f; FOCUS.dyn=P; return 'dyn';
+  }
+  function lab(q){return q.dataset.key==='trip'&&A.type==='stop'?'de stoppen (zekeringen)':q.dataset.lab}
   /* ---------- vragen ---------- */
-  function show(i){
+  var adv=0; /* één openstaande stap tegelijk: snel klikken kan de check niet laten vastlopen */
+  function show(i){clearTimeout(adv);
     var dw=qs[i].querySelector('.kh-wat'); if(dw&&innerWidth<820&&i>0&&!dw.dataset.t){dw.open=false;dw.dataset.t=1}
     cur=i; root.dataset.state='q';
     qs.forEach(function(q,j){q.hidden=j!==i});res.hidden=true;form.hidden=true;card.scrollTop=0;
@@ -109,7 +120,7 @@
     root.classList.remove('chap');void root.offsetWidth;root.classList.add('chap');
     var k=q.dataset.key, v=A[k];
     q.querySelectorAll('.kh-o').forEach(function(b){b.classList.toggle('sel',q.hasAttribute('data-multi')?A.extra.indexOf(b.dataset.v)>-1:b.dataset.v===v)});
-    cam(q.dataset.focus); draw(A); if(cap){capT.textContent=q.dataset.lab;cap.hidden=false;cap.classList.remove('in');void cap.offsetWidth;cap.classList.add('in')}
+    draw(A); cam(dyn(q)); if(cap){capT.textContent=lab(q);cap.hidden=false;cap.classList.remove('in');void cap.offsetWidth;cap.classList.add('in')}
     var f=q.querySelector('.kh-o.sel')||q.querySelector('.kh-o'); if(f&&i>0)f.focus({preventScroll:true});
   }
   qs.forEach(function(q,i){
@@ -121,10 +132,11 @@
         q.querySelectorAll('.kh-o').forEach(function(x){x.classList.toggle('sel',A.extra.indexOf(x.dataset.v)>-1)});
         nxt.disabled=!A.extra.length; draw(A); return;
       }
+      if(cur!==i||root.dataset.state!=='q')return;
       A[key]=b.dataset.v; q.querySelectorAll('.kh-o').forEach(function(x){x.classList.toggle('sel',x===b)}); draw(A);
-      setTimeout(function(){var n=i+1;while(n<qs.length&&window.__khPre&&window.__khPre[qs[n].dataset.key]){delete window.__khPre[qs[n].dataset.key];n++}n<qs.length?show(n):result()},RM?0:420);
+      clearTimeout(adv);adv=setTimeout(function(){if(cur!==i||root.dataset.state!=='q')return;var n=i+1;while(n<qs.length&&window.__khPre&&window.__khPre[qs[n].dataset.key]){delete window.__khPre[qs[n].dataset.key];n++}n<qs.length?show(n):result()},RM?0:420);
     })});
-    if(nxt)nxt.addEventListener('click',result);
+    if(nxt)nxt.addEventListener('click',function(){if(cur===i&&root.dataset.state==='q')result()});
   });
   back.addEventListener('click',function(){
     if(!form.hidden){form.hidden=true;res.hidden=false;return}
@@ -135,30 +147,34 @@
   root.querySelector('.kh-start').addEventListener('click',function(){full(true);card.hidden=false;show(0)});
   root.querySelector('.kh-stop').addEventListener('click',function(){intro()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('kh-full'))intro()});
-  function intro(){if(cap)cap.hidden=true;full(false);root.dataset.state='intro';card.hidden=true;cam('intro');draw({type:'auto',aardlek:'2',hoofd:'ja',age:'nieuw',fase:'3'})}
+  function intro(){clearTimeout(adv);if(cap)cap.hidden=true;full(false);root.dataset.state='intro';card.hidden=true;cam('intro');draw({type:'auto',aardlek:'2',hoofd:'ja',age:'nieuw',fase:'3'})}
 
   /* ---------- uitslag ---------- */
   var P={fase:{'?':0},type:{stop:3,mix:2,'?':1},aardlek:{'0':3,'1':2,'?':1},hoofd:{nee:2,'?':1},age:{oud:2,mid:1,'?':1},trip:{vaak:2,soms:1}},
-      F={type:{stop:'Er zitten nog draaistoppen in. Die beveiligen minder goed dan automaten.',mix:'Er zitten nog deels draaistoppen in.'},
-         aardlek:{'0':'Er is geen aardlekschakelaar: geen bescherming tegen een elektrische schok.','1':'Eén aardlekschakelaar: bij een storing valt een groot deel van het huis uit.'},
+      F={type:{stop:'Er zitten nog draaistoppen in. Die beschermen minder goed dan moderne schakelaartjes.',mix:'Er zitten nog deels draaistoppen in.'},
+         aardlek:{'0':'Er is geen aardlekschakelaar. Dan bent u niet beschermd tegen een elektrische schok.','1':'Er is maar één aardlekschakelaar. Bij een storing valt dan een groot deel van het huis uit.'},
          hoofd:{nee:'Er is geen hoofdschakelaar om alles in één keer uit te zetten.'},
-         age:{oud:'De kast is ouder dan 30 jaar en voldoet waarschijnlijk niet meer aan de huidige NEN 1010.'},
-         trip:{vaak:'Er slaat regelmatig iets af. Daar zit een oorzaak achter die gevonden moet worden.',soms:'Er slaat af en toe iets af.'}};
-  function result(){
+         age:{oud:'De kast is ouder dan 30 jaar en voldoet waarschijnlijk niet meer aan de huidige eisen (NEN 1010).'},
+         trip:{vaak:'De stroom valt regelmatig uit. Daar zit een oorzaak achter die gevonden moet worden.',soms:'De stroom valt af en toe uit in een deel van het huis.'}};
+  function result(){clearTimeout(adv);
     if(cap)cap.hidden=true;
-    var sc=0,f=[];
-    Object.keys(P).forEach(function(k){sc+=(P[k][A[k]]||0);if(F[k]&&F[k][A[k]])f.push(F[k][A[k]])});
+    var sc=0,f=[],u=0;
+    Object.keys(P).forEach(function(k){if(A[k]==='?'){if(k!=='fase')u++;return}sc+=(P[k][A[k]]||0);if(F[k]&&F[k][A[k]])f.push(F[k][A[k]])});
     var ex=A.extra.filter(function(x){return x!=='niets'});
-    if(ex.length){sc+=ex.length>1?2:1;f.push('Er komt een grote verbruiker bij. Daarvoor zijn extra groepen nodig'+(A.fase==='1'?', en waarschijnlijk een 3-fase aansluiting.':'.'))}
-    var r=sc>=5?'slecht':sc>=2?'let':'goed',
-        T={slecht:['Vervangen aanbevolen','Uw groepenkast is waarschijnlijk niet meer veilig','Op basis van uw antwoorden raden wij aan de groepenkast te vervangen.','Een nieuwe groepenkast met aardlekautomaten en ruimte voor extra groepen. Meestal in één dag geplaatst, met een vaste prijs vooraf.'],
+    if(ex.length){sc+=ex.length>1?2:1;f.push('Er komt een apparaat bij dat veel stroom gebruikt. Daarvoor zijn extra groepen nodig'+(A.fase==='1'?', en waarschijnlijk een 3-fase aansluiting.':'.'))}
+    var r=sc>=5?'slecht':sc>=2?'let':'goed'; if(r==='goed'&&u>=2)r='let';
+    if(u)f.push(u===1?'Eén onderdeel weet u niet zeker. Dat kijken wij bij de opname voor u na.':'Een paar onderdelen weet u niet zeker. Die kijken wij bij de opname voor u na.');
+    var T=
+{slecht:['Vervangen aanbevolen','Uw groepenkast is waarschijnlijk niet meer veilig','Op basis van uw antwoorden raden wij aan de groepenkast te vervangen.','Een nieuwe groepenkast, met per groep een eigen beveiliging tegen een schok en ruimte voor extra groepen. Meestal in één dag geplaatst, met een vaste prijs vooraf.'],
            let:['Laat hem nakijken','Uw groepenkast verdient aandacht','Er zijn een paar punten die wij graag bekijken.','Misschien is uitbreiden genoeg, misschien is vervangen verstandiger. Bij een opname meten wij uw installatie door en krijgt u een vaste prijs.'],
            goed:['Ziet er goed uit','Uw groepenkast lijkt in orde','Uw antwoorden wijzen op een moderne, veilige groepenkast.','Er is nu niets nodig. Komt er later iets bij, zoals inductie of een warmtepomp? Dan breiden wij uw kast uit met een extra groep.']}[r];
+    if(r==='goed'&&ex.length){T=T.slice();T[1]='Uw groepenkast lijkt in orde, er komt wel iets bij';T[2]='Uw antwoorden wijzen op een moderne groepenkast.';
+      T[3]='Voor de nieuwe verbruiker komt er een eigen groep bij'+(A.fase==='1'?', en waarschijnlijk een 3-fase aansluiting':'')+'. Bij de opname kijken wij of er ruimte is in uw kast of dat uitbreiden nodig is.'}
     res.dataset.r=r;
     document.getElementById('khpill').textContent=T[0];document.getElementById('khh').textContent=T[1];
     document.getElementById('khp').textContent=T[2];document.getElementById('khadv').textContent=T[3];
     var ul=document.getElementById('khf');ul.innerHTML='';f.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
-    root.querySelector('.kh-go').textContent=r==='goed'?'Vraag vrijblijvend advies aan':'Vraag een gratis offerte aan';
+    root.querySelector('.kh-go').textContent=r==='goed'&&!ex.length?'Vraag vrijblijvend advies aan':'Vraag een gratis offerte aan';
     root.querySelector('.kh-toggle').hidden=r==='goed';
     document.getElementById('khsum').value=JSON.stringify({uitslag:r,antwoorden:A});
     qs.forEach(function(q){q.hidden=true});res.hidden=false;form.hidden=true;root.dataset.state='res';
@@ -169,7 +185,17 @@
   function setView(v){view=v;root.querySelectorAll('.kh-toggle button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.view===v)});
     draw(v==='na'?{type:'auto',aardlek:'2',hoofd:'ja',age:'nieuw',fase:A.fase==='1'&&A.extra.some(function(x){return x!=='niets'})?'3':A.fase,extra:A.extra}:A)}
   root.querySelectorAll('.kh-toggle button').forEach(function(b){b.addEventListener('click',function(){setView(b.dataset.view)})});
-  root.querySelector('.kh-go').addEventListener('click',function(){res.hidden=true;form.hidden=false;card.scrollTop=0;form.querySelector('input:not([type=hidden])').focus()});
+  /* naar de offertepagina, met alle antwoorden al ingevuld */
+  function offUrl(){
+    var r=res.dataset.r||'let', t=[document.getElementById('khpill').textContent];
+    qs.forEach(function(q){var k=q.dataset.key,v=k==='extra'?A.extra:[A[k]];if(!v.length||v[0]==null)return;
+      var w=v.map(function(x){var b=q.querySelector('.kh-o[data-v="'+x+'"] b');return b?b.textContent:x});
+      t.push(q.querySelector('legend').textContent.replace(/\?$/,'')+': '+w.join(', '))});
+    var gk=r==='slecht'?'vervangen':(A.extra.some(function(x){return x!=='niets'})?'uitbreiden':'advies'),
+        nu={auto:'automaten',stop:'stoppen',mix:'stoppen','?':'?'}[A.type]||'',
+        u=(window.VB||'')+'/offerte/?dienst=groepenkast&bron=meterkast-check&gk_wat='+gk+(nu?'&gk_nu='+encodeURIComponent(nu):'')+(A.fase?'&fase='+encodeURIComponent(A.fase):'')+'&uitslag='+encodeURIComponent(t.join('; '));
+    return u}
+  root.querySelector('.kh-go').addEventListener('click',function(){location.href=offUrl()});
   root.querySelector('.kh-again').addEventListener('click',function(){A={extra:[]};qs.forEach(function(q){var n=q.querySelector('.kh-next');if(n)n.disabled=true});show(0)});
   /* Formulier: koppelen aan het formulier van de WordPress-site (bijv. Gravity Forms / WPForms). */
 

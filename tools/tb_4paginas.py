@@ -180,12 +180,23 @@ KCL = [('Kiezen', [('/thuisbatterij-keuzehulp/', 'Keuzehulp in 6 vragen'), ('/th
        ('Laten installeren', [('/thuisbatterij/', 'Alles over de thuisbatterij'), ('/thuisbatterij/#zo-gaat-de-installatie', 'Zo gaat de installatie'),
         ('/thuisbatterij/#noodstroom', 'Meterkast en noodstroom'), ('/thuisbatterij-amersfoort/', 'Thuisbatterij in Amersfoort'), ('/offerte/?dienst=duurzaam', 'Offerte aanvragen')])]
 
+def item_span(s, start):
+    """Positie direct na de </div> die de <div> op start sluit."""
+    i, d = start, 0
+    for m in re.finditer(r'<div\b|</div>', s[start:]):
+        d += 1 if m.group(0) == '<div' else -1
+        if d == 0: return start + m.end()
+    raise ValueError('niet gesloten')
+
 def menus():
     h = os.path.join(C, '_header.html'); s = open(h, encoding='utf-8').read()
-    m = re.search(r'(<div class="h2-it h2-it--tb"><button type="button" class="h2-a" aria-expanded="false">Thuisbatterij(?:(?!</button>).)*</button>)(<div class="dd2 dd2--tb.*?</div></div>)(?=\s*<div class="h2-it")', s, re.S)
-    if m and 'dd2--tb4' not in m.group(2): s = s.replace(m.group(2), MENU, 1)
+    if 'dd2--tb4' not in s:
+        a = s.index('<div class="h2-it h2-it--tb">'); e = item_span(s, a)
+        b = s.index('</button>', a) + len('</button>')
+        s = s[:b] + MENU + '</div>' + s[e:]
     mm = re.search(r'(<details class="h2-md-tb"><summary>Thuisbatterij(?:(?!</summary>).)*</summary><div>)(.*?)(</div></details>)', s, re.S)
     if mm: s = s.replace(mm.group(0), mm.group(1) + MOB + mm.group(3), 1)
+    assert s.count('<div') == s.count('</div>'), (s.count('<div'), s.count('</div>'))
     open(h, 'w', encoding='utf-8').write(s)
     n = 0
     for f in glob.glob(os.path.join(C, '*.html')):

@@ -68,6 +68,7 @@ root.querySelector('.tbw-again').addEventListener('click',function(){A={pers:'',
 /* start: eerst alleen de tekst, dan de batterij en de rest */
 var U=new URLSearchParams(location.search),merk=U.get('merk');
 if(window.vaSgcSet){window.vaSgcSet({model:/^(classic|neo|kstar|dyness)$/.test(merk||'')?merk:'neo',pers:'3'},true);draw()}
+var zv=U.get('zon');if(/^(ja|komt|nee)$/.test(zv||'')){B.classList.remove('tbk-pre');start();A.zon=zv;sgcSet();draw();show(0);return}
 if(merk||location.hash||RM){B.classList.remove('tbk-pre');return}
 if(U.has('start')){B.classList.remove('tbk-pre');start();return}
 B.classList.remove('tbk-pre');return;var on=true;if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);H.classList.add('kh-lock');

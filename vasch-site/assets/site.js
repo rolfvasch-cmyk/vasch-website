@@ -1,3 +1,22 @@
+/* Eigen teller zonder cookies (22 dec 2026): telt bezoek, bron en klikken. Geen cookies, geen persoonsgegevens. */
+(function(){
+  if(document.getElementById('wpadminbar')||/^(localhost|127\.)/.test(location.hostname))return;
+  var EP=location.origin+'/?rest_route=/vasch/v1/tel';
+  function send(o){try{var b=JSON.stringify(o);if(navigator.sendBeacon&&navigator.sendBeacon(EP,new Blob([b],{type:'application/json'})))return;fetch(EP,{method:'POST',body:b,headers:{'Content-Type':'application/json'},keepalive:true,credentials:'omit'})}catch(e){}}
+  var seen={};window.vaschTel=function(e){if(seen[e])return;seen[e]=1;send({t:'ev',e:e})};
+  var r=document.referrer,h='',s='direct',q=location.search;try{h=r?new URL(r).hostname.replace(/^www\./,''):''}catch(e){}
+  var own=h&&h===location.hostname.replace(/^www\./,'');
+  if(/utm_campaign=bedrijfsprofiel|utm_source=gbp/.test(q))s='maps';
+  else if(/gclid=|gbraid=|wbraid=|utm_medium=cpc/.test(q))s='advertentie';
+  else if(/(^|\.)google\./.test(h))s='google';
+  else if(/bing\.|duckduckgo|ecosia|yahoo|startpagina/.test(h))s='bing';
+  else if(/chatgpt|openai|perplexity|copilot|gemini|claude\.ai/.test(h))s='ai';
+  else if(/facebook|instagram|linkedin|(^|\.)t\.co$|twitter|x\.com|whatsapp/.test(h))s='social';
+  else if(h&&!own)s='overig';
+  send({t:'pv',p:location.pathname,i:own?0:1,s:s,d:matchMedia('(max-width:760px)').matches?'m':'c'});
+  document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;var u=a.getAttribute('href')||'';
+    if(/^tel:/.test(u))vaschTel('klik_tel');else if(/wa\.me|whatsapp/.test(u))vaschTel('klik_whatsapp');else if(/\/offerte\/?/.test(u))vaschTel('klik_offerte')},true);
+})();
 
 (function(){var H=document.documentElement,f=function(){H.classList.add('ux');['pointerdown','touchstart','wheel','keydown'].forEach(function(e){removeEventListener(e,f,true)})};['pointerdown','touchstart','wheel','keydown'].forEach(function(e){addEventListener(e,f,{capture:true,passive:true})})})();
 (function(){
@@ -139,7 +158,7 @@
   e.preventDefault();var ok=true,err=f.querySelector('.of-err');
   f.querySelectorAll('[required]').forEach(function(i){if(i.closest('[hidden]')&&i.closest('[hidden]')!==f)return;var v=i.value.trim(),g=!!v;if(i.type==='email')g=/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v);i.classList.toggle('bad',!g);if(!g)ok=false});
   if(!ok){err.textContent='Vul de gemarkeerde velden in.';return}
-  function done(){if(window.gtag)gtag('event','generate_lead',{form_name:(f.formulier&&f.formulier.value)||'formulier',pagina:location.pathname});if(window.vaschConv)vaschConv('generate_lead');f.innerHTML='<div class="ct2-ok"><h3>Bedankt, wij hebben het ontvangen</h3><p>Wij nemen meestal binnen 1 werkdag contact met u op. Bij een storing: bel <a href="tel:+31332022455">033 202 24 55</a>.</p></div>'}
+  function done(){if(window.vaschTel)vaschTel('aanvraag_'+String((f.formulier&&f.formulier.value)||'formulier').toLowerCase().replace(/[^a-z0-9]+/g,''));if(window.gtag)gtag('event','generate_lead',{form_name:(f.formulier&&f.formulier.value)||'formulier',pagina:location.pathname});if(window.vaschConv)vaschConv('generate_lead');f.innerHTML='<div class="ct2-ok"><h3>Bedankt, wij hebben het ontvangen</h3><p>Wij nemen meestal binnen 1 werkdag contact met u op. Bij een storing: bel <a href="tel:+31332022455">033 202 24 55</a>.</p></div>'}
   if(f.website&&f.website.value||!f.dataset.endpoint){done();return}
   fetch(f.dataset.endpoint,{method:'POST',body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;done()}).catch(function(){err.textContent='Versturen lukte niet. Bel ons op 033 202 24 55.'});
 })})})();
@@ -195,7 +214,7 @@ t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);u
   function build(){
     H.classList.add('vck-lock');
     if(b){b.hidden=false;b.querySelector('.vck-in').focus({preventScroll:true});return}
-    b=D.createElement('div');b.className='vck';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('aria-live','polite');b.setAttribute('aria-labelledby','ckt');
+    b=D.createElement('div');b.className='vck';b.setAttribute('role','dialog');b.setAttribute('aria-modal','false');b.setAttribute('aria-live','polite');b.setAttribute('aria-labelledby','ckt');
     var priv=(window.VB!==undefined?(window.VB||'')+'/privacyverklaring/':(window.VB||'')+'/privacyverklaring/');
     b.innerHTML='<div class="vck-in" tabindex="-1"><span class="vck-ic" aria-hidden="true">🍪</span><p class="vck-t" id="ckt">Wij gebruiken cookies</p>'+
       '<p class="vck-m">Zo werkt onze website beter. <a href="'+priv+'">Meer info</a></p>'+

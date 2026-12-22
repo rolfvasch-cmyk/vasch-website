@@ -18,6 +18,7 @@
     var n=tname(); document.getElementById('ofdn').textContent=n; f.querySelectorAll('.ofdn2').forEach(function(e){e.textContent=n});
   }
   function show(n){
+    if(window.vaschTel)vaschTel('offerte_stap_'+n);
     cur=n; steps.forEach(function(s){s.hidden=+s.dataset.s!==n});
     pr.forEach(function(li){var s=+li.dataset.s;li.className=s<n?'done':(s===n?'on':'')});
     bar.style.width=(n/4*100)+'%'; stl.textContent='Stap '+n+' van 4: '+titles[n-1];
@@ -101,6 +102,7 @@
     e.preventDefault();
     if(!valid(4))return;
     function done(){
+      if(window.vaschTel)vaschTel('aanvraag_offerte');
       if(window.gtag)gtag('event','generate_lead',{form_name:'Offerte',bron:((document.getElementById('ofbron')||{}).value||'direct'),dienst:((document.querySelector('input[name=dienst]:checked')||{}).value||'')});if(window.vaschConv)vaschConv('generate_lead');
       try{sessionStorage.setItem('vasch_naam',f.naam.value||'');sessionStorage.setItem('vasch_dienst',dienst()||'');var ovi=f.querySelector('[name=overzicht]');sessionStorage.setItem('vasch_ov',ovi?ovi.value:'');var nf=0;f.querySelectorAll('input[type=file]').forEach(function(x){nf+=x.files?x.files.length:0});sessionStorage.setItem('vasch_fotos',String(nf))}catch(e){}
       if(!f.dataset.nobedankt){location.href=(window.VB||'')+'/bedankt/';return}

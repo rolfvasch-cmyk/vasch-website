@@ -256,3 +256,9 @@ Wacht op Rolf: akkoord reviewmail (reviewlink in instellingen), foto's van kluss
 - GBP jul-dec: 2.601 profielweergaven, 331 interacties, 13 telefoongesprekken via profiel; zoektermen: 'van asch' 152, 'elektricien amersfoort' 121, 'elektrotechniek' 41.
 - GBP 20:15: servicegebied van NL/NH/ZH/Gelderland/Amsterdam naar 12 plaatsen rond Amersfoort (in behandeling). Naamwijziging (zonder zoekwoorden) stond al 'in behandeling', Google vraagt contact met support.
 - Ander profielen in hetzelfde GBP-account: 033laadpalen.nl, Prestige Elektrotechniek, Thuisaccusnel (dubbel), Laadpuntsnel.
+
+## 22 dec 20:40 — meer aanvragen + meten (NIET live, wacht op akkoord)
+- Eigen teller zonder cookies (vasch-site.php onderaan + site.js bovenaan): REST /?rest_route=/vasch/v1/tel, tabel {prefix}vasch_tel (dag, soort, sleutel, n). Telt bezoek/bron/ingang/apparaat/pagina en acties (offerte_stap_1-4, aanvraag_*, klik_tel, klik_whatsapp, klik_offerte). Ingelogde beheerders (wpadminbar) en bots niet. Overzicht: Aanvragen › Bezoekers. Weekrapport elke maandag 08:00 per mail (wp-cron vasch_weekrapport).
+- vasch_mail_to accepteert nu meerdere adressen met komma's.
+- tools/conv_v1.py: terugbelformulier (naam + telefoon) in beide footers; cookiemelding blokkeert de pagina niet meer (geen waas, scrollen kan). LET OP: conv_v1 werkt vanaf backup _footer_voor_conv1.html; als ds_v1 de footer opnieuw schrijft, eerst die backup verwijderen.
+- Rolf vroeg cookies ook bij 'Weigeren' te plaatsen: niet gedaan (privacywet), eigen teller als alternatief.

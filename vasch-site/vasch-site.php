@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261222.2000
+ * Version: 2.20261222.2025
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', '8a4cb049');
+define('VASCH_VER', '2a141362');
 
 /* www.vasch.nl -> vasch.nl (301), zodat Google één versie van de site ziet */
 add_action('init', function () {
@@ -22,7 +22,9 @@ define('VASCH_DIR', __DIR__);
 define('VASCH_MAIL_DEFAULT', 'aanvraag@vasch.nl');
 /* afzender en antwoordadres van alle aanvraagmails (bevestiging, intern, vervolgmails) */
 define('VASCH_MAIL_FROM', 'aanvraag@vasch.nl');
-function vasch_mail_to() { $m = trim((string) get_option('vasch_mail_to', '')); return is_email($m) ? $m : VASCH_MAIL_DEFAULT; }
+/* ontvangers van aanvragen: één of meer adressen, gescheiden door komma's (22 dec 2026) */
+function vasch_mail_lijst($m) { $o = []; foreach (preg_split('~[,;\s]+~', (string) $m) as $x) { $x = sanitize_email($x); if (is_email($x) && !in_array($x, $o, true)) $o[] = $x; } return $o; }
+function vasch_mail_to() { $l = vasch_mail_lijst(get_option('vasch_mail_to', '')); return $l ? implode(', ', $l) : VASCH_MAIL_DEFAULT; }
 
 /* ---------- basis ---------- */
 function vasch_manifest() {
@@ -1246,8 +1248,7 @@ function vasch_settings_page() {
         echo '<div class="updated"><p>Opgeslagen.</p></div>';
     }
     if (isset($_POST['vasch_mailset']) && check_admin_referer('vasch_mailset')) {
-        $m = sanitize_email(wp_unslash($_POST['vasch_mail_to'] ?? ''));
-        update_option('vasch_mail_to', is_email($m) ? $m : '');
+        update_option('vasch_mail_to', implode(', ', vasch_mail_lijst(wp_unslash($_POST['vasch_mail_to'] ?? ''))));
         echo '<div class="updated"><p>Ontvanger van aanvragen opgeslagen: ' . esc_html(vasch_mail_to()) . '</p></div>';
     }
     if (isset($_POST['vasch_smtpset']) && check_admin_referer('vasch_smtpset')) {
@@ -1291,7 +1292,7 @@ function vasch_settings_page() {
     echo '</form><p>Aanvragen gaan naar ' . esc_html(vasch_mail_to()) . ' en worden ook bewaard onder <a href="' . esc_url(admin_url('edit.php?post_type=vasch_aanvraag')) . '">Aanvragen</a>.</p>';
     echo '<p><a class="button" href="' . esc_url(admin_url('options-general.php?page=vasch-mail')) . '">Bevestigingsmail aan de klant aanpassen</a></p>';
     echo '<h2>Aanvragen</h2><form method="post">'; wp_nonce_field('vasch_mailset');
-    echo '<input type="hidden" name="vasch_mailset" value="1"><table class="form-table"><tr><th><label for="vmt">Aanvragen sturen naar</label></th><td><input type="email" class="regular-text" id="vmt" name="vasch_mail_to" value="' . esc_attr(vasch_mail_to()) . '"><p class="description">Offerte-, contact- en terugbelaanvragen van de website komen op dit adres binnen.</p></td></tr></table>';
+    echo '<input type="hidden" name="vasch_mailset" value="1"><table class="form-table"><tr><th><label for="vmt">Aanvragen sturen naar</label></th><td><input type="text" class="regular-text" id="vmt" name="vasch_mail_to" value="' . esc_attr(vasch_mail_to()) . '"><p class="description">Offerte-, contact- en terugbelaanvragen van de website komen op deze adressen binnen. Meerdere adressen scheiden met een komma. Hier gaat ook het weekrapport naartoe.</p></td></tr></table>';
     submit_button('Opslaan'); echo '</form>';
     $o = vasch_smtp(); $fout = get_option('vasch_mail_fout', '');
     echo '<h2 id="verzenden">Mail verzenden via mailservice (tegen spam)</h2><p>Zonder mailservice gaan mails via de gedeelde webserver van uw hosting. Via een mailservice als Brevo komen ze veel vaker in de inbox. Status: <b>' . ($o['aan'] === '1' && $o['pass'] ? 'via ' . esc_html($o['host']) : 'via de webserver') . '</b>' . ($fout ? '<br><span style="color:#b32d2e">Laatste fout: ' . esc_html($fout) . '</span>' : '') . '</p><form method="post">';
@@ -1687,3 +1688,109 @@ add_action('admin_enqueue_scripts', function ($hook) {
     $js = 'if(window.wpseoScriptData&&window.wpseoScriptData.metabox){window.wpseoScriptData.metabox.metaDescriptionDate="";}';
     foreach (['yoast-seo-post-edit-classic', 'yoast-seo-post-edit'] as $h) wp_add_inline_script($h, $js, 'before');
 }, 999);
+
+
+/* =====================================================================
+   EIGEN BEZOEKERSTELLER ZONDER COOKIES + WEEKRAPPORT (22 dec 2026)
+   Telt bezoeken, bronnen, ingangspagina's, klikken en de stappen van het
+   offerteformulier. Geen cookies, geen IP-adressen, geen persoonsgegevens:
+   alleen tellers per dag. Bekijken: Aanvragen › Bezoekers.
+   ===================================================================== */
+function vasch_tel_tabel() { global $wpdb; return $wpdb->prefix . 'vasch_tel'; }
+function vasch_tel_maak() {
+    if (get_option('vasch_tel_db') === '1') return;
+    global $wpdb; require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+    $t = vasch_tel_tabel();
+    dbDelta("CREATE TABLE $t (\n dag date NOT NULL,\n soort varchar(20) NOT NULL,\n sleutel varchar(190) NOT NULL,\n n int unsigned NOT NULL DEFAULT 0,\n PRIMARY KEY  (dag,soort,sleutel)\n) " . $wpdb->get_charset_collate() . ";");
+    update_option('vasch_tel_db', '1', false);
+}
+add_action('admin_init', 'vasch_tel_maak');
+function vasch_tel_plus($soort, $sleutel) {
+    global $wpdb; $t = vasch_tel_tabel();
+    $wpdb->query($wpdb->prepare("INSERT INTO $t (dag,soort,sleutel,n) VALUES (%s,%s,%s,1) ON DUPLICATE KEY UPDATE n=n+1", wp_date('Y-m-d'), $soort, mb_substr((string) $sleutel, 0, 190)));
+}
+add_action('rest_api_init', function () {
+    register_rest_route('vasch/v1', '/tel', [
+        'methods' => 'POST',
+        'permission_callback' => '__return_true',
+        'callback' => function (WP_REST_Request $r) {
+            $ua = (string) ($_SERVER['HTTP_USER_AGENT'] ?? '');
+            if ($ua === '' || preg_match('~bot|crawl|spider|slurp|preview|headless|lighthouse|pagespeed|monitor|python|curl|wget~i', $ua)) return ['ok' => true];
+            vasch_tel_maak();
+            $p = json_decode($r->get_body(), true);
+            if (!is_array($p)) return ['ok' => false];
+            $pad = trim(preg_replace('~[^a-z0-9/_-]~', '', strtolower((string) strtok((string) ($p['p'] ?? '/'), '?#'))), '/');
+            $pad = $pad === '' ? '/' : '/' . $pad . '/';
+            if (($p['t'] ?? '') === 'pv') {
+                vasch_tel_plus('pagina', $pad);
+                if (!empty($p['i'])) {
+                    $bron = (string) ($p['s'] ?? '');
+                    if (!in_array($bron, ['google', 'maps', 'bing', 'ai', 'social', 'direct', 'overig', 'advertentie'], true)) $bron = 'overig';
+                    vasch_tel_plus('bezoek', 'totaal');
+                    vasch_tel_plus('bron', $bron);
+                    vasch_tel_plus('ingang', $pad);
+                    vasch_tel_plus('apparaat', ($p['d'] ?? '') === 'm' ? 'mobiel' : 'computer');
+                }
+            } elseif (($p['t'] ?? '') === 'ev') {
+                $e = preg_replace('~[^a-z0-9_]~', '', strtolower((string) ($p['e'] ?? '')));
+                if ($e !== '' && strlen($e) <= 40) vasch_tel_plus('actie', $e);
+            }
+            return ['ok' => true];
+        },
+    ]);
+});
+function vasch_tel_som($soort, $van, $tot) {
+    global $wpdb; $t = vasch_tel_tabel();
+    if (get_option('vasch_tel_db') !== '1') return [];
+    $rows = $wpdb->get_results($wpdb->prepare("SELECT sleutel, SUM(n) AS n FROM $t WHERE soort=%s AND dag BETWEEN %s AND %s GROUP BY sleutel ORDER BY n DESC", $soort, $van, $tot), ARRAY_A);
+    $o = []; foreach ((array) $rows as $x) $o[$x['sleutel']] = (int) $x['n']; return $o;
+}
+function vasch_tel_aanvragen($van, $tot) {
+    $q = get_posts(['post_type' => 'vasch_aanvraag', 'post_status' => 'any', 'numberposts' => 200, 'date_query' => [['after' => $van . ' 00:00:00', 'before' => $tot . ' 23:59:59', 'inclusive' => true]], 'fields' => 'ids']);
+    $o = []; foreach ($q as $id) { $t = get_the_title($id); if (preg_match('~test|mag weg~i', $t)) continue; $o[] = $t; } return $o;
+}
+function vasch_tel_rapport($dagen = 7, $mail = false) {
+    $tz = wp_timezone(); $nu = new DateTime('now', $tz);
+    $tot = (clone $nu)->modify('-1 day')->format('Y-m-d'); $van = (clone $nu)->modify('-' . $dagen . ' days')->format('Y-m-d');
+    $tot0 = (clone $nu)->modify('-' . ($dagen + 1) . ' days')->format('Y-m-d'); $van0 = (clone $nu)->modify('-' . (2 * $dagen) . ' days')->format('Y-m-d');
+    $b = vasch_tel_som('bezoek', $van, $tot)['totaal'] ?? 0; $b0 = vasch_tel_som('bezoek', $van0, $tot0)['totaal'] ?? 0;
+    $bron = vasch_tel_som('bron', $van, $tot); $app = vasch_tel_som('apparaat', $van, $tot);
+    $ing = array_slice(vasch_tel_som('ingang', $van, $tot), 0, 10, true); $act = vasch_tel_som('actie', $van, $tot);
+    $aanv = vasch_tel_aanvragen($van, $tot);
+    $namen = ['google' => 'Google zoeken', 'maps' => 'Google Maps (bedrijfsprofiel)', 'bing' => 'Bing, Ecosia en andere', 'ai' => 'AI (ChatGPT e.d.)', 'social' => 'Social media en WhatsApp', 'direct' => 'Direct (adres getypt of bladwijzer)', 'overig' => 'Andere websites', 'advertentie' => 'Advertentie'];
+    $F = 'font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#16241f;';
+    $th = 'style="text-align:left;padding:6px 10px;border-bottom:1px solid #dfe6e2;' . $F . 'color:#5a6a64;font-weight:normal"';
+    $td = 'style="padding:6px 10px;border-bottom:1px solid #eef2f0;' . $F . '"';
+    $tab = function ($kop, $rij) use ($th, $td) { if (!$rij) return ''; $h = '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;max-width:560px;margin:6px 0 18px"><tr><th ' . $th . '>' . $kop . '</th><th ' . $th . '>Aantal</th></tr>'; foreach ($rij as $k => $v) $h .= '<tr><td ' . $td . '>' . esc_html($k) . '</td><td ' . $td . '><b>' . (int) $v . '</b></td></tr>'; return $h . '</table>'; };
+    $br = []; foreach ($bron as $k => $v) $br[$namen[$k] ?? $k] = $v;
+    $stap = []; for ($i = 1; $i <= 4; $i++) $stap['Offerteformulier stap ' . $i] = $act['offerte_stap_' . $i] ?? 0;
+    $stap['Offerte verstuurd'] = $act['aanvraag_offerte'] ?? 0;
+    $kl = ['Klik op telefoonnummer' => $act['klik_tel'] ?? 0, 'Klik op WhatsApp' => $act['klik_whatsapp'] ?? 0, 'Klik naar offerte' => $act['klik_offerte'] ?? 0, 'Terugbelverzoek verstuurd' => $act['aanvraag_terugbelverzoek'] ?? 0];
+    $vg = $b0 ? round(($b - $b0) / max(1, $b0) * 100) : null;
+    $h = '<div style="' . $F . 'line-height:1.5">';
+    $h .= '<p style="margin:0 0 4px;font-size:13px;color:#5a6a64">' . esc_html(wp_date('j F', strtotime($van)) . ' t/m ' . wp_date('j F Y', strtotime($tot))) . ' · eigen teller zonder cookies, telt alle bezoekers</p>';
+    $h .= '<p style="margin:0 0 16px;font-size:22px"><b>' . (int) $b . '</b> bezoeken' . ($vg !== null ? ' <span style="font-size:14px;color:' . ($vg >= 0 ? '#1d6b55' : '#b3261e') . '">(' . ($vg >= 0 ? '+' : '') . $vg . '% t.o.v. de ' . $dagen . ' dagen ervoor)</span>' : '') . ' · <b>' . count($aanv) . '</b> aanvragen</p>';
+    if ($aanv) { $h .= '<p style="margin:0 0 4px"><b>Aanvragen</b></p><ul style="margin:0 0 18px;padding-left:18px">'; foreach ($aanv as $t) $h .= '<li>' . esc_html($t) . '</li>'; $h .= '</ul>'; }
+    $h .= $tab('Waar komen bezoekers vandaan', $br) . $tab('Eerste pagina van het bezoek', $ing) . $tab('Offerteformulier: hoe ver komen mensen', $stap) . $tab('Klikken en terugbellen', $kl) . $tab('Apparaat', $app);
+    if (!$b) $h .= '<p style="color:#5a6a64">Nog geen gegevens: de teller loopt sinds 22 december 2026.</p>';
+    return $h . '</div>';
+}
+add_action('admin_menu', function () {
+    add_submenu_page('edit.php?post_type=vasch_aanvraag', 'Bezoekers', 'Bezoekers', 'edit_posts', 'vasch-bezoekers', function () {
+        $d = isset($_GET['dagen']) ? max(1, min(90, (int) $_GET['dagen'])) : 7;
+        echo '<div class="wrap"><h1>Bezoekers</h1><p>';
+        foreach ([7 => 'Laatste 7 dagen', 28 => 'Laatste 28 dagen', 90 => 'Laatste 90 dagen'] as $k => $l) echo '<a class="button' . ($k === $d ? ' button-primary' : '') . '" href="' . esc_url(add_query_arg('dagen', $k)) . '">' . esc_html($l) . '</a> ';
+        echo '</p>' . vasch_tel_rapport($d) . '<p style="color:#666">Beheerders die ingelogd zijn worden niet meegeteld. Elke maandagochtend gaat dit overzicht ook per mail naar ' . esc_html(vasch_mail_to()) . '.</p></div>';
+    });
+});
+add_action('init', function () {
+    if (wp_next_scheduled('vasch_weekrapport')) return;
+    $m = new DateTime('next monday 08:00', wp_timezone());
+    wp_schedule_event($m->getTimestamp(), 'weekly', 'vasch_weekrapport');
+});
+add_action('vasch_weekrapport', function () {
+    $html = '<div style="max-width:620px;margin:0 auto;padding:20px"><p style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:bold;color:#0e2a21;margin:0 0 12px">Weekrapport vasch.nl</p>' . vasch_tel_rapport(7, true)
+        . '<p style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#7a8783;margin-top:20px">Meer zien: <a href="' . esc_url(admin_url('edit.php?post_type=vasch_aanvraag&page=vasch-bezoekers&dagen=28')) . '">Aanvragen › Bezoekers</a></p></div>';
+    wp_mail(vasch_mail_to(), 'Weekrapport vasch.nl: bezoekers en aanvragen', $html, ['Content-Type: text/html; charset=UTF-8', 'From: "Van Asch website" <' . VASCH_MAIL_FROM . '>']);
+});
+

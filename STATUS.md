@@ -168,3 +168,10 @@ Let op (15 dec): seo_onpage.py/seo_kaart.py NIET opnieuw draaien op de gecommitt
 - Extra: formulier boven de vouw op mobiel, formulier in slot rekentool, lege H2 keuzehulp gevuld, Amersfoort-H2 uniek
 - Live gecontroleerd: 9 pagina's 200 + meta, 6 oude URL's 301 goed, 43 menulinks 200, mobiel geen overloop, formulieren aanwezig (niets verstuurd)
 - Terugzetten: zip van commit 9f92d46 (2.20261222.0926)
+
+## 22 dec 14:00 — LIVE 2.20261222.1400 (commit 3ff586a)
+- Google-score "5,0 uit 12 Google-reviews" bovenaan hub en Amersfoort (tools/tb_v11.py, REV bijwerken als aantal verandert)
+- Hub-cijfer eigen verbruik gelijkgetrokken met RVO: 60-70% (was 60-80%)
+- GBP-post thuisbatterij geplaatst op Van Asch-profiel (22 dec ~13:58), knop Meer informatie -> /thuisbatterij/, zonder foto
+- Reviewlink Van Asch: https://g.page/r/CUSOZhNLhjOJEBE/review
+- Google Ads: niet gestart (budget + betaalmethode eerst door Rolf)

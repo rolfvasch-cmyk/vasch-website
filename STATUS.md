@@ -271,3 +271,11 @@ Wacht op Rolf: akkoord reviewmail (reviewlink in instellingen), foto's van kluss
 - SEO ronde 2: titels kortsluiting, meterkast-eisen, Barneveld. Kennisbank-tellers per filter kloppen (109).
 - Mobiel: horizontaal scrollen opgelost (cookiebanner zette body overflow open; zakelijk-header op 360–390 px; sliders -16px; .c.tb4 minmax).
 - Volgorde na CSS-wijziging: css_build.py → css_page.py → repack.py. Herstelpunt: 2025 = e7f4143.
+
+## 22 dec 22:50 — live 2.20261222.2248 (commit c5394f6)
+- hx_v1: reviewregel + terugbelformulier bovenaan 50 dienst/plaatspagina's (niet waar de hero al formulier+reviews had); intro 1,6x sneller (~2,4 s i.p.v. ~3,9 s).
+- seo_r3: homepage-H1 'Elektricien Amersfoort voor woning, bedrijf en bouw.', meterkast-eisen (afmetingen/indeling/invoer + 3 FAQ, bron Liander 2024/Stedin), kortsluiting (4 stukken + 2 FAQ), Soest-titel.
+- Geen B.V. meer (Rolf heeft nog geen B.V.): privacyverklaring, llms.txt, mailfooter, schema legalName.
+- LET OP: seo_plan_v1.py schrijft pagina's vanaf oude backups; niet opnieuw draaien.
+- Volgende: offerteformulier (onthouden, voortgang, tel of mail, geen vinkje, foto later via WhatsApp, vaste knop mobiel) — akkoord Rolf, eerst laten zien.
+- Geplande indexeringstaak (trig_01Acr...) kon niet worden verzet: auto mode blokkeert; Rolf moet dit expliciet goedkeuren.

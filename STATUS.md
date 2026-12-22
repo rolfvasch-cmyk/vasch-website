@@ -191,7 +191,8 @@ Let op (15 dec): seo_onpage.py/seo_kaart.py NIET opnieuw draaien op de gecommitt
 - Live gecontroleerd: 10 pagina's 200 + meta, menu, formulieren aanwezig (niets verstuurd), mobiel geen overloop
 - Terugzetten: zip van commit 3ff586a (2.20261222.1400)
 
-## 22 dec 16:30 — verbeterronde (nog NIET live, wacht op akkoord)
+## 22 dec 16:30 — verbeterronde — LIVE 17:30 als 2.20261222.1601 (commit cd925d9), akkoord Rolf ('Ja')
+- Live gecontroleerd: 12 pagina's 200 + meta, style.min.css geladen, reviews 5,0/12, klikbare meterkast werkt, Lees verder + FAQ-knop op mobiel, geen JS-fouten. Terugzetten: zip van 6a90c51 (2.20261222.1507)
 - Reviews: overal Van Asch 5,0 uit 12 met echte Van Asch-reviews; Laadpuntsnel 4,9/77 als tweede regel (tools/rv_v1.py)
 - Groepenkast vervangen: klikbare meterkast met advies (tools/gk_v1.py, assets/gk.js); class gkc (gk bestond al)
 - Keuken-check -> knop naar klikbare keuken met onderdelen aangevinkt; tegelwerk; planning 3 weken (tools/kc_v1.py)

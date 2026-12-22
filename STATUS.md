@@ -262,3 +262,4 @@ Wacht op Rolf: akkoord reviewmail (reviewlink in instellingen), foto's van kluss
 - vasch_mail_to accepteert nu meerdere adressen met komma's.
 - tools/conv_v1.py: terugbelformulier (naam + telefoon) in beide footers; cookiemelding blokkeert de pagina niet meer (geen waas, scrollen kan). LET OP: conv_v1 werkt vanaf backup _footer_voor_conv1.html; als ds_v1 de footer opnieuw schrijft, eerst die backup verwijderen.
 - Rolf vroeg cookies ook bij 'Weigeren' te plaatsen: niet gedaan (privacywet), eigen teller als alternatief.
+**20:35 LIVE: 2.20261222.2025** (teller, weekrapport, terugbelformulier, cookiemelding niet blokkerend). Check: Bezoekers-pagina werkt, teller-endpoint 200, formulier in footer, mobiel ok. Ontvanger blijft aanvraag@vasch.nl (Rolf). Rolf koos kleine cookiemelding. Herstelpunt: 2000 = c231021.

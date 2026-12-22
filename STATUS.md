@@ -247,3 +247,4 @@ Plan: Claude Doc 'Plan: hoger in Google zonder ads en backlinks'. Search Console
 - tools/kb_datum_v1.py (draaien NA seo_plan_v1): 'bijgewerkt op' zichtbaar bij 89 kennisbankartikelen, gelijk aan dateModified.
 - INDEXEREN.md: deze pagina's in de wachtrij (vanavond 3, 23 dec 6).
 Wacht op Rolf: akkoord reviewmail (reviewlink in instellingen), foto's van klussen voor projectpagina's en Maps-posts.
+**20:10 LIVE: 2.20261222.2000** (plan vindbaarheid). Livecheck 10 pagina's 200, nieuwe titels en datum zichtbaar, mobiel ok. Reviewmail: review_url stond al ingevuld (EBM-variant, zelfde bedrijf in Maps), nu https://g.page/r/CUSOZhNLhjOJEBE/review; review_aan = aan, 1 dag na status Opgeleverd. Herstelpunt: 1933 = 86a5921.

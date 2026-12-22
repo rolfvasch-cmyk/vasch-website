@@ -180,7 +180,9 @@ CSS = r"""
 .s3-band b{font:600 clamp(22px,2.4vw,30px)/1.2 var(--f-head)}
 .s3-band a{font:700 clamp(28px,3.4vw,44px)/1 var(--f-head);color:#16241f;text-decoration:none;letter-spacing:-.01em}
 .s3-band small{max-width:22em;font-size:15px}
-.x-sec.pf,body .x-sec.pf{background:#0b3d2c!important}\n.tbx3 .x-head,.tbww .x-head{display:block}\n.f4-k img{background:#fff;border-radius:6px;padding:4px 8px}
+.x-sec.pf,body .x-sec.pf{background:#0b3d2c!important}
+.tbx3 .x-head,.tbww .x-head{display:block}
+.f4-k img{background:#fff;border-radius:6px;padding:4px 8px}
 .x-sec.pf h2,.x-sec.pf .x-headlink{color:#fff}
 .x-sec.pf .x-headlink:hover{color:#ffd966}
 .f4{background:var(--va,#0b3d2c);color:#cfe0d8;border-top:0}

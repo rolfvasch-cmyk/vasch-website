@@ -99,3 +99,9 @@ _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's wor
 - 22 dec (keukens live 1507): keuken-voorbereiden, kookeiland-aansluiten, inductiekookplaat-aansluiten, keuken-voorbereiden-amersfoort, keuken-check aanvragen
 
 - 22 dec (na verbeterronde): /contact/ opnieuw aanvragen (Google toont nog oud 085-nummer in de snippet), /groepenkast-vervangen/
+
+## Ronde 23 dec (vervolg)
+- https://vasch.nl/groepenkast-vervangen/ (samengevoegd met kosten + zelf vervangen)
+- https://vasch.nl/kennisbank-kortsluiting-herkennen/
+- https://vasch.nl/kennisbank-meterkast-eisen/
+- https://vasch.nl/elektricien-barneveld/

@@ -39,7 +39,7 @@ CSS = r'''
 .f5 .ct2-ok p{margin:0;color:#cfe0d8}
 .f5 .ct2-ok a{color:#ffd36b}
 /* cookiemelding blokkeert de pagina niet meer */
-html.vck-lock,html.vck-lock body{overflow:visible!important;overscroll-behavior:auto}
+html.vck-lock{overflow:visible!important;overscroll-behavior:auto}html.vck-lock body{overflow:visible!important;overflow-x:clip!important;overscroll-behavior:auto}
 html.vck-lock .wa,html.vck-lock .stick{visibility:visible}
 .vck{inset:auto 0 0 0!important;display:block!important;padding:0 12px 12px!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none!important;animation:none!important}
 .vck-in{margin:0 auto 0 0;width:min(420px,100%)!important;padding:16px 18px 14px!important;border-radius:14px!important}

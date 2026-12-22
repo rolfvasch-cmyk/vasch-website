@@ -411,8 +411,7 @@ function vasch_output($p, $main) {
 <?php if ($canon): ?><meta property="og:url" content="<?php echo esc_url($canon); ?>"><?php endif; ?>
 <meta name="theme-color" content="#0b2c22">
 <link rel="icon" type="image/png" sizes="64x64" href="<?php echo esc_url($T . '/img/favicon-64.png'); ?>"><link rel="icon" type="image/png" sizes="512x512" href="<?php echo esc_url($T . '/img/icon-512.png'); ?>"><link rel="apple-touch-icon" href="<?php echo esc_url($T . '/img/apple-touch-icon.png'); ?>">
-<link rel="preload" href="<?php echo esc_url($T . '/fonts/inter.woff2'); ?>" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="<?php echo esc_url($T . '/fonts/inter-tight.woff2'); ?>" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<?php echo esc_url($T . '/fonts/archivo.woff2'); ?>" as="font" type="font/woff2" crossorigin>
 <?php if (!empty($p['ld'])): ?><script type="application/ld+json"><?php echo vasch_fill($p['ld']); ?></script>
 <?php endif; ?><?php if ($p['slug'] && strpos((string) ($p['ld'] ?? ''), 'BreadcrumbList') === false): ?><script type="application/ld+json"><?php echo wp_json_encode(['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => vasch_url('')], ['@type' => 'ListItem', 'position' => 2, 'name' => trim(explode('|', html_entity_decode($p['title'], ENT_QUOTES, 'UTF-8'))[0]), 'item' => vasch_url($p['slug'])]]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
 <?php endif; ?>
@@ -443,7 +442,10 @@ window.vaschConv=function(k){var V=window.VADS;if(!V||!V.id||!V[k]||!window.gtag
 add_action('wp_enqueue_scripts', function () {
     if (!$GLOBALS['vasch_page']) return;
     $T = vasch_assets();
-    wp_enqueue_style('vasch', $T . (file_exists(__DIR__ . '/assets/style.min.css') ? '/style.min.css' : '/style.css'), [], VASCH_VER);
+    /* snelheid: per pagina een eigen kleine CSS (tools/css_page.py), anders de complete */
+    $vs = $GLOBALS['vasch_page']['slug'] ?? null; $vs = ($vs === '') ? 'index' : $vs;
+    $vpc = (is_string($vs) && $vs !== '' && preg_match('/^[a-z0-9-]+$/', $vs) && file_exists(__DIR__ . '/assets/pc/' . $vs . '.css')) ? '/pc/' . $vs . '.css' : null;
+    wp_enqueue_style('vasch', $T . ($vpc ?: (file_exists(__DIR__ . '/assets/style.min.css') ? '/style.min.css' : '/style.css')), [], VASCH_VER);
     wp_add_inline_style('vasch', 'body.admin-bar .hd.h2{top:32px}@media(max-width:782px){body.admin-bar .hd.h2{top:46px}}.wp-tekst{max-width:760px}.wp-tekst h1{margin:56px 0 24px}.wp-tekst h2{margin-top:36px}.wp-tekst p,.wp-tekst li{line-height:1.7}');
     wp_enqueue_script('vasch-site', $T . '/site.js', [], VASCH_VER, ['strategy' => 'defer', 'in_footer' => false]);
     foreach ((array)($GLOBALS['vasch_page']['scripts'] ?? []) as $js) {

@@ -23,6 +23,12 @@ META = {
    'Rookmelders verplicht: waar ze moeten hangen, of koppelen verplicht is, wat NEN 2555 zegt en welke soort u kiest.'),
  'ampere-berekenen': ('Ampère berekenen: watt naar ampère, ook 3-fase | Van Asch', None),
  'kennisbank-draaistoppen-vervangen': ('Draaistoppen of smeltzekering vervangen | Van Asch', None),
+ # ronde 2 (22 dec 20:50)
+ 'kennisbank-kortsluiting-herkennen': ('Kortsluiting: wat is het en wat doet u dan? | Van Asch',
+   'Kortsluiting: een knal, een flits en de groep valt uit? Wat kortsluiting is, hoe u het herkent, bijvoorbeeld bij de wasmachine, en wat u veilig zelf doet.'),
+ 'kennisbank-meterkast-eisen': ('Eisen meterkast: indeling, ruimte en regels | Van Asch',
+   'Eisen meterkast: hoe de meterkast is ingedeeld, hoeveel ruimte er moet zijn, wat er niet in mag en welke regels gelden bij een verbouwing.'),
+ 'elektricien-barneveld': ('Elektricien Barneveld en Voorthuizen | Van Asch', None),
 }
 
 H2REN = {

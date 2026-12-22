@@ -1,4 +1,4 @@
-@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/archivo.woff2) format("woff2-variations");font-weight:300 900;font-stretch:100% 125%;font-display:swap}
 :root{
   --ink:#16241f;--text:#33433d;--muted:#5a6a64;
   --va:#0b3d2c;--va-700:#08301f;--va-900:#062419;--leaf:#1d6b55;--leaf-400:#3da886;
@@ -875,8 +875,8 @@ body.open .mnav{bottom:0;left:0;right:0}
 /* =====================================================================
    v6 – serieuzer, strakker ontwerp (overschrijft eerdere stijlen)
    ===================================================================== */
-@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/archivo.woff2) format("woff2-variations");font-weight:300 900;font-stretch:100% 125%;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(fonts/archivo.woff2) format("woff2-variations");font-weight:300 900;font-stretch:100% 125%;font-display:swap}
 :root{
   --ink:#0e1d17;--text:#37443f;--muted:#64716c;
   --va:#0c3327;--va-700:#09281f;--va-900:#071d16;--leaf:#1c6a50;--leaf-400:#2f8a69;
@@ -5496,14 +5496,14 @@ li.on>.mc-o::before{background-color:#1c6a50;border-color:#1c6a50;background-ima
 /* Proefontwerp hoofdpagina, 22 dec 2026. Beeldtaal: de installatie zelf.
    Drie aders (fase bruin, nul blauw, aarde geel-groen) lopen als kabel langs de pagina;
    snelkeuzes zijn automaten op een rail; labels zijn groepenstickers. Eén letterfamilie: Archivo (breedte-as). */
-@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2-variations");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{--f-head:Archivo,system-ui,sans-serif;--f-body:Archivo,system-ui,sans-serif;
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2-variations");font-weight:300 900;font-stretch:100% 125%;font-display:swap}@font-face{font-family:"Archivo Fb";src:local("Arial"),local("Helvetica Neue"),local("Helvetica"),local("Roboto"),local("Segoe UI");size-adjust:98.5%}@font-face{font-family:"Archivo Fb Kop";src:local("Arial Bold"),local("Arial"),local("Helvetica Neue"),local("Helvetica"),local("Roboto"),local("Segoe UI");size-adjust:104%}
+:root{--f-head:Archivo,"Archivo Fb Kop",system-ui,sans-serif;--f-body:Archivo,"Archivo Fb",system-ui,sans-serif;
  --nw-kast:#0d2219;--nw-kast2:#123026;--nw-kalk:#f2f4f1;--nw-ink:#10201a;--nw-grijs:#55635d;--nw-lijn:#cfd8d3;
  --nw-geel:#ffb800;--nw-fase:#7a4a2b;--nw-nul:#1e63b4;--nw-aarde-g:#2f8f3f;--nw-aarde-y:#e9c400;
  --nw-gut:88px;--nw-wx:30px}
-body.nwp{font-family:Archivo,system-ui,sans-serif;font-stretch:100%}
+body.nwp{font-family:Archivo,"Archivo Fb",system-ui,sans-serif;font-stretch:100%}
 .nw{color:var(--nw-ink);font-size:17.5px;line-height:1.6}
-.nw h1,.nw h2,.nw h3{font-family:Archivo,system-ui,sans-serif;font-stretch:116%;font-weight:760;letter-spacing:-.022em;line-height:1.02;margin:0;hyphens:manual;text-wrap:balance}
+.nw h1,.nw h2,.nw h3{font-family:Archivo,"Archivo Fb Kop",system-ui,sans-serif;font-stretch:116%;font-weight:760;letter-spacing:-.022em;line-height:1.02;margin:0;hyphens:manual;text-wrap:balance}
 .nw h2{font-size:clamp(30px,3.5vw,50px);margin-bottom:28px;position:relative}
 .nw p{margin:0}
 .nw a{color:inherit}
@@ -5523,7 +5523,7 @@ body.nwp{font-family:Archivo,system-ui,sans-serif;font-stretch:100%}
 .nw h2:after{display:none;content:"";position:absolute;top:calc(.5em - 4px);right:calc(100% + 6px);width:11px;height:11px;border-radius:2px;background:var(--nw-geel)}
 .nw-dark h2:before{background:#a8693f}
 
-.nw-lbl{display:inline-block;background:#fff;color:var(--nw-ink);border:1px solid #d9ddd9;border-radius:3px;padding:4px 10px 3px;font:600 13.5px/1.3 Archivo,sans-serif;font-stretch:100%;letter-spacing:0;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.nw-lbl{display:inline-block;background:#fff;color:var(--nw-ink);border:1px solid #d9ddd9;border-radius:3px;padding:4px 10px 3px;font:600 13.5px/1.3 Archivo,"Archivo Fb",sans-serif;font-stretch:100%;letter-spacing:0;box-shadow:0 1px 0 rgba(0,0,0,.06)}
 
 /* knoppen */
 .nw-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:34px}
@@ -5683,7 +5683,7 @@ body.nwp{font-family:Archivo,system-ui,sans-serif;font-stretch:100%}
 
 /* bestaande wijkkaart en vragen: zelfde letter en kabel */
 .nwp .wk-sec,.nwp .nw-faq{position:relative}
-.nwp .wk-sec h2,.nwp .nw-faq h2{font-family:Archivo,sans-serif;font-stretch:116%;font-weight:760;letter-spacing:-.02em}
+.nwp .wk-sec h2,.nwp .nw-faq h2{font-family:Archivo,"Archivo Fb Kop",sans-serif;font-stretch:116%;font-weight:760;letter-spacing:-.02em}
 .nwp .eyebrow,.nwp .hc-k{display:none}
 .nwp .wk-sec>.c,.nwp .nw-faq>.c{max-width:1280px;padding-left:var(--nw-gut);padding-right:40px;box-sizing:border-box}
 @media (max-width:760px){.nwp .wk-sec>.c,.nwp .nw-faq>.c{padding-right:20px}}
@@ -5754,13 +5754,13 @@ body.nwp{font-family:Archivo,system-ui,sans-serif;font-stretch:100%}
 @media (prefers-reduced-motion:reduce){.nw-mod i:after{transition:none}}
 
 /* sitebreed: koppen in Archivo, iets breder; kopbalk met drie aders */
-main h1,main h2{font-family:Archivo,system-ui,sans-serif;font-stretch:108%;letter-spacing:-.02em}
+main h1,main h2{font-family:Archivo,"Archivo Fb Kop",system-ui,sans-serif;font-stretch:108%;letter-spacing:-.02em}
 .hd.h2:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:7px;pointer-events:none;
  background:linear-gradient(var(--nw-fase),var(--nw-fase)) 0 0/100% 2px no-repeat,linear-gradient(var(--nw-nul),var(--nw-nul)) 0 2.5px/100% 2px no-repeat,
  repeating-linear-gradient(90deg,var(--nw-aarde-y) 0 10px,var(--nw-aarde-g) 10px 20px) 0 5px/100% 2px no-repeat}
 @media (max-width:760px){main h1{font-stretch:104%}}
 /* kleine kopjes worden groepenstickers */
-main .eyebrow,main .hc-eb,main .hc-k,main .tb3-eb{display:table!important;align-self:flex-start;width:max-content;max-width:100%;box-sizing:border-box;background:#fff!important;color:#10201a!important;border:1px solid #d9ddd9;border-radius:3px;padding:4px 10px 3px!important;font:600 13.5px/1.3 Archivo,system-ui,sans-serif!important;font-stretch:100%!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+main .eyebrow,main .hc-eb,main .hc-k,main .tb3-eb{display:table!important;align-self:flex-start;width:max-content;max-width:100%;box-sizing:border-box;background:#fff!important;color:#10201a!important;border:1px solid #d9ddd9;border-radius:3px;padding:4px 10px 3px!important;font:600 13.5px/1.3 Archivo,"Archivo Fb",system-ui,sans-serif!important;font-stretch:100%!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 1px 0 rgba(0,0,0,.06)}
 main .eyebrow::before,main .hc-eb::before,main .hc-k::before,main .tb3-eb span{display:none!important}
 
 /* nw1-end */
@@ -5782,7 +5782,7 @@ main .eyebrow::before,main .hc-eb::before,main .hc-k::before,main .tb3-eb span{d
 .f5 .ct2-ok p{margin:0;color:#cfe0d8}
 .f5 .ct2-ok a{color:#ffd36b}
 /* cookiemelding blokkeert de pagina niet meer */
-html.vck-lock,html.vck-lock body{overflow:visible!important;overscroll-behavior:auto}
+html.vck-lock{overflow:visible!important;overscroll-behavior:auto}html.vck-lock body{overflow:visible!important;overflow-x:clip!important;overscroll-behavior:auto}
 html.vck-lock .wa,html.vck-lock .stick{visibility:visible}
 .vck{inset:auto 0 0 0!important;display:block!important;padding:0 12px 12px!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none!important;animation:none!important}
 .vck-in{margin:0 auto 0 0;width:min(420px,100%)!important;padding:16px 18px 14px!important;border-radius:14px!important}
@@ -5790,3 +5790,8 @@ html.vck-lock .wa,html.vck-lock .stick{visibility:visible}
 .vck-t{font-size:16px!important;margin:0 0 4px!important}
 @media (max-width:760px){.vck{padding:0 8px 84px!important}.vck-in{margin:0 auto}}
 /* conv1-end */
+/* spd1: smalle telefoons in zakelijk-modus: header past weer binnen het scherm */
+@media (max-width:420px){.hd.h2 .h2-c{gap:10px}.h2 .h2-c>.vsw{margin-left:0;margin-right:auto}.hd.h2 .h2-r{gap:8px}body.zk .hd.h2 .h2-burger b{display:none}body.zk .hd.h2 .h2-burger{padding:10px 12px}.h2 .h2-c>.vsw .vsw-a{padding:0 9px}}
+@media (max-width:760px){.hc-pg{margin-right:-16px!important;padding-right:16px!important}}
+@media (max-width:760px){.c.tb4{grid-template-columns:minmax(0,1fr)}.ks3-g,.tb3-fx,.tb9-cg,.tb7-ep,.tb6-pr,.tb7-w3,.tbx3-g{margin-right:-16px!important;padding-right:16px!important}}
+/* spd1-end */

@@ -1,7 +1,4 @@
 
-/* v2toggle */
-(function(){try{var q=location.search;if(/[?&]v2\b/.test(q))localStorage.setItem('vasch_v2','1');if(/[?&]v1\b/.test(q))localStorage.removeItem('vasch_v2');if(localStorage.getItem('vasch_v2'))document.documentElement.classList.add('v2')}catch(e){}})();
-/* /v2toggle */
 (function(){var H=document.documentElement,f=function(){H.classList.add('ux');['pointerdown','touchstart','wheel','keydown'].forEach(function(e){removeEventListener(e,f,true)})};['pointerdown','touchstart','wheel','keydown'].forEach(function(e){addEventListener(e,f,{capture:true,passive:true})})})();
 (function(){
   var b=document.body, mb=document.querySelector('.menu-btn');

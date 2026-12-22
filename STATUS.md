@@ -162,3 +162,9 @@ Let op (15 dec): seo_onpage.py/seo_kaart.py NIET opnieuw draaien op de gecommitt
 - Combi-aanbod (batterij + groepenkast + laadpaal via Laadpuntsnel + 3-fase + zonnepanelen) -> offerte met keuze
 - Mobiel: kaartrijen veegbaar, vergelijktabel inklapbaar; hub mobiel 30.041 -> 25.804 px
 - GSC (90 dgn) 6 samengevoegde URL's: 0 klikken, positie 64-84 -> 301 naar hub/rekentool is veilig
+
+## 22 dec 13:33 — LIVE 2.20261222.1333 (commit 7c24bb9) met akkoord Rolf
+- Hele thuisbatterij-vernieuwing live (4 pagina's, menu, configurator, rekentool, EPEX, formulier, cijfers, combi)
+- Extra: formulier boven de vouw op mobiel, formulier in slot rekentool, lege H2 keuzehulp gevuld, Amersfoort-H2 uniek
+- Live gecontroleerd: 9 pagina's 200 + meta, 6 oude URL's 301 goed, 43 menulinks 200, mobiel geen overloop, formulieren aanwezig (niets verstuurd)
+- Terugzetten: zip van commit 9f92d46 (2.20261222.0926)

@@ -263,3 +263,11 @@ Wacht op Rolf: akkoord reviewmail (reviewlink in instellingen), foto's van kluss
 - tools/conv_v1.py: terugbelformulier (naam + telefoon) in beide footers; cookiemelding blokkeert de pagina niet meer (geen waas, scrollen kan). LET OP: conv_v1 werkt vanaf backup _footer_voor_conv1.html; als ds_v1 de footer opnieuw schrijft, eerst die backup verwijderen.
 - Rolf vroeg cookies ook bij 'Weigeren' te plaatsen: niet gedaan (privacywet), eigen teller als alternatief.
 **20:35 LIVE: 2.20261222.2025** (teller, weekrapport, terugbelformulier, cookiemelding niet blokkerend). Check: Bezoekers-pagina werkt, teller-endpoint 200, formulier in footer, mobiel ok. Ontvanger blijft aanvraag@vasch.nl (Rolf). Rolf koos kleine cookiemelding. Herstelpunt: 2000 = c231021.
+
+## 22 dec 21:25 — live 2.20261222.2125 (commit c657729)
+- Snelheid: CSS per pagina (assets/pc/<slug>.css via tools/css_page.py, gem. 114 KB i.p.v. 384 KB); één lettertype-bestand (Archivo, 90→62 KB, Inter/Figtree/Inter Tight wijzen ernaar), preload archivo; fallback-metrics "Archivo Fb"/"Archivo Fb Kop". Lighthouse mobiel lokaal: home 76→95, groepenkast 71→92, kennisbank 92.
+- Controle: computed styles pc vs volledige CSS op 162 pagina's × 2 breedtes: 0 verschillen.
+- Groepenkast samengevoegd (gkm_v1): kosten + zelf-vervangen → /groepenkast-vervangen/#kosten en #zelf-vervangen, 301's werken live.
+- SEO ronde 2: titels kortsluiting, meterkast-eisen, Barneveld. Kennisbank-tellers per filter kloppen (109).
+- Mobiel: horizontaal scrollen opgelost (cookiebanner zette body overflow open; zakelijk-header op 360–390 px; sliders -16px; .c.tb4 minmax).
+- Volgorde na CSS-wijziging: css_build.py → css_page.py → repack.py. Herstelpunt: 2025 = e7f4143.

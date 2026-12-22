@@ -211,3 +211,14 @@ Let op (15 dec): seo_onpage.py/seo_kaart.py NIET opnieuw draaien op de gecommitt
 - Koppen niet meer midden in een woord afgebroken (hyphens:manual)
 - Poster intro-video opnieuw gemaakt (grijs vlak weg)
 - tools/ds_v1.py, backups tools/backup/_footer*_voor_ds1.html
+
+## 22 dec 18:15 — versie 2.20261222.1815 (commit f1c0d59, NIET live, wacht op akkoord)
+Bevat ook ds_v1 (848db4f: subnav, nieuwe footer, home mobiel).
+- Hoofdpagina: tekening met 6 aanklikbare punten (home_v1 + hh.js), op mobiel veegrij 'Van woonhuis tot bedrijfspand', kaart lager.
+- Knoppen 10px ronding overal, kopjes boven titels zonder hoofdletters (ui_v1).
+- Mini-checks via bestaande lijsten: 3-fase, NEN 3140, stopcontacten, verlichting (mc_v1 + mc.js) -> offerte met vraag ingevuld.
+- Offerte mobiel: foto weg, tegels 2 kolommen (of_v1). Voortgangsbalk bestond al.
+- Zakelijk: review-pijlen (waren leeg), werkwijze 2x2 op mobiel (zk_v1).
+- Kopbalk desktop rustiger (hdr_v1). Kennisbank-knop 111 i.p.v. 100 (kbn_v1); zoeken en filters bestonden al.
+Checks: crawl 164/0, seo 162 100%, thuisbatterij 4 100%, qa 0 overflow.
+Herstelpunt live: 2.20261222.1601 = cd925d9.

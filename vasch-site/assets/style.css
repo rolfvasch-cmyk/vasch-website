@@ -5516,9 +5516,11 @@ body.nwp{font-family:Archivo,system-ui,sans-serif;font-stretch:100%}
  background:linear-gradient(var(--nw-fase),var(--nw-fase)) 0 0/3px 100% no-repeat,linear-gradient(var(--nw-nul),var(--nw-nul)) 5px 0/3px 100% no-repeat,
  repeating-linear-gradient(180deg,var(--nw-aarde-y) 0 9px,var(--nw-aarde-g) 9px 18px) 10px 0/3px 100% no-repeat}
 .nw-dark:before{--nw-fase:#a8693f;--nw-nul:#4d8fdc}
-/* aftakking naar elke kop: een ader en een klemmetje */
-.nw h2:before{content:"";position:absolute;top:.5em;right:calc(100% + 14px);width:calc(var(--nw-gut) - var(--nw-wx) - 26px);height:3px;background:var(--nw-fase)}
-.nw h2:after{content:"";position:absolute;top:calc(.5em - 4px);right:calc(100% + 6px);width:11px;height:11px;border-radius:2px;background:var(--nw-geel)}
+/* kabel alleen in het eerste stuk (Rolf 22 dec 19:25) */
+.nw-s:not(.nw-hero):before{display:none}
+/* aftakking naar elke kop: uit (geen kabel meer naast de koppen) */
+.nw h2:before{display:none;content:"";position:absolute;top:.5em;right:calc(100% + 14px);width:calc(var(--nw-gut) - var(--nw-wx) - 26px);height:3px;background:var(--nw-fase)}
+.nw h2:after{display:none;content:"";position:absolute;top:calc(.5em - 4px);right:calc(100% + 6px);width:11px;height:11px;border-radius:2px;background:var(--nw-geel)}
 .nw-dark h2:before{background:#a8693f}
 
 .nw-lbl{display:inline-block;background:#fff;color:var(--nw-ink);border:1px solid #d9ddd9;border-radius:3px;padding:4px 10px 3px;font:600 13.5px/1.3 Archivo,sans-serif;font-stretch:100%;letter-spacing:0;box-shadow:0 1px 0 rgba(0,0,0,.06)}
@@ -5726,6 +5728,7 @@ body.nwp{font-family:Archivo,system-ui,sans-serif;font-stretch:100%}
  .nw-quote-g{gap:36px}
  .nw-end{padding:80px 0}
 }
+@media (max-width:760px){.nw-s:not(.nw-hero) .nw-c,.nwp .wk-sec>.c,.nwp .nw-faq>.c{padding-left:20px}}
 @media (prefers-reduced-motion:reduce){.nw-mod i:after{transition:none}}
 
 /* sitebreed: koppen in Archivo, iets breder; kopbalk met drie aders */

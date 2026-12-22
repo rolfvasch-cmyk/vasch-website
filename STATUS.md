@@ -230,3 +230,8 @@ Rolf: 'Dit is al beter inderdaad' over proefontwerp. Doorgezet (tools/nw_v1.py, 
 - Bevat ook 1815 (8 punten) en ds_v1. Checks: crawl 164/0, seo 162 100%.
 Volgende fase: subpagina's (kabel bij koppen, meer eigen foto's, minder kaartjes), footer.
 **19:25 LIVE: 2.20261222.1850 (zip uit 5968eb6).** Livecheck: 15 pagina's 200, min-css + Archivo geladen, hoofdpagina nieuwe stijl, tekening klikbaar, mini-checks werken, offerte mobiel (stap 2, vraag ingevuld, niet verstuurd), geen JS-fouten, niets breder dan scherm. Herstelpunt: 1601 = cd925d9.
+
+## 22 dec 19:30 — versie (sn_v1 + kabel alleen hero), NIET live, wacht op akkoord
+- Subnavigatie (Overzicht/Keuzehulp/... en Keukens-balk) verwijderd op 9 pagina's (tools/sn_v1.py, backups *_voor_sn1.html).
+- Kabel van drie aders alleen nog in het eerste stuk van de hoofdpagina; geen aftakkingen naast koppen.
+Herstelpunt live: 1850 = 5968eb6.

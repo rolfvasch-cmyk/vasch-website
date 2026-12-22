@@ -190,3 +190,15 @@ Let op (15 dec): seo_onpage.py/seo_kaart.py NIET opnieuw draaien op de gecommitt
 - Bovenkant keukenpagina: 8 pulserende, aanklikbare punten op de tekening; kaartje loopt vanzelf rond; "Zet in mijn keukenklus" zet het onderdeel aan in de planner (tools/kk_v2.py)
 - Live gecontroleerd: 10 pagina's 200 + meta, menu, formulieren aanwezig (niets verstuurd), mobiel geen overloop
 - Terugzetten: zip van commit 3ff586a (2.20261222.1400)
+
+## 22 dec 16:30 — verbeterronde (nog NIET live, wacht op akkoord)
+- Reviews: overal Van Asch 5,0 uit 12 met echte Van Asch-reviews; Laadpuntsnel 4,9/77 als tweede regel (tools/rv_v1.py)
+- Groepenkast vervangen: klikbare meterkast met advies (tools/gk_v1.py, assets/gk.js); class gkc (gk bestond al)
+- Keuken-check -> knop naar klikbare keuken met onderdelen aangevinkt; tegelwerk; planning 3 weken (tools/kc_v1.py)
+- Snelheid: style.min.css (PurgeCSS + csso zonder herstructureren, 96 -> 72 KB gzip), plugin laadt min als die bestaat (tools/css_build.py VOOR repack draaien!); klein wit logo webp
+- Mobiel: lange uitleg ingeklapt met Lees verder; vragenlijsten > 8 eerst 6 vragen; kookeiland-kaarten veegrij (tools/mob_v1.py)
+- FAQ-schema: 24 vragen van samengevoegde keukenpagina's terug (tools/faq_v1.py)
+- Meten: generate_lead met bron/dienst/pagina, click_offerte (site.js, offerte.js)
+- WordPress: 10 oude pagina's naar prullenbak (al gedaan, 301's gecontroleerd)
+- QR-code reviewlink: /tmp/cv/QR-Google-review-Van-Asch.png (naar Rolf gestuurd)
+- Gezien: Google Ads-campagne 'Storing in uw meterkast?' beperkt (betaalmethode, onbetaalde factuur, belextensie afgekeurd); GBP Thuisaccusnel 'Dubbele vermelding'

@@ -86,3 +86,5 @@ _13 dec: thuisbatterij teruggebracht naar 9 pagina's; samengevoegde pagina's wor
 - 22 dec (na live 1333): https://vasch.nl/thuisbatterij-terugverdientijd-berekenen/ en https://vasch.nl/thuisbatterij-keuzehulp/ ook aanvragen
 
 - 22 dec (keukens live 1507): keuken-voorbereiden, kookeiland-aansluiten, inductiekookplaat-aansluiten, keuken-voorbereiden-amersfoort, keuken-check aanvragen
+
+- 22 dec (na verbeterronde): /contact/ opnieuw aanvragen (Google toont nog oud 085-nummer in de snippet), /groepenkast-vervangen/

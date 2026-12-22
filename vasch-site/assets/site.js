@@ -139,7 +139,7 @@
   e.preventDefault();var ok=true,err=f.querySelector('.of-err');
   f.querySelectorAll('[required]').forEach(function(i){if(i.closest('[hidden]')&&i.closest('[hidden]')!==f)return;var v=i.value.trim(),g=!!v;if(i.type==='email')g=/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v);i.classList.toggle('bad',!g);if(!g)ok=false});
   if(!ok){err.textContent='Vul de gemarkeerde velden in.';return}
-  function done(){if(window.gtag)gtag('event','generate_lead',{form_name:(f.formulier&&f.formulier.value)||'formulier'});if(window.vaschConv)vaschConv('generate_lead');f.innerHTML='<div class="ct2-ok"><h3>Bedankt, wij hebben het ontvangen</h3><p>Wij nemen meestal binnen 1 werkdag contact met u op. Bij een storing: bel <a href="tel:+31332022455">033 202 24 55</a>.</p></div>'}
+  function done(){if(window.gtag)gtag('event','generate_lead',{form_name:(f.formulier&&f.formulier.value)||'formulier',pagina:location.pathname});if(window.vaschConv)vaschConv('generate_lead');f.innerHTML='<div class="ct2-ok"><h3>Bedankt, wij hebben het ontvangen</h3><p>Wij nemen meestal binnen 1 werkdag contact met u op. Bij een storing: bel <a href="tel:+31332022455">033 202 24 55</a>.</p></div>'}
   if(f.website&&f.website.value||!f.dataset.endpoint){done();return}
   fetch(f.dataset.endpoint,{method:'POST',body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;done()}).catch(function(){err.textContent='Versturen lukte niet. Bel ons op 033 202 24 55.'});
 })})})();
@@ -220,7 +220,7 @@ t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);u
 
 /* Meten: klikken op bellen en WhatsApp (alleen zichtbaar na toestemming voor statistieken) */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.gtag)return;var h=a.getAttribute('href')||'';
-var k=h.indexOf('tel:')===0?'click_tel':/wa\.me|whatsapp/i.test(h)?'click_whatsapp':'';if(k){gtag('event',k,{link_url:h});if(window.vaschConv)vaschConv(k)}},true);
+var k=h.indexOf('tel:')===0?'click_tel':/wa\.me|whatsapp/i.test(h)?'click_whatsapp':/\/offerte\//.test(h)?'click_offerte':'';if(k){gtag('event',k,{link_url:h,pagina:location.pathname});if(window.vaschConv)vaschConv(k)}},true);
 /* Footer: nu geopend of gesloten (Amsterdamse tijd) */
 (function(){var el=document.querySelector('.f4-now');if(!el)return;try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var m=(+o.hour%24)*60+(+o.minute),open=m>=480&&m<1320;el.classList.toggle('open',open);el.querySelector('b').textContent=open?'Nu geopend':'Nu gesloten, storingen 24/7';el.hidden=false}catch(e){}})();
 
@@ -329,3 +329,25 @@ var io=new IntersectionObserver(function(x){x.forEach(function(en){if(en.isInter
 /* vsw */
 (function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.vsw-a');if(!a)return;try{localStorage.setItem('vside',a.dataset.side)}catch(x){}});if(document.body.classList.contains('zk')&&document.body.getAttribute('data-side')==='mix'){var pf=document.querySelector('.pj-f[data-f="Zakelijk"]');if(pf)setTimeout(function(){pf.click()},0)}})();
 /* /vsw */
+
+/* Mobiel: lange uitleg inklappen met 'Lees verder' (22 dec) */
+(function(){
+  if(!window.matchMedia||!matchMedia('(max-width:760px)').matches||/privacy|voorwaarden|cookie/.test(location.pathname))return;
+  var L=[].slice.call(document.querySelectorAll('article.lf-a')).filter(function(a){return !a.closest('details')});
+  function open(a){if(!a.classList.contains('fold'))return;a.classList.remove('fold');var b=a.nextElementSibling;if(b&&b.classList.contains('fold-b'))b.remove()}
+  L.forEach(function(a){if(a.scrollHeight<1100)return;a.classList.add('fold');var b=document.createElement('button');b.type='button';b.className='fold-b';b.textContent='Lees verder';
+    b.addEventListener('click',function(){open(a);if(window.gtag)gtag('event','lees_verder',{pagina:location.pathname})});a.parentNode.insertBefore(b,a.nextSibling)});
+  function hash(){var h=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(h){var a=h.closest&&h.closest('article.fold');if(a){open(a);setTimeout(function(){h.scrollIntoView()},30)}}}
+  window.addEventListener('hashchange',hash);hash();
+  document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href^="#"]');if(!l)return;var t=document.getElementById(decodeURIComponent(l.getAttribute('href').slice(1)));if(t){var a=t.closest('article.fold');if(a)open(a)}},true);
+})();
+
+/* Lange vragenlijsten: eerst 6 vragen, dan 'Toon alle vragen' (22 dec) */
+(function(){
+  var seen=[];document.querySelectorAll('details').forEach(function(d){var p=d.parentElement;if(seen.indexOf(p)<0)seen.push(p)});
+  seen.forEach(function(p){var D=[].slice.call(p.children).filter(function(c){return c.tagName==='DETAILS'});if(D.length<9||p.closest('.tb5-mb'))return;
+    D.slice(6).forEach(function(d){d.classList.add('fq-x')});p.classList.add('fq-c');
+    var b=document.createElement('button');b.type='button';b.className='fq-b';b.textContent='Toon alle '+D.length+' vragen';
+    b.addEventListener('click',function(){p.classList.remove('fq-c');b.remove()});D[D.length-1].after(b);
+    if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&p.contains(t))p.classList.remove('fq-c')}});
+})();

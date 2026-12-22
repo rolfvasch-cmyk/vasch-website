@@ -125,12 +125,14 @@
     if(w.indexOf('water')>-1)li(W,'Water en afvoer voor spoelbak'+(a.indexOf('vaat')>-1?', vaatwasser':'')+(a.indexOf('quooker')>-1?' en kokendwaterkraan':''));
     if(c!=='g')li(W,'Groepenkast uitbreiden of vervangen');
     if(w.indexOf('stuc')>-1)li(W,'Stucwerk: wanden strak na het hakwerk');
+    if(w.indexOf('tegel')>-1)li(W,'Tegelwerk: achterwand of vloer, na het stucwerk');
     if(w.indexOf('schilder')>-1)li(W,'Schilderwerk, klaar voor de montage');
     var v=root.querySelector('input[name=lever]').value, P=document.getElementById('kcplan'), PL=document.getElementById('kcpl'); PL.innerHTML='';
     if(v){
-      var Ld=new Date(v+'T12:00:00'), s=add(Ld,-14); s=add(s,-((s.getDay()+6)%7));var rows=[[s,'Start: '+(w.indexOf('slopen')>-1?'sloop, ':'')+'uitzetten, elektra en water']];
-      if(w.indexOf('stuc')>-1)rows.push([add(s,3),'Stucwerk'],[add(s,4),'Droogtijd stucwerk']);
-      if(w.indexOf('schilder')>-1)rows.push([wd(add(Ld,-4)),'Schilderwerk en afmonteren']);
+      var Ld=new Date(v+'T12:00:00'), s=add(Ld,-21); s=add(s,-((s.getDay()+6)%7));var rows=[[s,'Start: '+(w.indexOf('slopen')>-1?'sloop, ':'')+'uitzetten, elektra en water']];
+      if(w.indexOf('stuc')>-1)rows.push([add(s,7),'Stucwerk, daarna droogtijd']);
+      if(w.indexOf('tegel')>-1)rows.push([wd(add(Ld,-7)),'Tegelwerk']);
+      if(w.indexOf('schilder')>-1)rows.push([wd(add(Ld,-3)),'Schilderwerk en afmonteren']);
       rows.push([Ld,'Uw keuken wordt geleverd']);
       rows.forEach(function(x){var e=document.createElement('li');e.innerHTML='<b></b><span></span>';e.firstChild.textContent=fmt(x[0]);e.lastChild.textContent=x[1];PL.appendChild(e)});
       if((s-new Date())/864e5<7){var x=document.createElement('li');x.className='kq-warn';x.textContent='Dat is kort dag. Bel ons direct, dan kijken wij wat er nog kan.';PL.appendChild(x)}
@@ -139,13 +141,16 @@
     var KO={ja:'keuken besteld',bijna:'kiest binnenkort',orient:'orienteert nog'}, TE={ja:'installatietekening is er',plat:'alleen een ontwerp',nee:'nog geen tekening'};
     function nm(k,x){var i=root.querySelector('input[name='+k+'][value="'+x+'"]'),b=i&&i.parentNode.querySelector('b');return b?b.textContent.toLowerCase():x}
     var u=(window.VB||'')+'/offerte/?dienst=keuken&bron=keuken-check&uitslag='+encodeURIComponent(n+' eigen groepen: '+a.map(function(x){return nm('app',x)}).join(', ')+(w.length?'; werk: '+w.map(function(x){return nm('werk',x)}).join(', '):'')+(A.koop?'; '+KO[A.koop]:'')+(A.tek?'; '+TE[A.tek]:'')+(v?'; levering '+new Date(v+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}):''));
-    var WM={slopen:'slopen',elektra:'elektra',water:'water',plek:'water',stuc:'stucwerk',schilder:'schilderwerk'},kw=[];
+    var WM={slopen:'slopen',elektra:'elektra',water:'water',plek:'water',stuc:'stucwerk',tegel:'tegelwerk',schilder:'schilderwerk'},kw=[];
     w.forEach(function(x){var m=WM[x];if(m&&kw.indexOf(m)<0)kw.push(m)});
     if(kw.length)u+='&kk_werk='+kw.join(',');
     if(A.tek)u+='&kk_schema='+(A.tek==='ja'?'ja':'nog-niet');
     if(A.kook)u+='&kk_kook='+({elek:'elektrisch',gas:'gas',nieuw:'nieuw'}[A.kook]||'');
     if(v)u+='&leverdatum='+encodeURIComponent(new Date(v+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}));
     document.getElementById('kccta').href=u;
+    var KP={combi:'oven',eiland:'eiland',inductie:'inductie',kap:'kap',koel:'wcd',licht:'licht',oven:'oven',quooker:'quooker',vaat:'vaat',slopen:'slopen',water:'water',plek:'water',stuc:'stuc',tegel:'tegel',schilder:'verf'},kk=[];
+    a.concat(w).forEach(function(x){var m=KP[x];if(m&&kk.indexOf(m)<0)kk.push(m)});if(n>4&&kk.indexOf('meterkast')<0)kk.push('meterkast');
+    var kp=document.getElementById('kckp');if(kp)kp.href=(window.VB||'')+'/keuken-voorbereiden/?klus='+kk.join(',')+'#samenstellen';
     var h=res.querySelector('.kc-n'); h&&h.setAttribute('tabindex','-1'); h&&h.focus({preventScroll:true});
   }
   if(location.hash==='#start')start();

@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261222.1507
+ * Version: 2.20261222.1601
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', 'a689ee05');
+define('VASCH_VER', 'e7a5a83a');
 
 /* www.vasch.nl -> vasch.nl (301), zodat Google één versie van de site ziet */
 add_action('init', function () {
@@ -441,7 +441,7 @@ window.vaschConv=function(k){var V=window.VADS;if(!V||!V.id||!V[k]||!window.gtag
 add_action('wp_enqueue_scripts', function () {
     if (!$GLOBALS['vasch_page']) return;
     $T = vasch_assets();
-    wp_enqueue_style('vasch', $T . '/style.css', [], VASCH_VER);
+    wp_enqueue_style('vasch', $T . (file_exists(__DIR__ . '/assets/style.min.css') ? '/style.min.css' : '/style.css'), [], VASCH_VER);
     wp_add_inline_style('vasch', 'body.admin-bar .hd.h2{top:32px}@media(max-width:782px){body.admin-bar .hd.h2{top:46px}}.wp-tekst{max-width:760px}.wp-tekst h1{margin:56px 0 24px}.wp-tekst h2{margin-top:36px}.wp-tekst p,.wp-tekst li{line-height:1.7}');
     wp_enqueue_script('vasch-site', $T . '/site.js', [], VASCH_VER, ['strategy' => 'defer', 'in_footer' => false]);
     foreach ((array)($GLOBALS['vasch_page']['scripts'] ?? []) as $js) {

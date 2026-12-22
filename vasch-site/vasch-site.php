@@ -778,7 +778,7 @@ function vasch_mail_defaults() {
         'zakelijk_t' => 'Heeft u extra informatie?', 'zakelijk' => 'Een plattegrond, foto\'s van de verdeelkast of een eerder inspectierapport helpen ons om snel een passend voorstel te maken.',
         'storing_t' => 'Is het spoed?', 'storing' => 'Bel ons direct, ook \'s avonds en in het weekend. Foto\'s van de meterkast helpen ons de oorzaak sneller te vinden.',
         'algemeen_doc' => '', 'thuisbatterij_doc' => '', 'keuken_doc' => '', 'zakelijk_doc' => '', 'storing_doc' => '',
-        'reviews' => '1', 'reviews_score' => '4,9', 'reviews_tekst' => 'Gemiddeld uit 77 Google-reviews van onze klanten (via ons zusterbedrijf Laadpuntsnel)', 'reviews_link' => 'https://share.google/sDWwsvbrtWpIWtB0k',
+        'reviews' => '1', 'reviews_score' => '5,0', 'reviews_tekst' => 'Gemiddeld uit 12 Google-reviews van onze klanten', 'reviews_link' => 'https://g.page/r/CUSOZhNLhjOJEBE',
         'groet' => 'Met vriendelijke groet,', 'naam' => 'Namens het team van Van Asch Elektrotechniek', 'functie' => '',
         'av' => '1', 'brochure_bijlage' => '1', 'fotos' => '1',
         'herinnering_aan' => '1', 'herinnering_dagen' => '3', 'herinnering_onderwerp' => 'Heeft u nog vragen over uw offerte? ({nummer})',
@@ -786,7 +786,7 @@ function vasch_mail_defaults() {
         'herinnering_tekst' => "Een paar dagen geleden stuurden wij u onze offerte ({dienst}). Wij horen graag of alles duidelijk is.
 
 Heeft u nog vragen, wilt u iets aanpassen of eerst even overleggen? Bel of app ons gerust, dan denken wij met u mee. Bent u akkoord, dan kunt u gewoon op deze mail reageren.",
-        'review_aan' => '1', 'review_dagen' => '1', 'review_url' => '', 'review_onderwerp' => 'Hoe tevreden bent u over ons werk?',
+        'review_aan' => '1', 'review_dagen' => '1', 'review_url' => 'https://g.page/r/CUSOZhNLhjOJEBE/review', 'review_onderwerp' => 'Hoe tevreden bent u over ons werk?',
         'review_kop' => 'Bedankt voor uw vertrouwen, {voornaam}!',
         'review_tekst' => "Onlangs hebben wij de klus bij u afgerond ({dienst}). Wij hopen dat u net zo tevreden bent als wij.
 

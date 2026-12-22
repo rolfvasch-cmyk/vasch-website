@@ -249,3 +249,10 @@ Plan: Claude Doc 'Plan: hoger in Google zonder ads en backlinks'. Search Console
 Wacht op Rolf: akkoord reviewmail (reviewlink in instellingen), foto's van klussen voor projectpagina's en Maps-posts.
 **20:10 LIVE: 2.20261222.2000** (plan vindbaarheid). Livecheck 10 pagina's 200, nieuwe titels en datum zichtbaar, mobiel ok. Reviewmail: review_url stond al ingevuld (EBM-variant, zelfde bedrijf in Maps), nu https://g.page/r/CUSOZhNLhjOJEBE/review; review_aan = aan, 1 dag na status Opgeleverd. Herstelpunt: 1933 = 86a5921.
 - 20:05 bevestigingsmail: reviewblok nu 5,0 uit 12 Google-reviews Van Asch, link g.page Van Asch (instelling + standaardwaarde in plugin).
+
+## 22 dec 20:25 — feiten (Rolf: 'sturen op feiten, 0 aanvragen')
+- GA4 vasch.nl (p566364597), 24 nov-21 dec: 88 sessies, 49 gebruikers (alleen cookie-accepteerders), Organic 58, Direct 29. Landingspagina / 52. form_start 8, generate_lead 2, click_tel 3. Belangrijke gebeurtenissen: 0 (generate_lead/click_tel/click_whatsapp niet als key event gemarkeerd).
+- GSC 28 dgn: 64 klikken, 19,5K vertoningen; thuisbatterij-woorden plek 60-90.
+- GBP jul-dec: 2.601 profielweergaven, 331 interacties, 13 telefoongesprekken via profiel; zoektermen: 'van asch' 152, 'elektricien amersfoort' 121, 'elektrotechniek' 41.
+- GBP 20:15: servicegebied van NL/NH/ZH/Gelderland/Amsterdam naar 12 plaatsen rond Amersfoort (in behandeling). Naamwijziging (zonder zoekwoorden) stond al 'in behandeling', Google vraagt contact met support.
+- Ander profielen in hetzelfde GBP-account: 033laadpalen.nl, Prestige Elektrotechniek, Thuisaccusnel (dubbel), Laadpuntsnel.

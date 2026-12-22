@@ -310,6 +310,8 @@ def kcl():
     return n
 
 if __name__ == '__main__':
+    if 'dd2--tb4' in rd(os.path.join(C, '_header.html')):
+        print('menu/kcl: overgenomen door tb_4paginas.py'); kcl = lambda: 0; menu = lambda: []
     print('kcl', kcl())
     print('hub', hub())
     print('menu', menu())

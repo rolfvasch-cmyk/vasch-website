@@ -5876,3 +5876,16 @@ html.stk-off .stick{transform:translateY(110%)}
 @media (max-width:900px){.rv2-c{flex-basis:84%}}
 @media (max-width:760px){.rv2-top{margin-bottom:22px}.rv2-sum{width:100%;box-sizing:border-box}.rv2-c p{font-size:17px}.rv2-br{margin-top:44px;flex-direction:column;align-items:stretch;gap:12px;padding:18px 0}.rv2-brl{padding:0 20px;box-shadow:none}.rv2-mq b{font-size:20px}.rv2-mq ul{gap:36px;padding-right:36px}}
 /* rv2-end */
+/* home9 */
+.nw-chks{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.nw-chks span{margin-right:6px;font-size:14px;font-weight:650;color:#b9cbc3}
+.nw-chks a{display:inline-flex;align-items:center;height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:#fff;font-size:14.5px;font-weight:600;text-decoration:none;transition:background .15s,border-color .15s}
+.nw-chks a:hover{background:rgba(255,255,255,.08);border-color:var(--nw-geel)}
+@media (max-width:560px){.nw-chks span{flex-basis:100%}}
+/* home9-end */
+/* dpk */
+@media (max-width:980px){.lf-toc--dp{display:none}}
+/* dpk-end */
+/* ft6: footer op mobiel een klein beetje korter (Rolf 23 dec) */
+@media (max-width:760px){.f5-wk .f5-am,.f5-wk .f5-land{display:none!important}}
+/* ft6-end */

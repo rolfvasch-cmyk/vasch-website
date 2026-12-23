@@ -21,10 +21,11 @@ h = re.sub(r'\s*<li><b>Vaste prijs vooraf</b>[^<]*</li>', '', h)
 FOTO = {'groepenkast-vervangen': 'groepenkast-schneider-20', 'elektrotechnische-installaties': 'renovatie-wand',
         'keuken-voorbereiden': 'keuken-donker', 'thuisbatterij': 'thuisbatterij-sigenergy-1',
         'bedrijfsinstallaties': 'verdeelkast-bedrijf', 'storingen': 'groepenkast-oud-stoppen'}
+ALT = {'groepenkast-schneider-20': 'Nieuwe groepenkast met twintig groepen', 'renovatie-wand': 'Nieuwe bedrading in een muur tijdens een renovatie', 'keuken-donker': 'Keuken met kookeiland en verlichting, elektra door Van Asch', 'thuisbatterij-sigenergy-1': 'Sigenergy-thuisbatterij geplaatst door Van Asch', 'verdeelkast-bedrijf': 'Verdeelkast in een bedrijfspand', 'groepenkast-oud-stoppen': 'Oude meterkast met stoppen bij een storing'}
 if 'nw-tek--foto' not in h:
     h = h.replace('<div class="nw-tek-g nw-tek-g--l">', '<div class="nw-tek-g nw-tek-g--l nw-tek--foto">')
     for slug, f in FOTO.items():
-        h = h.replace(f'<li><a href="{{{{U}}}}/{slug}/"><b>', f'<li><a href="{{{{U}}}}/{slug}/"><img src="{{{{T}}}}/img/p/{f}.webp" alt="" width="900" height="1200" loading="lazy" decoding="async"><b>', 1)
+        h = h.replace(f'<li><a href="{{{{U}}}}/{slug}/"><b>', f'<li><a href="{{{{U}}}}/{slug}/"><img src="{{{{T}}}}/img/p/{f}.webp" alt="{ALT[f]}" width="900" height="1200" loading="lazy" decoding="async"><b>', 1)
 open(p, 'w', encoding='utf-8').write(h)
 M = os.path.join(S, 'content', 'manifest.json'); m = json.load(open(M, encoding='utf-8'))
 cls = m['']['bodycls'].split()

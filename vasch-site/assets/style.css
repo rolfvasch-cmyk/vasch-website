@@ -6004,4 +6004,5 @@ body.excl .h2-tel .ic,body.excl .h2-tel svg{stroke:#fff;color:#fff}
 @media (min-width:761px){body.excl .nw-hero .nw-c,body.excl .nw-hero-g,body.excl .nw-hero-t{position:static}body.excl .nw-hero-t{position:relative;z-index:2}}
 body.excl .nw-more{white-space:nowrap}
 @media (min-width:761px) and (max-width:1100px){body.excl .nw-proof{grid-template-columns:1fr;gap:0;margin-top:-80px}body.excl .nw-proof li{padding:10px 0;border-bottom:1px solid var(--x-l)}body.excl .nw-hero-t{padding-bottom:110px}}
+body.excl main h2,body.excl main .x-sec h2,body.excl main .wk-sec h2{font-weight:560!important;font-stretch:106%!important;letter-spacing:-.03em!important;line-height:1.04!important}
 /* excl-end */

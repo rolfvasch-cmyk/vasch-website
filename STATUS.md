@@ -298,3 +298,6 @@ Wacht op Rolf: akkoord reviewmail (reviewlink in instellingen), foto's van kluss
 ## Live 23 dec 23:04 — versie 2.20261223.2304 (commit c7a3a31)
 - Home: busfoto Van Asch (team-bus-2) met wolkje "Onderweg naar jouw nieuwe project" (route-animatie), kop "Echte vakmensen. Gewoon uit Amersfoort."
 - Oude busfoto (Laadpuntsnel-truien) vervangen op thuisbatterij (team-kabel) en zakelijk (team-kabel-2).
+
+## Live 23 dec 23:11 — versie 2.20261223.2311 (commit d194ec9)
+- Footer werkgebied: zin "Woningen en bedrijven in Amersfoort en heel Midden-Nederland", link "Alle plaatsen in Midden-Nederland" (/werkgebied/), regel "Heel Nederland" voor bedrijven, VvE's en grotere projecten (ook op mobiel).

@@ -294,3 +294,7 @@ Wacht op Rolf: akkoord reviewmail (reviewlink in instellingen), foto's van kluss
 - Nieuwe foto's: team-kabel (over ons), team-kabel-2 (bedrijfsinstallaties), installatie-bedrijfshal (elektrotechnische-installaties).
 - Zakelijk mobiel: menuknop past weer (vsw alleen icoon).
 - Herstelpunt: vorige live versie = commit 34c165e (0827).
+
+## Live 23 dec 23:04 — versie 2.20261223.2304 (commit c7a3a31)
+- Home: busfoto Van Asch (team-bus-2) met wolkje "Onderweg naar jouw nieuwe project" (route-animatie), kop "Echte vakmensen. Gewoon uit Amersfoort."
+- Oude busfoto (Laadpuntsnel-truien) vervangen op thuisbatterij (team-kabel) en zakelijk (team-kabel-2).

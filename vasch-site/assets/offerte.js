@@ -24,6 +24,7 @@
     bar.style.width=(n/4*100)+'%'; stl.textContent='Stap '+n+' van 4: '+titles[n-1];
     prev.hidden=n===1; next.hidden=n===4; send.hidden=n!==4; err.textContent='';
     if(n===4)summary();
+    bewaar&&setTimeout(bewaar,0);
     var top=f.getBoundingClientRect().top+scrollY-110; if(scrollY>top+10)scrollTo({top:top,behavior:'smooth'});
     var lg=steps[n-1].querySelector('legend'); if(lg){lg.tabIndex=-1;lg.focus({preventScroll:true})}
   }
@@ -41,7 +42,9 @@
       if(i.name==='postcode')good=/^[1-9]\d{3}\s?[A-Za-z]{2}$/.test(v);
       bad(i.type==='checkbox'?i.closest('.of-ok'):i,!good); if(!good)ok=false;
     });
-    if(!ok)err.textContent=n===4?'Vink het akkoord aan om te versturen.':'Vul de gemarkeerde velden in.';
+    if(n===3){var em=f.email,tl=f.telefoon,ev=em.value.trim(),tv=tl.value.trim(),eg=/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(ev),tg=tv.replace(/\D/g,'').length>=10;
+      if(!eg&&!tg){ok=false;bad(em,!!ev||!tv);bad(tl,!!tv||!ev);if(!ev&&!tv){bad(em,true);bad(tl,true)}}else{bad(em,!!ev&&!eg);bad(tl,!!tv&&!tg);if((ev&&!eg)||(tv&&!tg))ok=false}}
+    if(!ok)err.textContent=n===3&&!f.naam.classList.contains('bad')?'Vul een geldig telefoonnummer of e-mailadres in.':'Vul de gemarkeerde velden in.';
     var fl=f.querySelector('.bad'); if(!ok&&fl&&fl.scrollIntoView)fl.scrollIntoView({block:'center',behavior:'smooth'});
     return ok;
   }
@@ -97,11 +100,18 @@
   }
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
+  /* onthouden: antwoorden 7 dagen op dit apparaat bewaren */
+  var MK='vasch_of';
+  function bewaar(){try{var o={t:Date.now(),v:{}};f.querySelectorAll('input,select,textarea').forEach(function(i){if(!i.name||i.type==='file'||i.type==='hidden'||/^(website)$/.test(i.name))return;if(i.type==='radio'||i.type==='checkbox'){if(i.checked)(o.v[i.name]=o.v[i.name]||[]).push(i.value)}else if(i.value)o.v[i.name]=[i.value]});o.s=cur;localStorage.setItem(MK,JSON.stringify(o))}catch(e){}}
+  function herstel(){try{var o=JSON.parse(localStorage.getItem(MK)||'null');if(!o||Date.now()-o.t>6048e5){localStorage.removeItem(MK);return 0}
+    Object.keys(o.v).forEach(function(k){f.querySelectorAll('[name="'+k.replace(/"/g,'')+'"]').forEach(function(i){if(i.type==='file'||i.type==='hidden')return;if(i.type==='radio'||i.type==='checkbox')i.checked=o.v[k].indexOf(i.value)>-1;else if(!i.value)i.value=o.v[k][0]})});return o.s||1}catch(e){return 0}}
+  f.addEventListener('input',bewaar);f.addEventListener('change',bewaar);
   /* versturen */
   f.addEventListener('submit',function(e){
     e.preventDefault();
     if(!valid(4))return;
     function done(){
+      try{localStorage.removeItem(MK)}catch(e){}
       if(window.vaschTel)vaschTel('aanvraag_offerte');
       if(window.gtag)gtag('event','generate_lead',{form_name:'Offerte',bron:((document.getElementById('ofbron')||{}).value||'direct'),dienst:((document.querySelector('input[name=dienst]:checked')||{}).value||'')});if(window.vaschConv)vaschConv('generate_lead');
       try{sessionStorage.setItem('vasch_naam',f.naam.value||'');sessionStorage.setItem('vasch_dienst',dienst()||'');var ovi=f.querySelector('[name=overzicht]');sessionStorage.setItem('vasch_ov',ovi?ovi.value:'');var nf=0;f.querySelectorAll('input[type=file]').forEach(function(x){nf+=x.files?x.files.length:0});sessionStorage.setItem('vasch_fotos',String(nf))}catch(e){}
@@ -153,7 +163,8 @@
   if(q.get('bron'))document.getElementById('ofbron').value=q.get('bron'); if(q.get('uitslag'))document.getElementById('ofuitslag').value=q.get('uitslag');
   if(q.get('vraag')){var ta=f.querySelector('textarea[name=omschrijving]');if(ta)ta.value='Mijn vraag: '+q.get('vraag')}
   var r=pre&&f.querySelector('input[name=dienst][value="'+pre+'"]');
-  if(r){r.checked=true;apply();show(2)}else{apply();show(1)}
+  var hs=(!pre&&!q.get('bron'))?herstel():0;
+  if(r){r.checked=true;apply();show(2)}else if(hs&&dienst()){apply();show(Math.min(hs,3));var nb=document.createElement('p');nb.className='of-terug';nb.innerHTML='Welkom terug, uw eerdere antwoorden staan er nog. <button type="button">Opnieuw beginnen</button>';nb.querySelector('button').onclick=function(){try{localStorage.removeItem(MK)}catch(e){}f.reset();nb.remove();apply();show(1)};f.insertBefore(nb,document.getElementById('ofstl'))}else{apply();show(1)}
   /* antwoorden uit een check overnemen, bijv. ?kk_werk=slopen,elektra&fase=3 */
   q.forEach(function(v,k){if(!v||/^(dienst|bron|uitslag|vraag|type|start|formulier|website|akkoord)$/.test(k))return;
     var els=[].slice.call(f.querySelectorAll('[name="'+k.replace(/"/g,'')+'"]:not(:disabled)'));if(!els.length)return;

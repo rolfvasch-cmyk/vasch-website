@@ -378,3 +378,8 @@ var io=new IntersectionObserver(function(x){x.forEach(function(en){if(en.isInter
     for(var i=6;i<a.length;i++)a[i].classList.add('chip-x');w.classList.add('chips-c');
     var b=document.createElement('button');b.type='button';b.className='chips-b';b.textContent='Toon alle '+a.length;b.addEventListener('click',function(){w.classList.remove('chips-c');b.remove()});w.appendChild(b)});
 })();
+/* ux2 */
+(function(){var B=document.querySelector('.stick');if(!B||!('IntersectionObserver' in window))return;
+var c=document.querySelector('main .nw-act,main .x-act,main .tb3-act,main .hc-act');if(!c)return;var H=document.documentElement;
+new IntersectionObserver(function(e){H.classList.toggle('stk-off',e[0].isIntersecting)}).observe(c)})();
+/* ux2-end */

@@ -19,9 +19,9 @@ h = h.replace('Eigen monteurs, een vaste prijs vooraf en dag en nacht bereikbaar
 h = re.sub(r'\s*<li><b>Vaste prijs vooraf</b>[^<]*</li>', '', h)
 # diensten als fotokaarten
 FOTO = {'groepenkast-vervangen': 'groepenkast-schneider-20', 'elektrotechnische-installaties': 'renovatie-wand',
-        'keuken-voorbereiden': 'keuken-donker', 'thuisbatterij': 'thuisbatterij-sigenergy-1',
+        'keuken-voorbereiden': 'keuken-klaar-2', 'thuisbatterij': 'thuisbatterij-sigenergy-1',
         'bedrijfsinstallaties': 'verdeelkast-bedrijf', 'storingen': 'groepenkast-oud-stoppen'}
-ALT = {'groepenkast-schneider-20': 'Nieuwe groepenkast met twintig groepen', 'renovatie-wand': 'Nieuwe bedrading in een muur tijdens een renovatie', 'keuken-donker': 'Keuken met kookeiland en verlichting, elektra door Van Asch', 'thuisbatterij-sigenergy-1': 'Sigenergy-thuisbatterij geplaatst door Van Asch', 'verdeelkast-bedrijf': 'Verdeelkast in een bedrijfspand', 'groepenkast-oud-stoppen': 'Oude meterkast met stoppen bij een storing'}
+ALT = {'groepenkast-schneider-20': 'Nieuwe groepenkast met twintig groepen', 'renovatie-wand': 'Nieuwe bedrading in een muur tijdens een renovatie', 'keuken-klaar-2': 'Nieuwe keuken met verlichting, elektra door Van Asch', 'thuisbatterij-sigenergy-1': 'Sigenergy-thuisbatterij geplaatst door Van Asch', 'verdeelkast-bedrijf': 'Verdeelkast in een bedrijfspand', 'groepenkast-oud-stoppen': 'Oude meterkast met stoppen bij een storing'}
 if 'nw-tek--foto' not in h:
     h = h.replace('<div class="nw-tek-g nw-tek-g--l">', '<div class="nw-tek-g nw-tek-g--l nw-tek--foto">')
     for slug, f in FOTO.items():

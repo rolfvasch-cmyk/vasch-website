@@ -285,3 +285,12 @@ Wacht op Rolf: akkoord reviewmail (reviewlink in instellingen), foto's van kluss
 - rv2 v3: homepage-reviews als slider met pijlen, kopregel met cijfer; merkenband weg (Rolf).
 - Google-reviews automatisch: Aanvragen > Google-reviews (API-sleutel Places API (New) door Rolf), dagelijkse cron vasch_rv_dag, {{RV_S}}/{{RV_N}} op 57 pagina's (tools/rvph_v1.py), kaarten via <!--RVK--> op home, ook mailcijfer. Wacht op sleutel van Rolf.
 - Cookiebanner-fix (23:21) live sinds 2321.
+
+## Live 23 dec 22:44 — versie 2.20261223.2244 (commit a4b6670)
+- Exclusief design: homepage donker (keukenfoto hero), alle andere pagina's licht (witte menubalk, lichte hero, ronde gele knoppen). Body-class `excl` op alle pagina's; CSS-blokken excl/excl2/excl3/excl4 in style.css.
+- Homepage 9 blokken (home9), kortere dienstpagina's (dp_kort), footer ft6.
+- Offerteformulier: onthouden (localStorage vasch_of, 7 dagen), tel óf mail, geen akkoord-vinkje (hidden akkoord=ja + privacyzin), foto later via WhatsApp, vaste knop mobiel.
+- Leusden: uitklapbaar blok "Onze diensten in Leusden" (tools/pd_v1.py). Rest van de plaatsen na akkoord Rolf.
+- Nieuwe foto's: team-kabel (over ons), team-kabel-2 (bedrijfsinstallaties), installatie-bedrijfshal (elektrotechnische-installaties).
+- Zakelijk mobiel: menuknop past weer (vsw alleen icoon).
+- Herstelpunt: vorige live versie = commit 34c165e (0827).

@@ -1,5 +1,5 @@
 """Reviewblok + merken homepage, versie 3 (Rolf 23 dec 06:40: merken als slider, Google-paneel matig, reviews automatisch).
-Kopregel met cijfer, reviewkaarten als slider (kaarten komen automatisch uit Google via <!--RVK--> in PHP), merkenband die beweegt.
+Merkenband eruit (Rolf 06:53). Kopregel met cijfer, reviewkaarten als slider (kaarten komen automatisch uit Google via <!--RVK--> in PHP), merkenband die beweegt.
 Idempotent; backup tools/backup/index_voor_rv2.html"""
 import os, re, shutil
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); S = os.path.join(R, 'vasch-site')
@@ -23,7 +23,6 @@ new = ('<section class="nw-s nw-quote rv2">\n <div class="nw-c">\n'
        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="rv2-nx" aria-label="Volgende reviews">'
        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>\n'
        ' </div>\n'
-       f' <div class="rv2-br"><p class="rv2-brl">Merken die wij installeren</p><div class="rv2-mq"><ul>{li}</ul><ul aria-hidden="true">{li}</ul></div></div>\n'
        '</section>')
 i = h.find('<section class="nw-s nw-quote'); j = h.find('</section>', i) + 10
 assert i > 0
@@ -32,7 +31,6 @@ open(p, 'w', encoding='utf-8').write(h)
 css = os.path.join(S, 'assets', 'style.css'); s = open(css, encoding='utf-8').read()
 s = re.sub(r'/\* rv2 \*/.*?/\* rv2-end \*/\n?', '', s, flags=re.S)
 s += """/* rv2 */
-.rv2{padding-bottom:0!important}
 .rv2-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 32px;flex-wrap:wrap;margin-bottom:28px}
 .rv2 .rv2-top h2{margin:0}
 .rv2-sum{display:inline-flex;align-items:center;gap:14px;padding:10px 18px 10px 16px;border:1px solid #dfe5e1;border-radius:14px;background:#fff;color:var(--nw-ink);text-decoration:none;transition:border-color .15s}

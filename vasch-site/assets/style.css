@@ -5837,7 +5837,6 @@ html.stk-off .stick{transform:translateY(110%)}
 .nw .wkm-l{margin-bottom:8px}
 /* ux2-end */
 /* rv2 */
-.rv2{padding-bottom:0!important}
 .rv2-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 32px;flex-wrap:wrap;margin-bottom:28px}
 .rv2 .rv2-top h2{margin:0}
 .rv2-sum{display:inline-flex;align-items:center;gap:14px;padding:10px 18px 10px 16px;border:1px solid #dfe5e1;border-radius:14px;background:#fff;color:var(--nw-ink);text-decoration:none;transition:border-color .15s}

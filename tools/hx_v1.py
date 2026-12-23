@@ -6,7 +6,7 @@ def bk(p, tag='hx1'):
     d = os.path.join(B, os.path.basename(p).rsplit('.', 1)[0] + f'_voor_{tag}.' + p.rsplit('.', 1)[1])
     if not os.path.exists(d): shutil.copy(p, d)
 RV = ('<a class="x-rv" href="https://g.page/r/CUSOZhNLhjOJEBE" target="_blank" rel="noopener">'
-      '<span class="x-rv-s" aria-hidden="true">★★★★★</span> <b>5,0</b> uit 12 Google-reviews</a>')
+      '<span class="x-rv-s" aria-hidden="true">★★★★★</span> <b>{{RV_S}}</b> uit {{RV_N}} Google-reviews</a>')
 def CB(slug):
     return ('<form class="x-cb js-form" method="post" data-endpoint="{{REST}}" novalidate>'
             '<input type="hidden" name="formulier" value="Terugbelverzoek">'

@@ -383,3 +383,9 @@ var io=new IntersectionObserver(function(x){x.forEach(function(en){if(en.isInter
 var c=document.querySelector('main .nw-act,main .x-act,main .tb3-act,main .hc-act');if(!c)return;var H=document.documentElement;
 new IntersectionObserver(function(e){H.classList.toggle('stk-off',e[0].isIntersecting)}).observe(c)})();
 /* ux2-end */
+/* rv2 */
+(function(){var C=document.querySelector('.rv2-cs');if(!C)return;var N=document.querySelector('.rv2-nav'),pr=N.querySelector('.rv2-pr'),nx=N.querySelector('.rv2-nx');
+function st(){var m=C.scrollWidth-C.clientWidth;N.hidden=m<8;pr.disabled=C.scrollLeft<4;nx.disabled=C.scrollLeft>m-4}
+function go(d){var c=C.querySelector('.rv2-c');C.scrollBy({left:d*(c?c.offsetWidth+16:300),behavior:'smooth'})}
+pr.addEventListener('click',function(){go(-1)});nx.addEventListener('click',function(){go(1)});C.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st()})();
+/* rv2-end */

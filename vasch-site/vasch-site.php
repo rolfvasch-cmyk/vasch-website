@@ -82,6 +82,7 @@ function vasch_base() {
 }
 function vasch_url($slug) { return vasch_base() . '/' . ($slug === '' ? '' : $slug . '/'); }
 function vasch_fill($s) {
+    $s = vasch_rv_fill($s);
     return strtr($s, [
         '{{T}}' => vasch_assets(),
         '{{U}}' => vasch_base(),
@@ -1796,3 +1797,114 @@ add_action('vasch_weekrapport', function () {
     wp_mail(vasch_mail_to(), 'Weekrapport vasch.nl: bezoekers en aanvragen', $html, ['Content-Type: text/html; charset=UTF-8', 'From: "Van Asch website" <' . VASCH_MAIL_FROM . '>']);
 });
 
+
+/* =========================================================================
+   GOOGLE-REVIEWS AUTOMATISCH BIJWERKEN (Rolf 23 dec 2026)
+   Eén keer per dag via de Places API (New): cijfer, aantal en max. 5 reviews.
+   Sleutel en plaats-ID onder Aanvragen > Google-reviews. Rolf maakt de sleutel zelf aan.
+   ========================================================================= */
+function vasch_rv() {
+    $o = get_option('vasch_rv', []);
+    return (is_array($o) ? $o : []) + ['s' => 5.0, 'n' => 12, 'r' => [], 't' => 0];
+}
+function vasch_rv_fmt($x) { return number_format((float) $x, 1, ',', ''); }
+function vasch_rv_initialen($naam) {
+    $d = preg_split('/\s+/u', trim($naam)); $i = mb_substr($d[0] ?? '', 0, 1);
+    if (count($d) > 1) $i .= mb_substr(end($d), 0, 1);
+    return mb_strtoupper($i ?: 'G');
+}
+function vasch_rv_kaarten($rv) {
+    $o = '';
+    foreach (array_slice($rv['r'], 0, 5) as $x) {
+        $t = $x['tekst']; if (mb_strlen($t) > 280) $t = rtrim(mb_substr($t, 0, 270)) . '…';
+        $st = max(1, min(5, (int) $x['st']));
+        $naam = esc_html($x['naam']);
+        if (!empty($x['uri'])) $naam = '<a href="' . esc_url($x['uri']) . '" target="_blank" rel="noopener nofollow">' . $naam . '</a>';
+        $o .= '<figure class="rv2-c"><span class="rv2-st" role="img" aria-label="' . $st . ' van 5 sterren">' . str_repeat('★', $st) . '</span>'
+            . '<blockquote><p>' . esc_html($t) . '</p></blockquote><figcaption><span class="rv2-av" aria-hidden="true">' . esc_html(vasch_rv_initialen($x['naam'])) . '</span>'
+            . '<span><b>' . $naam . '</b>' . ($x['tijd'] !== '' ? '<small>' . esc_html($x['tijd']) . '</small>' : '') . '</span></figcaption></figure>';
+    }
+    return $o;
+}
+function vasch_rv_fill($s) {
+    if (strpos($s, '{{RV_') === false && strpos($s, '<!--RVK-->') === false) return $s;
+    $rv = vasch_rv();
+    $s = strtr($s, ['{{RV_S}}' => vasch_rv_fmt($rv['s']), '{{RV_N}}' => (string) (int) $rv['n']]);
+    if (!empty($rv['r'])) {
+        $k = vasch_rv_kaarten($rv);
+        if ($k !== '') $s = preg_replace_callback('/<!--RVK-->.*?<!--\/RVK-->/s', function () use ($k) { return '<!--RVK-->' . $k . '<!--/RVK-->'; }, $s);
+    }
+    return $s;
+}
+function vasch_rv_api($url, $mask, $body = null) {
+    $c = get_option('vasch_places', []); $key = trim((string) ($c['key'] ?? ''));
+    if ($key === '') return new WP_Error('geen', 'Nog geen API-sleutel ingevuld.');
+    $args = ['timeout' => 15, 'headers' => ['X-Goog-Api-Key' => $key, 'X-Goog-FieldMask' => $mask, 'Content-Type' => 'application/json']];
+    $r = $body === null ? wp_remote_get($url, $args) : wp_remote_post($url, $args + ['body' => wp_json_encode($body)]);
+    if (is_wp_error($r)) return $r;
+    $code = wp_remote_retrieve_response_code($r); $j = json_decode(wp_remote_retrieve_body($r), true);
+    if ($code !== 200 || !is_array($j)) return new WP_Error('api', 'Google antwoordde ' . $code . (isset($j['error']['message']) ? ': ' . $j['error']['message'] : ''));
+    return $j;
+}
+function vasch_rv_ververs() {
+    $c = get_option('vasch_places', []); $c = is_array($c) ? $c : [];
+    $id = trim((string) ($c['id'] ?? ''));
+    if ($id === '') {
+        $j = vasch_rv_api('https://places.googleapis.com/v1/places:searchText', 'places.id,places.displayName,places.formattedAddress', ['textQuery' => 'Van Asch Elektrotechniek Amersfoort', 'languageCode' => 'nl']);
+        if (is_wp_error($j)) { update_option('vasch_rv_fout', $j->get_error_message(), false); return $j; }
+        $id = $j['places'][0]['id'] ?? '';
+        if ($id === '') { update_option('vasch_rv_fout', 'Bedrijf niet gevonden bij Google; vul het plaats-ID zelf in.', false); return false; }
+        $c['id'] = $id; $c['gevonden'] = ($j['places'][0]['displayName']['text'] ?? '') . ', ' . ($j['places'][0]['formattedAddress'] ?? '');
+        update_option('vasch_places', $c, false);
+    }
+    $j = vasch_rv_api('https://places.googleapis.com/v1/places/' . rawurlencode($id) . '?languageCode=nl', 'rating,userRatingCount,reviews');
+    if (is_wp_error($j)) { update_option('vasch_rv_fout', $j->get_error_message(), false); return $j; }
+    $rv = ['s' => (float) ($j['rating'] ?? 0), 'n' => (int) ($j['userRatingCount'] ?? 0), 'r' => [], 't' => time()];
+    foreach (($j['reviews'] ?? []) as $x) {
+        $t = trim((string) ($x['text']['text'] ?? ($x['originalText']['text'] ?? '')));
+        if ($t === '') continue;
+        $rv['r'][] = ['naam' => (string) ($x['authorAttribution']['displayName'] ?? 'Google-gebruiker'), 'uri' => (string) ($x['authorAttribution']['uri'] ?? ''),
+            'tekst' => $t, 'st' => (int) ($x['rating'] ?? 5), 'tijd' => (string) ($x['relativePublishTimeDescription'] ?? '')];
+    }
+    if ($rv['n'] < 1 || $rv['s'] <= 0) { update_option('vasch_rv_fout', 'Google gaf geen reviewcijfer terug.', false); return false; }
+    update_option('vasch_rv', $rv, false); delete_option('vasch_rv_fout');
+    $m = get_option('vasch_mailcfg', []); $m = is_array($m) ? $m : [];
+    $m['reviews_score'] = vasch_rv_fmt($rv['s']); $m['reviews_tekst'] = 'Gemiddeld uit ' . $rv['n'] . ' Google-reviews van onze klanten';
+    update_option('vasch_mailcfg', $m);
+    if (function_exists('wp_cache_flush')) wp_cache_flush();
+    do_action('litespeed_purge_all'); do_action('wp_cache_clear_cache'); if (function_exists('rocket_clean_domain')) rocket_clean_domain();
+    return true;
+}
+add_action('vasch_rv_dag', 'vasch_rv_ververs');
+add_action('init', function () { if (!wp_next_scheduled('vasch_rv_dag')) wp_schedule_event(time() + 600, 'daily', 'vasch_rv_dag'); });
+add_action('admin_menu', function () {
+    add_submenu_page('edit.php?post_type=vasch_aanvraag', 'Google-reviews', 'Google-reviews', 'manage_options', 'vasch-reviews', function () {
+        $c = get_option('vasch_places', []); $c = is_array($c) ? $c : []; $rv = vasch_rv(); $fout = get_option('vasch_rv_fout', '');
+        echo '<div class="wrap"><h1>Google-reviews</h1>';
+        if (isset($_GET['ok'])) echo $_GET['ok'] === '1' ? '<div class="updated"><p>Reviews opgehaald.</p></div>' : '<div class="error"><p>Ophalen lukte niet: ' . esc_html($fout) . '</p></div>';
+        echo '<p>De website haalt één keer per dag uw Google-cijfer, het aantal reviews en de nieuwste reviews op. Daarvoor is een API-sleutel van Google nodig (Places API (New)).</p>';
+        echo '<table class="widefat striped" style="max-width:760px"><tbody>';
+        echo '<tr><td>Cijfer op de site</td><td><b>' . esc_html(vasch_rv_fmt($rv['s'])) . '</b> uit ' . (int) $rv['n'] . ' reviews</td></tr>';
+        echo '<tr><td>Laatst bijgewerkt</td><td>' . ($rv['t'] ? esc_html(wp_date('j F Y H:i', $rv['t'])) : 'nog nooit (vaste waarde 5,0 uit 12)') . '</td></tr>';
+        echo '<tr><td>Reviews met tekst</td><td>' . count($rv['r']) . '</td></tr>';
+        if (!empty($c['gevonden'])) echo '<tr><td>Gevonden bedrijf</td><td>' . esc_html($c['gevonden']) . '</td></tr>';
+        if ($fout) echo '<tr><td>Laatste fout</td><td style="color:#b32d2e">' . esc_html($fout) . '</td></tr>';
+        echo '</tbody></table>';
+        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" style="margin-top:20px;max-width:760px">';
+        wp_nonce_field('vasch_rv'); echo '<input type="hidden" name="action" value="vasch_rv">';
+        echo '<p><label><b>API-sleutel</b><br><input type="password" name="key" class="regular-text" autocomplete="off" placeholder="' . (!empty($c['key']) ? 'ingevuld, laat leeg om te houden' : 'AIza…') . '"></label></p>';
+        echo '<p><label><b>Plaats-ID</b> (leeg laten: de site zoekt het zelf op)<br><input type="text" name="id" class="regular-text" value="' . esc_attr($c['id'] ?? '') . '"></label></p>';
+        submit_button('Opslaan en nu ophalen');
+        echo '</form></div>';
+    });
+});
+add_action('admin_post_vasch_rv', function () {
+    if (!current_user_can('manage_options')) wp_die('Geen toegang');
+    check_admin_referer('vasch_rv');
+    $c = get_option('vasch_places', []); $c = is_array($c) ? $c : [];
+    $k = trim(sanitize_text_field(wp_unslash($_POST['key'] ?? ''))); if ($k !== '') $c['key'] = $k;
+    $id = trim(sanitize_text_field(wp_unslash($_POST['id'] ?? ''))); if ($id !== ($c['id'] ?? '')) { $c['id'] = $id; unset($c['gevonden']); }
+    update_option('vasch_places', $c, false);
+    $r = vasch_rv_ververs();
+    wp_safe_redirect(admin_url('edit.php?post_type=vasch_aanvraag&page=vasch-reviews&ok=' . ($r === true ? '1' : '0'))); exit;
+});

@@ -279,3 +279,9 @@ Wacht op Rolf: akkoord reviewmail (reviewlink in instellingen), foto's van kluss
 - LET OP: seo_plan_v1.py schrijft pagina's vanaf oude backups; niet opnieuw draaien.
 - Volgende: offerteformulier (onthouden, voortgang, tel of mail, geen vinkje, foto later via WhatsApp, vaste knop mobiel) — akkoord Rolf, eerst laten zien.
 - Geplande indexeringstaak (trig_01Acr...) kon niet worden verzet: auto mode blokkeert; Rolf moet dit expliciet goedkeuren.
+
+## 23 dec 08:30 — live 2.20261223.0827 (commit 34c165e)
+- ux2: onderbalk Bellen/Offerte pas zichtbaar als de knop bovenaan uit beeld is (html.stk-off), mobiele homepage-hero: tekst+knoppen eerst, tekening daarna, lichte uitlegkaart; wijkenblok meer ruimte.
+- rv2 v3: homepage-reviews als slider met pijlen, kopregel met cijfer; merkenband weg (Rolf).
+- Google-reviews automatisch: Aanvragen > Google-reviews (API-sleutel Places API (New) door Rolf), dagelijkse cron vasch_rv_dag, {{RV_S}}/{{RV_N}} op 57 pagina's (tools/rvph_v1.py), kaarten via <!--RVK--> op home, ook mailcijfer. Wacht op sleutel van Rolf.
+- Cookiebanner-fix (23:21) live sinds 2321.

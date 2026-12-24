@@ -301,3 +301,6 @@ Wacht op Rolf: akkoord reviewmail (reviewlink in instellingen), foto's van kluss
 
 ## Live 23 dec 23:11 — versie 2.20261223.2311 (commit d194ec9)
 - Footer werkgebied: zin "Woningen en bedrijven in Amersfoort en heel Midden-Nederland", link "Alle plaatsen in Midden-Nederland" (/werkgebied/), regel "Heel Nederland" voor bedrijven, VvE's en grotere projecten (ook op mobiel).
+
+## Live 24 dec 09:51 — versie 2.20261224.0951 (commit 1f808c4)
+- Fix: mobiel menu klapte niet uit. Oorzaak: backdrop-filter op body.excl .hd (excl2) maakte de vaste menupagina 0 px hoog. Nu effen achtergrond, backdrop-filter:none. LET OP: nooit backdrop-filter/transform/filter op .hd zetten.

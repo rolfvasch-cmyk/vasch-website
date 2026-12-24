@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261224.0951
+ * Version: 2.20261224.1000
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
@@ -1908,3 +1908,13 @@ add_action('admin_post_vasch_rv', function () {
     $r = vasch_rv_ververs();
     wp_safe_redirect(admin_url('edit.php?post_type=vasch_aanvraag&page=vasch-reviews&ok=' . ($r === true ? '1' : '0'))); exit;
 });
+
+/* =========================================================
+   BEVEILIGING: bestandseditor in wp-admin uit (24 dec 2026)
+   Voorkomt dat iemand die binnenkomt direct PHP in plugins of thema's zet.
+   Installeren en bijwerken van plugins blijft gewoon werken.
+   ========================================================= */
+add_filter('map_meta_cap', function ($caps, $cap) {
+    if (in_array($cap, ['edit_plugins', 'edit_themes', 'edit_files'], true)) return ['do_not_allow'];
+    return $caps;
+}, 10, 2);

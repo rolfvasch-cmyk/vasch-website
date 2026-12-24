@@ -304,3 +304,10 @@ Wacht op Rolf: akkoord reviewmail (reviewlink in instellingen), foto's van kluss
 
 ## Live 24 dec 09:51 — versie 2.20261224.0951 (commit 1f808c4)
 - Fix: mobiel menu klapte niet uit. Oorzaak: backdrop-filter op body.excl .hd (excl2) maakte de vaste menupagina 0 px hoog. Nu effen achtergrond, backdrop-filter:none. LET OP: nooit backdrop-filter/transform/filter op .hd zetten.
+
+## 24 dec 10:00 — beveiliging (versie 2.20261224.1000, commit 8c0d376)
+- Hello Elementor 3.4.9 -> 3.5.2. Thema's ipsum, twentytwentyfour, twentytwentythree verwijderd (twentytwentyfive blijft als reserve). Auto-updates aan voor beide thema's.
+- Plugins cookie-law-info en wps-hide-login (uitgeschakeld) verwijderd. Auto-updates aan voor alle plugins behalve elementor-pro (licentie) en van-asch-website (eigen).
+- Bestandseditor in wp-admin uit via map_meta_cap (edit_plugins/edit_themes/edit_files).
+- Beheerders: vasch9187 (Rolf) en HCX-vasch (websitedesigner). Nog open: HCX houden/verlagen/verwijderen, 2FA, hosting-back-ups, wpovermind.com in frame-ancestors (hosting/CSP, niet van ons).
+- LET OP deploy: overwrite-link is relatief (update.php?...); altijd /wp-admin/ ervoor zetten als de tab niet in wp-admin staat.

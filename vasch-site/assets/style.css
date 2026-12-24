@@ -5956,7 +5956,7 @@ body.excl .rv2-c,body.excl .rv2-sum{border-radius:20px}
 /* excl2 */
 .hd .logo img.logo-w{display:none!important}
 body.excl .hd .logo img:not(.logo-w){display:none!important}body.excl .hd .logo img.logo-w{display:block!important}
-body.excl .hd{background:rgba(15,22,19,.94);border-bottom:1px solid rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+body.excl .hd{background:#0f1613;border-bottom:1px solid rgba(255,255,255,.07);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 body.excl .h2-nav>.h2-it>.h2-a{color:#e6ebe8;background:none;font-weight:500}
 body.excl .h2-nav>.h2-it>.h2-a:hover,body.excl .h2-nav>.h2-it>.h2-a[aria-expanded=true]{background:rgba(255,255,255,.07);color:#fff}
 body.excl .vsw{background:rgba(255,255,255,.06);border-color:transparent}

@@ -10,6 +10,85 @@
     kap:'Aansluiting voor de afzuigkap',licht:'Verlichting boven werkblad of eiland',eiland:'Kookeiland: voeding via vloer of plafond',
     wcd:'Stopcontacten boven het werkblad',water:'Koud en warm water en de afvoer onder de spoelbak',kast:'Groepenkast: hier komen de nieuwe groepen bij',
     full:'Klik op een onderdeel in de tekening. Elke gele lijn is een eigen groep vanuit de groepenkast.'};
+
+  /* kc4: de groepenkast vult zich met de nieuwe groepen */
+  /* klassen die hieronder worden samengesteld (voor de CSS-opschoner): gk-l1 gk-l2 gk-l3 gk-f-1 gk-f-3 gk-f-x gk-s-pre gk-s-ruim gk-s-vol gk-s-stop gk-s-onb gk-b-g gk-b-o gk-b-r gk-b-n gk-o-stop gk-in gk-out */
+  var GK=root.querySelector('.gk'), GKN=document.getElementById('gkn'), GKL=document.getElementById('gknl'), GKV=document.getElementById('gkv'), NS='http://www.w3.org/2000/svg';
+  var SHORT={wcd1:'Werkblad',wcd2:'Werkblad 2',inductie:'Kookgroep',oven:'Oven',combi:'Combi',vaat:'Vaatwasser',quooker:'Quooker',eiland:'Eiland'};
+  function ga(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(e){}}
+  function el(t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+  var gkBuilt=false, gkMods={};
+  function gkBase(){
+    GK.innerHTML='';
+    var d=el('g',{'class':'gk-sup'});
+    ['l1','l2','l3'].forEach(function(id,i){d.appendChild(el('path',{'class':'gk-l gk-'+id,d:'M'+(89+i*14)+' 0 V 118'}))});
+    d.appendChild(el('text',{'class':'gk-ft',x:136,y:44},''));
+    GK.appendChild(d);
+    GK.appendChild(el('rect',{'class':'gk-box',x:44,y:70,width:332,height:432,rx:16}));
+    GK.appendChild(el('rect',{'class':'gk-new',x:56,y:290,width:308,height:100,rx:10}));
+    GK.appendChild(el('text',{'class':'gk-nt',x:358,y:306,'text-anchor':'end'},'Nieuw'));
+    [146,246,344,432].forEach(function(y){GK.appendChild(el('path',{'class':'gk-rail',d:'M70 '+y+' H350'}))});
+    var top=el('g',{'class':'gk-top'});
+    top.appendChild(el('rect',{'class':'gk-hs',x:72,y:118,width:62,height:56,rx:5}));
+    top.appendChild(el('rect',{'class':'gk-lev',x:96,y:132,width:14,height:22,rx:3}));
+    top.appendChild(el('text',{'class':'gk-ml',x:103,y:190,'text-anchor':'middle'},'Hoofdschakelaar'));
+    GK.appendChild(top);
+    GK.appendChild(el('g',{'class':'gk-old'}));
+    GK.appendChild(el('g',{'class':'gk-mods'}));
+    var b=el('g',{'class':'gk-badge'});b.appendChild(el('circle',{cx:342,cy:96,r:9}));GK.appendChild(b);
+    gkBuilt=true; gkMods={};
+  }
+  function gkOld(state){
+    var g=GK.querySelector('.gk-old'); g.innerHTML=''; g.setAttribute('class','gk-old gk-o-'+state);
+    if(state==='stop'){for(var i=0;i<5;i++){var x=86+i*52;g.appendChild(el('circle',{'class':'gk-fuse',cx:x,cy:246,r:17}));g.appendChild(el('circle',{'class':'gk-fuse-i',cx:x,cy:246,r:7}))}
+      g.appendChild(el('text',{'class':'gk-ml',x:210,y:280,'text-anchor':'middle'},'Draaistoppen: deze kast wordt vervangen'));return}
+    var full=state==='vol', n=full?9:5;
+    for(var j=0;j<9;j++){var x2=70+j*31;
+      if(j<n){g.appendChild(el('rect',{'class':'gk-ex',x:x2,y:218,width:27,height:56,rx:4}));g.appendChild(el('rect',{'class':'gk-lev',x:x2+9,y:232,width:9,height:18,rx:2}))}
+      else g.appendChild(el('rect',{'class':'gk-blank',x:x2,y:218,width:27,height:56,rx:4}))}
+    g.appendChild(el('text',{'class':'gk-ml',x:70,y:212},full?'Bestaande groepen: de kast is vol':(state==='ruim'?'Bestaande groepen, met lege plekken':'Bestaande groepen')));
+  }
+  function gkList(){
+    var a=apps(), ded=a.filter(function(k){return NAMES[k]}), L=[];
+    if(a.length){L.push({k:'wcd1',w:1});if(ded.length>=3)L.push({k:'wcd2',w:1})}
+    ded.forEach(function(k){L.push({k:k,w:k==='inductie'?(A.fase==='3'?3:2):1})});
+    return L;
+  }
+  function gkDraw(){
+    if(!GK)return; if(!gkBuilt)gkBase();
+    var state=A.kast||'pre'; GK.setAttribute('class','gk gk-s-'+(state==='?'?'onb':state)+' gk-f-'+(A.fase==='?'?'x':(A.fase||'x')));
+    if(GK.dataset.st!==state){gkOld(state);GK.dataset.st=state}
+    var ft=GK.querySelector('.gk-ft'); ft.textContent=A.fase==='3'?'3-fase':(A.fase==='1'?'1-fase':'');
+    var L=gkList(), wrap=GK.querySelector('.gk-mods'), seen={}, slot=0, n=0;
+    L.forEach(function(m){
+      var w=m.w, row=slot+w>9?1:0; if(row===1&&slot<9)slot=9; var col=slot-(slot>=9?9:0);
+      var x=70+col*31, y=slot>=9?404:316, W=27*w+4*(w-1);
+      var g=gkMods[m.k];
+      if(!g){g=el('g',{'class':'gk-m gk-in'});g.appendChild(el('rect',{'class':'gk-mr',x:0,y:0,width:W,height:56,rx:4}));
+        g.appendChild(el('text',{'class':'gk-mt',transform:'translate('+(W/2+4)+' 50) rotate(-90)'},SHORT[m.k]||m.k));
+        wrap.appendChild(g);gkMods[m.k]=g;g.style.transform='translate('+x+'px,'+(y-26)+'px)';
+        requestAnimationFrame(function(){requestAnimationFrame(function(){g.classList.remove('gk-in');g.style.transform='translate('+x+'px,'+y+'px)'})});
+      } else {var r=g.querySelector('.gk-mr');r.setAttribute('width',W);g.querySelector('.gk-mt').setAttribute('transform','translate('+(W/2+4)+' 50) rotate(-90)');g.classList.remove('gk-out');g.style.transform='translate('+x+'px,'+y+'px)'}
+      g.style.transitionDelay=(n*40)+'ms';
+      seen[m.k]=1; slot+=w; n++;
+    });
+    var two=slot>9, bx=GK.querySelector('.gk-box'), nw=GK.querySelector('.gk-new'), r3=GK.querySelectorAll('.gk-rail')[3];
+    bx.setAttribute('height',two?410:322); nw.setAttribute('height',two?182:100); r3.style.opacity=two?1:0;
+    GK.setAttribute('viewBox',two?'0 0 420 496':'0 0 420 408');
+    Object.keys(gkMods).forEach(function(k){if(!seen[k]){var g=gkMods[k];delete gkMods[k];g.classList.add('gk-out');setTimeout(function(){g.remove()},320)}});
+    if(GKN){GKN.textContent=n;GKL.textContent=n===1?'nieuwe groep in uw groepenkast':'nieuwe groepen in uw groepenkast'}
+    var v=gkVerdict(n); GK.querySelector('.gk-badge').setAttribute('class','gk-badge gk-b-'+v.c);
+    if(GKV){GKV.textContent=v.t;GKV.dataset.c=v.c}
+  }
+  function gkVerdict(n){
+    var k=A.kast;
+    if(!k)return {c:'',t:'Uw groepenkast: dat vragen wij aan het eind'};
+    if(k==='stop')return {c:'r',t:'Nieuwe groepenkast nodig'};
+    if(k==='vol')return {c:'o',t:'Uitbreiding van de groepenkast nodig'};
+    if(k==='ruim'&&n<=3)return {c:'g',t:'Past waarschijnlijk in uw groepenkast'};
+    if(k==='ruim')return {c:'o',t:'Waarschijnlijk uitbreiden'};
+    return {c:'n',t:'Wij kijken uw groepenkast na'};
+  }
   function vals(n){return [].map.call(root.querySelectorAll('input[name='+n+']:checked'),function(i){return i.value})}
   function apps(){return vals('app')}
   function light(list,all){
@@ -39,7 +118,7 @@
     if(!on){root.dataset.state='intro';root.dataset.f='';card.hidden=true;light([],false);zoom(null)}
   }
   /* per vraag: waar zoomt de tekening op in */
-  var FOC={koop:'all',lever:'all',tek:'all',werk:'all',app:'apps',kook:'inductie',kast:'kast'};
+  var FOC={koop:'all',lever:'all',tek:'all',werk:'all',app:'apps',kook:'inductie',fase:'kast',kast:'kast'};
   /* wie nog oriënteert, krijgt geen vragen over leverdatum en tekening: teller en balk tellen mee */
   function seq(){return qs.map(function(q,j){return j}).filter(function(j){var n=qs[j].dataset.q;return !(A.koop==='orient'&&(n==='lever'||n==='tek'))})}
   function nxt(i){var o=seq(),k=o.indexOf(i);return k<0?o.filter(function(j){return j>i})[0]:o[k+1]}
@@ -57,17 +136,18 @@
     root.dataset.f=F;
     light(apps(),F==='all');
     zoom(F==='apps'||F==='all'?null:F);
+    gkDraw(); ga('keuken_check_stap',{stap:qs[i].dataset.q,nummer:k+1});
   }
-  function start(){lock(true);show(0)}
+  function start(){lock(true);show(0);ga('keuken_check_start')}
   root.querySelector('.kc2-start').addEventListener('click',start);
   root.querySelector('.kc2-stop').addEventListener('click',function(){lock(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('is-full'))lock(false)});
   back.addEventListener('click',function(){if(!res.hidden){show(qs.length-1);return}var j=prv(cur);if(j!=null)show(j)});
   root.addEventListener('change',function(e){
     var t=e.target;
-    if(t.name==='app'){light(apps(),false);zoom(t.checked?t.value:null);return}
+    if(t.name==='app'){light(apps(),false);zoom(t.checked?t.value:null);gkDraw();return}
     if(t.name==='werk'){light(apps(),true);var m={water:'water',plek:'water',elektra:'kast',stuc:'wcd',schilder:'wcd'};zoom(t.checked?(m[t.value]||null):null);return}
-    if(t.type==='radio'){A[t.name]=t.value;if(t.name==='koop'&&t.value==='orient'){delete A.tek;root.querySelectorAll('input[name=tek]').forEach(function(r){r.checked=false});root.querySelector('input[name=lever]').value=''}var c=cur;clearTimeout(adv);adv=setTimeout(function(){if(cur!==c||root.dataset.state!=='q')return;var j=nxt(c);j!=null?show(j):result()},260)}
+    if(t.type==='radio'){A[t.name]=t.value;if(t.name==='kast'||t.name==='fase')gkDraw();if(t.name==='koop'&&t.value==='orient'){delete A.tek;root.querySelectorAll('input[name=tek]').forEach(function(r){r.checked=false});root.querySelector('input[name=lever]').value=''}var c=cur;clearTimeout(adv);adv=setTimeout(function(){if(cur!==c||root.dataset.state!=='q')return;var j=nxt(c);j!=null?show(j):result()},260)}
   });
   /* hetzelfde antwoord nog eens aanklikken (bijv. na 'terug'): dan gewoon door naar de volgende vraag */
   root.addEventListener('click',function(e){var t=e.target;if(t.type!=='radio'||A[t.name]!==t.value||root.dataset.state!=='q'||!qs[cur]||!qs[cur].contains(t))return;
@@ -92,7 +172,9 @@
   });
   root.querySelectorAll('.kq-next').forEach(function(b){b.addEventListener('click',function(){var j=nxt(cur);if(j!=null)show(j);else result()})});
   root.querySelector('.kq-nodate').addEventListener('click',function(){root.querySelector('input[name=lever]').value='';show(nxt(cur))});
-  root.querySelector('.kq-again').addEventListener('click',function(){A={};root.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false});show(0)});
+  root.querySelector('.kq-again').addEventListener('click',function(){A={};root.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false});gkDraw();show(0);ga('keuken_check_opnieuw')});
+  var pdf=root.querySelector('.kc4-pdf'); pdf&&pdf.addEventListener('click',function(){ga('keuken_check_pdf');H.classList.add('kc-print');var t=document.title;document.title='Keuken-check Van Asch Elektrotechniek';setTimeout(function(){window.print();setTimeout(function(){H.classList.remove('kc-print');document.title=t},300)},60)});
+  root.querySelector('#kccta')&&root.querySelector('#kccta').addEventListener('click',function(){ga('keuken_check_offerte')});
 
   function li(ul,t){var e=document.createElement('li');e.textContent=t;ul.appendChild(e)}
   function fmt(d){return d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'long'})}
@@ -111,11 +193,15 @@
     if(kast==='stop'){adv='Met draaistoppen kan er geen nieuwe keuken op. Wij adviseren de groepenkast te vervangen.';c='r'}
     else if(kast==='vol'){adv='Uw groepenkast is vol. Er is een uitbreiding of een nieuwe groepenkast nodig.';c='o'}
     else if(kast==='ruim'&&ded.length<=2){adv='Waarschijnlijk passen de nieuwe groepen in uw huidige kast. Wij controleren dit bij de opname.';c='g'}
+    else if(kast==='?'){adv='Wij kijken bij de opname of de nieuwe groepen in uw groepenkast passen.';c='n'}
     else{adv='Waarschijnlijk moet uw groepenkast worden uitgebreid. Wij kijken wat het beste past.';c='o'}
+    if(a.indexOf('inductie')>-1){if(A.fase==='1')adv+=' Op 1-fase kan inductie vaak met een 2-fase kookgroep. Komt er ook een warmtepomp of laadpaal bij, dan is 3-fase verstandiger.';else if(A.fase==='3')adv+=' Met 3-fase kan de kookplaat op drie fasen worden aangesloten.';else if(A.fase==='?')adv+=' Of u 1-fase of 3-fase heeft, kijken wij na bij de opname.'}
     if(A.tek==='nee')adv+=' Vraag uw keukenzaak alvast om de installatietekening. Daarop staan alle aansluitpunten en hoogtes.';
     else if(A.tek==='plat')adv+=' Vraag uw keukenzaak ook om de installatietekening met de maten van stopcontacten, water en afvoer.';
     if(A.koop==='orient')adv+=' Nog aan het oriënteren? Wij denken graag mee over de indeling voordat u bestelt.';
     var ad=document.getElementById('kcadv'); ad.textContent=adv; ad.className='kc-adv kca-'+c;
+    var vd=gkVerdict(ded.length+wcd), VD=document.getElementById('kcvd'); if(VD){VD.textContent=vd.t;VD.dataset.c=vd.c}
+    gkDraw(); ga('keuken_check_uitslag',{groepen:n,meterkast:vd.c||'onbekend',fase:A.fase||''});
     var W=document.getElementById('kcw'); W.innerHTML='';
     if(w.indexOf('slopen')>-1)li(W,'Oude keuken slopen en afvoeren, leidingen veilig afdoppen');
     if(A.kook==='gas')li(W,'Gasleiding naar de kookplaat afdoppen');
@@ -140,7 +226,7 @@
     } else P.hidden=true;
     var KO={ja:'keuken besteld',bijna:'kiest binnenkort',orient:'orienteert nog'}, TE={ja:'installatietekening is er',plat:'alleen een ontwerp',nee:'nog geen tekening'};
     function nm(k,x){var i=root.querySelector('input[name='+k+'][value="'+x+'"]'),b=i&&i.parentNode.querySelector('b');return b?b.textContent.toLowerCase():x}
-    var u=(window.VB||'')+'/offerte/?dienst=keuken&bron=keuken-check&uitslag='+encodeURIComponent(n+' eigen groepen: '+a.map(function(x){return nm('app',x)}).join(', ')+(w.length?'; werk: '+w.map(function(x){return nm('werk',x)}).join(', '):'')+(A.koop?'; '+KO[A.koop]:'')+(A.tek?'; '+TE[A.tek]:'')+(v?'; levering '+new Date(v+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}):''));
+    var u=(window.VB||'')+'/offerte/?dienst=keuken&bron=keuken-check&uitslag='+encodeURIComponent(n+' eigen groepen: '+a.map(function(x){return nm('app',x)}).join(', ')+(w.length?'; werk: '+w.map(function(x){return nm('werk',x)}).join(', '):'')+(A.koop?'; '+KO[A.koop]:'')+(A.tek?'; '+TE[A.tek]:'')+(A.fase?'; aansluiting '+({'1':'1-fase','3':'3-fase','?':'onbekend'}[A.fase]):'')+(v?'; levering '+new Date(v+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}):''));
     var WM={slopen:'slopen',elektra:'elektra',water:'water',plek:'water',stuc:'stucwerk',tegel:'tegelwerk',schilder:'schilderwerk'},kw=[];
     w.forEach(function(x){var m=WM[x];if(m&&kw.indexOf(m)<0)kw.push(m)});
     if(kw.length)u+='&kk_werk='+kw.join(',');

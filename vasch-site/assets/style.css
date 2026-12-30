@@ -6368,4 +6368,105 @@ div.eb-css{width:max-content;max-width:100%}
 .kc2.is-full .kc2-bar{order:-1}
 .kk-tease .btn{margin-top:24px}
 .kb-src{font-size:15px;color:#4b5a54}
+
+/* kc4: keuken-check met groepenkast-podium (30 dec) */
+.kc4-st{display:none}
+.kc2.kc4.is-full .kc2-v{display:none!important}
+.kc2.kc4.is-full .kc2-g{display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(440px,.92fr)!important;grid-template-rows:none!important;gap:0!important;padding:0!important;max-width:none!important;width:100%!important;flex:1;min-height:0;align-items:stretch}
+.kc2.kc4.is-full .kc4-st{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;padding:28px 48px 36px;min-height:0;position:relative;
+  background:radial-gradient(90% 70% at 50% 42%,#0f3a2b 0%,#082a1f 58%,#061f17 100%)}
+.kc4-stw{width:100%;flex:0 1 auto;height:min(70vh,660px);min-height:0;display:flex;align-items:center;justify-content:center}
+.kc4 .gk{width:auto;height:100%;max-height:min(70vh,660px);max-width:100%;overflow:visible}
+.gk .gk-box,.gk .gk-new{transition:height .45s ease}
+.kc4-tel{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center;text-align:left}
+.kc4-n{display:flex;align-items:center;gap:14px;margin:0}
+.kc4-n b{font-family:var(--f-head);font-size:64px;line-height:.9;font-weight:700;color:#f2b134;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.kc4-n span{font-size:16px;line-height:1.3;color:#d5e4dd;max-width:12em}
+.kc4-v{margin:0;display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#e9f2ee;padding:9px 16px 9px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.kc4-v::before{content:"";width:10px;height:10px;border-radius:50%;background:#7f978d;flex:none}
+.kc4-v[data-c=g]::before{background:#3ec58a;box-shadow:0 0 0 4px rgba(62,197,138,.2)}
+.kc4-v[data-c=o]::before{background:#f2a33a;box-shadow:0 0 0 4px rgba(242,163,58,.2)}
+.kc4-v[data-c=r]::before{background:#e5604c;box-shadow:0 0 0 4px rgba(229,96,76,.22)}
+/* vraagpaneel: vol en rustig, geen zwevende kaart */
+.kc2.kc4.is-full .kc2-card{align-self:stretch!important;max-height:none!important;height:100%;overflow:auto;border-radius:0!important;box-shadow:none!important;background:#f4f5f3;padding:clamp(28px,4.2vw,64px) clamp(24px,4vw,64px)!important;display:flex;flex-direction:column;justify-content:center;animation:none}
+.kc2.kc4.is-full .kc2-card>*{width:100%;max-width:560px}
+.kc2.kc4.is-full .kq h2{font-size:clamp(28px,2.5vw,38px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+.kc2.kc4.is-full .kq-h{font-size:16.5px;line-height:1.55;margin-bottom:26px;max-width:36em}
+.kc2.kc4.is-full .kq-n{font-size:14px;margin-bottom:12px}
+.kc2.kc4.is-full .kq-o span{background:#fff;border-color:#dfe4e1;padding:17px 20px 17px 52px;position:relative;border-radius:12px}
+.kc2.kc4.is-full .kq-o span::before{content:"";position:absolute;left:18px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:1.5px solid #9aa8a2;background:#fff;transition:border-color .15s,box-shadow .15s}
+.kc2.kc4.is-full .kq-o input:checked+span::before{border-color:#0b3b2c;box-shadow:inset 0 0 0 5px #0b3b2c}
+.kc2.kc4.is-full .kq-o b{font-size:17px}
+.kc2.kc4.is-full .kq-o:hover span{border-color:#0b3b2c}
+.kc2.kc4.is-full .kc2-card .kc-as{grid-template-columns:1fr 1fr!important;gap:10px;margin-bottom:26px}
+.kc2.kc4.is-full .kc2-card .kc-a span{background:#fff;border-radius:12px;padding:14px 14px 14px 44px!important}
+.kc2.kc4.is-full .kc2-card .kc-a span::before{left:14px!important;top:16px!important}
+.kc2.kc4.is-full .kc2-card .kc-a small{display:block!important;margin-top:2px;font-size:13px}
+.kc2.kc4.is-full .kq-date input{background:#fff}
+/* uitslag */
+.kc4-vd{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-family:var(--f-head);font-size:clamp(24px,2vw,30px);line-height:1.15;letter-spacing:-.015em;color:#0f1613}
+.kc4-vd::before{content:"";width:16px;height:16px;border-radius:50%;background:#9aa8a2;flex:none}
+.kc4-vd[data-c=g]::before{background:#2f9e6e;box-shadow:0 0 0 5px rgba(47,158,110,.16)}
+.kc4-vd[data-c=o]::before{background:#e08a1e;box-shadow:0 0 0 5px rgba(224,138,30,.16)}
+.kc4-vd[data-c=r]::before{background:#d14b3a;box-shadow:0 0 0 5px rgba(209,75,58,.16)}
+.kc4-acts{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:6px 0 10px}
+.kc4-acts .kq-again{margin:0}
+/* de groepenkast */
+.gk .gk-box{fill:#0c2e23;stroke:#cfe0d8;stroke-width:2.2}
+.gk .gk-rail{stroke:#3f5f53;stroke-width:6;stroke-linecap:round}
+.gk .gk-hs{fill:#e7efeb;stroke:none}
+.gk .gk-lev{fill:#0c2e23}
+.gk .gk-ml{fill:#9db7ac;font-size:11px;font-weight:600}
+.gk .gk-ex{fill:#5b776c}
+.gk .gk-blank{fill:none;stroke:#5b776c;stroke-width:1.4;stroke-dasharray:4 4}
+.gk .gk-fuse{fill:#4a5f57;opacity:.55}
+.gk .gk-fuse-i{fill:#2c3b35;opacity:.7}
+.gk .gk-o-stop{opacity:.75}
+.gk .gk-new{fill:rgba(242,177,52,.05);stroke:rgba(242,177,52,.45);stroke-width:1.4;stroke-dasharray:6 6}
+.gk .gk-nt{fill:#f2b134;font-size:11px;font-weight:700;letter-spacing:.02em}
+.gk-s-pre .gk-new,.gk-s-ruim .gk-new,.gk-s-onb .gk-new{stroke-dasharray:none;stroke:rgba(242,177,52,.25)}
+.gk .gk-l{stroke:#f2b134;stroke-width:3.5;fill:none;opacity:.14;stroke-dasharray:16 10;stroke-linecap:round;transition:opacity .4s}
+.gk .gk-l1{opacity:.9}
+.gk-f-3 .gk-l2,.gk-f-3 .gk-l3{opacity:.9}
+.gk-f-x .gk-l1{opacity:.35}
+.gk .gk-ft{fill:#f2b134;font-size:13px;font-weight:700}
+.gk .gk-m{transition:transform .55s cubic-bezier(.2,.9,.3,1.25),opacity .3s}
+.gk .gk-mr{fill:#f2b134}
+.gk .gk-mt{fill:#0b241c;font-size:8.6px;font-weight:700}
+.gk .gk-m.gk-in{opacity:0}
+.gk .gk-m.gk-out{opacity:0}
+.gk .gk-badge circle{fill:#7f978d;transition:fill .3s}
+.gk .gk-b-g circle{fill:#3ec58a}.gk .gk-b-o circle{fill:#f2a33a}.gk .gk-b-r circle{fill:#e5604c}
+@media (prefers-reduced-motion:no-preference){.gk .gk-l{animation:gkflow 1.4s linear infinite}}
+@keyframes gkflow{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){.gk .gk-m{transition:none}}
+/* mobiel en tablet: kleine kast boven de vraag */
+@media (max-width:900px){
+  .kc2.kc4.is-full .kc2-g{grid-template-columns:1fr!important;grid-template-rows:auto minmax(0,1fr)!important}
+  .kc2.kc4.is-full .kc4-st{flex-direction:row;justify-content:flex-start;gap:16px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .kc4-stw{flex:none;width:auto;height:118px}
+  .kc4 .gk{height:118px;max-height:118px}
+  .kc4-tel{flex-direction:column;align-items:flex-start;gap:8px}
+  .kc4-n b{font-size:40px}.kc4-n span{font-size:13.5px}
+  .kc4-v{font-size:12.5px;padding:6px 12px 6px 9px}
+  .kc2.kc4.is-full .kc2-card{justify-content:flex-start;padding:22px 18px 32px!important}
+  .kc2.kc4.is-full .kq h2{font-size:25px}
+  .kc2.kc4.is-full .kq-h{font-size:15px;margin-bottom:18px}
+  .kc2.kc4.is-full .kc2-card .kc-as{grid-template-columns:1fr!important}
+  .kc2.kc4.is-full .kc2-card .kc-a small{display:none!important}
+}
+/* uitslag bewaren als pdf */
+@media print{
+  html.kc-print body>*:not(main),html.kc-print .hd,html.kc-print footer,html.kc-print main>*:not(.kc2),html.kc-print .kc2-bar,html.kc-print .kq-back,html.kc-print .kc4-acts,html.kc-print #kccta,html.kc-print #kckp,html.kc-print .kq-call,html.kc-print .kc-upl,html.kc-print .wa,html.kc-print [class*=whatsapp]{display:none!important}
+  html.kc-print .kc2.is-full{position:static!important;height:auto!important;width:auto!important;display:block!important;background:#fff!important;color:#000}
+  html.kc-print .kc2.kc4.is-full .kc2-g{display:block!important}
+  html.kc-print .kc2.kc4.is-full .kc4-st{flex-direction:row!important;gap:28px;border-radius:12px;margin-bottom:22px}
+  html.kc-print .kc4-stw{height:230px!important;width:auto!important;flex:none}
+  html.kc-print .kc4-tel{flex-direction:column;align-items:flex-start}
+  html.kc-print .kc2.kc4.is-full .kc4-st{background:#0c2e23!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:16px;justify-content:flex-start}
+  html.kc-print .kc4 .gk{height:230px!important;max-height:230px!important}
+  html.kc-print .kc2.kc4.is-full .kc2-card{background:#fff!important;overflow:visible;height:auto;padding:0!important;display:block}
+  html.kc-print .kc2.kc4.is-full .kc2-card::before{content:"Keuken-check van Van Asch Elektrotechniek, 033 202 24 55, vasch.nl";display:block;font-size:12px;color:#444;margin-bottom:12px}
+}
+.kc2.kc4.is-full .kq-back{align-self:flex-start;text-align:left;width:auto!important}
 /* excl-end */

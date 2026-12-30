@@ -1,6 +1,7 @@
 # vasch.nl – stand van zaken (14 december 2026)
 
 ## Live
+- 30 dec: live 2.20261230.1459 (home design: lichter ritme, grotere kop, keuzekaarten+feitenbalk, uitgelichte review, 4 stappen afsluiter; SEO-titels op GSC-zoekwoorden) en 2.20261230.1508 (footer feestdagen: gesloten, storingen 24/7; JS VAH() berekent NL-feestdagen incl. Pasen). Indexering 30 dec: /, kennisbank-tussenmeter, kennisbank-hoofdschakelaar-meterkast, 3-fase-aansluiting, aardlekschakelaar-vervangen, thuisbatterij-amersfoort. GSC-property is URL-prefix https://vasch.nl/ (niet sc-domain). OpenSEO project f442454e-9c64-4bec-8ef7-03efd82035cd.
 - Nieuwe site live op vasch.nl (plugin "vasch-site"). Repo rolfvasch-cmyk/vasch-website; `vasch-site/` is de bron (HTML in content/, manifest.json), `python3 repack.py` maakt de zip. Zip ~9,6 MB → Rolf uploadt zelf of Claude via WordPress-koppeling.
 - Sheet "SEO per pagina vasch.nl" (https://claude.ai/artifact/Xv9CUsU1T2ZHFz51vJkpbR) t/m revisie 10 = zoekwoord→URL-matrix.
 - Search Console: sitemap 1 dec; indexering 1 dec voor home, elektricien-amersfoort, groepenkast-vervangen, storingen, keuken-voorbereiden, contact.

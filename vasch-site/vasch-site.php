@@ -796,7 +796,7 @@ Heeft u nog vragen, wilt u iets aanpassen of eerst even overleggen? Bel of app o
         'review_tekst' => "Onlangs hebben wij de klus bij u afgerond ({dienst}). Wij hopen dat u net zo tevreden bent als wij.
 
 Wilt u anderen helpen met een korte review op Google? Het kost u een minuut en helpt ons enorm. Is er toch iets niet naar wens, laat het ons dan direct weten, dan lossen wij het op.",
-        '_doc_default' => ['algemeen' => $docs . 'van-asch-brochure-particulier.pdf', 'thuisbatterij' => $docs . 'van-asch-brochure-thuisbatterij.pdf', 'zakelijk' => $docs . 'van-asch-informatie-bij-uw-aanvraag.pdf'],
+        '_doc_default' => ['algemeen' => $docs . 'van-asch-flyer-particulier.pdf', 'thuisbatterij' => $docs . 'van-asch-brochure-thuisbatterij.pdf', 'zakelijk' => $docs . 'van-asch-informatie-bij-uw-aanvraag.pdf'],
     ];
 }
 function vasch_mail_cfg() {
@@ -825,7 +825,7 @@ function vasch_mail_brochure($g) {
         if ($id && ($p = get_attached_file($id)) && file_exists($p)) return ['path' => $p, 'url' => wp_get_attachment_url($id), 'naam' => get_the_title($id)];
     }
     if (!file_exists($def)) return null;
-    $nm = ['van-asch-brochure-particulier.pdf' => 'Brochure Van Asch Elektrotechniek', 'van-asch-brochure-thuisbatterij.pdf' => 'Brochure thuisbatterij'][basename($def)] ?? 'Informatie bij uw aanvraag';
+    $nm = ['van-asch-flyer-particulier.pdf' => 'Flyer Van Asch Elektrotechniek', 'van-asch-brochure-particulier.pdf' => 'Brochure Van Asch Elektrotechniek', 'van-asch-brochure-thuisbatterij.pdf' => 'Brochure thuisbatterij'][basename($def)] ?? 'Informatie bij uw aanvraag';
     return ['path' => $def, 'url' => vasch_assets() . '/img/docs/' . basename($def), 'naam' => $nm];
 }
 function vasch_mail_bijlagen($dienst, $form) {

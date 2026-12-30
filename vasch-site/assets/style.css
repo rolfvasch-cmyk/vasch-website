@@ -6289,4 +6289,18 @@ body.page-nw .mk-sec{background:#fff}
 .mk-g .mk-al em{top:64px}
 @media (max-width:900px){.mk-g{grid-template-columns:1fr;gap:24px}.mk-g .mk{order:2}.mk-g .mk-t{display:contents}.mk-t h2{order:0}.mk-lead{order:1;margin-bottom:0}.mk-g .mk-info{order:3}.mk-g .mk-m{min-height:96px}.mk-g .mk{padding:14px}.mk-g .mk-m span{font-size:11.5px}.mk-g .mk-lv{top:12px;height:34px}.mk-g .mk-lv:before{height:12px}.mk-g .mk-off .mk-lv:before{top:19px}.mk-g .mk-al em{top:50px}}
 @media (prefers-reduced-motion:reduce){.mk-led,.mk:not(.mk-used) .mk-off{animation:none}.mk-lv:before,.mk-m{transition:none}}
+
+/* mb: merkenstrook home + flyer-download */
+body.page-nw .mb-sec{background:#f2f3f0;padding-top:72px!important;padding-bottom:72px!important;overflow:hidden}
+.mb-sec h2{margin:0 0 6px}.mb-sec .mb-sub{margin:0 0 32px;color:#36413c}
+.mb-tr{display:flex;width:max-content;animation:mbs 38s linear infinite}
+.mb-tr:hover{animation-play-state:paused}
+.mb-l{list-style:none;margin:0;padding:0;display:flex;gap:14px;padding-right:14px}
+.mb-l li{flex:0 0 auto;min-width:190px;height:84px;display:grid;place-items:center;padding:0 28px;background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(15,22,19,.06);font:700 21px/1 Archivo,"Archivo Fb",sans-serif;letter-spacing:-.01em;color:#0f1613;white-space:nowrap}
+@keyframes mbs{to{transform:translateX(-50%)}}
+@media (max-width:760px){body.page-nw .mb-sec{padding-top:52px!important;padding-bottom:52px!important}.mb-l li{min-width:150px;height:70px;font-size:18px}}
+@media (prefers-reduced-motion:reduce){.mb-tr{animation:none;width:auto;flex-wrap:wrap;padding:0 var(--nw-gut,20px)}.mb-l[aria-hidden]{display:none}.mb-l{flex-wrap:wrap}}
+.end-dl{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:15px;color:#0f1613;text-decoration:none;grid-column:1/-1}
+.end-dl .ic{width:20px;height:20px;stroke:#0b3d2c;fill:none;stroke-width:2}
+.end-dl span{text-decoration:underline;text-decoration-color:#f2b134;text-decoration-thickness:2px;text-underline-offset:4px}
 /* excl-end */

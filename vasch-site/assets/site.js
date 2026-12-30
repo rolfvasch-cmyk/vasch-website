@@ -393,3 +393,13 @@ function st(){var m=C.scrollWidth-C.clientWidth;N.hidden=m<8;pr.disabled=C.scrol
 function go(d){var c=C.querySelector('.rv2-c');C.scrollBy({left:d*(c?c.offsetWidth+16:300),behavior:'smooth'})}
 pr.addEventListener('click',function(){go(-1)});nx.addEventListener('click',function(){go(1)});C.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st()})();
 /* rv2-end */
+
+/* Interactieve meterkast (home) */
+(function(){var m=document.querySelector('[data-mk]');if(!m)return;var info=m.querySelector('.mk-info'),bs=m.querySelectorAll('.mk-m');
+function esc(x){var d=document.createElement('div');d.textContent=x;return d.innerHTML}
+bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){if(x!==b){x.classList.remove('on');x.setAttribute('aria-pressed','false')}});
+var on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+if(b.dataset.k==='st'){b.classList.toggle('mk-off',!on)}
+m.classList.add('mk-used');
+info.innerHTML='<b>'+esc(b.dataset.t)+'</b><p>'+esc(b.dataset.d)+'</p><a href="'+b.dataset.h+'">'+esc(b.dataset.l)+'</a>';
+try{if(window.gtag)gtag('event','meterkast_klik',{onderdeel:b.dataset.k})}catch(e){}});});})();

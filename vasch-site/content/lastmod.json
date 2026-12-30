@@ -168,8 +168,8 @@
 "h": "9601b91445ad"
 },
 "kennisbank": {
-"d": "2026-12-30",
-"h": "5923500dccca"
+"d": "2026-12-31",
+"h": "5bcafa8e452f"
 },
 "kennisbank-1-fase-of-3-fase": {
 "d": "2026-12-30",
@@ -608,12 +608,12 @@
 "h": "f17c25e17b34"
 },
 "thuisbatterij": {
-"d": "2026-12-30",
-"h": "0d2bf9ce7c96"
+"d": "2026-12-31",
+"h": "49a70dee869e"
 },
 "thuisbatterij-amersfoort": {
-"d": "2026-12-30",
-"h": "d42b273bb185"
+"d": "2026-12-31",
+"h": "d7f2103089ad"
 },
 "thuisbatterij-configurator": {
 "d": "2026-12-30",
@@ -624,16 +624,16 @@
 "h": "761ad2b2f86f"
 },
 "thuisbatterij-kosten": {
-"d": "2026-12-30",
-"h": "51c01f515f22"
+"d": "2026-12-31",
+"h": "8162e084f961"
 },
 "thuisbatterij-merken": {
-"d": "2026-12-30",
-"h": "73e72171d071"
+"d": "2026-12-31",
+"h": "e1b1a59287c8"
 },
 "thuisbatterij-terugverdientijd-berekenen": {
-"d": "2026-12-30",
-"h": "02779f62d73f"
+"d": "2026-12-31",
+"h": "5a3b434454f4"
 },
 "tuinverlichting-aanleggen": {
 "d": "2026-12-23",

@@ -284,7 +284,6 @@
   }
   if(location.hash==='#start')start();
   addEventListener('hashchange',function(){if(location.hash==='#start'&&!root.classList.contains('is-full'))start()});
-  root.querySelector('.kc2-start').addEventListener('click',function(){try{history.replaceState(null,'','#start')}catch(e){}});
 })();
 
 /* Keukenpagina: wat wij aanleggen (tekening licht op per onderdeel) */

@@ -1,6 +1,7 @@
 # vasch.nl – stand van zaken (14 december 2026)
 
 ## Live
+- 31 dec 00:20: live 2.20261231.0018 (main 5e348cd, akkoord Rolf 'Zet alles live'). Thuisbatterij SEO (tools/tb_seo3.py: kosten prijs per kWh + FAQ, merken Enphase/Dyness/Solis/Pylontech + FAQ, rendabel-sectie, Bliq eruit, kennisbankkaarten) + Yoast (tools/yoast_fix.py, draai NA tb_seo3): vasch_yoast_copy strip UI (forms, buttons, rv-mini, x-cta, x-act, x-rv, x-ticks, p.eyebrow, <!--yx-->), alle SEO-punten groen op 7 thuisbatterij-pagina's + home. Yoast-tools in tools/yoast/ (run, detail, heads, best). Indexeren: IndexNow 201 URL's (admin-post vasch_indexnow_alles), GSC indexering aangevraagd voor kosten, merken, configurator, hub, keuzehulp; quotum bereikt -> morgen terugverdientijd, amersfoort, home; sitemap opnieuw ingediend (201 ontdekt).
 - 30 dec 23:52: live 2.20261230.2335 (main c9eecd7, akkoord Rolf). Keuken-check kc7: wandlagen kw-wall (stuc beige sweep, verf groen met roller, tegels blauw rij voor rij) achter de tekening, werkzaamheden-chips .kw-chips (mobiel onder de tekening), aansluitpunten witte schijf + oranje kern.
 - 30 dec 23:22: live 2.20261230.2320 (main f4b4e1f, akkoord Rolf). Keuken-check: openingstekst (ksp in site.js) bij elk bezoek i.p.v. 1x per sessie (alleen page-kc), ondertitel 'Negen korte vragen. Binnen 2 minuten…'.
 - 30 dec 23:17: live 2.20261230.2315 (main c059234, akkoord Rolf). Keuken-check: links weer naar /keuken-check/ (infopagina eerst, start pas na klik); replaceState #start weg. #start in URL start nog wel direct (niet meer gelinkt).

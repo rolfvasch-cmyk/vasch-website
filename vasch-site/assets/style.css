@@ -6303,4 +6303,10 @@ body.page-nw .mb-sec{background:#f2f3f0;padding-top:72px!important;padding-botto
 .end-dl{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:15px;color:#0f1613;text-decoration:none;grid-column:1/-1}
 .end-dl .ic{width:20px;height:20px;stroke:#0b3d2c;fill:none;stroke-width:2}
 .end-dl span{text-decoration:underline;text-decoration-color:#f2b134;text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* volgorde 30 dec: ritme licht/steen */
+body.page-nw .vmk-sec{background:#f2f3f0}
+body.page-nw .vmk-g .vmk,body.page-nw .vmk-g .vmk-info{background:#fff}
+body.page-nw .mb-sec{background:#fff}
+body.page-nw .mb-l li{background:#f2f3f0;box-shadow:none}
 /* excl-end */

@@ -311,3 +311,6 @@ Wacht op Rolf: akkoord reviewmail (reviewlink in instellingen), foto's van kluss
 - Bestandseditor in wp-admin uit via map_meta_cap (edit_plugins/edit_themes/edit_files).
 - Beheerders: vasch9187 (Rolf) en HCX-vasch (websitedesigner). Nog open: HCX houden/verlagen/verwijderen, 2FA, hosting-back-ups, wpovermind.com in frame-ancestors (hosting/CSP, niet van ons).
 - LET OP deploy: overwrite-link is relatief (update.php?...); altijd /wp-admin/ ervoor zetten als de tab niet in wp-admin staat.
+
+## Live 30 dec 13:54 — versie 2.20261230.1354 (commit c57b2ef)
+- Fix zakelijk-hoofdpagina (page-hc): excl2/excl4 maakten de transparante header wit met witte tekst (balk leek weg). excl2-headerregels nu alleen body.excl.page-nw; excl4 sluit .page-hc uit. backdrop-filter van .page-hc .hd.h2.dk weg (menu-val). Zakelijk: navy bij scrollen, navy actieve schakelaar, labels Particulier/Zakelijk weer zichtbaar in mobiel menu.

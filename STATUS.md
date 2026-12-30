@@ -1,6 +1,7 @@
 # vasch.nl – stand van zaken (14 december 2026)
 
 ## Live
+- 30 dec 23:22: live 2.20261230.2320 (main f4b4e1f, akkoord Rolf). Keuken-check: openingstekst (ksp in site.js) bij elk bezoek i.p.v. 1x per sessie (alleen page-kc), ondertitel 'Negen korte vragen. Binnen 2 minuten…'.
 - 30 dec 23:17: live 2.20261230.2315 (main c059234, akkoord Rolf). Keuken-check: links weer naar /keuken-check/ (infopagina eerst, start pas na klik); replaceState #start weg. #start in URL start nog wel direct (niet meer gelinkt).
 - 30 dec 23:12: live 2.20261230.2309 (main ccb0480, akkoord Rolf). Logo menubalk groter: desktop 36->41px, mobiel 28->32px; geen overflow 1024-1366.
 - 30 dec 23:10: live 2.20261230.2306 (main f7b3a5c). Keuken-check nieuw (akkoord Rolf "Ja zet live"): intro door het huis naar de keuken (kgh), keukentekening licht met kleur per leiding, 9 vragen met animatie per antwoord (sloop, plek, gas-dop draait vast, afwerking, nieuwe keuken), meterkastvragen zoomen naar groepenkast met uitslag groen/oranje/rood, pdf/print, GA4 per stap; alle links naar /keuken-check/#start. Spoedfix homepage mobiel: harde streep onder herofoto weg (ex-ph mask-image + clip-path, gradient tot 94%). Let op deploy: overwrite-link is relatief, altijd '/wp-admin/'+href fetchen; zip eerst committen.

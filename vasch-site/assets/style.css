@@ -6203,4 +6203,8 @@ body.page-nw .end-st b{display:block;font-size:16px;color:#0f1613;margin-bottom:
 body.page-nw .end-st span{display:block;font-size:14.5px;line-height:1.5;color:#36413c}
 @media (min-width:761px){body.page-nw .nw-end .nw-c{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start}body.page-nw .nw-end h2{grid-row:1/3;margin:0}body.page-nw .nw-end .nw-c>p{grid-column:2;margin-top:0}body.page-nw .nw-end .nw-act{grid-column:2;margin-top:18px}body.page-nw .nw-end .end-st{grid-column:1/-1}}
 @media (max-width:760px){body.page-nw .end-st{grid-template-columns:1fr 1fr;gap:10px}body.page-nw .end-st li{padding:16px}}
+
+/* feestdagen footer */
+.f5-fd{display:flex;flex-direction:column;gap:4px;margin:10px 0 0;padding:10px 12px;border-radius:10px;background:rgba(242,177,52,.1);border:1px solid rgba(242,177,52,.28);font-size:13.5px;line-height:1.4}
+.f5-fd[hidden]{display:none}.f5-fd b{color:#f2b134;font-weight:650}
 /* excl-end */

@@ -6341,4 +6341,20 @@ body.zk .hd .h2-tel,body.zk .hd.h2 .h2-tel{border:0!important;border-radius:999p
 .pj2 .pj-lk>div p{line-height:1.6}
 .pj2 .pj-lk>div .pj-more{margin-top:auto;padding-top:14px}
 @media (max-width:640px){.pj2 .pj-lk>div{padding:18px 20px 22px}}
+
+/* fq: vraag in FAQ als kop, zonder ander uiterlijk */
+summary>h3.fq{font:inherit!important;color:inherit!important;letter-spacing:inherit!important;margin:0!important;padding:0!important;display:inline;text-transform:none!important}
+.x-faq summary>h3.fq{display:block;flex:1}
+
+legend>h3.fq{display:block}
+h3.sgc-l{font-family:inherit!important;font-size:13px!important;font-weight:800!important;letter-spacing:.06em!important;line-height:1.4!important;text-transform:uppercase}
+
+.x-card-t h3.xct{display:block;font-family:inherit;font-size:17.5px;font-weight:700;margin:0 0 4px;line-height:1.3;letter-spacing:0}
+.x-card-t p.xcs{display:block;font-size:14.5px;color:#5a6a64;line-height:1.45;margin:0}
+
+/* xcl: kaart met kop-link over hele kaart */
+.xcl{color:inherit;text-decoration:none}
+.xcl::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
+.xcl:focus-visible{outline:none}
+.x-card:has(.xcl:focus-visible){outline:3px solid var(--y);outline-offset:2px}
 /* excl-end */

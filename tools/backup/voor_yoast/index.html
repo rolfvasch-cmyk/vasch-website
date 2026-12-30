@@ -1,0 +1,163 @@
+<div class="intro" aria-hidden="true"><span class="intro-bg"></span><video class="intro-v" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback noplaybackrate" oncontextmenu="return false" tabindex="-1" poster="{{T}}/img/logo-intro.jpg" width="832" height="400"><source src="{{T}}/img/logo-intro.webm" type="video/webm"><source src="{{T}}/img/logo-intro.mp4" type="video/mp4"></video></div>
+<script>(function(){var i=document.currentScript.previousElementSibling,d=document.documentElement,v=i.querySelector('video'),done=0;var seen=0;try{var r=document.referrer;seen=(r&&/(^|\.)vasch\.nl$/.test(new URL(r).hostname))||/(^|; )vi=1/.test(document.cookie)||localStorage.getItem('vi')>Date.now()-864e5||sessionStorage.getItem('vi')||matchMedia('(prefers-reduced-motion:reduce)').matches;if(/[?&]intro\b/.test(location.search))seen=0}catch(e){}if(seen){i.remove();return}try{sessionStorage.setItem('vi','1');localStorage.setItem('vi',Date.now());document.cookie='vi=1;path=/;max-age=86400;SameSite=Lax'+(/vasch\.nl$/.test(location.hostname)?';domain=.vasch.nl':'')}catch(e){}
+d.classList.add('intro-on','vi-hide');scrollTo(0,0);i.classList.add('go');
+function fly(){if(done)return;done=1;var l=document.querySelector('.logo img'),q=v.getBoundingClientRect();if(l){var r=l.getBoundingClientRect();if(r.width&&r.top>-60){var s=r.width/(q.width*.903);v.style.transform='translate('+(r.left-q.left-q.width*.048*s)+'px,'+(r.top-q.top-q.height*.128*s)+'px) scale('+s+')'}}i.classList.add('fly');d.classList.remove('intro-on');setTimeout(function(){d.classList.remove('vi-hide');i.remove()},620)}
+v.addEventListener('ended',function(){setTimeout(fly,120)});v.addEventListener('error',fly,true);
+v.defaultPlaybackRate=v.playbackRate=1.6;var p=v.play();if(p&&p.catch)p.catch(function(){setTimeout(fly,900)});setTimeout(fly,2800)})();</script>
+<div class="nw">
+
+<section class="nw-s nw-hero">
+ <div class="nw-c nw-hero-g">
+  <div class="nw-hero-t">
+   <p class="nw-lbl">Elektrotechniek Amersfoort</p>
+   <h1>Elektricien Amersfoort voor woning, bedrijf en bouw.</h1>
+   <p class="nw-lead">Van Asch Elektrotechniek is een gecertificeerd elektrotechnisch installatiebedrijf uit Amersfoort, voor heel Midden-Nederland. Eigen monteurs en dag en nacht bereikbaar.</p>
+   <div class="nw-act">
+    <a class="nw-btn" href="{{U}}/offerte/">Offerte aanvragen</a>
+    <a class="nw-tel" href="tel:+31332022455"><small>Bel ons</small>033 202 24 55</a>
+   </div>
+   <a class="nw-rv" href="https://g.page/r/CUSOZhNLhjOJEBE" target="_blank" rel="noopener"><span aria-hidden="true">★★★★★</span> {{RV_S}} uit {{RV_N}} Google-reviews</a>
+  </div>
+  <figure class="nw-hero-v ex-ph"><img src="{{T}}/img/p/keuken-donker.webp" width="1050" height="1400" alt="Keuken met kookeiland en railspots, elektra en verlichting aangelegd door Van Asch Elektrotechniek" fetchpriority="high" decoding="async"></figure>
+ </div>
+</section>
+
+<section class="tr" aria-label="Kies uw situatie">
+ <div class="nw-c">
+  <div class="tr-cards">
+   <a class="tr-card" href="{{U}}/diensten/"><span class="tr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-6h4v6"/></svg></span><b>Voor uw woning</b><span>Groepenkast, elektra en verlichting</span><em>Bekijk de diensten</em></a>
+   <a class="tr-card" href="{{U}}/zakelijk/"><span class="tr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M11 21v-3h2v3"/></svg></span><b>Voor bedrijven</b><span>Installaties, NEN 3140 en beheer</span><em>Naar zakelijk</em></a>
+   <a class="tr-card" href="{{U}}/keuken-voorbereiden/"><span class="tr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="18" height="10" rx="1.5"/><path d="M3 14h18M8 6v4M12 4v6M16 6v4"/></svg></span><b>Keuken voorbereiden</b><span>Van sloop tot schilderwerk</span><em>Bekijk de keukens</em></a>
+   <a class="tr-card tr-st" href="tel:+31332022455"><span class="tr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><b>Storing?</b><span>Dag en nacht bereikbaar</span><em>Bel 033 202 24 55</em></a>
+  </div>
+  <ul class="tr-bar">
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Sinds 2016</b> in Amersfoort</span></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span><b>{{RV_S}} uit {{RV_N}}</b> Google-reviews</span></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>NEN 1010, NEN 3140</b> en VCA</span></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>U betaalt pas</b> als alles werkt</span></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>24/7</b> storingsdienst</span></li>
+  </ul>
+ </div>
+</section>
+<section class="nw-s nw-tek">
+ <div class="nw-c">
+  <div class="nw-tek-h"><h2>Alle elektrotechniek onder één dak</h2><p>Van advies en ontwerp tot installatie, inspectie en onderhoud.</p></div>
+  <div class="nw-tek-g nw-tek-g--l nw-tek--foto">
+   <ul class="nw-ln">
+    <li><a href="{{U}}/groepenkast-vervangen/"><img src="{{T}}/img/p/groepenkast-schneider-20.webp" alt="Nieuwe groepenkast met twintig groepen" width="900" height="1200" loading="lazy" decoding="async"><b>Meterkasten en groepenkasten</b><span>Vervangen, uitbreiden en 3-fase.</span></a></li>
+    <li><a href="{{U}}/elektrotechnische-installaties/"><img src="{{T}}/img/p/renovatie-wand.webp" alt="Nieuwe bedrading in een muur tijdens een renovatie" width="900" height="1200" loading="lazy" decoding="async"><b>Elektrotechnische installaties</b><span>Nieuwbouw, renovatie en verbouw.</span></a></li>
+    <li><a href="{{U}}/keuken-voorbereiden/"><img src="{{T}}/img/p/keuken-klaar-2.webp" alt="Nieuwe keuken met verlichting, elektra door Van Asch" width="900" height="1200" loading="lazy" decoding="async"><b>Keukeninstallaties</b><span>Van sloop tot montageklaar.</span></a></li>
+    <li><a href="{{U}}/thuisbatterij/"><img src="{{T}}/img/p/thuisbatterij-sigenergy-1.webp" alt="Sigenergy-thuisbatterij geplaatst door Van Asch" width="900" height="1200" loading="lazy" decoding="async"><b>Thuisbatterijen en energie</b><span>Advies, installatie en aansluiting.</span></a></li>
+    <li><a href="{{U}}/bedrijfsinstallaties/"><img src="{{T}}/img/p/verdeelkast-bedrijf.webp" alt="Verdeelkast in een bedrijfspand" width="900" height="1200" loading="lazy" decoding="async"><b>Bedrijven en VvE's</b><span>Installaties, beheer en NEN 3140.</span></a></li>
+    <li><a href="{{U}}/storingen/"><img src="{{T}}/img/p/groepenkast-oud-stoppen.webp" alt="Oude meterkast met stoppen bij een storing" width="900" height="1200" loading="lazy" decoding="async"><b>Storingsdienst 24/7</b><span>Dag en nacht bereikbaar.</span></a></li>
+    <li><a class="nw-all" href="{{U}}/diensten/">Alle diensten</a></li>
+   </ul><div class="nw-chks"><span>Handige checks</span><a href="{{U}}/meterkast-check/">Meterkast-check</a><a href="{{U}}/keuken-check/">Keuken-check</a><a href="{{U}}/thuisbatterij-keuzehulp/">Thuisbatterij-keuzehulp</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="nw-s nw-dark nw-sto">
+ <div class="nw-c nw-sto-g">
+  <div>
+   <h2>Storingsdienst, 24 uur per dag en 7 dagen per week</h2>
+   <p>Bij een storing wilt u snel iemand die weet wat hij doet. Bel ons en een eigen monteur zoekt de oorzaak en lost het veilig op.</p>
+   <a class="nw-big" href="tel:+31332022455">033 202 24 55</a>
+   <p class="nw-sm"><b>Belt u na sluitingstijd?</b> Blijf na het bandje aan de lijn. U wordt dan doorverbonden met onze storingsdienst.</p>
+   <p class="nw-sm"><a href="{{U}}/storingen/">Wat kunt u zelf doen?</a> · <a href="https://wa.me/31639246625">WhatsApp 06 39 24 66 25</a></p>
+  </div>
+  <ul class="nw-sto-l">
+   <li>Stroom uit in (een deel van) het huis</li><li>Aardlek die blijft uitslaan</li><li>Kortsluiting of brandlucht</li><li>Storing na onweer of lekkage</li><li>Storing in een bedrijfspand</li><li>Groep die steeds uitvalt</li>
+  </ul>
+ </div>
+</section>
+
+<section class="nw-s nw-over">
+ <div class="nw-c nw-over-g">
+  <figure class="nw-over-f"><img src="{{T}}/img/p/team-bus-2.webp" srcset="{{T}}/img/p/team-bus-2-800.webp 800w, {{T}}/img/p/team-bus-2.webp 1600w" sizes="(max-width:760px) 100vw, 560px" alt="Twee monteurs van Van Asch, elektricien Amersfoort, onderweg in de eigen bedrijfsbus" width="1600" height="900" loading="lazy"><div class="ow" aria-hidden="true"><p class="ow-t"><i></i>Onderweg naar jouw nieuwe project</p><div class="ow-r"><span class="ow-a"></span><span class="ow-l"><span class="ow-v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="17.5" r="1.8" fill="#fff"/><circle cx="17" cy="17.5" r="1.8" fill="#fff"/></svg></span></span><span class="ow-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6v8H4z"/><path d="M10 19v-5h4v5"/></svg></span></div><p class="ow-s"><span>Amersfoort</span><span>Jouw project</span></p></div></figure>
+  <div>
+   <h2>Echte vakmensen.<br>Gewoon uit<br>Amersfoort.</h2>
+   <p>Vanuit Amersfoort werken wij in heel Midden-Nederland voor particulieren, bedrijven, VvE's en aannemers. Voor grotere projecten zijn wij landelijk actief.</p>
+   <ul class="nw-chk"><li>Sinds 2016 elektricien in Amersfoort</li><li>Gecertificeerd: NEN 1010, NEN 3140 en VCA</li><li>Vaste prijs vooraf, en u betaalt pas als alles werkt</li><li>Storingsdienst 24/7 op 033 202 24 55</li></ul>
+   <p class="nw-links"><a href="{{U}}/over-ons/">Over ons</a><a href="{{U}}/werkwijze/">Onze werkwijze</a></p>
+  </div>
+ </div>
+</section>
+
+<section class="nw-s nw-quote rv2">
+ <div class="nw-c">
+  <div class="rv2-top"><h2>Wat klanten zeggen</h2><a class="rv2-sum" href="https://g.page/r/CUSOZhNLhjOJEBE" target="_blank" rel="noopener"><b>{{RV_S}}</b><span><span class="rv2-st" aria-hidden="true">★★★★★</span><small>{{RV_N}} reviews op Google</small></span></a></div>
+  <div class="rv2-cs" tabindex="0" role="region" aria-label="Reviews van klanten"><!--RVK--><figure class="rv2-c"><span class="rv2-st" role="img" aria-label="5 van 5 sterren">★★★★★</span><blockquote><p>Nieuwe meterkast geplaatst en nieuwe groep. Vakmanschap en zeer betrouwbaar.</p></blockquote><figcaption><span class="rv2-av" aria-hidden="true">RP</span><span><b>Roland van der Poel</b></span></figcaption></figure><figure class="rv2-c"><span class="rv2-st" role="img" aria-label="5 van 5 sterren">★★★★★</span><blockquote><p>Meterkast laten plaatsen, reageert snel en komt zijn afspraken na.</p></blockquote><figcaption><span class="rv2-av" aria-hidden="true">X</span><span><b>Xavier</b></span></figcaption></figure><figure class="rv2-c"><span class="rv2-st" role="img" aria-label="5 van 5 sterren">★★★★★</span><blockquote><p>Wat fijn dat er snel hulp kwam. Fijn in de omgang en snelle communicatie.</p></blockquote><figcaption><span class="rv2-av" aria-hidden="true">VJ</span><span><b>Valerie Jehee</b></span></figcaption></figure><!--/RVK--></div>
+  <div class="rv2-ft"><p class="rv2-src">Reviews via Google Maps</p><div class="rv2-nav" hidden><button type="button" class="rv2-pr" aria-label="Vorige reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="rv2-nx" aria-label="Volgende reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+ </div>
+</section>
+
+<section class="nw-s nw-proj">
+ <div class="nw-c">
+  <div class="nw-row"><h2>Uit ons eigen werk</h2><a class="nw-more" href="{{U}}/projecten/">Alle projecten</a></div>
+  <div class="nw-proj-g">
+   <figure class="p1"><img src="{{T}}/img/p/groepenkast-uitgebreid.webp" alt="Groepenkast uitgebreid" loading="lazy"><figcaption class="nw-lbl">Groepenkast uitgebreid</figcaption></figure>
+   <figure class="p2"><img src="{{T}}/img/p/verlichting-tv-wand.webp" alt="Tv-wand met verlichte nissen, verlichting aangelegd door Van Asch" loading="lazy"><figcaption class="nw-lbl">Tv-wand met verlichte nissen</figcaption></figure>
+   <figure class="p3"><img src="{{T}}/img/p/meterruimte-vve.webp" alt="Meterruimte met tussenmeters" loading="lazy"><figcaption class="nw-lbl">Meterruimte met tussenmeters</figcaption></figure>
+   <figure class="p4"><img src="{{T}}/img/p/nieuwbouw-leidingen.webp" alt="Elektra en water in de vloer" loading="lazy"><figcaption class="nw-lbl">Elektra en water in de vloer</figcaption></figure>
+   <figure class="p5"><img src="{{T}}/img/p/batterijopslag-bedrijf.webp" alt="Energieopslag bij een bedrijf" loading="lazy"><figcaption class="nw-lbl">Energieopslag bij een bedrijf</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="nw-s vmk-sec">
+ <div class="nw-c vmk-g" data-mk>
+  <div class="vmk-t">
+   <h2>Wat zit er in uw meterkast?</h2>
+   <p class="vmk-lead">Tik op een onderdeel en zie wat wij ervoor doen. Groep 4 staat uit: zo ziet een storing eruit.</p>
+   <div class="vmk-info" aria-live="polite"><b>Kies een onderdeel</b><p>Van hoofdschakelaar tot thuisbatterij: wij doen het hele werk in uw meterkast, met eigen monteurs en een vaste prijs vooraf.</p><a href="{{U}}/meterkast-check/">Doe de gratis meterkast-check</a></div>
+  </div>
+  <div class="vmk">
+   <div class="vmk-hd"><b>Uw meterkast</b><span>Tik op een onderdeel</span></div>
+   <div class="vmk-box" role="group" aria-label="Meterkast: kies een onderdeel">
+    <div class="vmk-rail">
+     <button type="button" class="vmk-m vmk-hs" data-k="hs" aria-pressed="false" data-t="Nieuwe groepenkast" data-d="Draaistoppen, één aardlek of geen ruimte meer? Wij plaatsen een nieuwe kast volgens NEN 1010, met 10 jaar garantie op de meterkast." data-h="{{U}}/groepenkast-vervangen/" data-l="Groepenkast vervangen"><i class="vmk-lv" aria-hidden="true"></i><span>Hoofd</span></button>
+     <button type="button" class="vmk-m vmk-al" data-k="al" aria-pressed="false" data-t="Aardlekschakelaar" data-d="Slaat hij vaak af of is hij oud? Wij vervangen hem, of plaatsen een aardlekautomaat per groep." data-h="{{U}}/aardlekschakelaar-vervangen/" data-l="Aardlekschakelaar vervangen"><i class="vmk-lv" aria-hidden="true"></i><em aria-hidden="true">T</em><span>Aardlek</span></button>
+     <button type="button" class="vmk-m" data-k="kk" aria-pressed="false" data-t="Kookgroep voor inductie" data-d="Een inductiekookplaat vraagt vaak een eigen kookgroep met perilex-aansluiting. Die leggen wij aan." data-h="{{U}}/inductiekookplaat-aansluiten/" data-l="Inductie aansluiten"><i class="vmk-lv" aria-hidden="true"></i><span>Koken</span></button>
+     <button type="button" class="vmk-m vmk-off" data-k="st" aria-pressed="false" data-t="Storing?" data-d="Valt er een groep uit, of ruikt u brandlucht? Onze storingsdienst is dag en nacht bereikbaar." data-h="tel:+31332022455" data-l="Bel 033 202 24 55"><i class="vmk-lv" aria-hidden="true"></i><span>Groep 4</span></button>
+     <button type="button" class="vmk-m vmk-add" data-k="ex" aria-pressed="false" data-t="Extra groep" data-d="Nieuwe wasmachine, oven of warmtepomp? Wij plaatsen een extra groep in uw kast." data-h="{{U}}/groepenkast-uitbreiden/" data-l="Groepenkast uitbreiden"><b aria-hidden="true">+</b><span>Vrij</span></button>
+    </div>
+    <div class="vmk-rail">
+     <button type="button" class="vmk-m vmk-3f" data-k="3f" aria-pressed="false" data-t="3-fase aansluiting" data-d="Meer vermogen voor inductie, warmtepomp of werkplaats. Wij regelen de groepenkast en de netbeheerder." data-h="{{U}}/3-fase-aansluiting/" data-l="Krachtstroom aansluiten"><b aria-hidden="true">L1 L2 L3</b><span>3-fase</span></button>
+     <button type="button" class="vmk-m vmk-tb" data-k="tb" aria-pressed="false" data-t="Thuisbatterij" data-d="Uw zonnestroom zelf gebruiken. Wij installeren de batterij en passen uw meterkast aan, met één aanspreekpunt." data-h="{{U}}/thuisbatterij/" data-l="Thuisbatterij installeren"><i class="vmk-led" aria-hidden="true"></i><i class="vmk-led" aria-hidden="true"></i><i class="vmk-led" aria-hidden="true"></i><span>Thuisbatterij</span></button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="nw-s mb-sec" aria-labelledby="mb-h">
+ <div class="nw-c"><h2 id="mb-h">A-merken waarmee wij werken</h2><p class="mb-sub">Groepenkasten, schakelmateriaal en thuisbatterijen van merken die zich bewezen hebben.</p></div>
+ <div class="mb-tr"><ul class="mb-l"><li>ABB</li><li>Schneider Electric</li><li>Hager</li><li>Jung</li><li>Sigenergy</li><li>Enphase</li><li>Dyness</li><li>Solis</li><li>Pylontech</li></ul><ul class="mb-l" aria-hidden="true"><li>ABB</li><li>Schneider Electric</li><li>Hager</li><li>Jung</li><li>Sigenergy</li><li>Enphase</li><li>Dyness</li><li>Solis</li><li>Pylontech</li></ul></div>
+</section>
+
+
+
+<section class="nw-s x-sec x-sec--stone wk-sec"><div class="c">
+<div class="x-split"><div><h2>Elektricien Amersfoort en omgeving</h2></div><div><p class="x-lead">Van Asch Elektrotechniek zit aan het Bitterkruid in Amersfoort. Als elektricien in Amersfoort werken wij in elke wijk: van de Binnenstad en het Bergkwartier tot Schothorst, Kattenbroek, Nieuwland, Vathorst en Hoogland. Daardoor zijn wij snel ter plaatse, ook bij een storing.</p><p>Ook in de dorpen en steden rond Amersfoort zijn wij dagelijks aan het werk, zoals in Leusden, Soest, Baarn, Nijkerk en Bunschoten-Spakenburg. Voor bedrijven, VvE's en grotere projecten werken wij in heel Nederland.</p><p><a class="wk-more" href="{{U}}/werkgebied/">Bekijk ons werkgebied en de wijken van Amersfoort</a></p></div></div>
+<div class="wk-chips"><div class="x-chips"><a href="{{U}}/groepenkast-vervangen-amersfoort/">Groepenkast vervangen</a><a href="{{U}}/elektra-aanleggen-amersfoort/">Elektra aanleggen</a><a href="{{U}}/krachtstroom-amersfoort/">Krachtstroom</a><a href="{{U}}/keuken-voorbereiden-amersfoort/#inductie">Inductie aansluiten</a><a href="{{U}}/warmtepomp-aansluiten-amersfoort/">Warmtepomp aansluiten</a><a href="{{U}}/keuken-voorbereiden-amersfoort/">Keuken voorbereiden</a><a href="{{U}}/spoed-elektricien-amersfoort/">Spoed elektricien</a><a href="{{U}}/elektricien-bedrijven-amersfoort/">Elektricien voor bedrijven</a><a href="{{U}}/nen-3140-inspectie-amersfoort/">NEN 3140-inspectie</a><a href="{{U}}/thuisbatterij-amersfoort/">Thuisbatterij</a></div><div class="x-chips" style="margin-top:10px"><a href="{{U}}/elektricien-hoogland/">Hoogland</a><a href="{{U}}/elektricien-leusden/">Leusden</a><a href="{{U}}/elektricien-soest/">Soest</a><a href="{{U}}/elektricien-baarn/">Baarn</a><a href="{{U}}/elektricien-nijkerk/">Nijkerk</a><a href="{{U}}/elektricien-bunschoten-spakenburg/">Bunschoten-Spakenburg</a><a href="{{U}}/elektricien-eemnes/">Eemnes</a><a href="{{U}}/elektricien-barneveld/">Barneveld</a><a href="{{U}}/elektricien-utrecht/">Utrecht</a><a href="{{U}}/elektricien-hilversum/">Hilversum</a><a href="{{U}}/elektricien-veenendaal/">Veenendaal</a><a href="{{U}}/werkgebied/">Heel het werkgebied</a></div></div></div></section>
+
+<section class="nw-s nw-faq x-sec"><div class="c x-split">
+<div><h2>Veelgestelde vragen over uw elektricien in Amersfoort</h2><p class="x-lead">Staat uw vraag er niet tussen? Bel ons, wij denken graag mee.</p></div><div class="x-faq"><details><summary>Mijn aardlekschakelaar slaat steeds af. Wat nu?</summary><p>Zet alle groepen uit en schakel de aardlek weer in. Zet daarna de groepen één voor één aan. Slaat hij af bij een bepaalde groep, haal dan op die groep alle stekkers eruit. Lukt het niet of ruikt u iets branderigs? Bel ons, ook buiten kantoortijd.</p></details><details><summary>Wanneer moet ik mijn groepenkast vervangen?</summary><p>Bij smeltzekeringen (stoppen), ontbrekende aardlekschakelaars, een kast zonder hoofdschakelaar of geen ruimte voor extra groepen. Ook als u gaat koken op inductie of een warmtepomp of thuisbatterij plaatst, kijken wij of uw kast het aankan.</p></details><details><summary>Hoe lang duurt het vervangen van een groepenkast?</summary><p>Meestal één werkdag. U zit een deel van de dag zonder stroom; dat stemmen wij vooraf met u af.</p></details><details><summary>Wat heb ik nodig voor een inductiekookplaat?</summary><p>Een aparte kookgroep, vaak met een perilex-aansluiting op 2-fase of 3-fase. Wij kijken wat uw aansluiting aankan en leggen de groep veilig aan.</p></details><details><summary>Wat kost een elektricien in Amersfoort?</summary><p>Dat hangt af van de klus. Wij geven een vaste prijs vooraf, na een opname of op basis van foto's. Zo weet u wat het kost voordat wij beginnen.</p></details><details><summary>Mag ik zelf een stopcontact in de badkamer plaatsen?</summary><p>Liever niet. In de badkamer gelden strenge eisen voor afstand tot bad en douche, aarding en aardlekbeveiliging. Wij plaatsen het veilig volgens NEN 1010.</p></details></div>
+</div></section>
+
+<section class="nw-s nw-end nw-stone">
+ <div class="nw-c">
+  <h2>Klaar om te beginnen?</h2>
+  <p>Vraag een vrijblijvende offerte aan. Meestal binnen 1 werkdag reactie, met een vaste prijs vooraf.</p>
+  <div class="nw-act"><a class="nw-btn" href="{{U}}/offerte/">Offerte aanvragen</a><a class="nw-tel" href="tel:+31332022455"><small>Bel ons</small>033 202 24 55</a></div>
+  <ol class="end-st">
+   <li><b>Aanvraag</b><span>U vertelt wat er moet gebeuren, online of telefonisch.</span></li>
+   <li><b>Vaste prijs vooraf</b><span>Meestal binnen 1 werkdag een duidelijke offerte.</span></li>
+   <li><b>Uitvoering</b><span>Onze eigen monteurs voeren het werk netjes uit.</span></li>
+   <li><b>Betalen</b><span>U betaalt pas als alles werkt.</span></li>
+  </ol>
+  <a class="end-dl" href="{{T}}/img/docs/van-asch-flyer-particulier.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span><b>Liever eerst rustig lezen?</b> Download onze flyer (pdf, 1 MB)</span></a>
+ </div>
+</section>
+
+
+</div>

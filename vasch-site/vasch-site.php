@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261230.2042
+ * Version: 2.20261230.2102
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', 'c1484a14');
+define('VASCH_VER', 'a3887aa1');
 
 /* www.vasch.nl -> vasch.nl (301), zodat Google één versie van de site ziet */
 add_action('init', function () {
@@ -258,9 +258,30 @@ function vasch_number($html) {
     unset($part);
     return implode('', $parts);
 }
+/* Tekst voor de Yoast-analyse: zonder scripts en zonder navigatie (kruimelpad, inhoudsopgave), net als Yoast zelf kruimelpaden overslaat */
+function vasch_yoast_copy($html) {
+    $c = preg_replace('#<script\b[^>]*>.*?</script>#is', '', vasch_fill($html));
+    return preg_replace('#<nav\b[^>]*>.*?</nav>#is', '', $c);
+}
+/* Yoast-scores die tijdens het bouwen met de Yoast-analyse (yoastseo, Nederlands) zijn berekend; alleen zolang de pagina niet in de editor is aangepast */
+function vasch_yoast_scores($id, $slug) {
+    static $sc = null;
+    if ($sc === null) { $f = VASCH_DIR . '/content/yoast-scores.json'; $sc = is_file($f) ? (array) json_decode((string) file_get_contents($f), true) : []; }
+    if (!isset($sc[$slug]) || (string) get_post_meta($id, '_vasch_html', true) !== '') return;
+    $seo = (int) $sc[$slug]['seo']; $read = (int) $sc[$slug]['read'];
+    update_post_meta($id, '_yoast_wpseo_linkdex', (string) $seo);
+    update_post_meta($id, '_yoast_wpseo_content_score', (string) $read);
+    try {
+        if (function_exists('YoastSEO') && class_exists('Yoast\\WP\\SEO\\Repositories\\Indexable_Repository')) {
+            $repo = YoastSEO()->classes->get('Yoast\\WP\\SEO\\Repositories\\Indexable_Repository');
+            $ind = $repo ? $repo->find_by_id_and_type($id, 'post') : null;
+            if ($ind) { $ind->primary_focus_keyword_score = $seo; $ind->readability_score = $read; $ind->save(); }
+        }
+    } catch (\Throwable $e) {}
+}
 function vasch_copy_for_yoast($id, $html) {
     global $wpdb;
-    $copy = preg_replace('#<script\b[^>]*>.*?</script>#is', '', vasch_fill($html));
+    $copy = vasch_yoast_copy($html);
     $wpdb->update($wpdb->posts, ['post_content' => $copy, 'post_modified' => current_time('mysql'), 'post_modified_gmt' => current_time('mysql', 1)], ['ID' => $id]);
     clean_post_cache($id);
     update_post_meta($id, '_vasch_content_md5', md5($copy));
@@ -1632,7 +1653,7 @@ function vasch_sync_pages($force = false) {
         $cf = VASCH_DIR . '/content/' . ($slug === '' ? 'index' : $slug) . '.html';
         if (is_file($cf)) {
             $src = (string) get_post_meta($id, '_vasch_html', true); if ($src === '') $src = file_get_contents($cf);
-            $html = preg_replace('#<script\b[^>]*>.*?</script>#is', '', vasch_fill($src));
+            $html = vasch_yoast_copy($src);
             $hash = md5($html);
             if (get_post_meta($id, '_vasch_content_md5', true) !== $hash) {
                 global $wpdb;
@@ -1641,6 +1662,7 @@ function vasch_sync_pages($force = false) {
                 update_post_meta($id, '_vasch_content_md5', $hash);
             }
         }
+        vasch_yoast_scores($id, $slug);
         /* Yoast-velden bijwerken zolang ze nog de automatisch ingevulde tekst bevatten; eigen aanpassingen blijven staan */
         foreach (['_yoast_wpseo_title' => 'title', '_yoast_wpseo_metadesc' => 'desc', '_yoast_wpseo_focuskw' => 'focus'] as $mk => $pk) {
             if (empty($p[$pk])) continue;
@@ -1655,11 +1677,11 @@ function vasch_sync_pages($force = false) {
 add_action('admin_init', function () {
     if (!current_user_can('manage_options')) return;
     $v = md5(md5_file(VASCH_DIR . '/content/manifest.json') . VASCH_VER);
-    if (get_option('vasch_pages_sync') !== $v || get_option('vasch_seo_rev') !== '5') {
+    if (get_option('vasch_pages_sync') !== $v || get_option('vasch_seo_rev') !== '6') {
         @set_time_limit(300);
         /* Geen datum in het Google-voorbeeld van pagina's: anders telt Yoast de datum mee in de lengte van de metabeschrijving */
         $yt = get_option('wpseo_titles'); if (is_array($yt) && (!array_key_exists('showdate-page', $yt) || $yt['showdate-page'])) { $yt['showdate-page'] = false; update_option('wpseo_titles', $yt); }
-        vasch_sync_pages(); update_option('vasch_pages_sync', $v); update_option('vasch_seo_rev', '5');
+        vasch_sync_pages(); update_option('vasch_pages_sync', $v); update_option('vasch_seo_rev', '6');
     }
 });
 /* SEO-titel en beschrijving uit WordPress gebruiken als die zijn aangepast */

@@ -7,9 +7,9 @@ const out=[];
 for(const [slug,p] of Object.entries(m)){
   if(only&&slug!==only)continue;
   const f=C+(slug===''?'index':slug)+'.html'; if(!fs.existsSync(f))continue;
-  let h=fs.readFileSync(f,'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi,'').replace(/\{\{U\}\}/g,'https://vasch.nl').replace(/\{\{T\}\}/g,'https://vasch.nl/wp-content/plugins/vasch-site/assets').replace(/\{\{[A-Z_]+\}\}/g,'');
+  let h=require('./strip.js')(fs.readFileSync(f,'utf8')).replace(/\{\{U\}\}/g,'https://vasch.nl').replace(/\{\{T\}\}/g,'https://vasch.nl/wp-content/plugins/vasch-site/assets').replace(/\{\{[A-Z_]+\}\}/g,'');
   const kw=p.focus||'';
-  const paper=new y.Paper(h,{keyword:kw,title:p.title||'',titleWidth:(p.title||'').length*8.2,description:p.desc||'',slug:slug,permalink:'https://vasch.nl/'+(slug?slug+'/':''),locale:'nl_NL'});
+  const paper=new y.Paper(h,{keyword:kw,title:p.title||'',titleWidth:(p.title||'').length*8.2,description:p.desc||'',slug:slug,permalink:'https://vasch.nl/'+(slug?slug+'/':''),locale:'nl_NL',isFrontPage:slug===''});
   const r=new NL(paper);
   const seo=new y.assessors.SEOAssessor(r);seo.assess(paper);
   const ct=new y.assessors.ContentAssessor(r);ct.assess(paper);

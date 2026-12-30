@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Van Asch website
  * Description: De nieuwe vasch.nl. Testmodus: alleen zichtbaar voor ingelogde beheerders via ?vasch_preview=1. Live zetten via Instellingen › Van Asch website.
- * Version: 2.20261231.0000
+ * Version: 2.20261231.0018
  * Author: Van Asch Elektrotechniek
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('VASCH_VER', 'b546fd33');
+define('VASCH_VER', '4083e09e');
 
 /* www.vasch.nl -> vasch.nl (301), zodat Google één versie van de site ziet */
 add_action('init', function () {
@@ -259,9 +259,15 @@ function vasch_number($html) {
     return implode('', $parts);
 }
 /* Tekst voor de Yoast-analyse: zonder scripts en zonder navigatie (kruimelpad, inhoudsopgave), net als Yoast zelf kruimelpaden overslaat */
+/* Kopie voor de Yoast-analyse: alleen de leestekst, zonder knoppen, formulieren, reviews en rekentools (zelfde regels als tools/yoast_strip.js) */
 function vasch_yoast_copy($html) {
-    $c = preg_replace('#<script\b[^>]*>.*?</script>#is', '', vasch_fill($html));
-    return preg_replace('#<nav\b[^>]*>.*?</nav>#is', '', $c);
+    $c = vasch_fill($html);
+    foreach (['#<script\b[^>]*>.*?</script>#is', '#<nav\b[^>]*>.*?</nav>#is', '#<!--yx-->.*?<!--/yx-->#s', '#<form\b[^>]*>.*?</form>#is', '#<button\b[^>]*>.*?</button>#is',
+              '#<section class="(?:rv-mini|x-cta)[^"]*"[^>]*>.*?</section>#is', '#<div class="x-act"[^>]*>.*?</div>#is', '#<a class="x-rv"[^>]*>.*?</a>#is',
+              '#<ul class="x-ticks"[^>]*>.*?</ul>#is', '#<p class="eyebrow"[^>]*>.*?</p>#is'] as $re) {
+        $c = preg_replace($re, '', $c);
+    }
+    return $c;
 }
 /* Yoast-scores die tijdens het bouwen met de Yoast-analyse (yoastseo, Nederlands) zijn berekend; alleen zolang de pagina niet in de editor is aangepast */
 function vasch_yoast_scores($id, $slug) {

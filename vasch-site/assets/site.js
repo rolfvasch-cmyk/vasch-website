@@ -277,10 +277,10 @@ window.VAT=function(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Am
   var TB=B.classList.contains('tbk');
   if(/[?&](type|start)=/.test(location.search)||(TB&&(/[?&](start|merk)\b/.test(location.search)||location.hash))||window.__khDirect)return;
   var h1=document.querySelector('.kh-intro h1, .kc2 h1, main h1'); if(!h1)return;
-  var key='ksp:'+location.pathname; try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1')}catch(e){}
+  var KC=B.classList.contains('page-kc');var key='ksp:'+location.pathname; if(!KC){try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1')}catch(e){}}
   var words=(TB?'Welke thuisbatterij past het beste bij u?':h1.textContent.trim()).split(/\s+/);
   var el=document.createElement('div');el.className='ksp';el.setAttribute('role','presentation');
-  var sub=TB?'Beantwoord 6 korte vragen en zie direct welke batterij bij u past.':B.classList.contains('page-kh')?'Even kijken in uw meterkast. Het duurt maar 1 minuut.':'Kies uw apparaten en zie direct wat uw keuken nodig heeft.';
+  var sub=TB?'Beantwoord 6 korte vragen en zie direct welke batterij bij u past.':B.classList.contains('page-kh')?'Even kijken in uw meterkast. Het duurt maar 1 minuut.':'Negen korte vragen. Binnen 2 minuten weet u wat uw keuken nodig heeft.';
   el.innerHTML='<div class="ksp-in"><p class="ksp-k">'+(TB?'Gratis thuisbatterij-check':B.classList.contains('page-kh')?'Gratis meterkast-check':'Gratis keuken-check')+'</p><h2>'+words.map(function(w,i){return '<span class="w" style="--i:'+i+'">'+w+'</span>'}).join(' ')+'</h2><p class="ksp-s" style="--d:'+(.35+words.length*.11+.2).toFixed(2)+'s">'+sub+'</p></div>';
   B.appendChild(el);document.documentElement.classList.add('ksp-on');
   var gone=false;function go(){if(gone)return;gone=true;el.classList.add('out');document.documentElement.classList.remove('ksp-on');setTimeout(function(){el.remove()},800)}

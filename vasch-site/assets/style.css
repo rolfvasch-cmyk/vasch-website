@@ -6469,4 +6469,97 @@ div.eb-css{width:max-content;max-width:100%}
   html.kc-print .kc2.kc4.is-full .kc2-card::before{content:"Keuken-check van Van Asch Elektrotechniek, 033 202 24 55, vasch.nl";display:block;font-size:12px;color:#444;margin-bottom:12px}
 }
 .kc2.kc4.is-full .kq-back{align-self:flex-start;text-align:left;width:auto!important}
+
+/* kgh: intro van de keuken-check, van het huis via de voordeur naar de meterkast */
+.kgh{position:absolute;left:0;right:0;bottom:0;top:var(--kghtop,66px);z-index:20;overflow:hidden;background:#05170f}
+.kgh[hidden]{display:none}
+.kgh-cam{position:absolute;transform-origin:50% 50%;will-change:transform,opacity}
+.kgh-ext,.kgh-int{position:absolute;inset:0}
+.kgh-svg{position:absolute;inset:0;width:100%;height:100%}
+.kgh-door{position:absolute;left:46.25%;top:57.78%;width:7.5%;height:28%;transform-origin:0 50%;transform:perspective(900px) rotateY(0);transition:transform .75s cubic-bezier(.5,0,.2,1)}
+.kgh-mkd{position:absolute;left:60.125%;top:28%;width:12.25%;height:58.44%;transform-origin:0 50%;transform:perspective(1400px) rotateY(0);transition:transform .75s cubic-bezier(.5,0,.2,1)}
+.kgh-door svg,.kgh-mkd svg{width:100%;height:100%;display:block}
+.kgh-c1{transition:transform 1.15s cubic-bezier(.6,0,.25,1),opacity .55s ease}
+.kgh-c2{opacity:0;transform:scale(1.3);transition:transform 1s cubic-bezier(.45,0,.2,1),opacity .6s ease}
+.kgh .kgh-glow{opacity:.35;transition:opacity .6s}
+.kgh .kgh-cab{animation:gkflow 1.2s linear infinite}
+.kgh .kgh-new rect{opacity:0;transition:opacity .4s}
+.kgh[data-s="1"] .kgh-c1,.kgh[data-s="2"] .kgh-c1{transform:scale(2.3) translateY(-21.8%)}
+.kgh[data-s="2"] .kgh-door{transform:perspective(900px) rotateY(-112deg)}
+.kgh[data-s="2"] .kgh-glow{opacity:1}
+.kgh[data-s="3"] .kgh-c1,.kgh[data-s="4"] .kgh-c1,.kgh[data-s="5"] .kgh-c1,.kgh[data-s="6"] .kgh-c1{transform:scale(9) translateY(-21.8%);opacity:0;transition:transform .8s cubic-bezier(.55,0,.6,1),opacity .5s .25s ease}
+.kgh[data-s="3"] .kgh-door,.kgh[data-s="4"] .kgh-door,.kgh[data-s="5"] .kgh-door,.kgh[data-s="6"] .kgh-door{transform:perspective(900px) rotateY(-112deg)}
+.kgh[data-s="3"] .kgh-c2{opacity:1;transform:scale(1)}
+.kgh[data-s="4"] .kgh-c2,.kgh[data-s="5"] .kgh-c2{opacity:1;transform:scale(1.62) translate(-16.25%,-7.2%)}
+.kgh[data-s="5"] .kgh-mkd,.kgh[data-s="6"] .kgh-mkd{transform:perspective(1400px) rotateY(-108deg)}
+.kgh[data-s="5"] .kgh-new rect,.kgh[data-s="6"] .kgh-new rect{opacity:1}
+.kgh[data-s="5"] .kgh-new rect:nth-child(2){transition-delay:.15s}.kgh[data-s="5"] .kgh-new rect:nth-child(3){transition-delay:.3s}
+.kgh[data-s="6"] .kgh-c2{opacity:1;transform:scale(2.7) translate(-16.25%,-12.8%);transition:transform .75s cubic-bezier(.5,0,.3,1)}
+.kgh[data-s="6"]{opacity:0;transition:opacity .45s .35s ease}
+.kgh-cap{position:absolute;left:0;right:0;bottom:7%;margin:0;text-align:center;color:#e9f2ee;font-size:15px;font-weight:600;letter-spacing:.01em;opacity:.85;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.kgh-skip{position:absolute;right:20px;bottom:20px;font:inherit;font-size:14px;font-weight:600;color:#e9f2ee;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 16px;cursor:pointer}
+.kgh-skip:hover,.kgh-skip:focus-visible{background:rgba(255,255,255,.16)}
+.kc2.kc4.is-full.kgh-done .kc4-stw{animation:kghgk .7s cubic-bezier(.2,.8,.3,1) both}
+.kc2.kc4.is-full.kgh-done .kc2-card{animation:kghcard .6s .15s cubic-bezier(.2,.8,.3,1) both}
+@keyframes kghgk{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:none}}
+@keyframes kghcard{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@media (max-width:900px){.kgh-cap{bottom:12%;font-size:14px}@keyframes kghcard{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}}
+@media (prefers-reduced-motion:reduce){.kgh{display:none!important}}
+
+/* kc5: eerst de keuken, bij de meterkastvragen gaat het beeld naar de meterkast */
+.kc2.kc4.kc5.is-full .kc2-g{grid-template-columns:minmax(0,1.12fr) minmax(440px,.88fr)!important}
+.kc2.kc5.is-full .kc2-v,.kc2.kc5.is-full .kc4-st{grid-column:1;grid-row:1;min-height:0}
+.kc2.kc5.is-full .kc2-card{grid-column:2;grid-row:1}
+.kc2.kc4.kc5.is-full .kc2-v{display:flex!important;align-items:center;justify-content:center;border:0!important;border-radius:0!important;max-width:none!important;width:auto!important;margin:0!important;padding:48px 56px 96px!important;max-height:none!important;
+  background:radial-gradient(85% 70% at 50% 40%,#10392b 0%,#082a1f 60%,#061f17 100%);transition:opacity .55s ease,transform .9s cubic-bezier(.6,0,.2,1),background .8s;transform-origin:7% 38%}
+.kc2.kc4.kc5.is-full .kc2-v svg{width:100%;height:auto;max-height:100%;background:none!important;box-shadow:none!important;border:0!important}
+.kc2.kc5.is-full .kc2-v:has(.ks-verf){background:radial-gradient(85% 70% at 50% 40%,#1a4a39 0%,#0d3326 60%,#082419 100%)}
+.kc2.kc5.is-full .kc4-st{opacity:0;transform:scale(.88);pointer-events:none;transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.3,1)}
+.kc2.kc5.is-full[data-view=kast] .kc2-v{opacity:0;transform:scale(1.9);pointer-events:none}
+.kc2.kc5.is-full[data-view=kast] .kc4-st{opacity:1;transform:none;pointer-events:auto;transition-delay:.3s}
+.kc2.kc5.is-full.kgh-done .kc2-v{animation:kghgk .8s cubic-bezier(.2,.8,.3,1) both}
+/* de keuken in de tekening */
+.kc5 .kl-k .fur{stroke:#9db3a9;opacity:.9;transition:opacity .7s ease,transform .8s cubic-bezier(.5,0,.6,1),stroke .6s;transform-box:fill-box}
+.kc5 .kl-k.ks-sloop .fur,.kc5 .kl-k.ks-leeg .fur{opacity:0;transform:translateY(26px)}
+.kc5 .kl-k.ks-new .fur{opacity:1;transform:none;stroke:#f1f7f4;transition-delay:.15s}
+.kc5 .kl-k .ks-wall path{stroke:#86a095;stroke-width:2.4;stroke-linecap:round}
+.kc5 .kl-k .ks-wall{opacity:0;transition:opacity .6s}
+.kc5 .kl-k.ks-sloop .ks-wall{opacity:.9}
+.kc5 .kl-k.ks-stuc .ks-wall,.kc5 .kl-k.ks-new .ks-wall{opacity:0}
+.kc5 .kl-k .ks-tile path{stroke:rgba(215,230,223,.32);stroke-width:1.4}
+.kc5 .kl-k .ks-tile{opacity:0;transition:opacity .7s}
+.kc5 .kl-k.ks-tegel .ks-tile{opacity:1}
+.kc5 .kl-k .ks-gas{opacity:0;transition:opacity .5s}
+.kc5 .kl-k.ks-gas .ks-gas{opacity:1}
+.kc5 .kl-k .ks-gp{fill:none;stroke:#e8902a;stroke-width:4;stroke-linejoin:round}
+.kc5 .kl-k .ks-cap rect{fill:#e8902a;opacity:0;transition:opacity .4s}
+.kc5 .kl-k.ks-dop .ks-cap rect{opacity:1}
+.kc5 .kl-k.ks-dop .ks-gp{stroke-dasharray:60 400}
+.kc5 .kl-k .ks-t{fill:#e9f2ee;font-size:15px;font-weight:600}
+.kc5 .kl-k .ks-eil{opacity:0;transition:opacity .6s}
+.kc5 .kl-k.ks-eiland .ks-eil{opacity:1}
+.kc5 .kl-k .ks-island,.kc5 .kl-k .ks-island-t{fill:#0b2a20;stroke:#d7e6df;stroke-width:2.6}
+.kc5 .kl-k .ks-route{fill:none;stroke:#f2b134;stroke-width:3;stroke-dasharray:10 8}
+.kc5 .kl-k .ks-ep{fill:#f2b134}
+.kc5 .kl-k .ks-inst .cb:not([data-k=main]),.kc5 .kl-k .ks-inst .cf:not([data-k=main]),.kc5 .kl-k .ks-inst .pt,.kc5 .kl-k .ks-inst .lb:not([data-k=kast]),.kc5 .kl-k .ks-inst .wl,.kc5 .kl-k .ks-inst .zd{transition:transform .95s cubic-bezier(.5,0,.2,1),opacity .45s ease}
+.kc5 .kl-k.ks-plek .ks-inst .cb:not([data-k=main]),.kc5 .kl-k.ks-plek .ks-inst .cf:not([data-k=main]),.kc5 .kl-k.ks-plek .ks-inst .pt,.kc5 .kl-k.ks-plek .ks-inst .wl,.kc5 .kl-k.ks-plek .ks-inst .zd{transform:translateX(-46px)}
+.kc5 .kl-k .ks-ghosts circle{fill:none;stroke:#f2b134;stroke-width:2;stroke-dasharray:3 4;opacity:0;transition:opacity .6s .3s}
+.kc5 .kl-k.ks-plek .ks-ghosts circle{opacity:.55}
+.kc5 .kl-k .ks-done{opacity:0;transition:opacity .6s .6s}
+.kc5 .kl-k.ks-new .ks-done{opacity:1}
+.kc5 .kl-k .ks-done rect{fill:#f2b134}
+.kc5 .kl-k .ks-done text{fill:#0b241c;font-size:16px;font-weight:700}
+@media (max-width:900px){
+  .kc2.kc4.kc5.is-full .kc2-g{grid-template-columns:1fr!important;grid-template-rows:minmax(0,34vh) minmax(0,1fr)!important}
+  .kc2.kc5.is-full .kc2-card{grid-column:1;grid-row:2}
+  .kc2.kc4.kc5.is-full .kc2-v{padding:10px 12px 40px!important}
+  .kc2.kc4.kc5.is-full .kc4-st{flex-direction:column!important;justify-content:center;gap:10px;padding:10px 16px!important;border-bottom:0}
+  .kc5 .kc4-stw{height:calc(34vh - 96px)!important}
+  .kc5 .gk{height:100%!important;max-height:calc(34vh - 96px)!important}
+  .kc2.kc5.is-full .kc2-cap{display:none!important}
+  .kc5 .kc4-v{display:none}
+  .kc5 .kc4-tel{flex-direction:row;align-items:center}
+  .kc5 .kc4-n b{font-size:30px}
+}
+@media (prefers-reduced-motion:reduce){.kc5 .kl-k .fur,.kc2.kc4.kc5.is-full .kc2-v,.kc2.kc5.is-full .kc4-st{transition:none}}
 /* excl-end */

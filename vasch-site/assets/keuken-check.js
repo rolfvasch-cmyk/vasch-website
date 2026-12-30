@@ -89,11 +89,33 @@
     if(k==='ruim')return {c:'o',t:'Waarschijnlijk uitbreiden'};
     return {c:'n',t:'Wij kijken uw groepenkast na'};
   }
+  /* het werk volgt uit de antwoorden: slopen, plek, afwerking; elektra doen wij altijd */
+  function werk(){var w=['elektra'];if(A.slopen==='ja')w.unshift('slopen');if(A.plek==='anders'||A.plek==='eiland'){w.push('plek');w.push('water')}
+    return w.concat(vals('afw'))}
+  var WN={slopen:'oude keuken slopen',elektra:'elektra aanleggen',water:'water en afvoer',plek:'leidingen verleggen'+'',stuc:'stucwerk',tegel:'tegelwerk',schilder:'schilderwerk'};
+  /* de keuken leeft mee: sloop, nieuwe plek, eiland, gas, afwerking en de nieuwe keuken */
+  var KS=root.querySelector('.kl-k'), ghostDone=false;
+  function scene(final){
+    if(!KS)return;
+    if(!ghostDone){var gg=KS.querySelector('.ks-ghosts');if(gg){KS.querySelectorAll('.ks-inst .pt').forEach(function(p){var c=p.querySelector('circle');if(!c)return;var n=document.createElementNS('http://www.w3.org/2000/svg','circle');n.setAttribute('cx',c.getAttribute('cx'));n.setAttribute('cy',c.getAttribute('cy'));n.setAttribute('r','10');gg.appendChild(n)})}ghostDone=true}
+    var q=root.dataset.state==='q'&&qs[cur]?qs[cur].dataset.q:'', idx=qs.map(function(x){return x.dataset.q}), past=function(n){return final||idx.indexOf(n)<idx.indexOf(q)||(n===q&&A[n]!=null)};
+    var af=vals('afw'), at=idx.indexOf(q);
+    KS.classList.toggle('ks-sloop',A.slopen==='ja'&&past('slopen'));
+    KS.classList.toggle('ks-leeg',A.slopen==='leeg');
+    KS.classList.toggle('ks-plek',(A.plek==='anders')&&past('plek'));
+    KS.classList.toggle('ks-eiland',(A.plek==='eiland')&&past('plek'));
+    KS.classList.toggle('ks-gas',A.kook==='gas'&&past('kook'));
+    KS.classList.toggle('ks-dop',A.kook==='gas'&&(final||at>idx.indexOf('kook')));
+    KS.classList.toggle('ks-stuc',af.indexOf('stuc')>-1&&(final||at>=idx.indexOf('afwerk')));
+    KS.classList.toggle('ks-tegel',af.indexOf('tegel')>-1&&(final||at>=idx.indexOf('afwerk')));
+    KS.classList.toggle('ks-verf',af.indexOf('schilder')>-1&&(final||at>=idx.indexOf('afwerk')));
+    KS.classList.toggle('ks-new',!!final);
+  }
   function vals(n){return [].map.call(root.querySelectorAll('input[name='+n+']:checked'),function(i){return i.value})}
   function apps(){return vals('app')}
   function light(list,all){
     var on={}; list.forEach(function(k){on[k]=1}); if(list.indexOf('combi')>-1)on.oven=1; if(list.length){on.main=1;on.wcd=1}
-    var w=vals('werk'); if(w.indexOf('water')>-1||w.indexOf('plek')>-1||list.indexOf('vaat')>-1||list.indexOf('quooker')>-1)on.water=1; on.kast=1;
+    var w=werk(); if(w.indexOf('water')>-1||w.indexOf('plek')>-1||list.indexOf('vaat')>-1||list.indexOf('quooker')>-1)on.water=1; on.kast=1;
     svg.querySelectorAll('[data-k]').forEach(function(e){e.classList.toggle('on',!!on[e.dataset.k])});
     svg.classList.toggle('all',!!all);
   }
@@ -115,10 +137,11 @@
   }
   function lock(on){
     H.classList.toggle('kh-lock',on); root.classList.toggle('is-full',on);
-    if(!on){root.dataset.state='intro';root.dataset.f='';card.hidden=true;light([],false);zoom(null)}
+    if(!on&&typeof khEnd==='function'){khT.forEach(clearTimeout);khT=[];if(KH){KH.hidden=true;KH.dataset.s='0'}}
+    if(!on){root.dataset.state='intro';root.dataset.f='';root.dataset.view='';card.hidden=true;light([],false);zoom(null);scene()}
   }
   /* per vraag: waar zoomt de tekening op in */
-  var FOC={koop:'all',lever:'all',tek:'all',werk:'all',app:'apps',kook:'inductie',fase:'kast',kast:'kast'};
+  var FOC={slopen:'all',plek:'all',afwerk:'all',lever:'all',tek:'all',app:'apps',kook:'inductie',fase:'kast',kast:'kast'};
   /* wie nog oriënteert, krijgt geen vragen over leverdatum en tekening: teller en balk tellen mee */
   function seq(){return qs.map(function(q,j){return j}).filter(function(j){var n=qs[j].dataset.q;return !(A.koop==='orient'&&(n==='lever'||n==='tek'))})}
   function nxt(i){var o=seq(),k=o.indexOf(i);return k<0?o.filter(function(j){return j>i})[0]:o[k+1]}
@@ -136,9 +159,24 @@
     root.dataset.f=F;
     light(apps(),F==='all');
     zoom(F==='apps'||F==='all'?null:F);
-    gkDraw(); ga('keuken_check_stap',{stap:qs[i].dataset.q,nummer:k+1});
+    var qn=qs[i].dataset.q; root.dataset.view=(qn==='fase'||qn==='kast')?'kast':'keuken';
+    scene(); gkDraw(); ga('keuken_check_stap',{stap:qn,nummer:k+1});
   }
-  function start(){lock(true);show(0);ga('keuken_check_start')}
+  /* intro: van het huis via de voordeur naar de meterkast (kh) */
+  var KH=root.querySelector('.kgh'), khT=[];
+  function khSize(){if(!KH)return;var bar=root.querySelector('.kc2-bar');KH.style.setProperty('--kghtop',(bar?bar.offsetHeight:0)+'px');
+    var W=KH.clientWidth,Hh=KH.clientHeight,f=Math.max(W/1600,Hh/900),w=1600*f,h=900*f;
+    KH.querySelectorAll('.kgh-cam').forEach(function(c){c.style.width=w+'px';c.style.height=h+'px';c.style.left=((W-w)/2)+'px';c.style.top=((Hh-h)/2)+'px'})}
+  function khEnd(){khT.forEach(clearTimeout);khT=[];if(!KH||KH.hidden)return;KH.hidden=true;KH.dataset.s='0';root.classList.add('kgh-done');
+    var h=qs[cur]&&qs[cur].querySelector('h2');h&&h.focus({preventScroll:true});setTimeout(function(){root.classList.remove('kgh-done')},1200)}
+  function khPlay(){
+    if(!KH||RM){return}
+    KH.hidden=false;KH.dataset.s='0';khSize();void KH.offsetWidth;
+    [[120,'1'],[900,'2'],[1550,'3'],[2350,'4'],[3150,'5'],[3800,'6']].forEach(function(x){khT.push(setTimeout(function(){KH.dataset.s=x[1]},x[0]))});
+    khT.push(setTimeout(khEnd,4500));
+  }
+  if(KH){KH.querySelector('.kgh-skip').addEventListener('click',function(){ga('keuken_check_intro_overslaan');khEnd()});addEventListener('resize',function(){if(!KH.hidden)khSize()})}
+  function start(){lock(true);show(0);khPlay();ga('keuken_check_start')}
   root.querySelector('.kc2-start').addEventListener('click',start);
   root.querySelector('.kc2-stop').addEventListener('click',function(){lock(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('is-full'))lock(false)});
@@ -146,8 +184,8 @@
   root.addEventListener('change',function(e){
     var t=e.target;
     if(t.name==='app'){light(apps(),false);zoom(t.checked?t.value:null);gkDraw();return}
-    if(t.name==='werk'){light(apps(),true);var m={water:'water',plek:'water',elektra:'kast',stuc:'wcd',schilder:'wcd'};zoom(t.checked?(m[t.value]||null):null);return}
-    if(t.type==='radio'){A[t.name]=t.value;if(t.name==='kast'||t.name==='fase')gkDraw();if(t.name==='koop'&&t.value==='orient'){delete A.tek;root.querySelectorAll('input[name=tek]').forEach(function(r){r.checked=false});root.querySelector('input[name=lever]').value=''}var c=cur;clearTimeout(adv);adv=setTimeout(function(){if(cur!==c||root.dataset.state!=='q')return;var j=nxt(c);j!=null?show(j):result()},260)}
+    if(t.name==='afw'){light(apps(),true);scene();return}
+    if(t.type==='radio'){A[t.name]=t.value;if(t.name==='kast'||t.name==='fase')gkDraw();scene();if(t.name==='koop'&&t.value==='orient'){delete A.tek;root.querySelectorAll('input[name=tek]').forEach(function(r){r.checked=false});root.querySelector('input[name=lever]').value=''}var c=cur;clearTimeout(adv);adv=setTimeout(function(){if(cur!==c||root.dataset.state!=='q')return;var j=nxt(c);j!=null?show(j):result()},260)}
   });
   /* hetzelfde antwoord nog eens aanklikken (bijv. na 'terug'): dan gewoon door naar de volgende vraag */
   root.addEventListener('click',function(e){var t=e.target;if(t.type!=='radio'||A[t.name]!==t.value||root.dataset.state!=='q'||!qs[cur]||!qs[cur].contains(t))return;
@@ -172,7 +210,7 @@
   });
   root.querySelectorAll('.kq-next').forEach(function(b){b.addEventListener('click',function(){var j=nxt(cur);if(j!=null)show(j);else result()})});
   root.querySelector('.kq-nodate').addEventListener('click',function(){root.querySelector('input[name=lever]').value='';show(nxt(cur))});
-  root.querySelector('.kq-again').addEventListener('click',function(){A={};root.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false});gkDraw();show(0);ga('keuken_check_opnieuw')});
+  root.querySelector('.kq-again').addEventListener('click',function(){A={};root.querySelectorAll('input[name=afw]').forEach(function(c){c.checked=c.value==='stuc'});root.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false});gkDraw();show(0);ga('keuken_check_opnieuw')});
   var pdf=root.querySelector('.kc4-pdf'); pdf&&pdf.addEventListener('click',function(){ga('keuken_check_pdf');H.classList.add('kc-print');var t=document.title;document.title='Keuken-check Van Asch Elektrotechniek';setTimeout(function(){window.print();setTimeout(function(){H.classList.remove('kc-print');document.title=t},300)},60)});
   root.querySelector('#kccta')&&root.querySelector('#kccta').addEventListener('click',function(){ga('keuken_check_offerte')});
 
@@ -181,10 +219,10 @@
   function add(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
   function wd(d){var g=d.getDay();return g===6?add(d,-1):(g===0?add(d,-2):d)}
   function result(){clearTimeout(adv);
-    var a=apps(), w=vals('werk'), ded=a.filter(function(k){return NAMES[k]}), wcd=ded.length>=3?2:1, n=ded.length+wcd;
+    var a=apps(), w=werk(), ded=a.filter(function(k){return NAMES[k]}), wcd=ded.length>=3?2:1, n=ded.length+wcd;
     root.dataset.state='res'; root.dataset.f='all'; qs.forEach(function(q){q.hidden=true}); res.hidden=false; back.hidden=false; card.scrollTop=0;
     seg.forEach(function(s){s.className='done'});
-    light(a,true); zoom(null);
+    light(a,true); zoom(null); root.dataset.view='res'; scene(true);
     document.getElementById('kcn').textContent=n;
     var L=document.getElementById('kcl'); L.innerHTML='';
     li(L,wcd===2?'2 groepen stopcontacten boven het werkblad':'Groep stopcontacten boven het werkblad');
@@ -226,7 +264,7 @@
     } else P.hidden=true;
     var KO={ja:'keuken besteld',bijna:'kiest binnenkort',orient:'orienteert nog'}, TE={ja:'installatietekening is er',plat:'alleen een ontwerp',nee:'nog geen tekening'};
     function nm(k,x){var i=root.querySelector('input[name='+k+'][value="'+x+'"]'),b=i&&i.parentNode.querySelector('b');return b?b.textContent.toLowerCase():x}
-    var u=(window.VB||'')+'/offerte/?dienst=keuken&bron=keuken-check&uitslag='+encodeURIComponent(n+' eigen groepen: '+a.map(function(x){return nm('app',x)}).join(', ')+(w.length?'; werk: '+w.map(function(x){return nm('werk',x)}).join(', '):'')+(A.koop?'; '+KO[A.koop]:'')+(A.tek?'; '+TE[A.tek]:'')+(A.fase?'; aansluiting '+({'1':'1-fase','3':'3-fase','?':'onbekend'}[A.fase]):'')+(v?'; levering '+new Date(v+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}):''));
+    var u=(window.VB||'')+'/offerte/?dienst=keuken&bron=keuken-check&uitslag='+encodeURIComponent(n+' eigen groepen: '+a.map(function(x){return nm('app',x)}).join(', ')+(w.length?'; werk: '+w.map(function(x){return WN[x]||x}).join(', '):'')+(A.koop?'; '+KO[A.koop]:'')+(A.tek?'; '+TE[A.tek]:'')+(A.fase?'; aansluiting '+({'1':'1-fase','3':'3-fase','?':'onbekend'}[A.fase]):'')+(v?'; levering '+new Date(v+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}):''));
     var WM={slopen:'slopen',elektra:'elektra',water:'water',plek:'water',stuc:'stucwerk',tegel:'tegelwerk',schilder:'schilderwerk'},kw=[];
     w.forEach(function(x){var m=WM[x];if(m&&kw.indexOf(m)<0)kw.push(m)});
     if(kw.length)u+='&kk_werk='+kw.join(',');

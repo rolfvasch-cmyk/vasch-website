@@ -6572,7 +6572,10 @@ div.eb-css{width:max-content;max-width:100%}
 .kc2.kc5.is-full .kc2-cap{color:#1d2b26!important;text-shadow:none!important}
 .kc2.kc5.is-full .kc2-cap::before{background:var(--amb)!important;box-shadow:0 0 0 4px rgba(240,165,0,.2)!important}
 /* keukentekening */
-.kc2.kc5.is-full .kl .ln{stroke:var(--ink)!important;stroke-width:2.3!important;opacity:1!important}
+.kc2.kc5.is-full .kl .ln{stroke:var(--ink)!important;stroke-width:2.3!important}
+.kc2.kc5.is-full .kl .ln:not(.fur){opacity:1!important}
+.kc2.kc5.is-full .kl-k.ks-sloop .fur,.kc2.kc5.is-full .kl-k.ks-leeg .fur{opacity:0!important}
+.kc2.kc5.is-full .kl-k.ks-new .fur{opacity:1!important}
 .kc2.kc5.is-full .kl .fl{stroke:var(--ink)!important;stroke-width:3!important}
 .kc2.kc5.is-full .kl-k .fur{stroke:#b9c6c0!important}
 .kc2.kc5.is-full .kl-k.ks-new .fur{stroke:var(--ink)!important}

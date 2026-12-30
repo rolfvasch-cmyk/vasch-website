@@ -104,8 +104,8 @@
     KS.classList.toggle('ks-leeg',A.slopen==='leeg');
     KS.classList.toggle('ks-plek',(A.plek==='anders')&&past('plek'));
     KS.classList.toggle('ks-eiland',(A.plek==='eiland')&&past('plek'));
-    KS.classList.toggle('ks-gas',A.kook==='gas'&&past('kook'));
-    KS.classList.toggle('ks-dop',A.kook==='gas'&&(final||at>idx.indexOf('kook')));
+    KS.classList.toggle('ks-gas',(q==='kook'&&A.kook!=='elek'&&A.kook!=='nieuw')||(A.kook==='gas'&&past('kook')));
+    KS.classList.toggle('ks-dop',A.kook==='gas'&&past('kook'));
     KS.classList.toggle('ks-stuc',af.indexOf('stuc')>-1&&(final||at>=idx.indexOf('afwerk')));
     KS.classList.toggle('ks-tegel',af.indexOf('tegel')>-1&&(final||at>=idx.indexOf('afwerk')));
     KS.classList.toggle('ks-verf',af.indexOf('schilder')>-1&&(final||at>=idx.indexOf('afwerk')));
@@ -186,7 +186,7 @@
     var t=e.target;
     if(t.name==='app'){light(apps(),false);zoom(t.checked?t.value:null);gkDraw();return}
     if(t.name==='afw'){light(apps(),true);scene();return}
-    if(t.type==='radio'){A[t.name]=t.value;if(t.name==='kast'||t.name==='fase')gkDraw();scene();if(t.name==='koop'&&t.value==='orient'){delete A.tek;root.querySelectorAll('input[name=tek]').forEach(function(r){r.checked=false});root.querySelector('input[name=lever]').value=''}var c=cur;clearTimeout(adv);adv=setTimeout(function(){if(cur!==c||root.dataset.state!=='q')return;var j=nxt(c);j!=null?show(j):result()},260)}
+    if(t.type==='radio'){A[t.name]=t.value;if(t.name==='kast'||t.name==='fase')gkDraw();scene();if(t.name==='koop'&&t.value==='orient'){delete A.tek;root.querySelectorAll('input[name=tek]').forEach(function(r){r.checked=false});root.querySelector('input[name=lever]').value=''}var c=cur;clearTimeout(adv);var dl={slopen:1500,plek:1500,kook:t.value==='gas'?1900:500,fase:700,kast:700}[t.name]||260;if(RM)dl=260;adv=setTimeout(function(){if(cur!==c||root.dataset.state!=='q')return;var j=nxt(c);j!=null?show(j):result()},dl)}
   });
   /* hetzelfde antwoord nog eens aanklikken (bijv. na 'terug'): dan gewoon door naar de volgende vraag */
   root.addEventListener('click',function(e){var t=e.target;if(t.type!=='radio'||A[t.name]!==t.value||root.dataset.state!=='q'||!qs[cur]||!qs[cur].contains(t))return;
@@ -283,6 +283,8 @@
     var h=res.querySelector('.kc-n'); h&&h.setAttribute('tabindex','-1'); h&&h.focus({preventScroll:true});
   }
   if(location.hash==='#start')start();
+  addEventListener('hashchange',function(){if(location.hash==='#start'&&!root.classList.contains('is-full'))start()});
+  root.querySelector('.kc2-start').addEventListener('click',function(){try{history.replaceState(null,'','#start')}catch(e){}});
 })();
 
 /* Keukenpagina: wat wij aanleggen (tekening licht op per onderdeel) */

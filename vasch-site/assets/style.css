@@ -6275,9 +6275,18 @@ body.excl.page-nw .nw-hero-t>.nw-lbl{display:block;background:none;border:0;box-
 .mk-info b{display:block;font-size:16.5px;font-weight:650;margin-bottom:4px}
 .mk-info p{margin:0 0 8px;font-size:14px;line-height:1.5;color:#36413c}
 .mk-info a{font-size:14px;font-weight:650;color:#0b3d2c;text-decoration:underline;text-decoration-color:#f2b134;text-decoration-thickness:2px;text-underline-offset:3px}
-@media (min-width:761px){body.excl.page-nw .nw-hero{position:relative}
- body.excl.page-nw .mk{position:absolute;bottom:112px;left:calc(100% - 44vw + 40px)}}
-@media (min-width:761px) and (max-width:1180px){body.excl.page-nw .mk{left:auto;right:24px;max-width:360px}}
-@media (max-width:760px){body.excl.page-nw .mk{margin:26px auto 0;max-width:none}.mk-m{min-height:88px}}
+body.page-nw .mk-sec{background:#fff}
+.mk-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+@media (min-width:901px){.mk-g .mk-t{display:block!important;width:auto!important;max-width:none!important;min-width:0}}
+.mk-t h2{margin:0 0 12px}
+.mk-g .mk-lead{margin:0 0 24px!important;color:#36413c}
+.mk-g .mk-info{min-height:150px;padding:22px 24px;border-left:3px solid #f2b134;background:#f2f3f0;border-radius:0 14px 14px 0}
+.mk-g .mk-info b{font-size:19px}
+.mk-g .mk{max-width:none;background:#f2f3f0;box-shadow:none;padding:20px;border-radius:24px}
+.mk-g .mk-m{min-height:128px}.mk-g .mk-3f,.mk-g .mk-tb{min-height:84px}
+.mk-g .mk-m span{font-size:13px}
+.mk-g .mk-lv{top:16px;height:42px}.mk-g .mk-lv:before{height:15px}.mk-g .mk-off .mk-lv:before{top:24px}
+.mk-g .mk-al em{top:64px}
+@media (max-width:900px){.mk-g{grid-template-columns:1fr;gap:24px}.mk-g .mk{order:2}.mk-g .mk-t{display:contents}.mk-t h2{order:0}.mk-lead{order:1;margin-bottom:0}.mk-g .mk-info{order:3}.mk-g .mk-m{min-height:96px}.mk-g .mk{padding:14px}.mk-g .mk-m span{font-size:11.5px}.mk-g .mk-lv{top:12px;height:34px}.mk-g .mk-lv:before{height:12px}.mk-g .mk-off .mk-lv:before{top:19px}.mk-g .mk-al em{top:50px}}
 @media (prefers-reduced-motion:reduce){.mk-led,.mk:not(.mk-used) .mk-off{animation:none}.mk-lv:before,.mk-m{transition:none}}
 /* excl-end */

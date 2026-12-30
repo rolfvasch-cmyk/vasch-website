@@ -1,16 +1,16 @@
 # bouwt de intro-scène (huis -> deur -> gang -> meterkast) voor de keuken-check
-L='#d7e6df'; Y='#f2b134'
+L='#1d3a30'; Y='#f2b134'
 ext=f'''<svg class="kgh-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><radialGradient id="kgkhs" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#123f30"/><stop offset="1" stop-color="#05170f"/></radialGradient>
+<defs><radialGradient id="kgkhs" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#f4f9f7"/><stop offset="1" stop-color="#dcebe4"/></radialGradient>
 <radialGradient id="kgkhw" cx="50%" cy="60%" r="65%"><stop offset="0" stop-color="#f2b134" stop-opacity=".55"/><stop offset="1" stop-color="#f2b134" stop-opacity="0"/></radialGradient></defs>
 <rect width="1600" height="900" fill="url(#kgkhs)"/>
-<g class="kgh-stars" fill="{L}" opacity=".5"><circle cx="210" cy="120" r="2"/><circle cx="1330" cy="90" r="2"/><circle cx="1180" cy="190" r="1.5"/><circle cx="380" cy="220" r="1.5"/><circle cx="1470" cy="260" r="1.5"/></g>
+<g class="kgh-stars" fill="{L}" opacity="0"><circle cx="210" cy="120" r="2"/><circle cx="1330" cy="90" r="2"/><circle cx="1180" cy="190" r="1.5"/><circle cx="380" cy="220" r="1.5"/><circle cx="1470" cy="260" r="1.5"/></g>
 <path d="M0 772 H1600" stroke="{L}" stroke-width="3" opacity=".7"/>
 <path class="kgh-cab" d="M0 812 H620 V772" stroke="{Y}" stroke-width="3" fill="none" stroke-dasharray="14 10"/>
 <g fill="none" stroke="{L}" stroke-width="3" stroke-linejoin="round">
 <path d="M1010 250 V168 H1060 V292"/>
-<path d="M470 392 L800 168 L1130 392" fill="#0b2a20"/>
-<rect x="520" y="380" width="560" height="392" fill="#0b2a20"/>
+<path d="M470 392 L800 168 L1130 392" fill="#ffffff"/>
+<rect x="520" y="380" width="560" height="392" fill="#ffffff"/>
 <rect x="580" y="420" width="140" height="104" class="kgh-win"/><path d="M650 420 V524 M580 472 H720"/>
 <rect x="880" y="420" width="140" height="104" class="kgh-win"/><path d="M950 420 V524 M880 472 H1020"/>
 <rect x="580" y="590" width="120" height="120" class="kgh-win"/><path d="M640 590 V710"/>
@@ -20,16 +20,16 @@ ext=f'''<svg class="kgh-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMi
 <path d="M330 772 C330 700 380 660 420 700 C460 650 520 700 500 772" opacity=".6"/>
 <path d="M1150 772 C1140 690 1210 660 1240 700 C1290 660 1330 720 1300 772" opacity=".6"/>
 </g>
-<rect x="740" y="520" width="120" height="252" fill="#03110b"/>
+<rect x="740" y="520" width="120" height="252" fill="#3a2a15"/>
 <rect x="740" y="520" width="120" height="252" fill="url(#kgkhw)" class="kgh-glow"/>
 <circle cx="880" cy="640" r="5" fill="{Y}"/>
 <g fill="{Y}" opacity=".16"><rect x="582" y="422" width="136" height="100"/><rect x="882" y="422" width="136" height="100"/><rect x="582" y="592" width="116" height="116"/><rect x="902" y="592" width="116" height="116"/></g>
 </svg>'''
-door=f'''<svg viewBox="0 0 120 252" preserveAspectRatio="none" aria-hidden="true"><rect x="1.5" y="1.5" width="117" height="249" rx="2" fill="#123a2c" stroke="{L}" stroke-width="3"/>
+door=f'''<svg viewBox="0 0 120 252" preserveAspectRatio="none" aria-hidden="true"><rect x="1.5" y="1.5" width="117" height="249" rx="2" fill="#1d6b55" stroke="{L}" stroke-width="3"/>
 <rect x="24" y="22" width="72" height="70" fill="#f2b134" fill-opacity=".22" stroke="{L}" stroke-width="2.5"/><rect x="24" y="118" width="72" height="104" fill="none" stroke="{L}" stroke-width="2.5"/>
 <circle cx="100" cy="132" r="5" fill="{Y}"/></svg>'''
 intr=f'''<svg class="kgh-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><radialGradient id="kgkhl" cx="48%" cy="22%" r="60%"><stop offset="0" stop-color="#1c4a39"/><stop offset="1" stop-color="#071c14"/></radialGradient>
+<defs><radialGradient id="kgkhl" cx="48%" cy="22%" r="60%"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#eef1ec"/></radialGradient>
 <radialGradient id="kgkhlamp" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2b134" stop-opacity=".5"/><stop offset="1" stop-color="#f2b134" stop-opacity="0"/></radialGradient></defs>
 <rect width="1600" height="900" fill="url(#kgkhl)"/>
 <circle cx="700" cy="250" r="190" fill="url(#kgkhlamp)"/>
@@ -44,7 +44,7 @@ intr=f'''<svg class="kgh-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYM
 
 <rect x="958" y="248" width="204" height="534" fill="none" stroke="{L}" stroke-width="4"/>
 <g class="kgh-mki">
-<rect x="962" y="252" width="196" height="526" fill="#0a2a1f"/>
+<rect x="962" y="252" width="196" height="526" fill="#fff6e2"/>
 <rect x="962" y="252" width="196" height="526" fill="url(#kgkhlamp)" opacity=".9"/>
 <path d="M962 520 H1158 M962 534 H1158" stroke="{L}" stroke-width="3"/>
 <path d="M975 300 H1145 V400 H975 Z M1032 300 V400 M1088 300 V400" stroke="{L}" stroke-width="2.5" fill="none"/>
@@ -53,7 +53,7 @@ intr=f'''<svg class="kgh-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYM
 <path d="M1000 470 V440" stroke="{Y}" stroke-width="3"/><circle cx="1000" cy="470" r="6" fill="{Y}"/><circle cx="1110" cy="470" r="6" fill="{Y}"/>
 </g>
 </svg>'''
-mkdoor=f'''<svg viewBox="0 0 196 526" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="192" height="522" fill="#163f31" stroke="{L}" stroke-width="3"/>
+mkdoor=f'''<svg viewBox="0 0 196 526" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="192" height="522" fill="#d9b183" stroke="{L}" stroke-width="3"/>
 <g fill="#f2b134" fill-opacity=".28" stroke="{L}" stroke-width="2.5"><rect x="28" y="30" width="140" height="70"/><rect x="28" y="112" width="140" height="70"/><rect x="28" y="194" width="140" height="70"/></g>
 <rect x="28" y="300" width="140" height="190" fill="none" stroke="{L}" stroke-width="2.5"/>
 <rect x="160" y="276" width="12" height="36" rx="5" fill="{Y}"/></svg>'''

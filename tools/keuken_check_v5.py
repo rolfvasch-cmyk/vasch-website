@@ -20,12 +20,24 @@ wall = ''.join(f'<path d="M{x} {y}l14 -10M{x+6} {y+8}l10 -7"/>' for x, y in [(11
 tiles = ''.join(f'<path d="M70 {y}H700"/>' for y in range(244, 366, 20)) + ''.join(f'<path d="M{x} 236V364"/>' for x in range(90, 700, 30))
 extra = (f'<g class="ks-wall">{wall}</g>'
          f'<g class="ks-tile">{tiles}</g>'
-         '<g class="ks-gas"><path class="ks-gp" d="M612 500V420H600V378"/><g class="ks-cap"><rect x="590" y="404" width="20" height="10" rx="2"/></g><text class="ks-t" x="584" y="430" text-anchor="end">Gas afgedopt</text></g>'
+         '<g class="ks-gas"><path class="ks-gp" d="M612 500V420H600V384"/><path class="ks-gp2" d="M600 384V370"/>'
+         '<g class="ks-cap"><rect class="ks-cap-b" x="591" y="366" width="18" height="18" rx="3"/><clipPath id="kscc"><rect x="591" y="366" width="18" height="18" rx="3"/></clipPath>'
+         '<g clip-path="url(#kscc)"><path class="ks-thr" d="M580 386l14 -22M586 386l14 -22M592 386l14 -22M598 386l14 -22M604 386l14 -22M610 386l14 -22"/></g><rect class="ks-cap-t" x="589" y="363" width="22" height="5" rx="2"/></g>'
+         '<text class="ks-t ks-gt" x="584" y="414" text-anchor="end">Gas afgedopt</text></g>'
+         '<g class="ka-fx">'
+         '<g class="ka-plug"><rect x="628" y="402" width="24" height="16" rx="3"/><path d="M634 402v-6M640 402v-6M646 402v-6"/></g>'
+         '<g class="ka-zones"><ellipse cx="515" cy="362" rx="22" ry="4"/><ellipse cx="575" cy="362" rx="22" ry="4"/></g>'
+         '<g class="ka-wplug"><rect x="321" y="328" width="18" height="14" rx="3"/><path d="M326 328v-5M334 328v-5"/></g><path class="ka-spark" d="M342 306l6 8-5 1 7 9"/>'
+         '<circle class="ka-drop" cx="212" cy="334" r="4"/><path class="ka-wflow ka-wk" d="M240 500V372"/><path class="ka-wflow ka-ww" d="M252 500V372"/>'
+         '<g class="ka-air"><path d="M520 160c-10-18 10-24 0-42"/><path d="M545 160c-10-18 10-24 0-42"/><path d="M570 160c-10-18 10-24 0-42"/></g>'
+         '<g class="ka-mods"><rect x="24" y="162" width="40" height="8" rx="2"/><rect x="24" y="178" width="40" height="8" rx="2"/><rect x="24" y="194" width="40" height="8" rx="2"/><rect x="24" y="210" width="40" height="8" rx="2"/><rect x="24" y="226" width="40" height="8" rx="2"/></g>'
+         '</g>'
          '<g class="ks-eil"><path class="ks-route" d="M640 500V512H420V500"/><path class="ks-island" d="M300 440h250v60h-250Z"/><path class="ks-island-t" d="M292 432h266v8h-266Z"/><circle class="ks-ep" cx="425" cy="452" r="9"/><text class="ks-t" x="425" y="480" text-anchor="middle">Kookeiland: via de vloer</text></g>'
          '<g class="ks-ghosts"></g>'
          '<g class="ks-done"><rect x="330" y="-9" width="240" height="30" rx="15"/><text x="450" y="11" text-anchor="middle">Klaar voor montage</text></g>')
 t = t.replace('<g data-k="water" class="wl">', extra + '<g class="ks-inst"><g data-k="water" class="wl">', 1)
 t = t.replace('<!--kchit-->', '</g><!--kchit-->', 1)
+t = t.replace('<!--/kchit-->', '<!--/kchit--><g class="hit ks-hitgas" data-h="gas" tabindex="0" role="button" aria-label="Gasleiding afdoppen"><rect x="578" y="356" width="50" height="150" rx="10"/></g>', 1)
 s = s[:i] + t + s[e:]
 # 3. # groepenkast-podium blijft: bij de meterkastvragen gaat het beeld van de keuken naar de meterkast
 # 4. vragen opnieuw

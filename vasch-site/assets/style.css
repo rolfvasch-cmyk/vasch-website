@@ -6562,4 +6562,116 @@ div.eb-css{width:max-content;max-width:100%}
   .kc5 .kc4-n b{font-size:30px}
 }
 @media (prefers-reduced-motion:reduce){.kc5 .kl-k .fur,.kc2.kc4.kc5.is-full .kc2-v,.kc2.kc5.is-full .kc4-st{transition:none}}
+
+/* kc6: licht en duidelijk, met kleur per soort leiding, en kleine animaties bij klikken */
+.kc2.kc5.is-full{--ink:#1d3a30;--amb:#f0a500;--amb2:#c98700;--wk:#2b7de0;--ww:#e5484d;--gas:#f07d1a}
+.kc2.kc4.kc5.is-full .kc2-v,.kc2.kc5.is-full .kc2-v:has(.ks-verf){background:linear-gradient(#fbfcfb 0,#ffffff 62%,#f1f4f2 100%)!important}
+.kc2.kc5.is-full .kc2-v:has(.ks-verf){background:linear-gradient(#f3f8fb 0,#fbfdfe 62%,#eef3f5 100%)!important}
+.kc2.kc5.is-full .kc4-st{background:linear-gradient(#fbfcfb,#f1f4f2)!important}
+.kc2.kc5.is-full .kc2-card{background:#f4f5f3;border-left:1px solid #e1e6e3}
+.kc2.kc5.is-full .kc2-cap{color:#1d2b26!important;text-shadow:none!important}
+.kc2.kc5.is-full .kc2-cap::before{background:var(--amb)!important;box-shadow:0 0 0 4px rgba(240,165,0,.2)!important}
+/* keukentekening */
+.kc2.kc5.is-full .kl .ln{stroke:var(--ink)!important;stroke-width:2.3!important;opacity:1!important}
+.kc2.kc5.is-full .kl .fl{stroke:var(--ink)!important;stroke-width:3!important}
+.kc2.kc5.is-full .kl-k .fur{stroke:#b9c6c0!important}
+.kc2.kc5.is-full .kl-k.ks-new .fur{stroke:var(--ink)!important}
+.kc2.kc5.is-full .kl .hd{stroke:var(--amb)!important;opacity:1}
+.kc2.kc5.is-full .kl .cb{stroke:var(--amb)!important;stroke-width:3.2!important}
+.kc2.kc5.is-full .kl .cb:not(.on){opacity:.12!important}
+.kc2.kc5.is-full .kl .pt circle{fill:var(--amb)!important}
+.kc2.kc5.is-full .kl .pt-h{opacity:.25}
+.kc2.kc5.is-full .kl .lb text{fill:#1d2b26!important;stroke:#fff!important;font-weight:700!important}
+.kc2.kc5.is-full .kl .lb path{stroke:#8fa39a!important}
+.kc2.kc5.is-full .kl .wl .wl-k{stroke:var(--wk)!important;stroke-width:3.2}
+.kc2.kc5.is-full .kl .wl .wl-w{stroke:var(--ww)!important;stroke-width:3.2}
+.kc2.kc5.is-full .kl .wl .wl-a{stroke:#8a9691!important}
+.kc2.kc5.is-full .kl .wl-p{fill:var(--ink)!important}
+.kc2.kc5.is-full .kl-k .kast .ln{stroke:var(--ink)!important}
+.kc2.kc5.is-full .kl-k .kast-t{fill:var(--ink)!important}
+.kc2.kc5.is-full .kl-k .zd circle{fill:#fff}
+.kc2.kc5.is-full .kl .gl{opacity:0}
+.kc2.kc5.is-full .kl .hit rect{stroke-dasharray:5 5}
+.kc2.kc5.is-full .kl .hit:hover rect,.kc2.kc5.is-full .kl .hit:focus-visible rect,.kc2.kc5.is-full .kl .hit.sel rect{fill:rgba(240,165,0,.08)!important;stroke:var(--amb)!important}
+.kc5 .kl-k .ks-wall path{stroke:#a5b2ad!important}
+.kc5 .kl-k .ks-tile path{stroke:#b9cbd6!important;stroke-width:1.6!important}
+.kc5 .kl-k .ks-t{fill:#1d2b26!important;paint-order:stroke;stroke:#fff;stroke-width:5px;font-weight:700}
+.kc5 .kl-k .ks-gp,.kc5 .kl-k .ks-gp2{fill:none;stroke:var(--gas,#f07d1a)!important;stroke-width:5!important;stroke-linecap:round}
+.kc5 .kl-k.ks-dop .ks-gp{stroke-dasharray:none!important}
+.kc5 .kl-k.ks-dop .ks-gp2{opacity:0;transition:opacity .3s}
+.kc5 .kl-k .ks-island,.kc5 .kl-k .ks-island-t{fill:#fff!important;stroke:var(--ink)!important}
+.kc5 .kl-k .ks-route{stroke:var(--amb)!important}
+.kc5 .kl-k .ks-ghosts circle{stroke:var(--amb2)!important}
+.kc5 .kl-k .ks-done rect{fill:#1d6b55!important}
+.kc5 .kl-k .ks-done text{fill:#fff!important}
+/* dop draait zich vast op de gasleiding */
+.kc5 .kl-k .ks-cap{opacity:0;transform:translateY(-46px);transform-box:fill-box}
+.kc5 .kl-k .ks-cap-b{fill:#5d6b66}.kc5 .kl-k .ks-cap-t{fill:#3d4844}
+.kc5 .kl-k .ks-thr{stroke:#9aa6a1;stroke-width:2}
+.kc5 .kl-k .ks-gt{opacity:0}
+.kc5 .kl-k.ks-dop .ks-cap,.kc5 .kl-k.ka-gas .ks-cap{opacity:1;transform:none;animation:kscap 1.3s cubic-bezier(.3,.7,.3,1) both}
+.kc5 .kl-k.ks-dop .ks-thr,.kc5 .kl-k.ka-gas .ks-thr{animation:ksthr .35s linear 4 .45s}
+.kc5 .kl-k.ks-dop .ks-gt,.kc5 .kl-k.ka-gas .ks-gt{opacity:1;transition:opacity .4s 1.2s}
+.kc5 .kl-k.ka-gas .ks-gp2{opacity:0;transition:opacity .3s .1s}
+@keyframes kscap{0%{opacity:0;transform:translateY(-46px)}30%{opacity:1;transform:translateY(-6px)}100%{opacity:1;transform:none}}
+@keyframes ksthr{to{transform:translateX(-6px)}}
+.kc5 .kl-k .ks-hitgas{display:none}
+.kc5 .kl-k.ks-gas .ks-hitgas{display:inline}
+/* klikanimaties */
+.kc5 .ka-fx>*{opacity:0;pointer-events:none}
+.kc5 .ka-plug rect{fill:var(--ink)}.kc5 .ka-plug path{stroke:var(--ink);stroke-width:2.5}
+.kc5 .kl-k.ka-inductie .ka-plug{animation:kaplug 1.4s cubic-bezier(.3,.7,.3,1) both}
+@keyframes kaplug{0%{opacity:0;transform:translateY(34px)}40%{opacity:1;transform:translateY(6px)}60%,100%{opacity:1;transform:none}}
+.kc5 .ka-zones ellipse{fill:#e5484d}
+.kc5 .kl-k.ka-inductie .ka-zones{animation:kazone 2.2s ease .7s both}
+@keyframes kazone{0%{opacity:0}30%,80%{opacity:.85}100%{opacity:0}}
+.kc5 .ka-wplug rect{fill:var(--ink)}.kc5 .ka-wplug path{stroke:var(--ink);stroke-width:2.2}
+.kc5 .kl-k.ka-wcd .ka-wplug{animation:kaplug 1.3s cubic-bezier(.3,.7,.3,1) both}
+.kc5 .ka-spark{fill:none;stroke:var(--amb);stroke-width:3;stroke-linejoin:round}
+.kc5 .kl-k.ka-wcd .ka-spark{animation:kaspark .9s ease .7s both}
+@keyframes kaspark{0%,100%{opacity:0}20%,60%{opacity:1}}
+.kc5 .ka-drop{fill:var(--wk)}
+.kc5 .kl-k.ka-water .ka-drop,.kc5 .kl-k.ka-quooker .ka-drop,.kc5 .kl-k.ka-vaat .ka-drop{animation:kadrop .9s ease-in 3 both}
+@keyframes kadrop{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translateY(30px)}}
+.kc5 .ka-wflow{fill:none;stroke-width:3;stroke-dasharray:6 14}
+.kc5 .ka-wk{stroke:#8cc2ff}.kc5 .ka-ww{stroke:#ffb0b2}
+.kc5 .kl-k.ka-water .ka-wflow,.kc5 .kl-k.ka-quooker .ka-wflow,.kc5 .kl-k.ka-vaat .ka-wflow{opacity:1;animation:kawflow .7s linear infinite}
+@keyframes kawflow{to{stroke-dashoffset:-40}}
+.kc5 .ka-air path{fill:none;stroke:#8fa39a;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:8 8}
+.kc5 .kl-k.ka-kap .ka-air{opacity:1;animation:kaair 1.6s linear 2 both}
+@keyframes kaair{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+.kc5 .ka-mods rect{fill:var(--amb)}
+.kc5 .kl-k.ka-kast .ka-mods{opacity:1}
+.kc5 .kl-k.ka-kast .ka-mods rect{animation:kamod .5s ease both}
+.kc5 .kl-k.ka-kast .ka-mods rect:nth-child(2){animation-delay:.15s}.kc5 .kl-k.ka-kast .ka-mods rect:nth-child(3){animation-delay:.3s}.kc5 .kl-k.ka-kast .ka-mods rect:nth-child(4){animation-delay:.45s}.kc5 .kl-k.ka-kast .ka-mods rect:nth-child(5){animation-delay:.6s}
+@keyframes kamod{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.kc2.kc5.is-full .kl-k.ka-licht .gl{opacity:1!important;animation:kalamp 1.2s ease both}
+.kc2.kc5.is-full .kl-k.ka-licht .gl2{opacity:1!important;fill:var(--amb)!important}
+@keyframes kalamp{0%{opacity:0}10%{opacity:.8}18%{opacity:.2}30%,100%{opacity:1}}
+.kc5 .ka-fx>*,.kc5 .ks-cap{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.kc5 .kl-k [class*=ka-] *{animation-duration:.01ms!important}}
+/* meterkast licht */
+.kc5 .gk .gk-box{fill:#fff!important;stroke:var(--ink,#1d3a30)!important;stroke-width:2.6!important}
+.kc5 .gk .gk-rail{stroke:#cdd6d2!important}
+.kc5 .gk .gk-hs{fill:#e3e9e6!important}.kc5 .gk .gk-lev{fill:#1d3a30!important}
+.kc5 .gk .gk-ml{fill:#4d5f58!important}
+.kc5 .gk .gk-ex{fill:#9fb0a9!important}
+.kc5 .gk .gk-blank{stroke:#b7c2bd!important}
+.kc5 .gk .gk-fuse{fill:#9fb0a9!important}.kc5 .gk .gk-fuse-i{fill:#5d6b66!important}
+.kc5 .gk .gk-new{fill:rgba(240,165,0,.06)!important;stroke:rgba(201,135,0,.6)!important}
+.kc5 .gk .gk-nt,.kc5 .gk .gk-ft{fill:#c98700!important}
+.kc5 .gk .gk-mr{fill:#f0a500!important}
+.kc5 .gk .gk-mt{fill:#1d2b26!important}
+.kc5 .gk .gk-l{stroke:#f0a500!important}
+.kc5 .kc4-n b{color:#d48f00!important}.kc5 .kc4-n span{color:#33463f!important}
+.kc5 .kc4-v{color:#1d2b26!important;background:#fff!important;border-color:#dfe4e1!important}
+/* intro licht */
+.kc5 .kgh{background:#eef5f2}
+.kc5 .kgh-cap{color:#1d2b26;text-shadow:none;opacity:1}
+.kc5 .kgh-skip{color:#1d2b26;background:#fff;border-color:#cfd8d4}
+.kc5 .kgh-skip:hover,.kc5 .kgh-skip:focus-visible{background:#f1f4f2}
+.kc2.kc5.is-full{background:#fff!important}
+.kc2.kc5.is-full .kc2-bar{background:#0b241c}
+.kc2.kc4.kc5.is-full .kc2-v,.kc2.kc5.is-full .kc4-st{align-self:stretch!important;height:auto!important}
+@media (max-width:900px){.kc5 .kgh-cap{top:5%;bottom:auto}}
 /* excl-end */

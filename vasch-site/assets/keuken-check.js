@@ -110,6 +110,7 @@
     KS.classList.toggle('ks-tegel',af.indexOf('tegel')>-1&&(final||at>=idx.indexOf('afwerk')));
     KS.classList.toggle('ks-verf',af.indexOf('schilder')>-1&&(final||at>=idx.indexOf('afwerk')));
     KS.classList.toggle('ks-new',!!final);
+    if(A.kook!=='gas')KS.classList.remove('ka-gas');
   }
   function vals(n){return [].map.call(root.querySelectorAll('input[name='+n+']:checked'),function(i){return i.value})}
   function apps(){return vals('app')}
@@ -192,7 +193,11 @@
     var c=cur;clearTimeout(adv);adv=setTimeout(function(){if(cur!==c||root.dataset.state!=='q')return;var j=nxt(c);j!=null?show(j):result()},260)});
   /* klikken in de tekening: uitleg en inzoomen; bij de apparatenvraag ook aan- of uitvinken */
   var sel=null;
+  var kaT={};
+  function ka(k){if(!KS)return;var c='ka-'+k;KS.classList.remove(c);void KS.getBBox();KS.classList.add(c);clearTimeout(kaT[k]);if(k!=='gas')kaT[k]=setTimeout(function(){KS.classList.remove(c)},2800);ga('keuken_check_klik',{onderdeel:k})}
+  /* klassen voor de CSS-opschoner: ka-gas ka-inductie ka-wcd ka-water ka-quooker ka-vaat ka-kap ka-kast ka-licht */
   function hit(k){
+    ka(k); if(k==='gas'){return}
     if(!root.classList.contains('is-full')){start();return}
     var q=root.dataset.state==='q'&&qs[cur]?qs[cur].dataset.q:'';
     var box=q==='apps'?root.querySelector('input[name=app][value="'+k+'"]'):(q==='werk'&&k==='water'?root.querySelector('input[name=werk][value=water]'):null);

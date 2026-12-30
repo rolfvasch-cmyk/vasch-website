@@ -19,7 +19,6 @@ L = '#d7e6df'
 wall = ''.join(f'<path d="M{x} {y}l14 -10M{x+6} {y+8}l10 -7"/>' for x, y in [(110,260),(230,300),(360,250),(470,300),(600,262),(150,330),(420,330),(660,320),(300,280),(540,336)])
 tiles = ''.join(f'<path d="M70 {y}H700"/>' for y in range(244, 366, 20)) + ''.join(f'<path d="M{x} 236V364"/>' for x in range(90, 700, 30))
 extra = (f'<g class="ks-wall">{wall}</g>'
-         f'<g class="ks-tile">{tiles}</g>'
          '<g class="ks-gas"><path class="ks-gp" d="M612 500V420H600V384"/><path class="ks-gp2" d="M600 384V370"/>'
          '<g class="ks-cap"><rect class="ks-cap-b" x="591" y="366" width="18" height="18" rx="3"/><clipPath id="kscc"><rect x="591" y="366" width="18" height="18" rx="3"/></clipPath>'
          '<g clip-path="url(#kscc)"><path class="ks-thr" d="M580 386l14 -22M586 386l14 -22M592 386l14 -22M598 386l14 -22M604 386l14 -22M610 386l14 -22"/></g><rect class="ks-cap-t" x="589" y="363" width="22" height="5" rx="2"/></g>'
@@ -35,6 +34,35 @@ extra = (f'<g class="ks-wall">{wall}</g>'
          '<g class="ks-eil"><path class="ks-route" d="M640 500V512H420V500"/><path class="ks-island" d="M300 440h250v60h-250Z"/><path class="ks-island-t" d="M292 432h266v8h-266Z"/><circle class="ks-ep" cx="425" cy="452" r="9"/><text class="ks-t" x="425" y="480" text-anchor="middle">Kookeiland: via de vloer</text></g>'
          '<g class="ks-ghosts"></g>'
          '<g class="ks-done"><rect x="330" y="-9" width="240" height="30" rx="15"/><text x="450" y="11" text-anchor="middle">Klaar voor montage</text></g>')
+# 2b. wand: stucwerk, schilderwerk, tegels (achter alles), duidelijk zichtbaar (kc7)
+WX, WY, WW, WH = 64, 0, 642, 500
+trowel = ''.join(f'<path d="M{x} {y}c22 -14 52 -14 74 0"/>' for x, y in [(96,70),(250,120),(420,60),(560,140),(140,200),(330,190),(500,210),(110,420),(300,430),(520,410),(640,460),(200,470)])
+TY0, TY1, TX0, TX1, tw, th = 236, 364, 70, 700, 35, 16
+rows = []
+for r, y in enumerate(range(TY0, TY1, th)):
+    off = 0 if r % 2 == 0 else tw // 2
+    xs = range(TX0 - off, TX1, tw)
+    rect = ''.join(f'<rect x="{max(x, TX0)}" y="{y}" width="{min(x + tw, TX1) - max(x, TX0)}" height="{th}"/>' for x in xs if min(x + tw, TX1) - max(x, TX0) > 2)
+    rows.append(f'<g class="kt-r" style="--r:{r}">{rect}</g>')
+roller = ('<g class="kv-rol"><path class="kv-rh" d="M0 -30v-26h-30v40"/><rect class="kv-rb" x="-14" y="-12" width="28" height="64" rx="6"/></g>')
+wallfx = (f'<g class="kw-wall" aria-hidden="true">'
+          f'<g class="kw-stuc"><rect class="kw-sf" x="{WX}" y="{WY}" width="{WW}" height="{WH}"/><g class="kw-tr">{trowel}</g></g>'
+          f'<g class="kw-verf"><rect class="kw-vf" x="{WX}" y="{WY}" width="{WW}" height="{WH}"/></g>'
+          f'<g class="kw-tegel"><rect class="kt-bg" x="{TX0}" y="{TY0}" width="{TX1-TX0}" height="{TY1-TY0}"/>{"".join(rows)}<rect class="kt-rand" x="{TX0}" y="{TY0}" width="{TX1-TX0}" height="{TY1-TY0}"/></g>'
+          f'<g class="kw-rolw" transform="translate(0 150)">{roller}</g>'
+          f'</g>')
+sv = t.find('<svg class="kl kl-k"'); sv = t.find('>', sv) + 1
+dfs = t.find('</defs>', sv)
+if dfs != -1 and dfs < sv + 4000: sv = dfs + 7
+t = t[:sv] + wallfx + t[sv:]
+chips = ('<ul class="kw-chips" aria-label="Werkzaamheden in uw keuken">'
+         '<li class="kw-c kw-c-sloop"><i></i>Oude keuken eruit</li>'
+         '<li class="kw-c kw-c-hak"><i></i>Hak- en leidingwerk</li>'
+         '<li class="kw-c kw-c-gas"><i></i>Gasleiding afgedopt</li>'
+         '<li class="kw-c kw-c-stuc"><i></i>Stucwerk</li>'
+         '<li class="kw-c kw-c-tegel"><i></i>Tegelwerk</li>'
+         '<li class="kw-c kw-c-verf"><i></i>Schilderwerk</li></ul>')
+t = t.replace('<div class="kc2-v">', '<div class="kc2-v">' + chips, 1)
 t = t.replace('<g data-k="water" class="wl">', extra + '<g class="ks-inst"><g data-k="water" class="wl">', 1)
 t = t.replace('<!--kchit-->', '</g><!--kchit-->', 1)
 t = t.replace('<!--/kchit-->', '<!--/kchit--><g class="hit ks-hitgas" data-h="gas" tabindex="0" role="button" aria-label="Gasleiding afdoppen"><rect x="578" y="356" width="50" height="150" rx="10"/></g>', 1)

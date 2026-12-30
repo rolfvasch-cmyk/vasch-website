@@ -110,6 +110,9 @@
     KS.classList.toggle('ks-tegel',af.indexOf('tegel')>-1&&(final||at>=idx.indexOf('afwerk')));
     KS.classList.toggle('ks-verf',af.indexOf('schilder')>-1&&(final||at>=idx.indexOf('afwerk')));
     KS.classList.toggle('ks-new',!!final);
+    var CH=root.querySelector('.kw-chips');if(CH){var cs={sloop:KS.classList.contains('ks-sloop'),hak:final||(q&&at>idx.indexOf('slopen')),gas:KS.classList.contains('ks-dop'),stuc:KS.classList.contains('ks-stuc'),tegel:KS.classList.contains('ks-tegel'),verf:KS.classList.contains('ks-verf')};
+      /* kw-c-sloop kw-c-hak kw-c-gas kw-c-stuc kw-c-tegel kw-c-verf */
+      Object.keys(cs).forEach(function(k){var c=CH.querySelector('.kw-c-'+k);if(c)c.classList.toggle('on',!!cs[k])})}
     if(A.kook!=='gas')KS.classList.remove('ka-gas');
   }
   function vals(n){return [].map.call(root.querySelectorAll('input[name='+n+']:checked'),function(i){return i.value})}

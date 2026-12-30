@@ -6333,4 +6333,12 @@ body.zk .hd .h2-tel,body.zk .hd.h2 .h2-tel{border:0!important;border-radius:999p
 .tbx-nav-g span{font-size:14.5px;line-height:1.5;color:#36413c}
 @media (max-width:900px){.tbx-nav-g{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.tbx-nav-g{grid-template-columns:1fr}}
+
+/* pj2: ruimte in projectkaarten */
+.pj2 .pj-lk{display:flex!important;flex-direction:column}
+.pj2 .pj-lk>div{padding:20px 24px 24px;display:flex;flex-direction:column;flex:1}
+.pj2 .pj-lk>div .pj-tag{align-self:flex-start;margin-bottom:10px}
+.pj2 .pj-lk>div p{line-height:1.6}
+.pj2 .pj-lk>div .pj-more{margin-top:auto;padding-top:14px}
+@media (max-width:640px){.pj2 .pj-lk>div{padding:18px 20px 22px}}
 /* excl-end */

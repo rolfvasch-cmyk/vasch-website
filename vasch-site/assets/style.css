@@ -6309,4 +6309,12 @@ body.page-nw .vmk-sec{background:#f2f3f0}
 body.page-nw .vmk-g .vmk,body.page-nw .vmk-g .vmk-info{background:#fff}
 body.page-nw .mb-sec{background:#fff}
 body.page-nw .mb-l li{background:#f2f3f0;box-shadow:none}
+
+/* zk 30 dec: telefoon in header zonder kader, merkenstrook, breedte */
+body.zk .hd .h2-tel,body.zk .hd.h2 .h2-tel{border:0!important;border-radius:999px!important;background:transparent!important}
+.mb-zk{background:#fff;padding:72px 0;overflow:hidden}
+.mb-zk .c{margin-bottom:0}
+.mb-zk .mb-l li{background:#f1f4f8;box-shadow:none;color:#0b1626}
+@media (max-width:760px){.mb-zk{padding:52px 0}}
+@media (min-width:1100px){body.excl.page-hc main .c{max-width:1240px;padding-left:40px;padding-right:40px}}
 /* excl-end */

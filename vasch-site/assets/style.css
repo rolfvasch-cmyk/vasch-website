@@ -6207,4 +6207,42 @@ body.page-nw .end-st span{display:block;font-size:14.5px;line-height:1.5;color:#
 /* feestdagen footer */
 .f5-fd{display:flex;flex-direction:column;gap:4px;margin:10px 0 0;padding:10px 12px;border-radius:10px;background:rgba(242,177,52,.1);border:1px solid rgba(242,177,52,.28);font-size:13.5px;line-height:1.4}
 .f5-fd[hidden]{display:none}.f5-fd b{color:#f2b134;font-weight:650}
+
+/* rv3: drie reviews op dienstpagina's */
+.rv-mini{background:#f2f3f0!important}
+.rv-mini .rv-mini-b{display:grid!important;grid-template-columns:auto 1fr;gap:18px 28px;align-items:center}
+.rv-mini .rv-mini-s{grid-column:1}
+.rv-mini .rv-mini-a{grid-column:2;justify-self:end;text-align:right}
+.rv-mini .rv-mini-qs{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rv-mini .rv-mini-q{margin:0;padding:20px 22px;background:#fff;border-radius:16px;border:0!important;box-shadow:0 1px 2px rgba(15,22,19,.06);display:flex;flex-direction:column;gap:8px}
+.rv-mini .rv-mini-q .rv-st{color:#f2b134;font-size:13px;letter-spacing:2px}
+.rv-mini .rv-mini-q p{margin:0;font-size:15.5px;line-height:1.5;color:#0f1613}
+.rv-mini .rv-mini-q cite{font-style:normal;font-size:13px;color:#5b6660;margin-top:auto}
+@media (max-width:760px){.rv-mini .rv-mini-b{grid-template-columns:1fr}.rv-mini .rv-mini-a{grid-column:1;justify-self:start;text-align:left;grid-row:3}.rv-mini .rv-mini-qs{grid-template-columns:1fr;grid-row:2}}
+
+/* dw: dienstpagina's even breed en zelfde donker als home (30 dec) */
+@media (min-width:1100px){body.excl:not(.page-nw):not(.page-hc) main .c{max-width:1240px;padding-left:40px;padding-right:40px}}
+body.excl:not(.page-nw) .x-sec.pf{background:#0f1613!important}
+
+/* tbm-cmp: merkentabel thuisbatterij */
+.tbm-cmp{margin:22px 0 0;border:1px solid #dfe3df;border-radius:16px;background:#fff;overflow:hidden}
+.tbm-cmp>summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:650;color:#0f1613;display:flex;justify-content:space-between;align-items:center}
+.tbm-cmp>summary::-webkit-details-marker{display:none}
+.tbm-cmp>summary:after{content:"+";font-size:22px;line-height:1;color:#0b3d2c}.tbm-cmp[open]>summary:after{content:"−"}
+.tbm-tw{overflow-x:auto;padding:0 20px}
+.tbm-cmp table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px}
+.tbm-cmp th,.tbm-cmp td{text-align:left;padding:12px 10px;border-top:1px solid #eceeec;vertical-align:top;color:#36413c}
+.tbm-cmp thead th{border-top:0;font-size:12.5px;color:#5b6660;font-weight:600}
+.tbm-cmp tbody th{color:#0f1613;font-weight:650;white-space:nowrap}
+.tbm-note{margin:0;padding:12px 20px 18px;font-size:13.5px;color:#5b6660}
+
+/* f5-tr + social in footer (30 dec) */
+.f5-top{align-items:start}
+.f5-tr{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:10px 28px}
+.f5-tr li{display:flex;align-items:center;gap:8px;font-size:14.5px;color:#e9f1ee}
+.f5-tr .ic{width:16px;height:16px;flex:0 0 16px;stroke:#f2b134;fill:none;stroke-width:2.4}
+@media (max-width:560px){.f5-tr{grid-template-columns:1fr}}
+.f5 .f4-so a{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.2)!important;color:#fff!important}
+.f5 .f4-so a:hover,.f5 .f4-so a:focus-visible{background:#f2b134!important;border-color:#f2b134!important;color:#0f1613!important}
+.f5 .f4-so svg,.f5 .f4-so path{fill:currentColor!important;width:18px;height:18px}
 /* excl-end */

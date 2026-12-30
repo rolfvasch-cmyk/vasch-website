@@ -1,6 +1,7 @@
 # vasch.nl – stand van zaken (14 december 2026)
 
 ## Live
+- 30 dec 23:52: live 2.20261230.2335 (main c9eecd7, akkoord Rolf). Keuken-check kc7: wandlagen kw-wall (stuc beige sweep, verf groen met roller, tegels blauw rij voor rij) achter de tekening, werkzaamheden-chips .kw-chips (mobiel onder de tekening), aansluitpunten witte schijf + oranje kern.
 - 30 dec 23:22: live 2.20261230.2320 (main f4b4e1f, akkoord Rolf). Keuken-check: openingstekst (ksp in site.js) bij elk bezoek i.p.v. 1x per sessie (alleen page-kc), ondertitel 'Negen korte vragen. Binnen 2 minuten…'.
 - 30 dec 23:17: live 2.20261230.2315 (main c059234, akkoord Rolf). Keuken-check: links weer naar /keuken-check/ (infopagina eerst, start pas na klik); replaceState #start weg. #start in URL start nog wel direct (niet meer gelinkt).
 - 30 dec 23:12: live 2.20261230.2309 (main ccb0480, akkoord Rolf). Logo menubalk groter: desktop 36->41px, mobiel 28->32px; geen overflow 1024-1366.

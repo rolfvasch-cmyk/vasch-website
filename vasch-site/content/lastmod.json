@@ -1,7 +1,7 @@
 {
 "": {
 "d": "2026-12-30",
-"h": "933def8cd7b6"
+"h": "a9dedc43450e"
 },
 "3-fase-aansluiting": {
 "d": "2026-12-30",
@@ -169,7 +169,7 @@
 },
 "kennisbank": {
 "d": "2026-12-30",
-"h": "232709101179"
+"h": "b4d2752db8c1"
 },
 "kennisbank-1-fase-of-3-fase": {
 "d": "2026-12-22",
@@ -585,7 +585,7 @@
 },
 "sitemap": {
 "d": "2026-12-30",
-"h": "44dda39c70eb"
+"h": "e9b9fcb8ba6a"
 },
 "spoed-elektricien-amersfoort": {
 "d": "2026-12-30",
@@ -601,19 +601,31 @@
 },
 "thuisbatterij": {
 "d": "2026-12-30",
-"h": "f59d58ffaa6a"
+"h": "0d2bf9ce7c96"
 },
 "thuisbatterij-amersfoort": {
 "d": "2026-12-30",
-"h": "96569e415751"
+"h": "d42b273bb185"
+},
+"thuisbatterij-configurator": {
+"d": "2026-12-30",
+"h": "8e0b47c0f771"
 },
 "thuisbatterij-keuzehulp": {
 "d": "2026-12-30",
-"h": "90d5e706ee45"
+"h": "761ad2b2f86f"
+},
+"thuisbatterij-kosten": {
+"d": "2026-12-30",
+"h": "5fdf643cfc92"
+},
+"thuisbatterij-merken": {
+"d": "2026-12-30",
+"h": "e1be7be3586b"
 },
 "thuisbatterij-terugverdientijd-berekenen": {
 "d": "2026-12-30",
-"h": "51bbbf924e99"
+"h": "75c553663db8"
 },
 "tuinverlichting-aanleggen": {
 "d": "2026-12-23",
@@ -632,16 +644,16 @@
 "h": "35f51f819453"
 },
 "werkgebied": {
-"d": "2026-12-16",
-"h": "b7987b564b25"
+"d": "2026-12-30",
+"h": "8f01b1e5e90e"
 },
 "werkwijze": {
 "d": "2026-12-23",
 "h": "acf35c89e175"
 },
 "zakelijk": {
-"d": "2026-12-23",
-"h": "2f0f73cce6fa"
+"d": "2026-12-30",
+"h": "73ed04418e07"
 },
 "zonnepanelen-aansluiten": {
 "d": "2026-12-30",

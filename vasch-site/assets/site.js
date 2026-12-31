@@ -275,7 +275,7 @@ window.VAT=function(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Am
 (function(){
   var B=document.body; if(!B||!(B.classList.contains('page-kh')||B.classList.contains('page-kc')||B.classList.contains('tbk')))return;
   var TB=B.classList.contains('tbk');
-  if(/[?&](type|start)=/.test(location.search)||(TB&&(/[?&](start|merk)\b/.test(location.search)||location.hash))||window.__khDirect)return;
+  if(/[?&](type|start|fase)=/.test(location.search)||(TB&&(/[?&](start|merk)\b/.test(location.search)||location.hash))||window.__khDirect)return;
   var h1=document.querySelector('.kh-intro h1, .kc2 h1, main h1'); if(!h1)return;
   var KC=B.classList.contains('page-kc');var key='ksp:'+location.pathname; if(!KC){try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1')}catch(e){}}
   var words=(TB?'Welke thuisbatterij past het beste bij u?':h1.textContent.trim()).split(/\s+/);

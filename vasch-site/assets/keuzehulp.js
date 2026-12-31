@@ -285,7 +285,8 @@
   try{var U=new URLSearchParams(location.search),pre=false;
     qs.forEach(function(q){var key=q.dataset.key,v=U.get(key);if(v!==null&&key!=='extra'){A[key]=v;pre=true;(window.__khPre=window.__khPre||{})[key]=1;var r=q.querySelector('input[value="'+v.replace(/"/g,'')+'"]');if(r)r.checked=true}});
     if(pre||U.has('start')){document.body.classList.remove('kh-pre');if(typeof hEnd==='function')hEnd();full(true);card.hidden=false;
-      show(0);window.__khDirect=1}}catch(e){}
+      var st=0;while(st<qs.length-1&&window.__khPre&&window.__khPre[qs[st].dataset.key]){delete window.__khPre[qs[st].dataset.key];st++}draw(A);show(st);window.__khDirect=1;
+      try{if(window.gtag&&U.get('fase')!==null)gtag('event','meterkast_check_start',{bron:'voorpagina',fase:U.get('fase')})}catch(e){}}}catch(e){}
 })();
 
 /* Openingstekst: pagina staat even vast, daarna komt de rest tevoorschijn (zoals Laadpuntsnel) */

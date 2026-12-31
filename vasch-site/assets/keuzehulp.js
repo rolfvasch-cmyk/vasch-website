@@ -10,12 +10,12 @@
       cap=root.querySelector('.kh-cap'), capT=cap&&cap.querySelector('b');
 
   /* ---------- camera ---------- */
-  var FOCUS={intro:[930,470,1.05],meter:[725,290,2.3],gk:[990,390,1.75],al:[970,290,2.6],hoofd:[905,290,2.7],age:[990,370,1.4],trip:[1005,290,2.5],all:[900,440,1.25],result:[960,430,1.45]};
+  var FOCUS={intro:[900,480,1.05],meter:[900,556,2.7],gk:[900,300,2.5],al:[900,330,3.4],hoofd:[870,330,3.4],age:[900,290,2.2],trip:[900,250,3.6],all:[900,520,1.2],result:[900,480,1.35]};
   var focus='intro';
   function cam(f){
     focus=f||focus;
     var W=scene.clientWidth,H=scene.clientHeight,k0=Math.max(W/1600,H/1000),ox=(W-1600*k0)/2,oy=(H-1000*k0)/2,
-        p=FOCUS[focus],mob=W<820,s=mob?Math.min(p[2],1.7):p[2],
+        p=FOCUS[focus],mob=W<820,s=mob?Math.min(p[2],4):p[2],
         fx=mob?.5:(focus==='intro'?.68:.33),fy=.5;
     if(mob&&focus==='intro')s=1.15;
     var tx=W*fx-s*(ox+p[0]*k0),ty=H*fy-s*(oy+p[1]*k0);
@@ -94,8 +94,9 @@
     gk.classList.toggle('pulse',s.trip==='vaak');
     if(pop&&!RM){[].forEach.call(gk.children,function(c,i){c.style.setProperty('--i',i)});gk.classList.remove('pop');void gk.getBBox;requestAnimationFrame(function(){gk.classList.add('pop')})}
     if(cur>=0&&qs[cur])hilite(qs[cur].dataset.key);
+    var f1=svg.querySelector('#mkf1'),f3=svg.querySelector('#mkf3');if(f1){f1.style.display=s.fase==='1'?'none':'';f3.style.display=s.fase==='1'?'none':''}
     var m=svg.querySelector('#mkfase'), m2=svg.querySelector('#mkfase2');
-    m.textContent=s.fase==='1'?'230V':(s.fase==='?'?'– – –':'3x230V'); m2.textContent=s.fase==='1'?'230V':(s.fase==='?'?'– – –':'3x230/400V');
+    m.textContent=s.fase==='1'?'230V':(s.fase==='?'?'– – –':'3x230V'); m2.textContent=s.fase==='1'?'1x230V 5(60)A 50Hz':(s.fase==='?'?'– – –':'3x230/400V 5(80)A 50Hz');
     while(tags.firstChild)tags.removeChild(tags.firstChild);
     var L={inductie:'Inductie koken',wp:'Warmtepomp',laadpaal:'Laadpaal',batterij:'Thuisbatterij'};
     (s.extra||[]).filter(function(x){return L[x]}).forEach(function(x,i){
@@ -109,27 +110,29 @@
   var hl=document.createElementNS(NS,'g');hl.setAttribute('id','mkhl');svg.appendChild(hl);
   function box(x,y,w,h,r){var e=document.createElementNS(NS,'rect');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('width',w);e.setAttribute('height',h);e.setAttribute('rx',r||8);e.setAttribute('class','mk-hl');hl.appendChild(e);return e}
   function ring(cx,cy,r){var e=document.createElementNS(NS,'circle');e.setAttribute('cx',cx);e.setAttribute('cy',cy);e.setAttribute('r',r);e.setAttribute('class','mk-ring');hl.appendChild(e)}
+  var GS=0.6,GX=306,GY=73;function gx(x){return GX+x*GS}function gy(y){return GY+y*GS}
+  function gbox(x,y,w,h,r){return box(gx(x),gy(y),w*GS,h*GS,(r||8)*GS)}function gring(cx,cy,r){ring(gx(cx),gy(cy),r*GS)}
   function hilite(k){
     while(hl.firstChild)hl.removeChild(hl.firstChild);
     svg.setAttribute('data-q',k||'');
     if(root.dataset.state!=='q')return;
-    if(k==='fase'){box(660,214,130,62,8);box(660,274,130,46,6).classList.add('mk-hl2')}
-    else if(k==='type'){box(842,248,296,(A.type==='stop'?350:270),10)}
-    else if(k==='aardlek'&&POS.a){box(POS.a.x-6,POS.a.y-6,POS.a.w+12,MH+12,6);ring(POS.a.x+11,POS.a.y+14,11)}
-    else if(k==='aardlek'){box(850,236,280,200,10)}
-    else if(k==='hoofd'&&POS.h){box(POS.h.x-6,POS.h.y-6,POS.h.w+12,MH+12,6)}
-    else if(k==='hoofd'){box(850,236,280,120,10)}
-    else if(k==='age'){box(834,96,312,526,12)}
-    else if(k==='trip'&&A.type==='stop'){box(846,180,288,218,12)}
-    else if(k==='trip'&&POS.t){box(POS.t.x-6,POS.t.y-6,POS.t.w+12,MH+12,6)}
+    if(k==='fase'){box(834,527,132,56,6);box(834,467,132,42,6).classList.add('mk-hl2')}
+    else if(k==='type'){gbox(842,248,296,(A.type==='stop'?350:270),10)}
+    else if(k==='aardlek'&&POS.a){gbox(POS.a.x-6,POS.a.y-6,POS.a.w+12,MH+12,6);gring(POS.a.x+11,POS.a.y+14,11)}
+    else if(k==='aardlek'){gbox(850,236,280,200,10)}
+    else if(k==='hoofd'&&POS.h){gbox(POS.h.x-6,POS.h.y-6,POS.h.w+12,MH+12,6)}
+    else if(k==='hoofd'){gbox(850,236,280,120,10)}
+    else if(k==='age'){gbox(834,96,312,526,12)}
+    else if(k==='trip'&&A.type==='stop'){gbox(846,180,288,218,12)}
+    else if(k==='trip'&&POS.t){gbox(POS.t.x-6,POS.t.y-6,POS.t.w+12,MH+12,6)}
   }
 
   /* camera op het onderdeel zoals het nu getekend is (bij stoppen staat alles anders) */
   function dyn(q){
     var k=q.dataset.key, f=q.dataset.focus, P=null;
-    if(k==='aardlek'&&POS.a)P=[POS.a.x+POS.a.w/2,POS.a.y+33,2.6];
-    else if(k==='hoofd'&&POS.h)P=[POS.h.x+POS.h.w/2,POS.h.y+33,2.6];
-    else if(k==='trip')P=A.type==='stop'?[990,290,1.9]:(POS.t?[POS.t.x+POS.t.w/2,POS.t.y+33,2.8]:null);
+    if(k==='aardlek'&&POS.a)P=[gx(POS.a.x+POS.a.w/2),gy(POS.a.y+33),3.6];
+    else if(k==='hoofd'&&POS.h)P=[gx(POS.h.x+POS.h.w/2),gy(POS.h.y+33),3.6];
+    else if(k==='trip')P=A.type==='stop'?[gx(990),gy(290),2.8]:(POS.t?[gx(POS.t.x+POS.t.w/2),gy(POS.t.y+33),3.8]:null);
     if(!P)return f; FOCUS.dyn=P; return 'dyn';
   }
   function lab(q){return q.dataset.key==='trip'&&A.type==='stop'?'de stoppen (zekeringen)':q.dataset.lab}

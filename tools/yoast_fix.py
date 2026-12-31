@@ -16,7 +16,7 @@ def heading(s, old, new, nth=None):
     hits = list(pat.finditer(s))
     if not hits:
         if re.search(r'<h[23]\b[^>]*>' + re.escape(new) + r'</h[23]>', s): return s
-        raise SystemExit(f'kop niet gevonden: {old}')
+        print(f'  let op, kop niet gevonden: {old}'); return s
     for i, h in reversed(list(enumerate(hits))):
         if nth is None or i == nth:
             s = s[:h.start()] + h.group(1) + new + h.group(3) + s[h.end():]

@@ -1230,16 +1230,24 @@
     "Groep valt uit door kortsluiting"
    ],
    [
-    "Uitval voorkomen",
-    "Voorkomen dat de groep steeds uitvalt"
-   ],
-   [
     "Wat kunt u zelf checken?",
-    "Wat checkt u zelf als de groep steeds uitvalt?"
+    "De groep valt steeds uit: wat checkt u zelf?"
    ],
    [
-    "Is het gevaarlijk als een groep vaak uitvalt?",
-    "Is het gevaarlijk als een groep steeds uitvalt?"
+    "Uitval voorkomen",
+    "Valt de groep steeds uit? Zo voorkomt u het"
+   ],
+   [
+    "Wat checkt u zelf als de groep steeds uitvalt?",
+    "De groep valt steeds uit: wat checkt u zelf?"
+   ],
+   [
+    "Voorkomen dat de groep steeds uitvalt",
+    "Valt de groep steeds uit? Zo voorkomt u het"
+   ],
+   [
+    "Is het gevaarlijk als een groep steeds uitvalt?",
+    "Is het gevaarlijk als een groep vaak uitvalt?"
    ]
   ]
  },
@@ -1343,6 +1351,853 @@
    [
     "Een gebrek melden",
     "Een gebrek aan de elektra in uw huurwoning melden"
+   ]
+  ]
+ },
+ "kennisbank-inbouwspots-plaatsen": {
+  "h": [
+   [
+    "Afstand en aantal",
+    "Afstand en aantal inbouwspots"
+   ],
+   [
+    "Plafond",
+    "Inbouwspots in het plafond"
+   ],
+   [
+    "Dimmen",
+    "Inbouwspots dimmen"
+   ]
+  ]
+ },
+ "kennisbank-infraroodpanelen": {
+  "desc": "Infraroodpanelen aansluiten: wat dat vraagt van uw groepen en aansluiting, hoeveel vermogen ze hebben en waar u op let in de badkamer.",
+  "h": [
+   [
+    "Aansluiten",
+    "Infraroodpanelen aansluiten"
+   ],
+   [
+    "Groepen",
+    "Groepen voor infraroodpanelen"
+   ],
+   [
+    "Vermogen",
+    "Vermogen van infraroodpanelen"
+   ]
+  ]
+ },
+ "kennisbank-kabelkleuren": {
+  "focus": "kabelkleuren",
+  "title": "Kabelkleuren: wat betekenen de kleuren? | Van Asch",
+  "desc": "Kabelkleuren in huis: bruin, blauw, geel-groen, zwart of grijs. Lees wat de kleuren van elektriciteitsdraden betekenen, ook in oudere installaties.",
+  "rep": [
+   [
+    "<h1>Kleuren elektriciteitsdraden: wat betekenen ze?",
+    "<h1>Kabelkleuren: wat betekenen de kleuren van elektriciteitsdraden?"
+   ],
+   [
+    "Aan de kleur van een draad ziet u wat de functie is: fase, nul of aarde.",
+    "Aan de kabelkleuren ziet u wat de functie van een draad is: fase, nul of aarde."
+   ],
+   [
+    "alt=\"Kleuren elektriciteitsdraden: eigen werk",
+    "alt=\"Kabelkleuren: eigen werk"
+   ]
+  ],
+  "h": [
+   [
+    "De huidige kleuren",
+    "De huidige kabelkleuren"
+   ],
+   [
+    "Oudere installaties",
+    "Kabelkleuren in oudere installaties"
+   ],
+   [
+    "Bij 3-fase",
+    "Kabelkleuren bij 3-fase"
+   ],
+   [
+    "Waarom zijn er verschillende kleuren bij mij door elkaar?",
+    "Waarom zijn er verschillende kabelkleuren bij mij door elkaar?"
+   ]
+  ]
+ },
+ "kennisbank-keuken-groepen-1-fase": {
+  "focus": "inductie op 1-fase",
+  "title": "Inductie op 1-fase: kan dat in uw keuken? | Van Asch",
+  "desc": "Inductie op 1-fase: lees wat er kan, waar de grens ligt, hoe wij de groepen verdelen en wanneer 3-fase slimmer is. Advies van uw elektricien.",
+  "all": [
+   [
+    "nductie op 1 fase",
+    "nductie op 1-fase"
+   ]
+  ],
+  "h": [
+   [
+    "Waar ligt de grens?",
+    "Waar ligt de grens voor inductie op 1-fase?"
+   ],
+   [
+    "Het vermogen begrenzen",
+    "Het vermogen van inductie op 1-fase begrenzen"
+   ]
+  ]
+ },
+ "kennisbank-keuken-planning-weken": {
+  "focus": "keuken planning",
+  "title": "Keuken planning: hoe lang duurt het voorbereiden? | Van Asch",
+  "desc": "Keuken planning: hoe lang duurt het voorbereiden van een keuken, van sloop tot schilderwerk? Een eerlijke planning in weken, inclusief droogtijd.",
+  "rep": [
+   [
+    "<h1>Hoe lang duurt het voorbereiden van een keuken?",
+    "<h1>Keuken planning: hoe lang duurt het voorbereiden van een keuken?"
+   ],
+   [
+    "Een realistische planning voorkomt stress rond de leverdatum.",
+    "Een realistische keuken planning voorkomt stress rond de leverdatum."
+   ],
+   [
+    "alt=\"Voorbereiden van een keuken: eigen werk",
+    "alt=\"Keuken planning: eigen werk"
+   ]
+  ],
+  "h": [
+   [
+    "Een globale planning",
+    "Een globale keuken planning"
+   ],
+   [
+    "Voorbeeld",
+    "Voorbeeld van een keuken planning"
+   ],
+   [
+    "Tijdelijk zonder keuken",
+    "Tijdelijk zonder keuken in de planning"
+   ],
+   [
+    "Checklist",
+    "Checklist voor de planning van uw keuken"
+   ]
+  ]
+ },
+ "kennisbank-keuken-slopen": {
+  "h": [
+   [
+    "Wat gaat eruit?",
+    "Wat gaat eruit bij keuken slopen?"
+   ],
+   [
+    "Afvoer van het afval",
+    "Afvoer van de oude keuken"
+   ],
+   [
+    "Hoe lang duurt de sloop?",
+    "Hoe lang duurt het slopen van de keuken?"
+   ],
+   [
+    "Veilig afsluiten",
+    "Veilig afsluiten voor het slopen van de keuken"
+   ]
+  ]
+ },
+ "kennisbank-keuken-stopcontact-eiland": {
+  "focus": "stopcontact",
+  "h": [
+   [
+    "Hoe komt de stroom er?",
+    "Hoe komt de stroom bij het stopcontact?"
+   ],
+   [
+    "Op welke groep?",
+    "Op welke groep komt het stopcontact?"
+   ]
+  ]
+ },
+ "kennisbank-keuken-stucwerk-schilderen": {
+  "h": [
+   [
+    "De volgorde",
+    "De volgorde van stucwerk in de keuken"
+   ],
+   [
+    "Droogtijd",
+    "Droogtijd van het stucwerk in de keuken"
+   ]
+  ]
+ },
+ "kennisbank-keuken-voorbereiden-checklist": {
+  "h": [
+   [
+    "De checklist",
+    "De checklist: keuken voorbereiden in stappen"
+   ],
+   [
+    "De planning",
+    "De planning bij keuken voorbereiden"
+   ]
+  ]
+ },
+ "kennisbank-keuken-water-afvoer-verleggen": {
+  "h": [
+   [
+    "Water",
+    "Water verleggen"
+   ],
+   [
+    "Afvoer",
+    "Afvoer verleggen"
+   ],
+   [
+    "Volgens het leidingschema",
+    "Water en afvoer volgens het leidingschema"
+   ]
+  ]
+ },
+ "kennisbank-keuken-zelf-plaatsen-elektra": {
+  "h": [
+   [
+    "Wat u zelf kunt doen",
+    "Wat u zelf kunt doen bij het plaatsen van de keuken"
+   ],
+   [
+    "Wat u beter laat doen",
+    "Wat u bij een keuken zelf plaatsen beter laat doen"
+   ],
+   [
+    "De goede volgorde",
+    "De goede volgorde als u de keuken zelf plaatst"
+   ],
+   [
+    "Het leidingschema",
+    "Het leidingschema bij keuken zelf plaatsen"
+   ]
+  ]
+ },
+ "kennisbank-koelkast-vriezer-groep": {
+  "h": [
+   [
+    "Weinig vermogen",
+    "Weinig vermogen, toch een eigen groep voor de koelkast"
+   ],
+   [
+    "Inbouwkoelkast",
+    "Inbouwkoelkast op een eigen groep"
+   ],
+   [
+    "Pas op voor storingen",
+    "Pas op voor storingen op de groep van de koelkast"
+   ]
+  ]
+ },
+ "kennisbank-kokendwaterkraan-aansluiten": {
+  "h": [
+   [
+    "Stroom",
+    "Stroom voor de kokendwaterkraan"
+   ],
+   [
+    "Water",
+    "Water voor de kokendwaterkraan"
+   ]
+  ]
+ },
+ "kennisbank-krachtstroom-perilex": {
+  "h": [
+   [
+    "Wat heeft u nodig?",
+    "Wat heeft u nodig voor krachtstroom en perilex?"
+   ],
+   [
+    "Veilig aansluiten",
+    "Krachtstroom en perilex veilig aansluiten"
+   ],
+   [
+    "Zo pakken wij het aan",
+    "Zo pakken wij krachtstroom en perilex aan"
+   ]
+  ]
+ },
+ "kennisbank-krachtstroom-werkplaats": {
+  "desc": "Krachtstroom werkplaats: lees hoe 3-fase met CEE-stopcontacten in een werkplaats wordt aangelegd, met eigen groepen, een verdeelkast en veilig werken."
+ },
+ "kennisbank-laadpaal-thuis-voorbereiden": {
+  "h": [
+   [
+    "Een eigen groep",
+    "Een eigen groep voor de laadpaal thuis"
+   ],
+   [
+    "De kabel naar de laadpaal",
+    "De kabel naar de laadpaal thuis"
+   ],
+   [
+    "Laden op zonnestroom",
+    "Thuis de laadpaal laden op zonnestroom"
+   ]
+  ]
+ },
+ "kennisbank-lampen-flikkeren": {
+  "desc": "Lampen flikkeren: lees de oorzaken, van een verkeerde dimmer tot een losse verbinding, wanneer het gevaarlijk is en wat u eraan kunt doen.",
+  "rep": [
+   [
+    "Flikkerende lampen zijn vaak onschuldig, bijvoorbeeld",
+    "Lampen flikkeren vaak om een onschuldige reden, bijvoorbeeld"
+   ]
+  ],
+  "h": [
+   [
+    "Ledlamp op een dimmer",
+    "Lampen flikkeren door een ledlamp op een dimmer"
+   ],
+   [
+    "Flikkert het in het hele huis?",
+    "Lampen flikkeren in het hele huis?"
+   ],
+   [
+    "Zo lossen wij het op",
+    "Lampen flikkeren? Zo lossen wij het op"
+   ]
+  ]
+ },
+ "kennisbank-led-dimmer-kiezen": {
+  "h": [
+   [
+    "Waar let u op?",
+    "Waar let u op bij een dimmer?"
+   ],
+   [
+    "Rekenvoorbeeld",
+    "Rekenvoorbeeld voor een dimmer"
+   ]
+  ]
+ },
+ "kennisbank-meterkast-eisen": {
+  "h": [
+   [
+    "Welke regels gelden er?",
+    "Welke eisen gelden voor de meterkast?"
+   ],
+   [
+    "Bereikbaar en vrij",
+    "Eisen meterkast: bereikbaar en vrij"
+   ],
+   [
+    "Droog en veilig",
+    "Eisen meterkast: droog en veilig"
+   ],
+   [
+    "Bij een verbouwing",
+    "Eisen aan de meterkast bij een verbouwing"
+   ]
+  ]
+ },
+ "kennisbank-meterkast-vol": {
+  "rep": [
+   [
+    "maar zit de groepenkast vol?",
+    "maar zit de groepenkast in uw meterkast vol?"
+   ]
+  ],
+  "h": [
+   [
+    "Optie 1: een uitbreidingskast",
+    "Optie 1: een uitbreidingskast naast de meterkast"
+   ],
+   [
+    "Optie 2: een grotere kast",
+    "Optie 2: een grotere kast in de meterkast"
+   ]
+  ]
+ },
+ "kennisbank-nen-3140-verplicht": {
+  "h": [
+   [
+    "Wat wordt er gekeurd?",
+    "Wat wordt er gekeurd bij een NEN 3140-inspectie?"
+   ],
+   [
+    "Hoe vaak?",
+    "Hoe vaak is een NEN 3140-inspectie nodig?"
+   ],
+   [
+    "Wat levert het op?",
+    "Wat levert een NEN 3140-inspectie op?"
+   ]
+  ],
+  "rep": [
+   [
+    "<a href=\"{{U}}/nen-3140-inspectie/\">NEN 3140-inspectie</a>",
+    "<a href=\"{{U}}/nen-3140-inspectie/\">onze keuringen voor bedrijven</a>"
+   ]
+  ]
+ },
+ "kennisbank-netbeheerder-midden-nederland": {
+  "desc": "Wie is mijn netbeheerder: zo zoekt u het op voor Amersfoort, Utrecht of Nijkerk, hiervoor belt u hen en dit regelt de installateur.",
+  "rep": [
+   [
+    "werken netbeheerder en installateur samen: de netbeheerder past de aansluiting aan",
+    "werken netbeheerder en installateur samen: zij passen de aansluiting aan"
+   ],
+   [
+    "klaar is als de netbeheerder komt",
+    "klaar is als de monteur van het net komt"
+   ],
+   [
+    "Kijk op de website van uw netbeheerder of",
+    "Kijk op de website van Stedin, Liander of Enexis of"
+   ]
+  ],
+  "all": [
+   [
+    "De leverancier levert de stroom, de netbeheerder beheert het net.",
+    "De leverancier levert de stroom. Stedin, Liander of Enexis beheert het net."
+   ],
+   [
+    "Regelen jullie de aanvraag bij de netbeheerder?",
+    "Regelen jullie de aanvraag voor een zwaardere aansluiting?"
+   ]
+  ]
+ },
+ "kennisbank-netwerkkabel-aanleggen": {
+  "h": [
+   [
+    "Wanneer een kabel?",
+    "Wanneer een netwerkkabel?"
+   ],
+   [
+    "Welke kabel?",
+    "Welke netwerkkabel?"
+   ],
+   [
+    "Netjes aanleggen",
+    "Een netwerkkabel netjes aanleggen"
+   ]
+  ]
+ },
+ "kennisbank-oven-eigen-groep": {
+  "desc": "Oven eigen groep: lees waarom dat verstandig is, wat er gebeurt als het niet zo is en hoe het wordt opgelost, ook bij twee ovens."
+ },
+ "kennisbank-overspanningsbeveiliging": {
+  "h": [
+   [
+    "Hoe werkt het?",
+    "Hoe werkt overspanningsbeveiliging?"
+   ],
+   [
+    "Wanneer is het nodig?",
+    "Wanneer is overspanningsbeveiliging nodig?"
+   ]
+  ]
+ },
+ "kennisbank-rookmelders-verplicht": {
+  "desc": "Rookmelders verplicht: waar ze moeten hangen, of koppelen verplicht is, wat NEN 2555 zegt en welke soort rookmelder u het beste kiest.",
+  "h": [
+   [
+    "Welke soorten zijn er?",
+    "Welke soorten rookmelders zijn er?"
+   ]
+  ]
+ },
+ "kennisbank-schakelmateriaal-vervangen": {
+  "focus": "schakelmateriaal vervangen",
+  "title": "Schakelmateriaal vervangen voor een nieuwe look | Van Asch",
+  "desc": "Schakelmateriaal vervangen: vergeelde schakelaars en stopcontacten door zwart, wit of rvs. Lees wat er kan, welke series er zijn en waar u op let.",
+  "rep": [
+   [
+    "<h1>Schakelaars en stopcontacten vervangen voor een nieuwe look",
+    "<h1>Schakelmateriaal vervangen voor een nieuwe look"
+   ],
+   [
+    "Het vervangen is snel gedaan als de inbouwdozen goed zijn.",
+    "Schakelmateriaal vervangen is snel gedaan als de inbouwdozen goed zijn."
+   ],
+   [
+    "alt=\"Schakelaars en stopcontacten vervangen: eigen werk",
+    "alt=\"Schakelmateriaal vervangen: eigen werk"
+   ]
+  ],
+  "h": [
+   [
+    "Meteen controleren",
+    "Meteen controleren bij schakelmateriaal vervangen"
+   ],
+   [
+    "Wanneer vervangen?",
+    "Wanneer schakelmateriaal vervangen?"
+   ],
+   [
+    "Hoe lang duurt het?",
+    "Hoe lang duurt schakelmateriaal vervangen?"
+   ]
+  ],
+  "all": [
+   [
+    "Schakelaars en stopcontacten vervangen: veelgestelde vragen",
+    "Schakelmateriaal vervangen: veelgestelde vragen"
+   ]
+  ]
+ },
+ "kennisbank-scios-scope-8-10": {
+  "desc": "Scios Scope 8 en Scope 10: lees wat het verschil is, wat er gecontroleerd wordt, wie het mag doen en wat u met de uitkomst doet.",
+  "h": [
+   [
+    "Na de inspectie",
+    "Na de inspectie volgens Scios"
+   ],
+   [
+    "Voorbereiden",
+    "Voorbereiden op Scios"
+   ]
+  ]
+ },
+ "kennisbank-slimme-meter": {
+  "h": [
+   [
+    "Wat staat erop?",
+    "Wat staat er op de slimme meter?"
+   ]
+  ]
+ },
+ "kennisbank-slimme-schakelaars": {
+  "h": [
+   [
+    "Wat is er nodig?",
+    "Wat is er nodig voor slimme schakelaars?"
+   ],
+   [
+    "Welk systeem?",
+    "Welk systeem voor slimme schakelaars?"
+   ],
+   [
+    "Wat kunt u ermee?",
+    "Wat kunt u met slimme schakelaars?"
+   ]
+  ]
+ },
+ "kennisbank-sluipverbruik": {
+  "h": [
+   [
+    "Meten",
+    "Sluipverbruik meten"
+   ]
+  ]
+ },
+ "kennisbank-stopcontact-badkamer": {
+  "desc": "Stopcontact badkamer: lees over de zones uit de NEN 1010, spatwaterdichte uitvoeringen en stopcontacten voor de föhn en wasmachine.",
+  "rep": [
+   [
+    "Hier leest u waar een stopcontact kan,",
+    "Hier leest u waar een stopcontact in de badkamer kan,"
+   ]
+  ],
+  "h": [
+   [
+    "Stopcontacten",
+    "Stopcontact in de badkamer"
+   ],
+   [
+    "Bij verbouwen",
+    "Stopcontact bij het verbouwen van de badkamer"
+   ]
+  ]
+ },
+ "kennisbank-stopcontacten-keuken-hoogte": {
+  "h": [
+   [
+    "Hoeveel?",
+    "Hoeveel stopcontacten in de keuken?"
+   ],
+   [
+    "Op welke hoogte?",
+    "Op welke hoogte komen stopcontacten in de keuken?"
+   ],
+   [
+    "Groepen",
+    "Groepen voor de stopcontacten in de keuken"
+   ]
+  ]
+ },
+ "kennisbank-storing-bedrijf-stilstand": {
+  "focus": "storing in een bedrijf",
+  "title": "Storing in een bedrijf: zo beperkt u stilstand | Van Asch",
+  "desc": "Storing in een bedrijf: stilstand kost geld. Zo beperkt u het risico met een goede installatie, een groepenschema en vast onderhoud.",
+  "rep": [
+   [
+    "<h1>Stroomstoring bedrijf: zo beperkt u stilstand",
+    "<h1>Storing in een bedrijf: zo beperkt u stilstand"
+   ],
+   [
+    "alt=\"Stroomstoring bedrijf: eigen werk",
+    "alt=\"Storing in een bedrijf: eigen werk"
+   ]
+  ],
+  "h": [
+   [
+    "Voorkomen",
+    "Een storing in een bedrijf voorkomen"
+   ],
+   [
+    "Bij een storing",
+    "Bij een storing in uw bedrijf"
+   ]
+  ],
+  "all": [
+   [
+    "Stroomstoring bedrijf: veelgestelde vragen",
+    "Storing in een bedrijf: veelgestelde vragen"
+   ],
+   [
+    "Stroomstoring bedrijf: hulp nodig?",
+    "Storing in een bedrijf: hulp nodig?"
+   ]
+  ]
+ },
+ "kennisbank-stroomstoring-wat-te-doen": {
+  "rep": [
+   [
+    "Geen stroom? Met een paar checks weet u snel of",
+    "Geen stroom? Bij een stroomstoring weet u met een paar checks snel of"
+   ]
+  ],
+  "h": [
+   [
+    "Na de storing",
+    "Na de stroomstoring"
+   ],
+   [
+    "Wanneer belt u ons?",
+    "Wanneer belt u ons bij een stroomstoring?"
+   ]
+  ]
+ },
+ "kennisbank-thermografie-elektra": {
+  "rep": [
+   [
+    "Met een warmtebeeldcamera ziet u dat van buitenaf",
+    "Met thermografie, een warmtebeeldcamera, ziet u dat van buitenaf"
+   ]
+  ]
+ },
+ "kennisbank-tuinhuis-stroom": {
+  "desc": "Stroom naar tuinhuis: lees hoe een grondkabel wordt aangelegd, welke kabeldikte en beveiliging nodig zijn en wat erin komt.",
+  "h": [
+   [
+    "De grondkabel",
+    "De grondkabel voor stroom naar het tuinhuis"
+   ],
+   [
+    "In het tuinhuis",
+    "Stroom in het tuinhuis"
+   ],
+   [
+    "Beveiliging",
+    "Beveiliging van de stroom in het tuinhuis"
+   ]
+  ]
+ },
+ "kennisbank-usb-stopcontact": {
+  "rep": [
+   [
+    "Stopcontacten met usb besparen losse opladers en houden het netjes",
+    "Een stopcontact met usb bespaart losse opladers en houdt het netjes"
+   ]
+  ],
+  "h": [
+   [
+    "Voordelen",
+    "Voordelen van een stopcontact met usb"
+   ],
+   [
+    "Laadvermogen",
+    "Laadvermogen van een stopcontact met usb"
+   ],
+   [
+    "Plaatsen",
+    "Een stopcontact met usb plaatsen"
+   ]
+  ]
+ },
+ "kennisbank-van-gas-naar-inductie-stappen": {
+  "h": [
+   [
+    "De stappen",
+    "De stappen van gas naar inductie"
+   ],
+   [
+    "De juiste volgorde",
+    "De juiste volgorde van gas naar inductie"
+   ],
+   [
+    "Zo pakken wij het aan",
+    "Zo pakken wij de overstap van gas naar inductie aan"
+   ]
+  ]
+ },
+ "kennisbank-verlengsnoer-en-stekkerdoos": {
+  "focus": "verlengsnoer en stekkerdoos",
+  "title": "Verlengsnoer en stekkerdoos veilig gebruiken | Van Asch",
+  "desc": "Verlengsnoer en stekkerdoos veilig gebruiken: geen stekkerdozen aan elkaar of een opgerolde haspel. Lees wanneer een extra stopcontact beter is.",
+  "all": [
+   [
+    "Verlengsnoeren en stekkerdozen:",
+    "Verlengsnoer en stekkerdoos:"
+   ]
+  ],
+  "rep": [
+   [
+    "<h1>Verlengsnoeren en stekkerdozen veilig gebruiken",
+    "<h1>Verlengsnoer en stekkerdoos veilig gebruiken"
+   ],
+   [
+    "Verlengsnoeren en stekkerdozen zijn handig, maar",
+    "Verlengsnoer en stekkerdoos: handig, maar"
+   ]
+  ],
+  "h": [
+   [
+    "Doe dit niet",
+    "Doe dit niet met een verlengsnoer of stekkerdoos"
+   ],
+   [
+    "Zo gebruikt u ze wel veilig",
+    "Zo gebruikt u een verlengsnoer en stekkerdoos wel veilig"
+   ]
+  ]
+ },
+ "kennisbank-verlichting-keuken": {
+  "h": [
+   [
+    "Werklicht",
+    "Werklicht als verlichting in de keuken"
+   ],
+   [
+    "Boven het kookeiland",
+    "Verlichting boven het kookeiland in de keuken"
+   ],
+   [
+    "Dimmen",
+    "Verlichting in de keuken dimmen"
+   ]
+  ]
+ },
+ "kennisbank-video-intercom": {
+  "h": [
+   [
+    "Wat past bij u?",
+    "Welke video-intercom past bij u?"
+   ],
+   [
+    "Wat is er nodig?",
+    "Wat is er nodig voor een video-intercom?"
+   ],
+   [
+    "Veelgestelde vragen",
+    "Veelgestelde vragen over de video-intercom"
+   ]
+  ],
+  "rep": [
+   [
+    "een video-intercom met deuropener en eventueel toegangscontrole",
+    "een intercom met beeld, deuropener en eventueel toegangscontrole"
+   ],
+   [
+    "een video-intercom met deuropener bij het hek",
+    "een intercom met beeld en deuropener bij het hek"
+   ]
+  ]
+ },
+ "kennisbank-vve-elektra-verantwoordelijk": {
+  "desc": "VvE en elektra: lees wat gemeenschappelijk is, wat bij een appartement hoort, wie betaalt bij een storing en hoe u afspraken vastlegt.",
+  "h": [
+   [
+    "Onderhoud en keuring",
+    "VvE en elektra: onderhoud en keuring"
+   ],
+   [
+    "Laadpalen en zonnepanelen",
+    "Laadpalen en zonnepanelen: elektra bij de VvE"
+   ],
+   [
+    "Vaste afspraken",
+    "Vaste afspraken over de elektra in de VvE"
+   ]
+  ]
+ },
+ "kennisbank-wasmachine-droger-eigen-groep": {
+  "desc": "Wasmachine eigen groep: lees waarom dat verstandig is, wat er gebeurt op één groep met de droger en hoe het wordt opgelost.",
+  "h": [
+   [
+    "De oplossing",
+    "De oplossing: een eigen groep voor de wasmachine"
+   ]
+  ]
+ },
+ "kennisbank-water-en-elektra": {
+  "focus": "water en elektra",
+  "title": "Water en elektra: wat doet u bij lekkage? | Van Asch",
+  "desc": "Water en elektra: lekt er water in een stopcontact, lamp of de meterkast? Lees wat u direct doet om veilig te blijven en waarom u daarna laat meten.",
+  "all": [
+   [
+    "Waterlekkage bij elektra:",
+    "Water en elektra:"
+   ]
+  ],
+  "rep": [
+   [
+    "<h1>Water en elektra: wat moet u doen?",
+    "<h1>Water en elektra: wat doet u bij lekkage?"
+   ],
+   [
+    "Water en stroom gaan niet samen.",
+    "Water en elektra gaan niet samen."
+   ]
+  ],
+  "h": [
+   [
+    "Waarom een elektricien?",
+    "Water en elektra: waarom een elektricien?"
+   ],
+   [
+    "Water in de meterkast",
+    "Water bij de elektra in de meterkast"
+   ],
+   [
+    "Voorkomen",
+    "Schade door water aan de elektra voorkomen"
+   ]
+  ]
+ },
+ "kennisbank-zonnepanelen-groepenkast": {
+  "h": [
+   [
+    "Een oudere groepenkast",
+    "Zonnepanelen op een oudere groepenkast"
+   ],
+   [
+    "Denk aan later",
+    "Zonnepanelen en groepenkast: denk aan later"
+   ]
+  ]
+ },
+ "over-ons": {
+  "h": [
+   [
+    "Wat wij doen",
+    "Wat Van Asch Elektrotechniek doet"
+   ],
+   [
+    "Zo werken wij",
+    "Zo werkt Van Asch Elektrotechniek"
+   ],
+   [
+    "Waarom klanten voor ons kiezen",
+    "Waarom klanten voor Van Asch Elektrotechniek kiezen"
+   ],
+   [
+    "Bedrijfsgegevens",
+    "Bedrijfsgegevens van Van Asch Elektrotechniek"
    ]
   ]
  }

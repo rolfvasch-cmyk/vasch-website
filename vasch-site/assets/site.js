@@ -403,3 +403,15 @@ if(b.dataset.k==='st'){b.classList.toggle('vmk-off',!on)}
 m.classList.add('vmk-used');
 info.innerHTML='<b>'+esc(b.dataset.t)+'</b><p>'+esc(b.dataset.d)+'</p><a href="'+b.dataset.h+'">'+esc(b.dataset.l)+'</a>';
 try{if(window.gtag)gtag('event','meterkast_klik',{onderdeel:b.dataset.k})}catch(e){}});});})();
+
+/* Particulier | Zakelijk: schuifje glijdt zichtbaar om voordat de pagina wisselt */
+(function(){var sws=document.querySelectorAll('.vsw');if(!sws.length)return;
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function mark(sw){var z=sw.querySelector('.vsw-a[data-side="zk"]');sw.classList.toggle('at-zk',!!(z&&z.classList.contains('on')))}
+sws.forEach(function(sw){sw._o=[].map.call(sw.querySelectorAll('.vsw-a'),function(x){return x.classList.contains('on')});mark(sw);requestAnimationFrame(function(){requestAnimationFrame(function(){sw.classList.add('vsw-ok')})});
+sw.addEventListener('click',function(e){var a=e.target.closest('.vsw-a');if(!a||a.classList.contains('on')||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+e.preventDefault();var href=a.href;
+sw.querySelectorAll('.vsw-a').forEach(function(x){var on=x===a;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')});
+sw.classList.toggle('at-zk',a.getAttribute('data-side')==='zk');sw.classList.add('vsw-go');
+setTimeout(function(){location.href=href},rm?60:420)})});
+window.addEventListener('pageshow',function(e){if(!e.persisted)return;sws.forEach(function(sw){sw.classList.remove('vsw-ok','vsw-go');sw.querySelectorAll('.vsw-a').forEach(function(x,i){x.classList.toggle('on',sw._o[i]);if(sw._o[i])x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')});mark(sw);requestAnimationFrame(function(){requestAnimationFrame(function(){sw.classList.add('vsw-ok')})})})})})();

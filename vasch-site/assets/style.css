@@ -6729,4 +6729,23 @@ div.eb-css{width:max-content;max-width:100%}
 .tbp-l{margin:8px 0 16px;padding-left:20px}.tbp-l li{margin:6px 0}
 @media (max-width:600px){.tbp-t{min-width:0;font-size:14.5px}.tbp-t th,.tbp-t td{padding:10px 12px;line-height:1.35}.tbp-t th:nth-child(4),.tbp-t td:nth-child(4){display:none}}
 .kb-bron{font-size:14px;color:#5d6d66;margin:22px 0 0}.kb-bron a{color:inherit;text-decoration:underline}
+
+/* vsw schuifje (mobiel menu): glijdende knop */
+.h2-mob .vsw--m{position:relative;isolation:isolate}
+.h2-mob .vsw--m:before{content:"";position:absolute;z-index:-1;top:4px;bottom:4px;left:4px;width:calc(50% - 5px);border-radius:999px;background:var(--va);box-shadow:0 2px 8px rgba(13,43,34,.22);transform:translateX(0)}
+.h2-mob .vsw--m.vsw-ok:before{transition:transform .38s cubic-bezier(.3,.8,.25,1),background .38s}
+.h2-mob .vsw--m.at-zk:before,.h2-mob .vsw--m:not(.vsw-go):has(.vsw-a[data-side=zk].on):before{transform:translateX(calc(100% + 2px));background:linear-gradient(180deg,#183a66,#0f2340);box-shadow:0 2px 10px rgba(15,35,64,.3)}
+body .h2-mob .vsw--m .vsw-a.on,body .h2-mob .vsw--m .vsw-a:hover{background:transparent!important;box-shadow:none!important}
+.h2-mob .vsw--m .vsw-a.on{color:#fff!important}
+.h2-mob .vsw--m .vsw-a{transition:color .3s}
+.vsw.vsw-go{pointer-events:none}
+/* pulserende punten zonder repaint (transform/opacity) */
+.h2-st-dot{position:relative;box-shadow:none!important;animation:none!important}
+.h2-st-dot:after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(217,48,37,.45);animation:stp2 2s infinite}
+.ow-t i{position:relative;box-shadow:none!important;animation:none!important}
+.ow-t i:after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(47,179,106,.5);animation:stp2 2s infinite}
+@keyframes stp2{0%{transform:scale(1);opacity:1}70%,100%{transform:scale(3);opacity:0}}
+@media (prefers-reduced-motion:no-preference){.ow-l:before{width:100%;transform-origin:0 50%;animation-name:owg2}}
+@keyframes owg2{0%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.h2-st-dot:after,.ow-t i:after{animation:none;opacity:0}}
 /* excl-end */

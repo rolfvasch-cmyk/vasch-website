@@ -6728,4 +6728,5 @@ div.eb-css{width:max-content;max-width:100%}
 .tbp-n{font-size:13.5px;color:#5d6d66;margin:0 0 18px}
 .tbp-l{margin:8px 0 16px;padding-left:20px}.tbp-l li{margin:6px 0}
 @media (max-width:600px){.tbp-t{min-width:0;font-size:14.5px}.tbp-t th,.tbp-t td{padding:10px 12px;line-height:1.35}.tbp-t th:nth-child(4),.tbp-t td:nth-child(4){display:none}}
+.kb-bron{font-size:14px;color:#5d6d66;margin:22px 0 0}.kb-bron a{color:inherit;text-decoration:underline}
 /* excl-end */

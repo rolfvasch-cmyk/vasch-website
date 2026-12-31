@@ -264,7 +264,9 @@ function vasch_yoast_copy($html) {
     $c = vasch_fill($html);
     foreach (['#<script\b[^>]*>.*?</script>#is', '#<nav\b[^>]*>.*?</nav>#is', '#<!--yx-->.*?<!--/yx-->#s', '#<form\b[^>]*>.*?</form>#is', '#<button\b[^>]*>.*?</button>#is',
               '#<section class="(?:rv-mini|x-cta)[^"]*"[^>]*>.*?</section>#is', '#<div class="x-act"[^>]*>.*?</div>#is', '#<a class="x-rv"[^>]*>.*?</a>#is',
-              '#<ul class="x-ticks"[^>]*>.*?</ul>#is', '#<p class="eyebrow"[^>]*>.*?</p>#is'] as $re) {
+              '#<ul class="x-ticks"[^>]*>.*?</ul>#is', '#<p class="eyebrow"[^>]*>.*?</p>#is',
+              '#<section class="[^"]*\\bkcl\\b[^"]*"[^>]*>.*?</section>#is',
+              '#<section\\b[^>]*>(?:(?!</section>).)*?<h2>(?:Ook interessant|Meer over dit onderwerp|Meer over keukens|Alles over uw keukeninstallatie|Alles over uw thuisbatterij|Liever eerst lezen\\?|Meer lezen over thuisbatterijen)</h2>.*?</section>#is'] as $re) {
         $c = preg_replace($re, '', $c);
     }
     return $c;

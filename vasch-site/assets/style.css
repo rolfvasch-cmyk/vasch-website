@@ -6748,4 +6748,8 @@ body .h2-mob .vsw--m .vsw-a.on,body .h2-mob .vsw--m .vsw-a:hover{background:tran
 @media (prefers-reduced-motion:no-preference){.ow-l:before{width:100%;transform-origin:0 50%;animation-name:owg2}}
 @keyframes owg2{0%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.h2-st-dot:after,.ow-t i:after{animation:none;opacity:0}}
+.kh .kh-chap{background:rgba(250,248,243,.94);padding:12px 22px 16px;border-radius:16px;box-shadow:0 12px 32px rgba(10,20,15,.22)}
+.kh-scene .mkhouse{position:absolute;inset:0;width:100%;height:100%;transform-origin:0 0;visibility:hidden;opacity:0;pointer-events:none;will-change:transform,opacity}
+.page-kh .kh.kh-house .kh-scene{animation:none}
+@media (prefers-reduced-motion:reduce){.kh-scene .mkhouse{display:none}}
 /* excl-end */

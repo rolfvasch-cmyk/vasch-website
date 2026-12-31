@@ -31,7 +31,7 @@ def wrap_div(s, start):
     """Zet <!--yx--> ... <!--/yx--> om het element dat begint met `start` (gebalanceerde divs/sections)."""
     i = s.find(start)
     if i < 0: raise SystemExit(f'blok niet gevonden: {start}')
-    if s[max(0, i - 8):i] == '<!--yx-->': return s
+    if s[max(0, i - 9):i] == '<!--yx-->': return s
     tag = re.match(r'<(\w+)', start).group(1)
     depth, j = 0, i
     for t in re.finditer(r'<(/?)' + tag + r'\b[^>]*>', s[i:]):
@@ -170,9 +170,9 @@ wr('', s)
 
 # ---------------- focus-zoekwoorden die beter passen bij de pagina (Yoast) ----------------
 FOCUS = {
- 'kennisbank-aardlek-slaat-af': 'aardlekschakelaar', 'kennisbank-aardlek-testknop': 'aardlekschakelaar', 'kennisbank-airco-aansluiten': 'airco',
+ 'kennisbank-airco-aansluiten': 'airco',
  'kennisbank-alarmsysteem-kiezen': 'alarmsysteem', 'kennisbank-asbest-in-meterkast': 'asbest', 'kennisbank-bedrijfspand-elektra-huren': 'bedrijfspand',
- 'kennisbank-camera-ophangen-regels': 'beveiligingscamera', 'kennisbank-elektra-badkamer-verbouwen': 'badkamer', 'kennisbank-elektra-zolder': 'zolder',
+ 'kennisbank-elektra-badkamer-verbouwen': 'badkamer', 'kennisbank-elektra-zolder': 'zolder',
  'kennisbank-elektrische-boiler': 'elektrische boiler', 'kennisbank-hoofdschakelaar-meterkast': 'hoofdschakelaar', 'kennisbank-inbouwspots-plaatsen': 'inbouwspots',
  'kennisbank-infraroodpanelen': 'infraroodpanelen', 'kennisbank-kokendwaterkraan-aansluiten': 'kokendwaterkraan', 'kennisbank-krachtstroom-werkplaats': 'krachtstroom',
  'kennisbank-led-dimmer-kiezen': 'dimmer', 'kennisbank-leidingschema-lezen': 'leidingschema', 'kennisbank-meterkast-vol': 'meterkast',
@@ -181,7 +181,7 @@ FOCUS = {
  'kennisbank-thermografie-elektra': 'thermografie', 'kennisbank-tussenmeter': 'tussenmeter', 'kennisbank-vaatwasser-aansluiten': 'vaatwasser',
  'kennisbank-wasmachine-droger-eigen-groep': 'wasmachine', 'meterkast-check': 'meterkast', 'storingen': 'storing', 'verlichting': 'verlichting',
  'aardlekschakelaar-vervangen': 'aardlekschakelaar', 'tuinverlichting-aanleggen': 'tuinverlichting', 'warmtepomp-aansluiten': 'warmtepomp',
- 'zonnepanelen-aansluiten': 'zonnepanelen', 'ampere-berekenen': 'ampère', 'beveiliging': 'alarmsysteem', 'kennisbank-groepenkast-merk': 'groepenkast',
+ 'zonnepanelen-aansluiten': 'zonnepanelen', 'ampere-berekenen': 'ampère', 'beveiliging': 'alarmsysteem',
 }
 for k, v in FOCUS.items(): meta(k, focus=v)
 
@@ -339,6 +339,8 @@ PAGES = json.load(open(os.path.join(R, 'yoast_pages.json')))
 def apply_pages():
     for sl, c in PAGES.items():
         t = rd(sl)
+        for w in c.get('wrap', []): t = wrap_div(t, w)
+        for a, b in c.get('all', []): t = t.replace(a, b)
         for a, b in c.get('rep', []): t = rep(t, a, b)
         for a, b in c.get('h', []): t = heading(t, a, b)
         wr(sl, t)

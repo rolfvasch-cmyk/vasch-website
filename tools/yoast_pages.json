@@ -1,45 +1,1349 @@
 {
- "bedrijfsinstallaties": {"focus": "bedrijfsinstallaties", "title": "Bedrijfsinstallaties: elektricien voor bedrijven | Van Asch",
+ "bedrijfsinstallaties": {
+  "focus": "bedrijfsinstallaties",
+  "title": "Bedrijfsinstallaties: elektricien voor bedrijven | Van Asch",
   "desc": "Bedrijfsinstallaties door uw elektricien voor bedrijven: installaties voor kantoor, bedrijfspand of winkel. Aanleg, onderhoud en NEN 3140-inspectie.",
-  "rep": [["<h1>Elektricien voor bedrijven: elektrotechnische installaties en utiliteit</h1>", "<h1>Bedrijfsinstallaties: elektricien voor bedrijven en utiliteit</h1>"],
-          ["alt=\"Elektricien voor bedrijven: monteurs van Van Asch", "alt=\"Bedrijfsinstallaties: monteurs van Van Asch"],
-          ["Elektricien voor bedrijven: elektrotechnische installaties voor kantoren,", "Elektricien voor bedrijven: bedrijfsinstallaties en elektrotechnische installaties voor kantoren,"]],
-  "h": [["Elektrotechnisch installatiebedrijf voor uw bedrijfspand", "Bedrijfsinstallaties voor uw bedrijfspand"], ["Elektrotechnische installaties die wij aanleggen en onderhouden", "Bedrijfsinstallaties die wij aanleggen en onderhouden"],
-        ["Utiliteitsbouw en renovatie van bedrijfspanden", "Bedrijfsinstallaties bij utiliteitsbouw en renovatie"], ["Storingen en onderhoud", "Storingen en onderhoud van bedrijfsinstallaties"],
-        ["Veilig en volgens de regels", "Veilige bedrijfsinstallaties volgens de regels"]]},
- "beheer-onderhoud": {"focus": "beheer en onderhoud", "title": "Beheer en onderhoud: elektra voor VvE's | Van Asch",
+  "rep": [
+   [
+    "<h1>Elektricien voor bedrijven: elektrotechnische installaties en utiliteit</h1>",
+    "<h1>Bedrijfsinstallaties: elektricien voor bedrijven en utiliteit</h1>"
+   ],
+   [
+    "alt=\"Elektricien voor bedrijven: monteurs van Van Asch",
+    "alt=\"Bedrijfsinstallaties: monteurs van Van Asch"
+   ],
+   [
+    "Elektricien voor bedrijven: elektrotechnische installaties voor kantoren,",
+    "Elektricien voor bedrijven: bedrijfsinstallaties en elektrotechnische installaties voor kantoren,"
+   ]
+  ],
+  "h": [
+   [
+    "Elektrotechnisch installatiebedrijf voor uw bedrijfspand",
+    "Bedrijfsinstallaties voor uw bedrijfspand"
+   ],
+   [
+    "Elektrotechnische installaties die wij aanleggen en onderhouden",
+    "Bedrijfsinstallaties die wij aanleggen en onderhouden"
+   ],
+   [
+    "Utiliteitsbouw en renovatie van bedrijfspanden",
+    "Bedrijfsinstallaties bij utiliteitsbouw en renovatie"
+   ],
+   [
+    "Storingen en onderhoud",
+    "Storingen en onderhoud van bedrijfsinstallaties"
+   ],
+   [
+    "Veilig en volgens de regels",
+    "Veilige bedrijfsinstallaties volgens de regels"
+   ]
+  ]
+ },
+ "beheer-onderhoud": {
+  "focus": "beheer en onderhoud",
+  "title": "Beheer en onderhoud: elektra voor VvE's | Van Asch",
   "desc": "Beheer en onderhoud van uw elektrotechnische installatie: technisch beheer voor VvE's, vastgoedbeheerders en bedrijven, inspectie en storingen 24/7.",
-  "rep": [["<h1>Elektrotechnisch onderhoud voor VvE, vastgoed en bedrijven</h1>", "<h1>Beheer en onderhoud van elektra voor VvE, vastgoed en bedrijven</h1>"]],
-  "h": [["Wat u van ons krijgt", "Wat u krijgt bij beheer en onderhoud"], ["Wat wij voor VvE's doen", "Beheer en onderhoud voor VvE's"], ["Waarom een vast aanspreekpunt?", "Waarom vast beheer en onderhoud?"],
-        ["Is de storingsdienst inbegrepen?", "Is de storingsdienst inbegrepen bij beheer en onderhoud?"]]},
- "beveiliging": {"focus": "beveiliging", "title": "Beveiliging: alarmsysteem en camera's plaatsen | Van Asch",
+  "rep": [
+   [
+    "<h1>Elektrotechnisch onderhoud voor VvE, vastgoed en bedrijven</h1>",
+    "<h1>Beheer en onderhoud van elektra voor VvE, vastgoed en bedrijven</h1>"
+   ]
+  ],
+  "h": [
+   [
+    "Wat u van ons krijgt",
+    "Wat u krijgt bij beheer en onderhoud"
+   ],
+   [
+    "Wat wij voor VvE's doen",
+    "Beheer en onderhoud voor VvE's"
+   ],
+   [
+    "Waarom een vast aanspreekpunt?",
+    "Waarom vast beheer en onderhoud?"
+   ],
+   [
+    "Is de storingsdienst inbegrepen?",
+    "Is de storingsdienst inbegrepen bij beheer en onderhoud?"
+   ]
+  ]
+ },
+ "beveiliging": {
+  "focus": "beveiliging",
+  "title": "Beveiliging: alarmsysteem en camera's plaatsen | Van Asch",
   "desc": "Beveiliging voor woning of bedrijf: alarmsysteem en camera's laten plaatsen. Wij adviseren, installeren en koppelen alles aan uw telefoon.",
-  "rep": [["<h1>Alarmsysteem en camerabeveiliging laten installeren</h1>", "<h1>Beveiliging: alarmsysteem en camera's laten installeren</h1>"],
-          ["alt=\"Alarmsysteem en camerabeveiliging door Van Asch", "alt=\"Beveiliging met alarmsysteem en camera's door Van Asch"],
-          ["<p class=\"x-lead\">Camera's, een alarmsysteem of een intercom voor uw woning of bedrijfspand.", "<p class=\"x-lead\">Beveiliging met camera's, een alarmsysteem of een intercom voor uw woning of bedrijfspand."]],
-  "h": [["Waar wij u mee helpen", "Beveiliging: waar wij u mee helpen"], ["Alarm en camera's voor woning en bedrijf", "Beveiliging met alarm en camera's voor woning en bedrijf"],
-        ["Is dit ook voor bedrijven?", "Is deze beveiliging ook voor bedrijven?"], ["Doen jullie ook onderhoud?", "Doen jullie ook onderhoud aan de beveiliging?"]]},
- "elektrotechnische-installaties": {"focus": "elektrotechnische installaties", "title": "Elektrotechnische installaties: elektra aanleggen | Van Asch",
+  "rep": [
+   [
+    "<h1>Alarmsysteem en camerabeveiliging laten installeren</h1>",
+    "<h1>Beveiliging: alarmsysteem en camera's laten installeren</h1>"
+   ],
+   [
+    "alt=\"Alarmsysteem en camerabeveiliging door Van Asch",
+    "alt=\"Beveiliging met alarmsysteem en camera's door Van Asch"
+   ],
+   [
+    "<p class=\"x-lead\">Camera's, een alarmsysteem of een intercom voor uw woning of bedrijfspand.",
+    "<p class=\"x-lead\">Beveiliging met camera's, een alarmsysteem of een intercom voor uw woning of bedrijfspand."
+   ]
+  ],
+  "h": [
+   [
+    "Waar wij u mee helpen",
+    "Beveiliging: waar wij u mee helpen"
+   ],
+   [
+    "Alarm en camera's voor woning en bedrijf",
+    "Beveiliging met alarm en camera's voor woning en bedrijf"
+   ],
+   [
+    "Is dit ook voor bedrijven?",
+    "Is deze beveiliging ook voor bedrijven?"
+   ],
+   [
+    "Doen jullie ook onderhoud?",
+    "Doen jullie ook onderhoud aan de beveiliging?"
+   ]
+  ]
+ },
+ "elektrotechnische-installaties": {
+  "focus": "elektrotechnische installaties",
+  "title": "Elektrotechnische installaties: elektra aanleggen | Van Asch",
   "desc": "Elektrotechnische installaties in uw woning: elektra aanleggen of vervangen bij een verbouwing of oude bedrading, volgens NEN 1010 en met een vaste prijs.",
-  "rep": [["<h1>Elektra aanleggen of vervangen bij verbouwing en renovatie</h1>", "<h1>Elektrotechnische installaties: elektra aanleggen of vervangen</h1>"],
-          ["alt=\"Elektra aanleggen door Van Asch Elektrotechniek: monteurs van Van Asch Elektrotechniek leggen", "alt=\"Elektrotechnische installaties: monteurs van Van Asch Elektrotechniek leggen"],
-          ["Wij zorgen voor het aanleggen van de complete elektra:", "Wij zorgen voor de elektrotechnische installaties en het aanleggen van de complete elektra:"]],
-  "h": [["Wanneer schakelt u ons in?", "Wanneer heeft u nieuwe elektrotechnische installaties nodig?"], ["Herbedraden van een oudere woning", "Elektrotechnische installaties in een oudere woning vernieuwen"],
-        ["Stopcontacten, verlichting en netwerk", "Elektrotechnische installaties: stopcontacten, verlichting en netwerk"], ["Samenwerken met uw aannemer", "Elektrotechnische installaties samen met uw aannemer"],
-        ["Krijg ik een groepenschema?", "Krijg ik een groepenschema van de elektrotechnische installaties?"]]},
- "nieuwbouw-renovatie": {"title": "Nieuwbouw en renovatie: elektra voor aannemers | Van Asch",
-  "h": [["Van tekening tot oplevering", "Nieuwbouw en renovatie: van tekening tot oplevering"], ["Elektrotechnische installaties in nieuwbouw", "Elektrotechnische installaties in nieuwbouw en bij renovatie"],
-        ["Ook voor particulieren", "Nieuwbouw en renovatie ook voor particulieren"], ["Doen jullie ook kleine renovaties?", "Doen jullie naast nieuwbouw ook een kleine renovatie?"],
-        ["Wat wij voor u regelen", "Wat wij regelen bij nieuwbouw en renovatie"]]},
- "stopcontacten": {"focus": "stopcontacten", "title": "Stopcontacten verplaatsen of bijplaatsen | Van Asch",
+  "rep": [
+   [
+    "<h1>Elektra aanleggen of vervangen bij verbouwing en renovatie</h1>",
+    "<h1>Elektrotechnische installaties: elektra aanleggen of vervangen</h1>"
+   ],
+   [
+    "alt=\"Elektra aanleggen door Van Asch Elektrotechniek: monteurs van Van Asch Elektrotechniek leggen",
+    "alt=\"Elektrotechnische installaties: monteurs van Van Asch Elektrotechniek leggen"
+   ],
+   [
+    "Wij zorgen voor het aanleggen van de complete elektra:",
+    "Wij zorgen voor de elektrotechnische installaties en het aanleggen van de complete elektra:"
+   ]
+  ],
+  "h": [
+   [
+    "Wanneer schakelt u ons in?",
+    "Wanneer heeft u nieuwe elektrotechnische installaties nodig?"
+   ],
+   [
+    "Herbedraden van een oudere woning",
+    "Elektrotechnische installaties in een oudere woning vernieuwen"
+   ],
+   [
+    "Stopcontacten, verlichting en netwerk",
+    "Elektrotechnische installaties: stopcontacten, verlichting en netwerk"
+   ],
+   [
+    "Samenwerken met uw aannemer",
+    "Elektrotechnische installaties samen met uw aannemer"
+   ],
+   [
+    "Krijg ik een groepenschema?",
+    "Krijg ik een groepenschema van de elektrotechnische installaties?"
+   ]
+  ]
+ },
+ "nieuwbouw-renovatie": {
+  "title": "Nieuwbouw en renovatie: elektra voor aannemers | Van Asch",
+  "h": [
+   [
+    "Van tekening tot oplevering",
+    "Nieuwbouw en renovatie: van tekening tot oplevering"
+   ],
+   [
+    "Elektrotechnische installaties in nieuwbouw",
+    "Elektrotechnische installaties in nieuwbouw en bij renovatie"
+   ],
+   [
+    "Ook voor particulieren",
+    "Nieuwbouw en renovatie ook voor particulieren"
+   ],
+   [
+    "Doen jullie ook kleine renovaties?",
+    "Doen jullie naast nieuwbouw ook een kleine renovatie?"
+   ],
+   [
+    "Wat wij voor u regelen",
+    "Wat wij regelen bij nieuwbouw en renovatie"
+   ]
+  ]
+ },
+ "stopcontacten": {
+  "focus": "stopcontacten",
+  "title": "Stopcontacten verplaatsen of bijplaatsen | Van Asch",
   "desc": "Stopcontacten verplaatsen of bijplaatsen, of een eigen groep voor een apparaat? Netjes en veilig, ook in de badkamer en buiten. Vaste prijs vooraf.",
-  "rep": [["<h1>Stopcontact verplaatsen of bijplaatsen, ook schakelaars</h1>", "<h1>Stopcontacten verplaatsen of bijplaatsen, ook schakelaars</h1>"],
-          ["alt=\"Stopcontact verplaatsen: stopcontact: stopcontacten en schakelaars door Van Asch", "alt=\"Stopcontacten en schakelaars door Van Asch"],
-          ["<p class=\"x-lead\">Een extra dubbel stopcontact bij het bureau,", "<p class=\"x-lead\">Extra stopcontacten nodig? Een dubbel stopcontact bij het bureau,"]]},
- "storingen": {"focus": "storingen", "title": "Storingen in de meterkast? 24/7 elektricien | Van Asch",
+  "rep": [
+   [
+    "<h1>Stopcontact verplaatsen of bijplaatsen, ook schakelaars</h1>",
+    "<h1>Stopcontacten verplaatsen of bijplaatsen, ook schakelaars</h1>"
+   ],
+   [
+    "alt=\"Stopcontact verplaatsen: stopcontact: stopcontacten en schakelaars door Van Asch",
+    "alt=\"Stopcontacten en schakelaars door Van Asch"
+   ],
+   [
+    "<p class=\"x-lead\">Een extra dubbel stopcontact bij het bureau,",
+    "<p class=\"x-lead\">Extra stopcontacten nodig? Een dubbel stopcontact bij het bureau,"
+   ]
+  ]
+ },
+ "storingen": {
+  "focus": "storingen",
+  "title": "Storingen in de meterkast? 24/7 elektricien | Van Asch",
   "desc": "Storingen in de meterkast? Stroom uitgevallen, een aardlek die blijft afslaan of brandlucht: onze elektricien is 24/7 bereikbaar in Amersfoort en omgeving.",
-  "rep": [["<h1>Storing meterkast oplossen: 24/7 elektricien</h1>", "<h1>Storingen in de meterkast oplossen: 24/7 elektricien</h1>"],
-          ["alt=\"Storing meterkast: eigen werk van Van Asch", "alt=\"Storingen in de meterkast: eigen werk van Van Asch"],
-          ["<p class=\"sd-live\"><span class=\"ct2-dot\"></span>Storingsdienst, nu bereikbaar</p>", "<!--yx--><p class=\"sd-live\"><span class=\"ct2-dot\"></span>Storingsdienst, nu bereikbaar</p><!--/yx-->"]],
-  "h": [["Eerst zelf kijken in de meterkast", "Bij storingen eerst zelf kijken in de meterkast"], ["Hoe snel is er een monteur?", "Hoe snel is er een monteur bij storingen?"]]}
+  "rep": [
+   [
+    "<h1>Storing meterkast oplossen: 24/7 elektricien</h1>",
+    "<h1>Storingen in de meterkast oplossen: 24/7 elektricien</h1>"
+   ],
+   [
+    "alt=\"Storing meterkast: eigen werk van Van Asch",
+    "alt=\"Storingen in de meterkast: eigen werk van Van Asch"
+   ],
+   [
+    "<p class=\"sd-live\"><span class=\"ct2-dot\"></span>Storingsdienst, nu bereikbaar</p>",
+    "<!--yx--><p class=\"sd-live\"><span class=\"ct2-dot\"></span>Storingsdienst, nu bereikbaar</p><!--/yx-->"
+   ]
+  ],
+  "h": [
+   [
+    "Eerst zelf kijken in de meterkast",
+    "Bij storingen eerst zelf kijken in de meterkast"
+   ],
+   [
+    "Hoe snel is er een monteur?",
+    "Hoe snel is er een monteur bij storingen?"
+   ]
+  ]
+ },
+ "keuken-check": {
+  "wrap": [
+   "<div class=\"kc2-card\"",
+   "<div class=\"kc2-v\"",
+   "<div class=\"kc4-st\"",
+   "<div class=\"kgh\""
+  ],
+  "focus": "keuken",
+  "title": "Keuken check: hoeveel groepen nodig? | Van Asch",
+  "desc": "Keuken check: negen korte vragen over uw nieuwe keuken. Zie direct wat er moet gebeuren, hoeveel groepen u nodig heeft en wanneer het voorwerk start.",
+  "h": [
+   [
+    "Hoe lang van tevoren start het voorwerk?",
+    "Hoe lang van tevoren start het voorwerk in de keuken?"
+   ]
+  ],
+  "rep": [
+   [
+    "alt=\"Hoeveel groepen: Van Asch Elektrotechniek\"",
+    "alt=\"Keuken check: Van Asch Elektrotechniek\""
+   ]
+  ]
+ },
+ "meterkast-check": {
+  "wrap": [
+   "<div class=\"kh-fbar\"",
+   "<div class=\"kh-scene\"",
+   "<div class=\"kh-card\"",
+   "<div class=\"kh-chap\""
+  ],
+  "rep": [
+   [
+    "<p class=\"kh-cap\" hidden><span></span>Geel omlijnd: <b></b></p>",
+    "<!--yx--><p class=\"kh-cap\" hidden><span></span>Geel omlijnd: <b></b></p><!--/yx-->"
+   ]
+  ],
+  "h": [
+   [
+    "Van check tot nieuwe groepenkast",
+    "Van meterkast-check tot nieuwe meterkast"
+   ],
+   [
+    "Heb ik 3-fase nodig?",
+    "Heb ik 3-fase nodig in mijn meterkast?"
+   ]
+  ]
+ },
+ "3-fase-aansluiting": {
+  "focus": "3-fase aansluiting"
+ },
+ "keukenzaken": {
+  "rep": [
+   [
+    "verzorgt Van Asch het voorwerk",
+    "verzorgt Van Asch <a href=\"{{U}}/keuken-voorbereiden/\">het voorwerk</a>"
+   ]
+  ],
+  "h": [
+   [
+    "Volgens uw schema",
+    "Voor keukenzaken: volgens uw schema"
+   ],
+   [
+    "Planning op de leverdatum",
+    "Planning voor keukenzaken op de leverdatum"
+   ],
+   [
+    "Wat u van ons kunt verwachten",
+    "Wat keukenzaken van ons kunnen verwachten"
+   ],
+   [
+    "Zo werken wij samen",
+    "Zo werken wij samen met keukenzaken"
+   ],
+   [
+    "Werkgebied",
+    "Werkgebied voor keukenzaken"
+   ]
+  ]
+ },
+ "werkgebied": {
+  "focus": "werkgebied",
+  "title": "Werkgebied: elektricien in Midden-Nederland | Van Asch",
+  "desc": "Ons werkgebied: Van Asch werkt vanuit Amersfoort in heel Midden-Nederland, van Nijkerk en Bunschoten tot Utrecht, Zeist, Houten en Veenendaal.",
+  "rep": [
+   [
+    " Wat klanten over ons werk zeggen, leest u in <a href=\"https://g.page/r/CUSOZhNLhjOJEBE\" target=\"_blank\" rel=\"noopener\">onze Google-reviews</a>.",
+    ""
+   ],
+   [
+    "<h1>Elektricien in Midden-Nederland</h1>",
+    "<h1>Werkgebied: elektricien in Midden-Nederland</h1>"
+   ],
+   [
+    "<p class=\"lo-lead\">Van Asch Elektrotechniek werkt vanuit Amersfoort,",
+    "<p class=\"lo-lead\">Ons werkgebied: Van Asch Elektrotechniek werkt vanuit Amersfoort,"
+   ],
+   [
+    "Voor bedrijven, VvE's en grotere projecten werken wij landelijk.</p>",
+    "Voor bedrijven, VvE's en grotere projecten werken wij landelijk. Wat klanten over ons werk zeggen, leest u in <a href=\"https://g.page/r/CUSOZhNLhjOJEBE\" target=\"_blank\" rel=\"noopener\">onze Google-reviews</a>.</p>"
+   ],
+   [
+    "alt=\"Midden-Nederland: keuken met kookeiland en railspots\"",
+    "alt=\"Werkgebied Midden-Nederland: keuken met kookeiland en railspots\""
+   ]
+  ],
+  "h": [
+   [
+    "Onder andere actief in",
+    "Ons werkgebied: onder andere actief in"
+   ],
+   [
+    "Regio Amersfoort",
+    "Werkgebied regio Amersfoort"
+   ],
+   [
+    "Utrecht en de Heuvelrug",
+    "Werkgebied Utrecht en de Heuvelrug"
+   ],
+   [
+    "Gelderse Vallei",
+    "Werkgebied Gelderse Vallei"
+   ],
+   [
+    "Projecten in de regio",
+    "Projecten in ons werkgebied"
+   ]
+  ]
+ },
+ "verlichting": {
+  "rep": [
+   [
+    "alt=\"Verlichting aanleggen: verlichting door Van Asch Elektrotechniek\"",
+    "alt=\"Verlichting aanleggen door Van Asch Elektrotechniek\""
+   ]
+  ]
+ },
+ "groepenkast-vervangen-amersfoort": {
+  "focus": "groepenkast vervangen Amersfoort",
+  "title": "Groepenkast vervangen Amersfoort: ook meterkast | Van Asch",
+  "desc": "Groepenkast vervangen Amersfoort? Ook uw meterkast: meestal in één dag klaar, volgens NEN 1010 en met een vaste prijs vooraf. Stuur gerust een foto.",
+  "rep": [
+   [
+    "<h1>Meterkast vervangen Amersfoort",
+    "<h1>Groepenkast vervangen Amersfoort, ook uw meterkast"
+   ],
+   [
+    "Meterkast vervangen in Amersfoort? Wij plaatsen",
+    "Groepenkast of meterkast vervangen in Amersfoort? Wij plaatsen"
+   ],
+   [
+    "alt=\"Meterkast vervangen Amersfoort: nieuwe groepenkast geplaatst door Van Asch Elektrotechniek in Amersfoort\"",
+    "alt=\"Groepenkast vervangen Amersfoort: nieuwe groepenkast geplaatst door Van Asch Elektrotechniek\""
+   ]
+  ],
+  "h": [
+   [
+    "Wat krijgt u bij een nieuwe groepenkast?",
+    "Wat krijgt u bij groepenkast vervangen?"
+   ],
+   [
+    "Meterkast vervangen Amersfoort: advies of een offerte?",
+    "Groepenkast vervangen Amersfoort: advies of een offerte?"
+   ]
+  ]
+ },
+ "elektra-aanleggen-amersfoort": {
+  "h": [
+   [
+    "Wat wij aanleggen",
+    "Welke elektra wij aanleggen in Amersfoort"
+   ],
+   [
+    "Wanneer schakelt u ons in?",
+    "Wanneer laat u elektra aanleggen in Amersfoort?"
+   ]
+  ]
+ },
+ "krachtstroom-amersfoort": {
+  "h": [
+   [
+    "Wanneer krachtstroom?",
+    "Wanneer krachtstroom aanleggen in Amersfoort?"
+   ],
+   [
+    "Krachtstroom in Amersfoortse woningen",
+    "Krachtstroom aanleggen in Amersfoortse woningen"
+   ],
+   [
+    "Krachtstroom voor bedrijven en werkplaatsen",
+    "Krachtstroom aanleggen voor bedrijven en werkplaatsen"
+   ],
+   [
+    "Doen jullie ook krachtstroom voor bedrijven?",
+    "Doen jullie ook krachtstroom voor bedrijven in Amersfoort?"
+   ],
+   [
+    "Heb ik krachtstroom nodig voor inductie?",
+    "Heb ik krachtstroom nodig voor inductie in Amersfoort?"
+   ]
+  ],
+  "rep": [
+   [
+    ">Krachtstroom per wijk<",
+    ">Krachtstroom aanleggen per wijk<"
+   ]
+  ]
+ },
+ "spoed-elektricien-amersfoort": {
+  "rep": [
+   [
+    "Storing in de elektra in Amersfoort? Bij",
+    "Spoed elektricien nodig in Amersfoort? Bij"
+   ]
+  ],
+  "h": [
+   [
+    "Wanneer belt u direct?",
+    "Wanneer belt u direct een spoed elektricien?"
+   ],
+   [
+    "Zo werkt onze storingsdienst in Amersfoort",
+    "Zo werkt onze spoed elektricien in Amersfoort"
+   ],
+   [
+    "In heel Amersfoort snel ter plaatse",
+    "Spoed elektricien: in heel Amersfoort snel ter plaatse"
+   ],
+   [
+    "Hoe snel is er een monteur?",
+    "Hoe snel is er een spoed elektricien?"
+   ],
+   [
+    "Wat kost een spoedklus?",
+    "Wat kost een spoed elektricien in Amersfoort?"
+   ]
+  ]
+ },
+ "keuken-voorbereiden-amersfoort": {
+  "h": [
+   [
+    "Wat wij voor u regelen",
+    "Wat wij regelen bij keuken voorbereiden in Amersfoort"
+   ],
+   [
+    "Elektra voor de nieuwe keuken",
+    "Elektra bij het voorbereiden van de nieuwe keuken"
+   ],
+   [
+    "Planning vanaf de leverdatum",
+    "Keuken voorbereiden: planning vanaf de leverdatum"
+   ],
+   [
+    "In heel Amersfoort en omgeving",
+    "Keuken voorbereiden in heel Amersfoort en omgeving"
+   ]
+  ]
+ },
+ "aardpen-slaan": {
+  "h": [
+   [
+    "Wanneer is een aardpen nodig?",
+    "Wanneer moet u een aardpen slaan?"
+   ],
+   [
+    "Zo werken wij",
+    "Zo werken wij bij het aardpen slaan"
+   ],
+   [
+    "Hoe diep gaat een aardpen?",
+    "Hoe diep moet je een aardpen slaan?"
+   ],
+   [
+    "Waar komt de aardpen?",
+    "Waar slaan wij de aardpen?"
+   ],
+   [
+    "Wat bepaalt de prijs?",
+    "Wat bepaalt de prijs van aardpen slaan?"
+   ]
+  ]
+ },
+ "meterkast-verplaatsen": {
+  "rep": [
+   [
+    "Bij een verbouwing staat de meterkast vaak op de verkeerde plek.",
+    "Meterkast verplaatsen? Bij een verbouwing staat de meterkast vaak op de verkeerde plek."
+   ]
+  ],
+  "h": [
+   [
+    "Wanneer verplaatsen?",
+    "Wanneer de meterkast verplaatsen?"
+   ],
+   [
+    "Zo werken wij",
+    "Zo werken wij bij meterkast verplaatsen"
+   ],
+   [
+    "Hoe vraag ik het aan?",
+    "Hoe vraag ik meterkast verplaatsen aan?"
+   ],
+   [
+    "Eisen aan de nieuwe plek",
+    "Eisen bij het verplaatsen van de meterkast"
+   ],
+   [
+    "Wat bepaalt de prijs?",
+    "Wat bepaalt de prijs van meterkast verplaatsen?"
+   ]
+  ]
+ },
+ "tuinverlichting-aanleggen": {
+  "rep": [
+   [
+    "alt=\"Tuinverlichting aanleggen: tuinverlichting en buitenstopcontacten aanleggen door Van Asch Elektrotechniek\"",
+    "alt=\"Tuinverlichting en buitenstopcontacten aangelegd door Van Asch Elektrotechniek\""
+   ]
+  ],
+  "h": [
+   [
+    "Wat wij buiten aanleggen",
+    "Tuinverlichting en wat wij nog meer buiten aanleggen"
+   ],
+   [
+    "Zo werken wij",
+    "Zo werken wij bij tuinverlichting"
+   ],
+   [
+    "Veilig buiten",
+    "Veilige tuinverlichting"
+   ]
+  ]
+ },
+ "elektrische-vloerverwarming-aanleggen": {
+  "rep": [
+   [
+    "Een warme vloer in de badkamer, keuken of uitbouw, zonder cv-leidingen.",
+    "Elektrische vloerverwarming aanleggen geeft een warme vloer in de badkamer, keuken of uitbouw, zonder cv-leidingen."
+   ]
+  ],
+  "h": [
+   [
+    "Waar is het handig?",
+    "Waar is elektrische vloerverwarming handig?"
+   ],
+   [
+    "Zo werken wij",
+    "Zo werken wij bij het aanleggen van vloerverwarming"
+   ],
+   [
+    "Thermostaat en voeler",
+    "Thermostaat en voeler bij elektrische vloerverwarming"
+   ]
+  ]
+ },
+ "zonnepanelen-aansluiten": {
+  "h": [
+   [
+    "Zo werken wij",
+    "Zo werken wij bij het aansluiten van zonnepanelen"
+   ]
+  ]
+ },
+ "groepen-berekenen": {
+  "rep": [
+   [
+    "Kies uw woonoppervlak en de apparaten die u heeft of krijgt.",
+    "Groepen berekenen voor uw groepenkast: kies uw woonoppervlak en de apparaten die u heeft of krijgt."
+   ]
+  ],
+  "h": [
+   [
+    "Hoeveel groepen heeft een gemiddeld huis nodig?",
+    "Groepen berekenen: hoeveel groepen heeft een gemiddeld huis nodig?"
+   ]
+  ]
+ },
+ "warmtepomp-aansluiten-amersfoort": {
+  "h": [
+   [
+    "Wat wij doen",
+    "Wat wij doen bij warmtepomp aansluiten in Amersfoort"
+   ],
+   [
+    "Met zonnepanelen of een thuisbatterij?",
+    "Warmtepomp aansluiten met zonnepanelen of een thuisbatterij?"
+   ],
+   [
+    "Heb ik 3-fase nodig voor een warmtepomp?",
+    "Heb ik 3-fase nodig voor een warmtepomp in Amersfoort?"
+   ],
+   [
+    "Hoe lang duurt het aansluiten?",
+    "Hoe lang duurt warmtepomp aansluiten?"
+   ],
+   [
+    "Plaatsen jullie ook de warmtepomp zelf?",
+    "Plaatsen jullie in Amersfoort ook de warmtepomp zelf?"
+   ]
+  ]
+ },
+ "nen-3140-inspectie-amersfoort": {
+  "h": [
+   [
+    "Voor wie?",
+    "Voor wie is een NEN 3140-inspectie?"
+   ],
+   [
+    "Krijg ik een rapport?",
+    "Krijg ik een rapport van de NEN 3140-inspectie?"
+   ],
+   [
+    "Herstellen jullie ook de gebreken?",
+    "Herstellen jullie ook de gebreken na de NEN 3140-inspectie?"
+   ]
+  ]
+ },
+ "leidingwerk-keuken-verleggen": {
+  "h": [
+   [
+    "Wanneer moet het leidingwerk mee?",
+    "Wanneer moet het leidingwerk in de keuken mee?"
+   ],
+   [
+    "Wat bepaalt de kosten?",
+    "Wat bepaalt de kosten van leidingwerk in de keuken verleggen?"
+   ],
+   [
+    "Hoe lang duurt het verleggen?",
+    "Hoe lang duurt het verleggen van leidingwerk in de keuken?"
+   ]
+  ]
+ },
+ "kennisbank": {
+  "focus": "kennisbank",
+  "rep": [
+   [
+    "<!--sv2:hub2-->",
+    "<section class=\"x-sec\"><div class=\"c x-split\"><div><h2>Zo is de kennisbank opgebouwd</h2></div><div class=\"sx2\"><p>In de kennisbank vindt u per onderwerp de vragen die klanten ons het vaakst stellen. Elk artikel begint met het korte antwoord. Daarna leest u wat er aan de hand kan zijn, wat u zelf veilig kunt controleren en wanneer u beter een erkend installateur inschakelt.</p><p>De onderwerpen zijn storingen, veiligheid, de groepenkast en meterkast, de keuken, verlichting, duurzame energie zoals zonnepanelen en thuisbatterijen, verbouwen en zakelijke installaties. Gebruik het zoekveld of de knoppen boven de lijst, dan vindt u snel het juiste artikel.</p><p>De antwoorden zijn geschreven door Rolf van Asch, op basis van het werk dat wij dagelijks doen in Amersfoort en Midden-Nederland. Verandert er iets, zoals de regels voor zonnepanelen of het einde van salderen, dan passen wij de artikelen aan.</p></div></div></section>\n<!--sv2:hub2-->"
+   ]
+  ],
+  "h": [
+   [
+    "Elektra-vragen, beantwoord door onze elektriciens",
+    "Kennisbank: elektra-vragen, beantwoord door onze elektriciens"
+   ]
+  ]
+ },
+ "projecten": {
+  "rep": [
+   [
+    "<section class=\"x-cta\">",
+    "<section class=\"x-sec\"><div class=\"c x-split\"><div><h2>Zo werken wij aan elk project</h2></div><div class=\"sx2\"><p>Op deze pagina ziet u projecten die wij zelf hebben uitgevoerd, met foto's van onze eigen monteurs. Per project leest u kort wat er is gedaan: een nieuwe groepenkast, een keuken die wij van sloop tot schilderwerk hebben voorbereid, verlichting, een thuisbatterij of een installatie in een bedrijfspand.</p><p>Elk project begint met een opname. Wij bekijken de situatie, stellen vragen en maken daarna een offerte met een vaste prijs vooraf. Tijdens het werk houden wij de ruimte zo netjes mogelijk, en na afloop leggen wij uit wat er is veranderd. U betaalt pas als alles werkt.</p><p>Met de knoppen boven de foto's filtert u de projecten op soort werk. Zo ziet u snel voorbeelden die lijken op uw eigen klus. Twijfelt u wat er bij u nodig is? Stuur ons een foto van de situatie, dan denken wij met u mee.</p><p>Wij werken voor particulieren, bedrijven, VvE's en keukenzaken in Amersfoort, Leusden, Soest, Utrecht en de rest van Midden-Nederland. Grotere projecten voor bedrijven doen wij ook landelijk. Bij elk project werken wij volgens NEN 1010, en bij bedrijven ook volgens NEN 3140. Zo weet u dat de installatie veilig is en klaar voor de toekomst. Vragen over een project? Bel of app ons gerust.</p></div></div></section>\n<section class=\"x-cta\">"
+   ]
+  ],
+  "wrap": [
+   "<div class=\"pj-g\""
+  ]
+ },
+ "privacyverklaring": {
+  "rep": [
+   [
+    "Hoe Van Asch Elektrotechniek omgaat met uw gegevens",
+    "In deze privacyverklaring leest u hoe Van Asch Elektrotechniek omgaat met uw gegevens"
+   ]
+  ],
+  "h": [
+   [
+    "Wijzigingen",
+    "Wijzigingen in deze privacyverklaring"
+   ]
+  ]
+ },
+ "sitemap": {
+  "rep": [
+   [
+    "Alle pagina's van Van Asch Elektrotechniek op een rij",
+    "Deze sitemap zet alle pagina's van Van Asch Elektrotechniek op een rij"
+   ]
+  ],
+  "h": [
+   [
+    "Thuisbatterij en energie",
+    "Thuisbatterij en energie in de sitemap"
+   ],
+   [
+    "Rekentools en keuzehulpen",
+    "Sitemap: rekentools en keuzehulpen"
+   ],
+   [
+    "Keukens",
+    "Keukens in de sitemap"
+   ],
+   [
+    "Over Van Asch",
+    "Sitemap: over Van Asch"
+   ],
+   [
+    "Werkgebied",
+    "Werkgebied in de sitemap"
+   ],
+   [
+    "Kennisbank",
+    "Sitemap: kennisbank"
+   ]
+  ]
+ },
+ "bedankt": {
+  "focus": "bedankt",
+  "desc": "Bedankt voor uw aanvraag bij Van Asch Elektrotechniek. U hoort meestal binnen 1 werkdag van ons. Hieronder ziet u wat u heeft ingevuld.",
+  "rep": [
+   [
+    "Wij gaan direct voor u aan de slag.",
+    "Bedankt, wij gaan direct voor u aan de slag."
+   ],
+   [
+    "<ol class=\"bd-prog\" aria-label=\"Voortgang\"><li class=\"done\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Ontvangen</li><li class=\"now\"><span></span>Offerte in de maak</li><li><span></span>Uitvoering</li></ol>",
+    "<!--yx--><ol class=\"bd-prog\" aria-label=\"Voortgang\"><li class=\"done\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Ontvangen</li><li class=\"now\"><span></span>Offerte in de maak</li><li><span></span>Uitvoering</li></ol><!--/yx-->"
+   ]
+  ],
+  "h": [
+   [
+    "Zo gaat het nu verder",
+    "Bedankt: zo gaat het nu verder"
+   ],
+   [
+    "Dit heeft u ingevuld",
+    "Bedankt: dit heeft u ingevuld"
+   ]
+  ]
+ },
+ "kennisbank-aansluiting-verzwaren": {
+  "h": [
+   [
+    "Wanneer is het nodig?",
+    "Wanneer is aansluiting verzwaren nodig?"
+   ],
+   [
+    "Hoe gaat het?",
+    "Hoe gaat het verzwaren van de aansluiting?"
+   ],
+   [
+    "Zo pakken wij het aan",
+    "Zo pakken wij aansluiting verzwaren aan"
+   ]
+  ]
+ },
+ "kennisbank-aardlek-slaat-af-bij-regen": {
+  "h": [
+   [
+    "Waarom juist bij regen?",
+    "Waarom slaat de aardlek juist af bij regen?"
+   ],
+   [
+    "De oplossing",
+    "De oplossing als de aardlek afslaat bij regen"
+   ]
+  ]
+ },
+ "kennisbank-aardlek-slaat-af": {
+  "focus": "aardlek slaat af",
+  "title": "Aardlek slaat af: oorzaken en oplossing | Van Asch",
+  "desc": "Aardlek slaat af? Lees de meest voorkomende oorzaken, hoe u stap voor stap de boosdoener vindt en wanneer u een elektricien belt.",
+  "rep": [
+   [
+    "<h1>Aardlekschakelaar slaat af: oorzaken en wat u zelf kunt doen",
+    "<h1>Aardlek slaat af: oorzaken en wat u zelf kunt doen"
+   ],
+   [
+    "Een aardlekschakelaar die afslaat is vervelend,",
+    "Aardlek slaat af? Een aardlekschakelaar die afslaat is vervelend,"
+   ],
+   [
+    "alt=\"Aardlekschakelaar slaat af: eigen werk van Van Asch Elektrotechniek\"",
+    "alt=\"Aardlek slaat af: eigen werk van Van Asch Elektrotechniek\""
+   ]
+  ],
+  "h": [
+   [
+    "Wanneer belt u een elektricien?",
+    "Aardlek slaat af: wanneer belt u een elektricien?"
+   ],
+   [
+    "Aardlekschakelaar slaat af: veelgestelde vragen",
+    "Aardlek slaat af: veelgestelde vragen"
+   ],
+   [
+    "De meest voorkomende oorzaken",
+    "Waarom slaat de aardlek af? De meest voorkomende oorzaken"
+   ]
+  ]
+ },
+ "kennisbank-aardlek-testknop": {
+  "focus": "aardlek testknop",
+  "title": "Aardlek testknop: waarom en hoe vaak testen? | Van Asch",
+  "h": [
+   [
+    "Waarom testen?",
+    "Waarom de aardlek testknop gebruiken?"
+   ],
+   [
+    "Zo test u",
+    "Zo gebruikt u de testknop van de aardlek"
+   ],
+   [
+    "Hoe vaak?",
+    "Hoe vaak drukt u op de aardlek testknop?"
+   ],
+   [
+    "Er gebeurt niets",
+    "Er gebeurt niets bij de testknop van de aardlek"
+   ]
+  ],
+  "desc": "Aardlek testknop: waarom u de testknop met de T af en toe indrukt, hoe vaak en wat u doet als de aardlekschakelaar niet uitschakelt.",
+  "rep": [
+   [
+    "<h1>Aardlekschakelaar testen: waarom en hoe vaak?",
+    "<h1>Aardlek testknop: waarom en hoe vaak testen?"
+   ],
+   [
+    "Op elke aardlekschakelaar en aardlekautomaat zit een testknop, vaak met een T erop.",
+    "De aardlek testknop zit op elke aardlekschakelaar en aardlekautomaat, vaak met een T erop."
+   ],
+   [
+    "alt=\"Aardlekschakelaar testen: eigen werk van Van Asch Elektrotechniek\"",
+    "alt=\"Aardlek testknop: eigen werk van Van Asch Elektrotechniek\""
+   ]
+  ]
+ },
+ "kennisbank-aardlekautomaat-of-aardlekschakelaar": {
+  "h": [
+   [
+    "Wat zit er bij u?",
+    "Aardlekautomaat of aardlekschakelaar: wat zit er bij u?"
+   ],
+   [
+    "Wat zegt de norm?",
+    "Wat zegt de norm over aardlekautomaat en aardlekschakelaar?"
+   ],
+   [
+    "Moet ik overstappen op aardlekautomaten?",
+    "Moet ik van aardlekschakelaar overstappen op een aardlekautomaat?"
+   ]
+  ]
+ },
+ "kennisbank-afzuigkap-aansluiten": {
+  "rep": [
+   [
+    "Bij een nieuwe keuken kiest u hoe kookdampen worden afgevoerd",
+    "Afzuigkap aansluiten? Bij een nieuwe keuken kiest u hoe kookdampen worden afgevoerd"
+   ]
+  ],
+  "h": [
+   [
+    "Elektra",
+    "Afzuigkap aansluiten op de elektra"
+   ]
+  ]
+ },
+ "kennisbank-alarmsysteem-kiezen": {
+  "desc": "Alarmsysteem kiezen voor woning of bedrijf: bedraad of draadloos, doormelding, verzekering en camera's. Lees waar u op let en wat wij voor u doen.",
+  "h": [
+   [
+    "Bedraad of draadloos",
+    "Alarmsysteem: bedraad of draadloos"
+   ],
+   [
+    "Uit welke onderdelen bestaat het?",
+    "Uit welke onderdelen bestaat een alarmsysteem?"
+   ],
+   [
+    "Werkt het alarm bij stroomuitval?",
+    "Werkt het alarmsysteem bij stroomuitval?"
+   ]
+  ]
+ },
+ "kennisbank-asbest-in-meterkast": {
+  "h": [
+   [
+    "Is het gevaarlijk?",
+    "Is asbest in de meterkast gevaarlijk?"
+   ]
+  ]
+ },
+ "kennisbank-bedrijfspand-elektra-huren": {
+  "h": [
+   [
+    "De aansluiting",
+    "De aansluiting van het bedrijfspand"
+   ],
+   [
+    "Advies voordat u tekent",
+    "Advies voordat u een bedrijfspand huurt"
+   ]
+  ]
+ },
+ "kennisbank-brandlucht-stopcontact-of-meterkast": {
+  "h": [
+   [
+    "Waar komt de lucht vandaan?",
+    "Waar komt de brandlucht vandaan?"
+   ],
+   [
+    "Waarom niet afwachten?",
+    "Waarom niet afwachten bij brandlucht?"
+   ],
+   [
+    "Kan ik de groep weer aanzetten als de lucht weg is?",
+    "Kan ik de groep weer aanzetten als de brandlucht weg is?"
+   ]
+  ]
+ },
+ "kennisbank-buitenstopcontact": {
+  "h": [
+   [
+    "Plaats",
+    "Plaats van het buitenstopcontact"
+   ]
+  ]
+ },
+ "kennisbank-camera-ophangen-regels": {
+  "focus": "camera ophangen",
+  "title": "Camera ophangen: wat mag wel en niet? | Van Asch",
+  "h": [
+   [
+    "Thuis",
+    "Camera ophangen thuis"
+   ],
+   [
+    "Bij een bedrijf",
+    "Camera ophangen bij een bedrijf"
+   ],
+   [
+    "Plaatsing",
+    "Waar mag u een camera ophangen?"
+   ],
+   [
+    "Plaatsen jullie camera's?",
+    "Kunnen jullie de camera ophangen?"
+   ]
+  ],
+  "desc": "Camera ophangen aan huis of bedrijfspand? Lees wat u mag filmen, waarom de openbare weg en de buren lastig zijn en waar u op let.",
+  "rep": [
+   [
+    "<h1>Een beveiligingscamera ophangen: wat mag wel en niet?",
+    "<h1>Camera ophangen: wat mag wel en niet?"
+   ],
+   [
+    "Een beveiligingscamera geeft een veilig gevoel en helpt bij inbraak.",
+    "Een camera ophangen geeft een veilig gevoel en helpt bij inbraak."
+   ],
+   [
+    "alt=\"Beveiligingscamera ophangen: eigen werk van Van Asch Elektrotechniek\"",
+    "alt=\"Camera ophangen: eigen werk van Van Asch Elektrotechniek\""
+   ]
+  ]
+ },
+ "kennisbank-draaistoppen-vervangen": {
+  "h": [
+   [
+    "Wat zijn de nadelen?",
+    "Wat zijn de nadelen van draaistoppen?"
+   ],
+   [
+    "Hoe gaat het in zijn werk?",
+    "Hoe gaat het vervangen van draaistoppen?"
+   ]
+  ]
+ },
+ "kennisbank-elektra-aanbouw": {
+  "h": [
+   [
+    "Wat moet u plannen?",
+    "Wat moet u plannen voor de elektra in een aanbouw?"
+   ],
+   [
+    "Wanneer komt de elektricien?",
+    "Wanneer legt de elektricien de elektra in de aanbouw aan?"
+   ]
+  ]
+ },
+ "kennisbank-elektra-badkamer-verbouwen": {
+  "rep": [
+   [
+    "Bij een badkamerverbouwing gaan muren en vloeren open.",
+    "Bij het verbouwen van een badkamer gaan muren en vloeren open."
+   ]
+  ],
+  "h": [
+   [
+    "Wat moet u plannen?",
+    "Wat moet u plannen in de badkamer?"
+   ],
+   [
+    "De zones",
+    "De zones in de badkamer"
+   ]
+  ]
+ },
+ "kennisbank-elektra-garage-oprit": {
+  "rep": [
+   [
+    "De garage is vaak meer dan een plek voor de auto. Met de juiste elektra wordt het",
+    "De garage is vaak meer dan een plek voor de auto: met de juiste elektra in de garage wordt het"
+   ]
+  ],
+  "h": [
+   [
+    "De basis",
+    "De basis: elektra in de garage"
+   ],
+   [
+    "Werkplaats of hobbyruimte",
+    "Elektra in de garage voor werkplaats of hobbyruimte"
+   ],
+   [
+    "Een eigen verdeelkast",
+    "Een eigen verdeelkast voor de elektra in de garage"
+   ]
+  ]
+ },
+ "kennisbank-elektra-keuring-woning-kopen": {
+  "focus": "elektra keuring",
+  "title": "Elektra keuring bij het kopen van een huis | Van Asch",
+  "desc": "Een woning kopen? Een bouwkundige keuring kijkt maar beperkt naar de elektra. Lees wat een elektra keuring laat zien en waarom dat u verrassingen bespaart.",
+  "all": [
+   [
+    "Elektrakeuring",
+    "Elektra keuring"
+   ],
+   [
+    "elektrakeuring",
+    "elektra keuring"
+   ]
+  ],
+  "h": [
+   [
+    "Wat wordt gecontroleerd?",
+    "Wat wordt gecontroleerd bij een elektra keuring?"
+   ],
+   [
+    "Zo pakken wij het aan",
+    "Zo pakken wij de elektra keuring aan"
+   ]
+  ]
+ },
+ "kennisbank-elektra-nieuwbouw-meerwerk": {
+  "focus": "elektra nieuwbouw",
+  "title": "Elektra nieuwbouw: meerwerk of later aanpassen? | Van Asch",
+  "desc": "Elektra nieuwbouw: lees welke elektra u beter via meerwerk regelt en wat u na de oplevering van uw nieuwbouwwoning nog kunt laten aanpassen.",
+  "rep": [
+   [
+    "<h1>Elektra nieuwbouwwoning: aanpassen via meerwerk of later?",
+    "<h1>Elektra nieuwbouw: aanpassen via meerwerk of later?"
+   ],
+   [
+    "Bij nieuwbouw kunt u via de aannemer extra stopcontacten, lichtpunten en groepen kiezen.",
+    "Bij nieuwbouw kunt u via de aannemer extra elektra kiezen, zoals stopcontacten, lichtpunten en groepen."
+   ],
+   [
+    "alt=\"Elektra nieuwbouwwoning: eigen werk",
+    "alt=\"Elektra nieuwbouw: eigen werk"
+   ]
+  ],
+  "h": [
+   [
+    "Via meerwerk",
+    "Elektra nieuwbouw via meerwerk"
+   ],
+   [
+    "Na de oplevering",
+    "Elektra na de oplevering van de nieuwbouw"
+   ],
+   [
+    "De keuken",
+    "De keuken: elektra in de nieuwbouw"
+   ],
+   [
+    "Vragen over meerwerk bij een nieuwbouwwoning",
+    "Vragen over elektra en meerwerk bij nieuwbouw"
+   ]
+  ]
+ },
+ "kennisbank-elektra-renovatie-bewoond": {
+  "focus": "elektra renovatie",
+  "title": "Elektra renovatie in een bewoond huis | Van Asch",
+  "desc": "Elektra renovatie terwijl u er woont? Lees hoe het vernieuwen in fases gaat, hoe lang u zonder stroom zit en hoe stof en rommel worden beperkt.",
+  "rep": [
+   [
+    "<h1>Elektra vernieuwen in een bewoond huis",
+    "<h1>Elektra renovatie in een bewoond huis"
+   ],
+   [
+    "De elektra vervangen hoeft niet te betekenen dat u uw huis uit moet.",
+    "Een elektra renovatie hoeft niet te betekenen dat u uw huis uit moet."
+   ],
+   [
+    "alt=\"Elektra vernieuwen: eigen werk",
+    "alt=\"Elektra renovatie: eigen werk"
+   ]
+  ],
+  "h": [
+   [
+    "Eerst meten en plannen",
+    "Elektra renovatie: eerst meten en plannen"
+   ],
+   [
+    "In fases",
+    "Elektra renovatie in fases"
+   ],
+   [
+    "Combineren met een verbouwing",
+    "Elektra renovatie combineren met een verbouwing"
+   ],
+   [
+    "Hoe lang duurt een complete woning?",
+    "Hoe lang duurt een elektra renovatie van een complete woning?"
+   ]
+  ]
+ },
+ "kennisbank-elektra-verzekering-schade": {
+  "rep": [
+   [
+    "Na schade door een elektrische oorzaak, zoals",
+    "Na schade door elektra, zoals"
+   ]
+  ],
+  "h": [
+   [
+    "Wat kan de verzekeraar vragen?",
+    "Wat vraagt de verzekeraar bij schade door elektra?"
+   ],
+   [
+    "Herstel",
+    "Herstel na schade door elektra"
+   ],
+   [
+    "Voorkomen",
+    "Schade door elektra voorkomen"
+   ]
+  ]
+ },
+ "kennisbank-elektrische-boiler": {
+  "h": [
+   [
+    "Grotere boiler",
+    "Grotere elektrische boiler"
+   ],
+   [
+    "Verbruikt een boiler veel stroom?",
+    "Verbruikt een elektrische boiler veel stroom?"
+   ],
+   [
+    "Kan een boiler op een stopcontact?",
+    "Kan een elektrische boiler op een stopcontact?"
+   ]
+  ]
+ },
+ "kennisbank-elektrische-schok": {
+  "focus": "elektrische schok",
+  "desc": "Elektrische schok van stopcontact of apparaat gehad? Dit doet u direct, zo vindt u de oorzaak en daarom laat u het altijd nakijken. 24/7 bereikbaar.",
+  "rep": [
+   [
+    "<h1>Schok van stopcontact of apparaat gehad: wat nu?",
+    "<h1>Elektrische schok van stopcontact of apparaat: wat nu?"
+   ],
+   [
+    "alt=\"Schok van stopcontact: eigen werk",
+    "alt=\"Elektrische schok van stopcontact: eigen werk"
+   ]
+  ],
+  "h": [
+   [
+    "Mogelijke oorzaken",
+    "Mogelijke oorzaken van een elektrische schok"
+   ],
+   [
+    "Zo lossen wij het op",
+    "Zo pakken wij een elektrische schok aan"
+   ],
+   [
+    "Moet ik na een schok naar de dokter?",
+    "Moet ik na een elektrische schok naar de dokter?"
+   ],
+   [
+    "Kan ik een statische tik verwarren met een schok?",
+    "Kan ik een statische tik verwarren met een elektrische schok?"
+   ]
+  ]
+ },
+ "kennisbank-groep-bijplaatsen": {
+  "h": [
+   [
+    "Hoe gaat het?",
+    "Hoe gaat het bijplaatsen van een extra groep?"
+   ]
+  ]
+ },
+ "kennisbank-groep-valt-steeds-uit": {
+  "h": [
+   [
+    "Overbelasting",
+    "Groep valt uit door overbelasting"
+   ],
+   [
+    "Kortsluiting",
+    "Groep valt uit door kortsluiting"
+   ],
+   [
+    "Uitval voorkomen",
+    "Voorkomen dat de groep steeds uitvalt"
+   ],
+   [
+    "Wat kunt u zelf checken?",
+    "Wat checkt u zelf als de groep steeds uitvalt?"
+   ],
+   [
+    "Is het gevaarlijk als een groep vaak uitvalt?",
+    "Is het gevaarlijk als een groep steeds uitvalt?"
+   ]
+  ]
+ },
+ "kennisbank-groepenkast-merk": {
+  "focus": "merk groepenkast",
+  "title": "Merk groepenkast: welk merk is goed? | Van Asch",
+  "h": [
+   [
+    "Waar let u op?",
+    "Waar let u op bij het merk groepenkast?"
+   ],
+   [
+    "Levensduur",
+    "Levensduur per merk groepenkast"
+   ],
+   [
+    "Mag ik zelf een merk kiezen?",
+    "Mag ik zelf het merk groepenkast kiezen?"
+   ],
+   [
+    "Is een duurder merk beter?",
+    "Is een duurder merk groepenkast beter?"
+   ]
+  ],
+  "rep": [
+   [
+    "Er zijn verschillende bekende merken groepenkasten.",
+    "Er zijn verschillende bekende merken groepenkasten, maar welk merk groepenkast is goed?"
+   ]
+  ]
+ },
+ "kennisbank-groepenkast-warmtepomp": {
+  "h": [
+   [
+    "Een eigen groep",
+    "Een eigen groep in de groepenkast voor de warmtepomp"
+   ],
+   [
+    "Ruimte in de groepenkast",
+    "Ruimte in de groepenkast voor de warmtepomp"
+   ],
+   [
+    "Zo pakken wij het aan",
+    "Zo pakken wij groepenkast en warmtepomp aan"
+   ]
+  ]
+ },
+ "kennisbank-groepenschema": {
+  "h": [
+   [
+    "Wat staat erop?",
+    "Wat staat er op een groepenschema?"
+   ]
+  ]
+ },
+ "kennisbank-hoeveel-groepen-keuken": {
+  "h": [
+   [
+    "Rekenvoorbeeld",
+    "Rekenvoorbeeld: groepen in de keuken"
+   ],
+   [
+    "Waarom een eigen groep?",
+    "Waarom krijgen apparaten in de keuken eigen groepen?"
+   ],
+   [
+    "Meenemen in de keukenvoorbereiding",
+    "Groepen meenemen bij het voorbereiden van de keuken"
+   ]
+  ]
+ },
+ "kennisbank-hoofdzekering-doorgeslagen": {
+  "h": [
+   [
+    "Hoe herkent u het?",
+    "Hoe herkent u een doorgeslagen hoofdzekering?"
+   ],
+   [
+    "Wat is de oorzaak?",
+    "Waardoor is de hoofdzekering doorgeslagen?"
+   ],
+   [
+    "Wie belt u?",
+    "Wie belt u als de hoofdzekering is doorgeslagen?"
+   ]
+  ]
+ },
+ "kennisbank-huurwoning-elektra": {
+  "desc": "Elektra huurwoning: lees wat de verhuurder moet regelen, wat de huurder zelf mag doen, hoe u een gebrek meldt en wat u doet bij gevaar.",
+  "rep": [
+   [
+    "In een huurwoning is de verhuurder verantwoordelijk voor een veilige elektrische installatie.",
+    "In een huurwoning is de verhuurder verantwoordelijk voor veilige elektra en een veilige installatie."
+   ]
+  ],
+  "h": [
+   [
+    "Wat regelt de verhuurder?",
+    "Wat regelt de verhuurder aan de elektra van de huurwoning?"
+   ],
+   [
+    "Een gebrek melden",
+    "Een gebrek aan de elektra in uw huurwoning melden"
+   ]
+  ]
+ }
 }

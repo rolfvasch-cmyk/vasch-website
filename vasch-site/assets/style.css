@@ -6752,4 +6752,6 @@ body .h2-mob .vsw--m .vsw-a.on,body .h2-mob .vsw--m .vsw-a:hover{background:tran
 .kh-scene .mkhouse{position:absolute;inset:0;width:100%;height:100%;transform-origin:0 0;visibility:hidden;opacity:0;pointer-events:none;will-change:transform,opacity}
 .page-kh .kh.kh-house .kh-scene{animation:none}
 @media (prefers-reduced-motion:reduce){.kh-scene .mkhouse{display:none}}
+#mkmeter{transform-origin:900px 556px;transition:transform .6s cubic-bezier(.3,.9,.3,1)}
+@media (prefers-reduced-motion:reduce){#mkmeter{transition:none}}
 /* excl-end */

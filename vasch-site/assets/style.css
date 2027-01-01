@@ -6854,4 +6854,15 @@ body .h2-mob .vsw--m .vsw-a.on,body .h2-mob .vsw--m .vsw-a:hover{background:tran
 .mk-tip p{margin:0;color:#4a5550}
 .mk-tip button{position:absolute;right:6px;top:4px;width:28px;height:28px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:#555}
 @media (prefers-reduced-motion:reduce){.mkscene .mk-i .mk-ip{animation:none}}
+@media (max-width:820px){
+.page-kh .kh:not(.kh-full){min-height:0!important;height:auto!important;max-height:none!important}
+.page-kh .kh:not(.kh-full) .kh-scene{height:32svh;min-height:230px}
+.page-kh .kh:not(.kh-full) .kh-intro{padding:16px 16px 14px;border-radius:20px}
+.page-kh .kh:not(.kh-full) .kh-intro>.eyebrow{font-size:12px;padding:4px 9px;margin-bottom:8px}
+.page-kh .kh:not(.kh-full) .kh-intro h1{font-size:26px!important;line-height:1.1;margin-bottom:8px}
+.page-kh .kh:not(.kh-full) .kh-intro>p{font-size:15px;line-height:1.45;margin-bottom:14px}
+.page-kh .kh:not(.kh-full) .kh-intro .kh-start{min-height:46px;padding:0 20px;font-size:16px}
+.page-kh .kh:not(.kh-full) .kh-intro .kh-meta{margin-top:10px;font-size:12.5px;gap:12px}
+}
+.f5-h [hidden]{display:none!important}
 /* excl-end */

@@ -55,7 +55,18 @@
     el('rect',{x:x+4.5,y:y+(o.trip?33:25),width:w-9,height:1.5,fill:'#5a5e5d'});
   }
   function strip(y,n0,cnt){el('rect',{x:852,y:y+80,width:276,height:14,rx:2,fill:'#eceeec'});}
-  function stop(cx,cy,c){el('circle',{cx:cx,cy:cy,r:26,fill:'#1f1814'});el('circle',{cx:cx,cy:cy,r:20,fill:'#ece6da',stroke:'#cfc6b4','stroke-width':2});el('circle',{cx:cx,cy:cy,r:6,fill:c})}
+  function stop(cx,cy,c,amp,blown){
+    el('rect',{x:cx-28,y:cy-30,width:56,height:66,rx:6,fill:'#f4efe3',stroke:'#c4bca8','stroke-width':1.4});
+    el('circle',{cx:cx-21,cy:cy-23,r:2.4,fill:'#a9a391'});el('circle',{cx:cx+21,cy:cy+29,r:2.4,fill:'#a9a391'});
+    el('circle',{cx:cx,cy:cy,r:21,fill:'#35312d'});for(var a=0;a<360;a+=20)el('path',{d:'M'+cx+' '+(cy-21)+'v3.5',stroke:'#6b655e','stroke-width':1.4,transform:'rotate('+a+' '+cx+' '+cy+')'});
+    el('circle',{cx:cx,cy:cy,r:16,fill:'#48433e'});el('circle',{cx:cx,cy:cy,r:16,fill:'none',stroke:'#5b554f','stroke-width':1});
+    el('circle',{cx:cx,cy:cy,r:9.5,fill:'#d9e4e6',stroke:'#24211e','stroke-width':1.6});
+    if(!blown)el('circle',{cx:cx,cy:cy,r:4.6,fill:c});else el('circle',{cx:cx,cy:cy,r:4.6,fill:'#2a2724'});
+    el('path',{d:'M'+(cx-6.5)+' '+(cy-3)+'a7 7 0 0 1 5-5',stroke:'#fff','stroke-width':1.6,fill:'none',opacity:.85});
+    var t=el('text',{x:cx,y:cy+32,'text-anchor':'middle','font-size':8,'font-weight':700,'font-family':'Arial,sans-serif',fill:'#555'});t.textContent=amp||'16A'}
+  function stopB(x,y,w,h){el('rect',{x:x,y:y,width:w,height:h,rx:6,fill:'#e4d4b0',stroke:'#a88c5a','stroke-width':3});
+    for(var i=1;i<6;i++)el('path',{d:'M'+(x+8)+' '+(y+i*h/6)+'C'+(x+w*.3)+' '+(y+i*h/6-3)+' '+(x+w*.7)+' '+(y+i*h/6+3)+' '+(x+w-8)+' '+(y+i*h/6),stroke:'#d2bd90','stroke-width':1.2,fill:'none'});
+    [[x+10,y+10],[x+w-10,y+10],[x+10,y+h-10],[x+w-10,y+h-10]].forEach(function(p){el('circle',{cx:p[0],cy:p[1],r:4,fill:'#c9c5b8',stroke:'#7d7b74'});el('path',{d:'M'+(p[0]-2.5)+' '+(p[1]+1.5)+'l5-3',stroke:'#666','stroke-width':1})})}
   var POS={};
   var NAMES=['keuken','keuken','koken','koken','vaatw.','oven','wasm.','droger','woonk.','boven','zolder','tuin'];
   var UW=290/12,X0=845;
@@ -74,14 +85,14 @@
     while(gk.firstChild)gk.removeChild(gk.firstChild);
     var age=s.age||'mid', tint=age==='oud'?'#ece2c6':(age==='nieuw'?'#f7f7f4':'#f1eee6');
     NUM=0;OLD=age==='oud'||s.type==='stop';panel.style.fill=OLD?'#e9dcb6':'url(#mkpanelg)';var bev=svg.querySelector('#gkbevel');if(bev)bev.style.display=OLD?'none':'';panel.style.stroke=OLD?'#cfccc3':'#101211';
-    var brand=svg.querySelector('#gkbrand'),holes=svg.querySelector('#gkholes');if(brand)brand.style.display=OLD?'none':'';if(holes)holes.style.display=OLD?'none':'';
+    var brand=svg.querySelector('#gkbrand'),holes=svg.querySelector('#gkholes');if(brand)brand.style.display=OLD?'none':'';var st_=s.type==='stop';['#gkkam','#mkties'].forEach(function(q){var e=svg.querySelector(q);if(e)e.style.display=st_?'none':''});var cl=svg.querySelector('#gkcloth');if(cl)cl.style.display=st_?'':'none';if(holes)holes.style.display=OLD?'none':'';
     var type=s.type||'auto', al=s.aardlek==='0'?0:(s.aardlek==='1'?1:2), hoofd=s.hoofd!=='nee',
         trip=s.trip==='vaak'||s.trip==='soms'?2:-1;
         var f3=s.fase==='3', hp=f3?4:2;
         if(type==='stop'){
-      var cols=['#d9553b','#3d6fb6','#d9553b','#e2b33a','#3d6fb6','#d9553b','#e2b33a','#d9553b'];
-      el('rect',{x:852,y:186,width:276,height:206,rx:8,fill:'#3b2f27'});el('rect',{x:852,y:186,width:276,height:206,rx:8,fill:'none',stroke:'#241c17','stroke-width':4});
-      for(var i=0;i<8;i++)stop(895+(i%4)*64,240+Math.floor(i/4)*98,cols[i]);
+      var cols=['#8d9194','#8d9194','#d9553b','#8d9194','#3d6fb6','#8d9194','#d9553b','#e2b33a'],amps=['16A','16A','10A','16A','20A','16A','10A','25A'];
+      stopB(846,182,288,236);
+      for(var i=0;i<8;i++)stop(880+(i%4)*73,240+Math.floor(i/4)*94,cols[i],amps[i],s.trip&&s.trip!=='nooit'&&i===2);
       if(al>0)row(al>=2?[['a',2],['m',1],['m',1],['a',2],['m',1],['m',1]]:[['a',2],['m',1],['m',1]],430,{tint:tint});
       if(hoofd)row([['h',hp,hp]],516,{tint:tint});
     }else{
@@ -91,7 +102,7 @@
       for(var k=0;k<3;k++){r2.push(k<na?['a',2]:['e',2]);if(!(f3&&k===2))r2.push(['e',1])}
       if(!f3)r2.push(['e',1]);
       row(r2,424,{tint:tint,strip:true});
-      if(type==='mix'){el('rect',{x:862,y:518,width:256,height:74,rx:6,fill:'#3b2f27'});stop(910,555,'#d9553b');stop(990,555,'#3d6fb6');stop(1070,555,'#e2b33a')}
+      if(type==='mix'){stopB(846,510,288,96);stop(900,548,'#8d9194','16A');stop(990,548,'#d9553b','10A');stop(1080,548,'#8d9194','16A')}
     }
     gk.classList.toggle('pulse',s.trip==='vaak');
     if(pop&&!RM){[].forEach.call(gk.children,function(c,i){c.style.setProperty('--i',i)});gk.classList.remove('pop');void gk.getBBox;requestAnimationFrame(function(){gk.classList.add('pop')})}
@@ -122,13 +133,13 @@
     if(root.dataset.state!=='q')return;
     if(k==='fase'){var f=A.fase==='1'?.8:1,M=function(x,y,w,h,r){return box(900+(x-900)*f,556+(y-556)*f,w*f,h*f,r)};M(834,527,132,56,6);M(834,467,132,42,6).classList.add('mk-hl2')}
     else if(k==='hak'){box(824,668,152,126,8)}
-    else if(k==='type'){gbox(842,248,296,(A.type==='stop'?350:270),10)}
+    else if(k==='type'){gbox(840,176,300,(A.type==='stop'?250:190),10)}
     else if(k==='aardlek'&&POS.a){gbox(POS.a.x-6,POS.a.y-6,POS.a.w+12,MH+12,6);gring(POS.a.x+11,POS.a.y+14,11)}
     else if(k==='aardlek'){gbox(850,236,280,200,10)}
     else if(k==='hoofd'&&POS.h){gbox(POS.h.x-6,POS.h.y-6,POS.h.w+12,MH+12,6)}
     else if(k==='hoofd'){gbox(850,236,280,120,10)}
     else if(k==='age'){gbox(834,96,312,526,12)}
-    else if(k==='trip'&&A.type==='stop'){gbox(846,180,288,218,12)}
+    else if(k==='trip'&&A.type==='stop'){gbox(840,176,300,248,12)}
     else if(k==='trip'&&POS.t){gbox(POS.t.x-6,POS.t.y-6,POS.t.w+12,MH+12,6)}
   }
 
@@ -144,7 +155,7 @@
   /* ---------- vragen ---------- */
   var adv=0; /* één openstaande stap tegelijk: snel klikken kan de check niet laten vastlopen */
   function show(i){clearTimeout(adv);
-    var dw=qs[i].querySelector('.kh-wat'); if(dw&&innerWidth<820&&i>0&&!dw.dataset.t){dw.open=false;dw.dataset.t=1}
+    var dw=qs[i].querySelector('.kh-wat'); if(dw&&innerWidth<820&&!dw.dataset.t){dw.open=false;dw.dataset.t=1}
     cur=i; root.dataset.state='q';
     qs.forEach(function(q,j){q.hidden=j!==i});res.hidden=true;form.hidden=true;card.scrollTop=0;
     var q=qs[i]; segs.forEach(function(s,j){s.className=j<i?'done':(j===i?'on':'')});

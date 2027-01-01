@@ -1,6 +1,7 @@
 # vasch.nl – stand van zaken (14 december 2026)
 
 ## Live
+- 1 jan 16:28: live 2.20270101.1625 (main 359868e, akkoord Rolf 'Zet live'). Meterkast-check intro compacter op mobiel; footer zonder Google Maps-link; Feestdagen-regel alleen op feestdag (.f5-fdr via VAH in site.js); sitebrede link 'Laadpalen: Laadpuntsnel' in footer-regel f5-lg (al 7 pagina's linkten naar laadpuntsnel.nl).
 - 1 jan 16:16: spoedfix live 2.20270101.1614 (main 86e9e5c): uitslag meterkast-check scrollde niet op telefoon (pointer-events:none op .kh-in nu alleen desktop), aftellen naar offerte uitgezet (autoGo return), offerteknop vast onderin op mobiel met 'Uw antwoorden staan er al in'.
 - 1 jan 16:08: live 2.20270101.1604 (main 1542a9c, akkoord Rolf 'Zet live'). Meterkast-check duidelijker (tools/mk_clear.py): plaatje per antwoord, 'Waar kijkt u?' + minikaart, nieuwe vraagteksten, 'Kijk hier'-wijzer, hak-vraag heet 'De hoofdzekering'. Stoppenkast detail + (i)-knopjes met uitleg (tools/mk_stop2.py), GA event meterkast_info. Fix: .kh-in blokkeerde klikken op tekening.
 - 31 dec 12:20: live 2.20261231.1217 (main 8b7d61e, akkoord Rolf 'Oké zet live'). Voorpagina: licht blok 'Is uw meterkast nog in goede staat? Doe de check!' (tools/home_mkcheck.py) op plek van vmk-blok, met vraag 1 -> /meterkast-check/?fase=X start bij vraag 2 (geen splash). GA: meterkast_check_start (bron voorpagina), meterkast_check_naar_offerte. Afspraak: na 2-4 weken cijfers bekijken; bij weinig starts blok hoger zetten.

@@ -64,6 +64,9 @@
     if(!blown)el('circle',{cx:cx,cy:cy,r:4.6,fill:c});else el('circle',{cx:cx,cy:cy,r:4.6,fill:'#2a2724'});
     el('path',{d:'M'+(cx-6.5)+' '+(cy-3)+'a7 7 0 0 1 5-5',stroke:'#fff','stroke-width':1.6,fill:'none',opacity:.85});
     var t=el('text',{x:cx,y:cy+32,'text-anchor':'middle','font-size':8,'font-weight':700,'font-family':'Arial,sans-serif',fill:'#555'});t.textContent=amp||'16A'}
+  function info(cx,cy,t,d){var g=el('g',{'class':'mk-i','data-t':t,'data-d':d,tabindex:0,role:'button','aria-label':'Uitleg: '+t});
+    el('circle',{cx:cx,cy:cy,r:19,fill:'#2d6fb6',opacity:.25,'class':'mk-ip'},g);el('circle',{cx:cx,cy:cy,r:12,fill:'#2d6fb6',stroke:'#fff','stroke-width':3},g);
+    var tx=el('text',{x:cx,y:cy+5,'text-anchor':'middle','font-size':15,'font-weight':900,'font-family':'Georgia,serif',fill:'#fff','font-style':'italic'},g);tx.textContent='i'}
   function stopB(x,y,w,h){el('rect',{x:x,y:y,width:w,height:h,rx:6,fill:'#e4d4b0',stroke:'#a88c5a','stroke-width':3});
     for(var i=1;i<6;i++)el('path',{d:'M'+(x+8)+' '+(y+i*h/6)+'C'+(x+w*.3)+' '+(y+i*h/6-3)+' '+(x+w*.7)+' '+(y+i*h/6+3)+' '+(x+w-8)+' '+(y+i*h/6),stroke:'#d2bd90','stroke-width':1.2,fill:'none'});
     [[x+10,y+10],[x+w-10,y+10],[x+10,y+h-10],[x+w-10,y+h-10]].forEach(function(p){el('circle',{cx:p[0],cy:p[1],r:4,fill:'#c9c5b8',stroke:'#7d7b74'});el('path',{d:'M'+(p[0]-2.5)+' '+(p[1]+1.5)+'l5-3',stroke:'#666','stroke-width':1})})}
@@ -85,7 +88,7 @@
     while(gk.firstChild)gk.removeChild(gk.firstChild);
     var age=s.age||'mid', tint=age==='oud'?'#ece2c6':(age==='nieuw'?'#f7f7f4':'#f1eee6');
     NUM=0;OLD=age==='oud'||s.type==='stop';panel.style.fill=OLD?'#e9dcb6':'url(#mkpanelg)';var bev=svg.querySelector('#gkbevel');if(bev)bev.style.display=OLD?'none':'';panel.style.stroke=OLD?'#cfccc3':'#101211';
-    var brand=svg.querySelector('#gkbrand'),holes=svg.querySelector('#gkholes');if(brand)brand.style.display=OLD?'none':'';var st_=s.type==='stop';['#gkkam','#mkties'].forEach(function(q){var e=svg.querySelector(q);if(e)e.style.display=st_?'none':''});var cl=svg.querySelector('#gkcloth');if(cl)cl.style.display=st_?'':'none';if(holes)holes.style.display=OLD?'none':'';
+    var brand=svg.querySelector('#gkbrand'),holes=svg.querySelector('#gkholes');if(brand)brand.style.display=OLD?'none':'';var st_=s.type==='stop';['#gkkam','#mkties','#gkwires'].forEach(function(q){var e=svg.querySelector(q);if(e)e.style.display=st_?'none':''});var cl=svg.querySelector('#gkcloth');if(cl)cl.style.display=st_?'':'none';if(holes)holes.style.display=OLD?'none':'';
     var type=s.type||'auto', al=s.aardlek==='0'?0:(s.aardlek==='1'?1:2), hoofd=s.hoofd!=='nee',
         trip=s.trip==='vaak'||s.trip==='soms'?2:-1;
         var f3=s.fase==='3', hp=f3?4:2;
@@ -93,6 +96,24 @@
       var cols=['#8d9194','#8d9194','#d9553b','#8d9194','#3d6fb6','#8d9194','#d9553b','#e2b33a'],amps=['16A','16A','10A','16A','20A','16A','10A','25A'];
       stopB(846,182,288,236);
       for(var i=0;i<8;i++)stop(880+(i%4)*73,240+Math.floor(i/4)*94,cols[i],amps[i],s.trip&&s.trip!=='nooit'&&i===2);
+      /* bergmannbuis-eindjes waar de stoffen draden uitkomen */
+      for(var i=0;i<4;i++){var bx=884+i*64;el('rect',{x:bx,y:176,width:30,height:14,rx:3,fill:'#8e9396',stroke:'#5f6467'});el('rect',{x:bx+3,y:178,width:24,height:3,fill:'#c3c8ca'})}
+      /* groepenverklaring: handgeschreven kaartje met punaise */
+      el('rect',{x:1172,y:196,width:190,height:250,rx:3,fill:'#f7f1dc',stroke:'#d7cba4',transform:'rotate(2 1267 321)'});
+      el('circle',{cx:1267,cy:206,r:7,fill:'#c8312b'});el('circle',{cx:1265,cy:204,r:2.4,fill:'#f08a7e'});
+      var gv=['Groepenverklaring','1  keuken','2  woonkamer','3  boven','4  wasmachine','5  zolder','6  tuin','7  ?','8  reserve'];
+      gv.forEach(function(t,i){var e=el('text',{x:1188,y:236+i*24,'font-size':i?14:15,'font-weight':i?400:700,'font-family':'"Segoe Print","Bradley Hand","Comic Sans MS",cursive','font-style':i?'italic':'normal',fill:i?'#1e3a8a':'#333',transform:'rotate(2 1267 321)'});e.textContent=t});
+      /* doosje reservestoppen */
+      el('rect',{x:1182,y:470,width:150,height:70,rx:4,fill:'#d6a94a',stroke:'#9c7526'});el('rect',{x:1182,y:470,width:150,height:16,rx:4,fill:'#b98b2e'});
+      var rb=el('text',{x:1257,y:510,'text-anchor':'middle','font-size':13,'font-weight':700,'font-family':'Arial,sans-serif',fill:'#3a2a0c'});rb.textContent='Smeltpatronen';
+      var rb2=el('text',{x:1257,y:528,'text-anchor':'middle','font-size':11,'font-family':'Arial,sans-serif',fill:'#3a2a0c'});rb2.textContent='16A · 10 stuks';
+      info(836,240,'Draaistop','Een ouderwetse zekering, ook wel smeltpatroon. Bij te veel stroom smelt het draadje binnenin en valt de groep uit. U draait hem eruit en zet een nieuwe erin.');
+      info(1146,240,'Het gekleurde stipje','Dat is de melder. Is het stipje weg of zwart, dan is de stop doorgeslagen. Zo ziet u welke groep uit is.');
+      info(1146,334,'Kleur = ampère','Rood is 10A, grijs 16A, blauw 20A, geel 25A. Zet er nooit een zwaardere stop in dan er hoort: dan wordt de draad te warm.');
+      info(1010,120,'Stoffen draden','Oude bedrading met een stoffen of rubberen mantel, vaak in metalen buizen. Die mantel wordt bros en er is meestal geen aarddraad.');
+      info(1364,214,'Groepenverklaring','Op dit kaartje staat welke stop bij welke ruimte hoort. Bij oude kasten klopt het vaak niet meer.');
+      info(1340,474,'Reservestoppen','Handig om in huis te hebben, maar het zegt ook iets: slaan er vaak stoppen door, dan is de installatie aan vervanging toe.');
+      if(al===0)info(858,456,'Geen aardlekschakelaar','In deze kast zit geen aardlekschakelaar. Die zet de stroom uit als er stroom weglekt. Zonder kan een schok gevaarlijk zijn.');
       if(al>0)row(al>=2?[['a',2],['m',1],['m',1],['a',2],['m',1],['m',1]]:[['a',2],['m',1],['m',1]],430,{tint:tint});
       if(hoofd)row([['h',hp,hp]],516,{tint:tint});
     }else{
@@ -292,6 +313,13 @@
   else hEnd();
   (function(){var v=svg.querySelector('#mklcdv'),u=svg.querySelector('#mklcdu'),t=svg.querySelector('#mklcdt');if(!v||RM)return;var S=[['001249.7','kWh','T1 ▸'],['000812.4','kWh','T2 ▸'],['0.42','kW','◂ ▸']],i=0;
     setInterval(function(){if(document.hidden)return;i=(i+1)%S.length;v.textContent=S[i][0];u.textContent=S[i][1];t.textContent=S[i][2]},2600)})();
+  (function(){var tip=document.createElement('div');tip.className='mk-tip';tip.hidden=true;tip.innerHTML='<b></b><p></p><button type="button" aria-label="Sluiten">×</button>';scene.appendChild(tip);
+    function open(g){var r=g.getBoundingClientRect(),sr=scene.getBoundingClientRect();tip.querySelector('b').textContent=g.dataset.t;tip.querySelector('p').textContent=g.dataset.d;tip.hidden=false;
+      var x=r.left-sr.left+r.width/2,y=r.top-sr.top+r.height/2,w=Math.min(300,sr.width-24);tip.style.width=w+'px';var l=Math.max(12,Math.min(sr.width-w-12,x-w/2));tip.style.left=l+'px';
+      var h=tip.offsetHeight;tip.style.top=(y-h-18>8?y-h-18:Math.min(sr.height-h-8,y+18))+'px';try{if(window.gtag)gtag('event','meterkast_info',{onderdeel:g.dataset.t})}catch(e){}}
+    svg.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('.mk-i');if(g){e.stopPropagation();open(g)}else tip.hidden=true});
+    svg.addEventListener('keydown',function(e){var g=e.target.closest&&e.target.closest('.mk-i');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(g)}});
+    tip.querySelector('button').addEventListener('click',function(){tip.hidden=true});document.addEventListener('keydown',function(e){if(e.key==='Escape')tip.hidden=true})})();
   /* vanaf de homepage: direct starten met het gekozen antwoord */
   try{var U=new URLSearchParams(location.search),pre=false;
     qs.forEach(function(q){var key=q.dataset.key,v=U.get(key);if(v!==null&&key!=='extra'){A[key]=v;pre=true;(window.__khPre=window.__khPre||{})[key]=1;var r=q.querySelector('input[value="'+v.replace(/"/g,'')+'"]');if(r)r.checked=true}});

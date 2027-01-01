@@ -239,7 +239,7 @@
     document.getElementById('khpill').textContent=T[0];document.getElementById('khh').textContent=T[1];
     document.getElementById('khp').textContent=T[2];document.getElementById('khadv').textContent=T[3];
     var ul=document.getElementById('khf');ul.innerHTML='';f.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
-    root.querySelector('.kh-go').textContent=r==='goed'&&!ex.length?'Vraag vrijblijvend advies aan':'Vraag een gratis offerte aan';
+    root.querySelector('.kh-go').innerHTML=(r==='goed'&&!ex.length?'Vraag vrijblijvend advies aan':'Vraag een gratis offerte aan')+'<small>Uw antwoorden staan er al in</small>';
     root.querySelector('.kh-toggle').hidden=r==='goed';
     document.getElementById('khsum').value=JSON.stringify({uitslag:r,antwoorden:A});
     qs.forEach(function(q){q.hidden=true});res.hidden=false;form.hidden=true;root.dataset.state='res';
@@ -248,7 +248,7 @@
     setView('nu');cam('result');autoGo();
   }
   var AG=0;function agStop(){clearTimeout(AG);AG=0;var e=root.querySelector('.kh-auto');if(e)e.remove()}
-  function autoGo(){agStop();var go=root.querySelector('.kh-go');var d=document.createElement('div');d.className='kh-auto';
+  function autoGo(){return;agStop();var go=root.querySelector('.kh-go');var d=document.createElement('div');d.className='kh-auto';
     d.innerHTML='<p>U gaat zo naar uw offerte-aanvraag. Uw antwoorden staan er al in.</p><span class="kh-auto-b"><i></i></span><button type="button" class="kh-auto-x">Eerst mijn uitslag lezen</button>';
     var at=document.getElementById('khp');at.parentNode.insertBefore(d,at.nextSibling);d.querySelector('.kh-auto-x').addEventListener('click',agStop);
     requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('run')})});

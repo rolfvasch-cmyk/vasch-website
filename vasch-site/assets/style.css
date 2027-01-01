@@ -6759,6 +6759,9 @@ body .h2-mob .vsw--m .vsw-a.on,body .h2-mob .vsw--m .vsw-a:hover{background:tran
 
 .kh.kh-wait .kh-intro,.kh.kh-wait .kh-more{opacity:0!important;transform:translateY(18px);pointer-events:none}
 .kh .kh-intro{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.kh-res .kh-go{position:sticky;bottom:0;z-index:3;flex-direction:column;gap:2px;line-height:1.2;box-shadow:0 -10px 18px #fff,0 6px 16px rgba(242,177,52,.35)}
+@media (max-width:820px){.kh[data-state="res"] .kh-res .kh-go{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));width:auto;z-index:20;box-shadow:0 10px 26px rgba(0,0,0,.28)}.kh[data-state="res"] .kh-res{padding-bottom:84px}}
+.kh-go small{display:block;font-size:12.5px;font-weight:600;opacity:.8}
 .kh-auto{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:#f3f6f4;border:1px solid #dfe7e2}
 .kh-auto p{margin:0 0 8px;font-size:14px;color:var(--ink)}
 .kh-auto-b{display:block;height:6px;border-radius:6px;background:#dde5e0;overflow:hidden}
@@ -6840,7 +6843,8 @@ body .h2-mob .vsw--m .vsw-a.on,body .h2-mob .vsw--m .vsw-a:hover{background:tran
 .kh-map{flex:none;width:30px;height:41px}
 @media (max-width:820px){.kh-pic{aspect-ratio:2/1}.kh.kh-full .kh-where{font-size:13px;padding:7px 10px}}
 
-.kh .kh-in{pointer-events:none}.kh .kh-in>*{pointer-events:auto}
+@media (min-width:821px){.kh .kh-in{pointer-events:none}.kh .kh-in>*{pointer-events:auto}}
+.kh.kh-full .kh-in{-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
 .mkscene .mk-i{pointer-events:auto;cursor:pointer}
 .mkscene .mk-i .mk-ip{transform-box:fill-box;transform-origin:center;animation:mkip 2.2s ease-out infinite}
 @keyframes mkip{0%{transform:scale(.7);opacity:.5}80%,100%{transform:scale(1.5);opacity:0}}
